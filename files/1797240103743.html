@@ -1,0 +1,1794 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हरियाणा के जिले एवं प्रशासनिक व्यवस्था | By Anil</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+    margin:0;
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:linear-gradient(135deg,#eef2ff,#f8fafc,#fff7ed);
+    color:#172033;
+}
+.container{max-width:900px;margin:auto;padding:15px}
+.card{
+    background:#fff;
+    border-radius:22px;
+    padding:22px;
+    margin:15px 0;
+    box-shadow:0 10px 30px rgba(15,23,42,.10);
+}
+.cover{
+    min-height:95vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+}
+.cover-box{
+    width:100%;
+    padding:35px 20px;
+    border-radius:28px;
+    background:linear-gradient(145deg,#172554,#1e3a8a,#312e81);
+    color:white;
+    box-shadow:0 20px 50px rgba(30,41,59,.30);
+}
+.brand{
+    font-size:20px;
+    font-weight:900;
+    letter-spacing:1px;
+    margin-bottom:15px;
+}
+.cover h1{
+    font-size:30px;
+    margin:10px 0;
+    line-height:1.35;
+}
+.cover h2{
+    font-size:18px;
+    margin:10px 0 22px;
+    opacity:.9;
+}
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:10px;
+    margin:22px 0;
+}
+.stat{
+    background:rgba(255,255,255,.13);
+    padding:14px 5px;
+    border-radius:15px;
+}
+.stat b{display:block;font-size:24px}
+.stat span{font-size:12px}
+.btn{
+    border:0;
+    border-radius:13px;
+    padding:13px 18px;
+    font-size:15px;
+    font-weight:800;
+    cursor:pointer;
+    margin:4px;
+}
+.start{
+    width:90%;
+    background:#facc15;
+    color:#172033;
+    font-size:18px;
+}
+.telegram{
+    display:inline-block;
+    text-decoration:none;
+    background:#fff;
+    color:#1d4ed8;
+    padding:12px 20px;
+    border-radius:12px;
+    font-weight:900;
+    margin-top:10px;
+}
+.quiz-header{
+    position:sticky;
+    top:0;
+    z-index:10;
+    background:rgba(255,255,255,.95);
+    backdrop-filter:blur(8px);
+    padding:12px;
+    border-radius:0 0 18px 18px;
+}
+.topline{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:900;
+}
+.progress{
+    height:9px;
+    background:#e5e7eb;
+    border-radius:10px;
+    overflow:hidden;
+    margin-top:10px;
+}
+.progress-bar{
+    height:100%;
+    width:0;
+    background:linear-gradient(90deg,#2563eb,#7c3aed);
+    transition:.3s;
+}
+.q-number{
+    color:#2563eb;
+    font-weight:900;
+    font-size:14px;
+}
+.question{
+    font-size:20px;
+    line-height:1.55;
+    font-weight:900;
+    margin:8px 0;
+}
+.english{
+    font-size:14px;
+    color:#64748b;
+    line-height:1.5;
+}
+.tag{
+    display:inline-block;
+    margin-top:12px;
+    padding:6px 10px;
+    border-radius:20px;
+    background:#eef2ff;
+    color:#3730a3;
+    font-size:11px;
+    font-weight:900;
+}
+.options{margin-top:18px}
+.option{
+    width:100%;
+    text-align:left;
+    border:2px solid #e2e8f0;
+    background:#fff;
+    padding:14px;
+    margin:9px 0;
+    border-radius:14px;
+    font-size:15px;
+    font-weight:700;
+    cursor:pointer;
+    transition:.2s;
+}
+.option:hover{border-color:#6366f1}
+.option.selected{
+    background:#eef2ff;
+    border-color:#4f46e5;
+}
+.nav{
+    display:flex;
+    justify-content:space-between;
+    gap:8px;
+    margin-top:20px;
+}
+.nav .btn{
+    flex:1;
+    color:white;
+    background:#334155;
+}
+.nav .next{background:#2563eb}
+.nav .submit{background:#dc2626}
+.nav .btn:disabled{
+    opacity:.4;
+    cursor:not-allowed;
+}
+.result{text-align:center}
+.score{
+    font-size:48px;
+    font-weight:1000;
+    color:#2563eb;
+}
+.result-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin:20px 0;
+}
+.result-box{
+    background:#f8fafc;
+    border-radius:14px;
+    padding:14px 5px;
+}
+.result-box b{
+    display:block;
+    font-size:22px;
+}
+.review-item{
+    border-left:6px solid #dc2626;
+    background:#fff7f7;
+    padding:15px;
+    margin:12px 0;
+    border-radius:12px;
+}
+.review-item.correct{
+    border-left-color:#16a34a;
+    background:#f0fdf4;
+}
+.small{font-size:13px;color:#475569;line-height:1.5}
+.ans{margin-top:6px;font-weight:700}
+.modal{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:rgba(15,23,42,.65);
+    z-index:100;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+}
+.modal-box{
+    background:white;
+    max-width:400px;
+    width:100%;
+    padding:25px;
+    border-radius:22px;
+    text-align:center;
+}
+.modal-box h3{margin-top:0}
+.yes{background:#16a34a;color:white}
+.no{background:#64748b;color:white}
+footer{
+    text-align:center;
+    padding:25px 10px;
+    color:#64748b;
+    font-size:12px;
+}
+@media(max-width:600px){
+    .cover h1{font-size:24px}
+    .question{font-size:18px}
+    .stats{grid-template-columns:repeat(3,1fr)}
+    .result-grid{grid-template-columns:repeat(2,1fr)}
+    .nav{flex-wrap:wrap}
+    .nav .btn{min-width:30%}
+}
+</style>
+</head>
+
+<body>
+
+<div id="cover" class="container cover">
+<div class="cover-box">
+
+<div class="brand">BY ANIL</div>
+
+<h1>हरियाणा के जिले एवं प्रशासनिक व्यवस्था</h1>
+
+<h2>Haryana Districts & Administrative System<br>For Revision</h2>
+
+<div class="stats">
+<div class="stat">
+<b id="coverCount">160</b>
+<span>Questions</span>
+</div>
+<div class="stat">
+<b>23</b>
+<span>Districts</span>
+</div>
+<div class="stat">
+<b>6</b>
+<span>Divisions</span>
+</div>
+</div>
+
+<p>
+वर्तमान प्रशासनिक डेटा + HSSC Previous Year Questions
+</p>
+
+<a class="telegram"
+href="https://t.me/+EOgnizXYz0o5Mzc1"
+target="_blank">
+Click here to join us
+</a>
+
+<br><br>
+
+<button class="btn start" onclick="startQuiz()">
+START QUIZ
+</button>
+
+</div>
+</div>
+
+
+<div id="quiz" class="container" style="display:none">
+
+<div class="quiz-header">
+<div class="topline">
+<span>By Anil</span>
+<span id="counter">1 / 160</span>
+</div>
+
+<div class="progress">
+<div class="progress-bar" id="progressBar"></div>
+</div>
+</div>
+
+<div class="card">
+
+<div class="q-number" id="qNumber"></div>
+
+<div class="question" id="question"></div>
+
+<div class="english" id="english"></div>
+
+<div class="tag" id="tag"></div>
+
+<div class="options" id="options"></div>
+
+<div class="nav">
+<button class="btn" id="prevBtn" onclick="previousQuestion()">Previous</button>
+<button class="btn next" id="nextBtn" onclick="nextQuestion()">Next</button>
+<button class="btn submit" onclick="confirmSubmit()">Submit Quiz</button>
+</div>
+
+</div>
+</div>
+
+
+<div id="result" class="container" style="display:none">
+
+<div class="card result">
+
+<h1>🎯 Quiz Result</h1>
+
+<div class="score" id="score">0 / 160</div>
+
+<div class="result-grid">
+
+<div class="result-box">
+<b id="attempted">0</b>
+Attempted
+</div>
+
+<div class="result-box">
+<b id="correct">0</b>
+Correct
+</div>
+
+<div class="result-box">
+<b id="wrong">0</b>
+Wrong
+</div>
+
+<div class="result-box">
+<b id="skipped">0</b>
+Skipped
+</div>
+
+</div>
+
+<h3 id="message"></h3>
+
+<a class="telegram"
+href="https://t.me/+EOgnizXYz0o5Mzc1"
+target="_blank">
+Click here to join us
+</a>
+
+<br>
+
+<button class="btn start" onclick="retest()">
+RETEST QUIZ
+</button>
+
+</div>
+</div>
+
+
+<div id="review" class="container" style="display:none">
+
+<div class="card">
+
+<h2>📖 Review All Questions</h2>
+
+<div id="reviewList"></div>
+
+</div>
+
+</div>
+
+
+<div id="submitModal" class="modal">
+
+<div class="modal-box">
+
+<h3>Submit Quiz?</h3>
+
+<p>Do you want to submit this quiz?</p>
+
+<button class="btn yes" onclick="submitQuiz()">Yes</button>
+
+<button class="btn no" onclick="closeSubmitModal()">No</button>
+
+</div>
+</div>
+
+
+<footer>
+<strong>By Anil</strong><br>
+Haryana GK • HSSC • Haryana Police Revision
+</footer>
+
+
+<script>
+
+/* =========================================================
+   VERIFIED QUESTION BANK
+   CURRENT TARGET: 160 QUESTIONS
+   ========================================================= */
+
+const questions = [];
+
+/* ---------- BASIC ADD FUNCTION ---------- */
+
+function add(h,e,opts,ans,tag){
+    questions.push({
+        h:h,
+        e:e,
+        opts:[...opts],
+        a:ans,
+        tag:tag
+    });
+}
+
+
+/* =========================================================
+   SECTION 1 : CURRENT STRUCTURE
+   ========================================================= */
+
+add(
+"वर्तमान में हरियाणा में कितने प्रशासनिक मंडल हैं?",
+"How many administrative divisions does Haryana currently have?",
+["5","6","7","8"],"6","Current Structure"
+);
+
+add(
+"हांसी जिला बनने के बाद हरियाणा में कुल कितने जिले हो गए?",
+"After creation of Hansi district, how many districts does Haryana have?",
+["21","22","23","24"],"23","Current Structure"
+);
+
+add(
+"हरियाणा का 23वां जिला कौन-सा है?",
+"Which is the 23rd district of Haryana?",
+["हांसी","पलवल","नूंह","चरखी दादरी"],"हांसी","Current Structure"
+);
+
+add(
+"हांसी को हरियाणा का 23वां जिला कब नामित किया गया?",
+"When was Hansi designated as Haryana's 23rd district?",
+["1 दिसंबर 2016","22 दिसंबर 2025","1 जनवरी 2026","15 अगस्त 2025"],"22 दिसंबर 2025","Hansi Update"
+);
+
+add(
+"हरियाणा के प्रशासनिक मंडल किस प्रकार की प्रशासनिक इकाई हैं?",
+"What type of administrative unit are Haryana's divisions?",
+["राजस्व/प्रशासनिक मंडल","केवल ग्राम पंचायत","केवल पुलिस थाना","नगर निगम"],"राजस्व/प्रशासनिक मंडल","Administration"
+);
+
+add(
+"जिले के स्तर पर प्रमुख प्रशासनिक अधिकारी कौन होता है?",
+"Who is the principal administrative officer at district level?",
+["Deputy Commissioner","Block Development Officer","Patwari","Sarpanch"],"Deputy Commissioner","Administration"
+);
+
+add(
+"उप-मंडल का प्रमुख अधिकारी सामान्यतः कौन होता है?",
+"Who generally heads a sub-division?",
+["SDM/SDO(C)","Patwari","BDO","Tehsildar"],"SDM/SDO(C)","Administration"
+);
+
+
+/* =========================================================
+   SECTION 2 : DIVISION MEMBERSHIP — ONE UNIQUE QUESTION
+   FOR EACH CURRENT DISTRICT
+   ========================================================= */
+
+const districtDivision = [
+["अंबाला","अंबाला मंडल"],
+["पंचकूला","अंबाला मंडल"],
+["यमुनानगर","अंबाला मंडल"],
+["कुरुक्षेत्र","अंबाला मंडल"],
+["करनाल","करनाल मंडल"],
+["पानीपत","करनाल मंडल"],
+["कैथल","करनाल मंडल"],
+["रोहतक","रोहतक मंडल"],
+["झज्जर","रोहतक मंडल"],
+["सोनीपत","रोहतक मंडल"],
+["भिवानी","रोहतक मंडल"],
+["चरखी दादरी","रोहतक मंडल"],
+["हिसार","हिसार मंडल"],
+["फतेहाबाद","हिसार मंडल"],
+["जींद","हिसार मंडल"],
+["सिरसा","हिसार मंडल"],
+["हांसी","हिसार मंडल"],
+["गुरुग्राम","गुरुग्राम मंडल"],
+["रेवाड़ी","गुरुग्राम मंडल"],
+["महेंद्रगढ़","गुरुग्राम मंडल"],
+["फरीदाबाद","फरीदाबाद मंडल"],
+["पलवल","फरीदाबाद मंडल"],
+["नूंह","फरीदाबाद मंडल"]
+];
+
+const allDivisions=[
+"अंबाला मंडल",
+"करनाल मंडल",
+"रोहतक मंडल",
+"हिसार मंडल",
+"गुरुग्राम मंडल",
+"फरीदाबाद मंडल"
+];
+
+districtDivision.forEach((x,i)=>{
+    let wrong = allDivisions.filter(d=>d!==x[1]);
+
+    let opts=[
+        x[1],
+        wrong[i%wrong.length],
+        wrong[(i+2)%wrong.length],
+        wrong[(i+4)%wrong.length]
+    ];
+
+    add(
+        `${x[0]} जिला किस प्रशासनिक मंडल में आता है?`,
+        `Which administrative division includes ${x[0]} district?`,
+        opts,
+        x[1],
+        "District → Division"
+    );
+});
+
+
+/* =========================================================
+   SECTION 3 : DISTRICT HEADQUARTERS
+   ========================================================= */
+
+const headquarters = [
+["अंबाला","अंबाला"],
+["भिवानी","भिवानी"],
+["चरखी दादरी","चरखी दादरी"],
+["फरीदाबाद","फरीदाबाद"],
+["फतेहाबाद","फतेहाबाद"],
+["गुरुग्राम","गुरुग्राम"],
+["हिसार","हिसार"],
+["झज्जर","झज्जर"],
+["जींद","जींद"],
+["कैथल","कैथल"],
+["करनाल","करनाल"],
+["कुरुक्षेत्र","कुरुक्षेत्र"],
+["महेंद्रगढ़","नारनौल"],
+["नूंह","नूंह"],
+["पलवल","पलवल"],
+["पंचकूला","पंचकूला"],
+["पानीपत","पानीपत"],
+["रेवाड़ी","रेवाड़ी"],
+["रोहतक","रोहतक"],
+["सिरसा","सिरसा"],
+["सोनीपत","सोनीपत"],
+["यमुनानगर","जगाधरी"],
+["हांसी","हांसी"]
+];
+
+const allHQ=headquarters.map(x=>x[1]);
+
+headquarters.forEach((x,i)=>{
+    let wrong=[
+        allHQ[(i+3)%allHQ.length],
+        allHQ[(i+9)%allHQ.length],
+        allHQ[(i+15)%allHQ.length]
+    ];
+
+    add(
+        `${x[0]} जिले का मुख्यालय कहाँ है?`,
+        `What is the headquarters of ${x[0]} district?`,
+        [x[1],...wrong],
+        x[1],
+        "District Headquarters"
+    );
+});
+
+
+/* =========================================================
+   SECTION 4 : HANSI SPECIAL — SCATTERED DATA
+   ========================================================= */
+
+add(
+"हांसी को जिला बनाने से पहले यह किस जिले के अंतर्गत उप-मंडल और तहसील था?",
+"Before becoming a district, Hansi was a subdivision and tehsil under which district?",
+["हिसार","जींद","भिवानी","रोहतक"],"हिसार","Hansi Update"
+);
+
+add(
+"हांसी के प्रथम उपायुक्त कौन नियुक्त किए गए?",
+"Who was appointed as the first Deputy Commissioner of Hansi?",
+["राहुल नरवाल","मोनिका मलिक","संजय जूण","आनंद कुमार शर्मा"],"राहुल नरवाल","Hansi Update"
+);
+
+add(
+"हांसी जिले में वर्तमान में कितनी तहसीलें हैं?",
+"How many tehsils are currently listed for Hansi district?",
+["2","3","4","5"],"3","Hansi Administration"
+);
+
+add(
+"निम्न में से कौन हांसी जिले की तहसील है?",
+"Which of the following is a tehsil of Hansi district?",
+["बास","नारनौंद","दोनों A और B","बरवाला"],"दोनों A और B","Hansi Administration"
+);
+
+add(
+"हांसी जिले की उप-तहसील कौन-सी है?",
+"Which is the sub-tehsil of Hansi district?",
+["खेड़ी जालब","बरवाला","आदमपुर","उकलाना"],"खेड़ी जालब","Hansi Administration"
+);
+
+add(
+"हांसी की वर्तमान तहसीलों का सही समूह कौन-सा है?",
+"Which is the correct group of current Hansi tehsils?",
+["हांसी, नारनौंद, बास","हांसी, हिसार, आदमपुर","हांसी, बरवाला, उकलाना","हांसी, भिवानी, बास"],
+"हांसी, नारनौंद, बास","Hansi Administration"
+);
+
+add(
+"हांसी का ऐतिहासिक नाम क्या था?",
+"What was the historical name of Hansi?",
+["असिगढ़","सूर्यनगर","पृथुदक","अग्रोहा"],"असिगढ़","Hansi History"
+);
+
+add(
+"हांसी को किस उपनाम से जाना जाता है?",
+"By which nickname is Hansi historically known?",
+["City of Swords","City of Lakes","City of Gates","City of Temples"],"City of Swords","Hansi History"
+);
+
+add(
+"हांसी जिला किस राज्य का 23वां जिला है?",
+"Hansi became the 23rd district of which state?",
+["हरियाणा","पंजाब","राजस्थान","उत्तर प्रदेश"],"हरियाणा","Hansi Update"
+);
+
+add(
+"हांसी जिले में वर्तमान में कितने गांव बताए गए हैं?",
+"How many villages are listed for Hansi district?",
+["87","97","107","117"],"97","Hansi At a Glance"
+);
+
+add(
+"हांसी जिले में कितने पुलिस थाने बताए गए हैं?",
+"How many police stations are listed for Hansi district?",
+["5","6","7","8"],"7","Hansi At a Glance"
+);
+
+add(
+"हांसी जिले में कितने विकास खंड बताए गए हैं?",
+"How many blocks are listed for Hansi district?",
+["2","3","4","5"],"3","Hansi At a Glance"
+);
+
+add(
+"हांसी जिला किस मंडल का हिस्सा है?",
+"Which division includes Hansi district?",
+["हिसार मंडल","करनाल मंडल","रोहतक मंडल","गुरुग्राम मंडल"],"हिसार मंडल","Hansi Administration"
+);
+
+add(
+"हांसी की प्रशासनिक व्यवस्था के अनुसार इनमें से कौन-सा स्थान उप-तहसील है?",
+"Which place is a sub-tehsil according to Hansi's current administrative setup?",
+["खेड़ी जालब","बास","नारनौंद","हांसी"],"खेड़ी जालब","Hansi Administration"
+);
+
+add(
+"हांसी जिले के बारे में कौन-सा कथन सही है?",
+"Which statement about Hansi district is correct?",
+[
+"यह 22 दिसंबर 2025 को 23वां जिला बना",
+"यह 2016 में 22वां जिला बना",
+"यह हरियाणा का 21वां जिला है",
+"यह फरीदाबाद मंडल में है"
+],
+"यह 22 दिसंबर 2025 को 23वां जिला बना","Hansi Update"
+);
+
+
+/* =========================================================
+   SECTION 5 : DIVISION COUNTS
+   ========================================================= */
+
+const divCounts=[
+["अंबाला मंडल",4],
+["करनाल मंडल",3],
+["रोहतक मंडल",5],
+["हिसार मंडल",5],
+["गुरुग्राम मंडल",3],
+["फरीदाबाद मंडल",3]
+];
+
+divCounts.forEach(x=>{
+    let options=[x[1],x[1]+1,x[1]-1,x[1]+2]
+    .map(String);
+
+    add(
+        `${x[0]} में वर्तमान संरचना के अनुसार कितने जिले हैं?`,
+        `How many districts are in ${x[0]} under the current structure?`,
+        options,
+        String(x[1]),
+        "Division Count"
+    );
+});
+
+
+/* =========================================================
+   SECTION 6 : ADMINISTRATIVE TERMINOLOGY
+   ========================================================= */
+
+add(
+"जिले का राजस्व प्रशासन मुख्यतः किस अधिकारी के अधीन कार्य करता है?",
+"District revenue administration primarily works under which senior district officer?",
+["Deputy Commissioner","Sarpanch","BDO","Patwari"],"Deputy Commissioner","Administration"
+);
+
+add(
+"तहसील स्तर का प्रमुख राजस्व अधिकारी कौन होता है?",
+"Who is the principal revenue officer at tehsil level?",
+["तहसीलदार","BDO","SDM","सरपंच"],"तहसीलदार","Administration"
+);
+
+add(
+"खंड विकास कार्यों का प्रमुख अधिकारी कौन होता है?",
+"Who heads block-level development administration?",
+["BDO","Tehsildar","SDM","DC"],"BDO","Administration"
+);
+
+add(
+"SDO(C) का विस्तृत रूप क्या है?",
+"What is the full form of SDO(C)?",
+["Sub-Divisional Officer (Civil)","State District Officer (Central)","Senior Development Officer (Civil)","Sub District Organization (Civil)"],
+"Sub-Divisional Officer (Civil)","Administration"
+);
+
+add(
+"SDM सामान्यतः किस स्तर पर कार्य करता है?",
+"At which level does an SDM generally function?",
+["Sub-Division","District","Division","State"],"Sub-Division","Administration"
+);
+
+add(
+"BDO का विस्तृत रूप क्या है?",
+"What is the full form of BDO?",
+["Block Development Officer","Basic District Officer","Block District Organizer","Board Development Officer"],
+"Block Development Officer","Administration"
+);
+
+add(
+"जिला प्रशासन में Additional Deputy Commissioner को सामान्यतः किस नाम से संक्षेपित किया जाता है?",
+"How is Additional Deputy Commissioner commonly abbreviated?",
+["ADC","AC","ADO","DRO"],"ADC","Administration"
+);
+
+add(
+"DRO का विस्तृत रूप क्या है?",
+"What is the full form of DRO?",
+["District Revenue Officer","Divisional Revenue Officer","District Registration Officer","Development Revenue Officer"],
+"District Revenue Officer","Administration"
+);
+
+add(
+"नगर दंडाधिकारी को अंग्रेजी में किस नाम से जाना जाता है?",
+"What is the English designation commonly used for Nagar Magistrate?",
+["City Magistrate","District Magistrate","Revenue Magistrate","Block Magistrate"],
+"City Magistrate","Administration"
+);
+
+add(
+"राजस्व रिकॉर्ड से संबंधित स्थानीय प्रशासनिक कार्यों में तहसील का क्या महत्व है?",
+"What is the major role of a tehsil in revenue administration?",
+["भूमि/राजस्व संबंधी प्रशासन","केवल शिक्षा प्रशासन","केवल पुलिस भर्ती","केवल स्वास्थ्य सेवा"],
+"भूमि/राजस्व संबंधी प्रशासन","Administration"
+);
+
+add(
+"एक जिले के भीतर प्रशासनिक विभाजन को सामान्यतः क्या कहा जाता है?",
+"What is an administrative subdivision within a district generally called?",
+["Sub-Division","Division","State","Ward only"],"Sub-Division","Administration"
+);
+
+add(
+"एक प्रशासनिक मंडल के अंतर्गत सामान्यतः कौन-सी इकाइयाँ आती हैं?",
+"What units generally come under an administrative division?",
+["जिले","केवल गांव","केवल तहसील","केवल नगरपालिकाएं"],"जिले","Administration"
+);
+
+add(
+"जिला स्तर पर Deputy Commissioner का संक्षिप्त रूप क्या है?",
+"What is the common abbreviation for Deputy Commissioner?",
+["DC","DD","DR","DA"],"DC","Administration"
+);
+
+add(
+"तहसील के राजस्व अधिकारी का सामान्य पदनाम क्या है?",
+"What is the usual designation of the revenue officer at tehsil level?",
+["Tehsildar","BDO","SDM","Commissioner"],"Tehsildar","Administration"
+);
+
+add(
+"मंडल स्तर के वरिष्ठ प्रशासनिक अधिकारी को सामान्यतः क्या कहा जाता है?",
+"What is the senior administrative officer at division level generally called?",
+["Divisional Commissioner","Block Commissioner","District Registrar","Village Officer"],
+"Divisional Commissioner","Administration"
+);
+
+
+/* =========================================================
+   SECTION 7 : AMBALA CURRENT DISTRICT ADMINISTRATION
+   VERIFIED FROM CURRENT OFFICIAL PAGE
+   ========================================================= */
+
+add(
+"अंबाला जिले में वर्तमान में कितने उप-मंडल हैं?",
+"How many sub-divisions are currently listed for Ambala district?",
+["3","4","5","6"],"4","Ambala Current Data"
+);
+
+add(
+"अंबाला जिले में कितने विकास खंड हैं?",
+"How many blocks are currently listed for Ambala district?",
+["5","6","7","8"],"6","Ambala Current Data"
+);
+
+add(
+"अंबाला जिले में कितनी तहसील/उप-तहसील इकाइयाँ सूचीबद्ध हैं?",
+"How many tehsil/sub-tehsil units are listed for Ambala district?",
+["5","6","7","8"],"7","Ambala Current Data"
+);
+
+add(
+"निम्न में से कौन अंबाला जिले का उप-मंडल है?",
+"Which of the following is a sub-division of Ambala district?",
+["नारायणगढ़","पेहोवा","असंध","नारनौंद"],"नारायणगढ़","Ambala Current Data"
+);
+
+add(
+"निम्न में से कौन अंबाला जिले का विकास खंड है?",
+"Which of the following is a block of Ambala district?",
+["साहा","भट्टू कलां","समालखा","बास"],"साहा","Ambala Current Data"
+);
+
+add(
+"अंबाला जिले का कौन-सा स्थान उप-तहसील के रूप में सूचीबद्ध है?",
+"Which place is listed as a sub-tehsil of Ambala district?",
+["शहजादपुर","समालखा","भट्टू कलां","खेड़ी जालब"],"शहजादपुर","Ambala Current Data"
+);
+
+add(
+"अंबाला जिले में कौन-सा उप-मंडल नहीं है?",
+"Which is NOT a sub-division of Ambala district?",
+["पानीपत","अंबाला","अंबाला कैंट","बराड़ा"],"पानीपत","Ambala Current Data"
+);
+
+add(
+"अंबाला जिले के चार उप-मंडलों में कौन शामिल है?",
+"Which is one of the four sub-divisions of Ambala district?",
+["बराड़ा","कैथल","नारनौंद","समालखा"],"बराड़ा","Ambala Current Data"
+);
+
+add(
+"अंबाला जिले में ब्लॉक का प्रमुख अधिकारी कौन होता है?",
+"Who heads a block in Ambala district?",
+["BDO","SDM","Tehsildar","DC"],"BDO","Administration"
+);
+
+add(
+"अंबाला जिले के वर्तमान आधिकारिक डेटा में कुल कितने निर्वाचन क्षेत्र बताए गए हैं?",
+"How many constituencies are listed in the current official Ambala district data?",
+["3","4","5","6"],"4","Ambala Current Data"
+);
+
+
+/* =========================================================
+   SECTION 8 : ROHTAK CURRENT DATA
+   ========================================================= */
+
+add(
+"रोहतक जिले में वर्तमान में कितने ब्लॉक बताए गए हैं?",
+"How many blocks are currently listed for Rohtak district?",
+["4","5","6","7"],"5","Rohtak Current Data"
+);
+
+add(
+"रोहतक जिले में वर्तमान प्रशासनिक संरचना में कितने गांव बताए गए हैं?",
+"How many villages are listed in Rohtak's current district structure?",
+["137","147","157","167"],"147","Rohtak Current Data"
+);
+
+add(
+"रोहतक जिले की वर्तमान संरचना में कौन-सा उप-मंडल है?",
+"Which is a current sub-division of Rohtak district?",
+["सांपला","नारनौंद","पेहोवा","बास"],"सांपला","Rohtak Current Data"
+);
+
+add(
+"रोहतक जिले का कौन-सा स्थान उप-मंडल के रूप में सूचीबद्ध है?",
+"Which place is listed as a sub-division of Rohtak district?",
+["मेहम","असंध","रादौर","तोहाना"],"मेहम","Rohtak Current Data"
+);
+
+add(
+"रोहतक जिले में कौन-सी उप-तहसील सूचीबद्ध है?",
+"Which sub-tehsil is listed for Rohtak district?",
+["लखन माजरा","बास","खेड़ी जालब","साहा"],"लखन माजरा","Rohtak Current Data"
+);
+
+add(
+"रोहतक जिले के वर्तमान प्रशासनिक विवरण में कौन-सी तहसील शामिल है?",
+"Which tehsil is included in Rohtak's current administrative details?",
+["कलानौर","नारनौंद","बास","पेहोवा"],"कलानौर","Rohtak Current Data"
+);
+
+add(
+"झज्जर जिला किस जिले से अलग होकर जुलाई 1997 में बना?",
+"Jhajjar district was carved out from which district in July 1997?",
+["रोहतक","हिसार","गुरुग्राम","भिवानी"],"रोहतक","District History"
+);
+
+add(
+"रोहतक जिले की वर्तमान संरचना में कितनी तहसीलें बताई गई हैं?",
+"How many tehsils are listed in Rohtak's current structure?",
+["3","4","5","6"],"4","Rohtak Current Data"
+);
+
+add(
+"रोहतक जिले के वर्तमान प्रशासनिक विवरण में कौन-सा ब्लॉक शामिल है?",
+"Which is a block in the current Rohtak administrative details?",
+["मेहम","बास","साहा","बराड़ा"],"मेहम","Rohtak Current Data"
+);
+
+add(
+"रोहतक जिले के वर्तमान प्रशासनिक विवरण में कुल कितने ब्लॉक बताए गए हैं?",
+"What is the total number of blocks stated in Rohtak's current administrative details?",
+["4","5","6","7"],"5","Rohtak Current Data"
+);
+
+
+/* =========================================================
+   SECTION 9 : KARNAL CURRENT DATA
+   ========================================================= */
+
+add(
+"वर्तमान आधिकारिक वेबसाइट के अनुसार करनाल मंडल में कौन-से जिले हैं?",
+"According to the current official website, which districts are in Karnal Division?",
+["करनाल, पानीपत, कैथल","करनाल, कुरुक्षेत्र, कैथल","करनाल, जींद, कैथल","करनाल, पानीपत, सोनीपत"],
+"करनाल, पानीपत, कैथल","Karnal Division"
+);
+
+add(
+"करनाल मंडल में कुल कितने जिले हैं?",
+"How many districts are in Karnal Division?",
+["2","3","4","5"],"3","Karnal Division"
+);
+
+add(
+"निम्न में से कौन करनाल मंडल का जिला है?",
+"Which of the following is a district of Karnal Division?",
+["कैथल","नूंह","रेवाड़ी","हांसी"],"कैथल","Karnal Division"
+);
+
+add(
+"पानीपत किस मंडल का जिला है?",
+"Panipat belongs to which division?",
+["करनाल मंडल","रोहतक मंडल","अंबाला मंडल","हिसार मंडल"],"करनाल मंडल","Karnal Division"
+);
+
+add(
+"करनाल मंडल के जिलों के उपायुक्त किस अधिकारी को रिपोर्ट करते हैं?",
+"To whom do the Deputy Commissioners of Karnal Division report?",
+["Divisional Commissioner, Karnal","Commissioner, Faridabad","DC, Karnal","Chief Secretary only"],
+"Divisional Commissioner, Karnal","Karnal Administration"
+);
+
+add(
+"करनाल जिले में वर्तमान में कौन-सी तहसील सूचीबद्ध है?",
+"Which is a current tehsil of Karnal district?",
+["घरौंडा","बास","नारनौंद","कलानौर"],"घरौंडा","Karnal Current Data"
+);
+
+add(
+"करनाल जिले में निम्न में से कौन-सी उप-तहसील सूचीबद्ध है?",
+"Which is listed as a sub-tehsil of Karnal district?",
+["निसिंग","खेड़ी जालब","मुलाना","बास"],"निसिंग","Karnal Current Data"
+);
+
+add(
+"करनाल मंडल के तीन जिलों में कौन-सा जिला शामिल नहीं है?",
+"Which district is NOT part of Karnal Division?",
+["जींद","करनाल","पानीपत","कैथल"],"जींद","Karnal Division"
+);
+
+
+/* =========================================================
+   SECTION 10 : VERIFIED PYQs
+   IMPORTANT: HISTORICAL CONTEXT IS RETAINED
+   ========================================================= */
+
+add(
+"HSSC Gram Sachiv 9 जनवरी 2021 में पूछा गया था—उस समय हरियाणा में कितने जिले थे?",
+"In HSSC Gram Sachiv on 9 Jan 2021, how many districts did Haryana have at that time?",
+["21","22","23","24"],"22","PYQ • HSSC Gram Sachiv 2021"
+);
+
+add(
+"HSSC Gram Sachiv 9 जनवरी 2021 में पूछा गया—हरियाणा का 22वां जिला कौन-सा घोषित किया गया था?",
+"In HSSC Gram Sachiv 9 Jan 2021, which was declared Haryana's 22nd district?",
+["नूंह","चरखी दादरी","पलवल","हांसी"],"चरखी दादरी","PYQ • HSSC Gram Sachiv 2021"
+);
+
+add(
+"HSSC Gram Sachiv 9 जनवरी 2021 के अनुसार हरियाणा में कितने राजस्व तहसील थे?",
+"According to the HSSC Gram Sachiv 9 Jan 2021 PYQ, how many revenue tehsils were there?",
+["83","93","103","113"],"93","PYQ • HSSC Gram Sachiv 2021"
+);
+
+add(
+"HSSC Gram Sachiv 10 जनवरी 2021 में हरियाणा के प्रशासनिक मंडलों की संख्या पूछी गई थी। उत्तर क्या था?",
+"HSSC Gram Sachiv 10 Jan 2021 asked the number of administrative divisions in Haryana. What was the answer?",
+["5","6","7","8"],"6","PYQ • HSSC Gram Sachiv 2021"
+);
+
+add(
+"HSSC Staff Nurse 17 अप्रैल 2022 के प्रश्न में हरियाणा कितने प्रशासनिक मंडलों में विभाजित बताया गया?",
+"In HSSC Staff Nurse on 17 April 2022, Haryana was stated to be divided into how many administrative divisions?",
+["4","5","6","7"],"6","PYQ • HSSC Staff Nurse 2022"
+);
+
+add(
+"2021 के HSSC प्रश्न में निम्न में से कौन-सा हरियाणा का मंडल नहीं था?",
+"In an HSSC 2021 question, which of the following was NOT a division of Haryana?",
+["हिसार","रेवाड़ी","गुरुग्राम","रोहतक"],"रेवाड़ी","PYQ • HSSC 2021"
+);
+
+add(
+"HSSC Gram Sachiv 2021 के पुराने प्रश्न में चरखी दादरी को किस क्रम का जिला पूछा गया था?",
+"In the HSSC Gram Sachiv 2021 PYQ, Charkhi Dadri was asked as which-numbered district?",
+["20वां","21वां","22वां","23वां"],"22वां","PYQ • Historical Context"
+);
+
+add(
+"पुराने HSSC PYQ में 22 जिलों वाला उत्तर किस वर्ष के संदर्भ में था?",
+"The old HSSC PYQ answer of 22 districts belonged to which exam period?",
+["2021","2023","2025 के बाद","2026 के बाद"],"2021","PYQ • Historical Context"
+);
+
+
+/* =========================================================
+   SECTION 11 : FORMATION / HISTORY
+   ========================================================= */
+
+add(
+"हरियाणा राज्य का गठन कब हुआ था?",
+"When was Haryana formed as a separate state?",
+["1 नवंबर 1966","15 अगस्त 1947","26 जनवरी 1950","1 नवंबर 1956"],"1 नवंबर 1966","State Formation"
+);
+
+add(
+"हरियाणा के गठन के समय प्रारंभ में कितने जिले थे?",
+"How many districts did Haryana initially have at its formation?",
+["5","7","9","10"],"7","State Formation"
+);
+
+add(
+"निम्न में से कौन हरियाणा के प्रारंभिक सात जिलों में शामिल था?",
+"Which was one of Haryana's initial seven districts?",
+["हिसार","फरीदाबाद","पलवल","नूंह"],"हिसार","State Formation"
+);
+
+add(
+"निम्न में से कौन-सा जिला हरियाणा के गठन के समय प्रारंभिक जिलों में था?",
+"Which was among Haryana's initial districts at state formation?",
+["जींद","हांसी","चरखी दादरी","फतेहाबाद"],"जींद","State Formation"
+);
+
+add(
+"निम्न में से कौन हरियाणा के प्रारंभिक सात जिलों का हिस्सा था?",
+"Which was part of Haryana's initial seven districts?",
+["गुड़गांव/गुरुग्राम","पलवल","नूंह","पंचकूला"],"गुड़गांव/गुरुग्राम","State Formation"
+);
+
+add(
+"हरियाणा के गठन के समय निम्न में से कौन-सा वर्तमान जिला प्रारंभिक जिले के रूप में मौजूद था?",
+"Which present-day district existed as one of the initial districts at Haryana's formation?",
+["करनाल","कैथल","पानीपत","हांसी"],"करनाल","State Formation"
+);
+
+add(
+"हरियाणा के प्रारंभिक जिलों में कौन-सा दक्षिणी क्षेत्र का पुराना जिला था?",
+"Which old southern-region district was among Haryana's initial districts?",
+["महेंद्रगढ़","पलवल","नूंह","रेवाड़ी"],"महेंद्रगढ़","State Formation"
+);
+
+add(
+"हरियाणा के गठन के समय अंबाला प्रारंभिक जिलों में शामिल था या नहीं?",
+"Was Ambala among the initial districts at Haryana's formation?",
+["हाँ","नहीं","केवल बाद में","केवल 2025 में"],"हाँ","State Formation"
+);
+
+add(
+"हरियाणा के गठन के समय रोहतक प्रारंभिक जिलों में शामिल था?",
+"Was Rohtak among the initial districts at Haryana's formation?",
+["हाँ","नहीं","केवल 1970 में","केवल 1997 में"],"हाँ","State Formation"
+);
+
+add(
+"चरखी दादरी को हरियाणा का 22वां जिला किस वर्ष आधिकारिक रूप से घोषित किया गया था?",
+"In which year was Charkhi Dadri officially declared Haryana's 22nd district?",
+["2014","2016","2018","2020"],"2016","District History"
+);
+
+add(
+"चरखी दादरी को 22वां जिला घोषित करने की अधिसूचना किस तारीख से जुड़ी है?",
+"Which date is associated with the official notification of Charkhi Dadri as the 22nd district?",
+["1 दिसंबर 2016","22 दिसंबर 2025","1 नवंबर 1966","15 अगस्त 2017"],"1 दिसंबर 2016","District History"
+);
+
+add(
+"हांसी के जिला बनने से पहले उसका प्रशासनिक संबंध किस जिले से था?",
+"Before becoming a district, Hansi was administratively associated with which district?",
+["हिसार","जींद","रोहतक","भिवानी"],"हिसार","District History"
+);
+
+
+/* =========================================================
+   SECTION 12 : ADMINISTRATIVE CONCEPTS
+   ========================================================= */
+
+add(
+"Divisional Commissioner किस स्तर पर कार्य करता है?",
+"At which level does a Divisional Commissioner function?",
+["मंडल स्तर","ग्राम स्तर","ब्लॉक स्तर","केवल राज्य स्तर"],"मंडल स्तर","Administration Concepts"
+);
+
+add(
+"Deputy Commissioner किस स्तर का प्रमुख प्रशासनिक अधिकारी है?",
+"Deputy Commissioner is the principal administrative officer at which level?",
+["जिला स्तर","मंडल स्तर","ब्लॉक स्तर","ग्राम स्तर"],"जिला स्तर","Administration Concepts"
+);
+
+add(
+"SDM का कार्यक्षेत्र मुख्यतः किस इकाई से संबंधित है?",
+"SDM's jurisdiction mainly relates to which unit?",
+["Sub-Division","State","Division","Village only"],"Sub-Division","Administration Concepts"
+);
+
+add(
+"Tehsildar का मुख्य कार्यक्षेत्र किससे जुड़ा है?",
+"Tehsildar's principal field is associated with which area?",
+["राजस्व/तहसील प्रशासन","केवल शिक्षा","केवल स्वास्थ्य","केवल पंचायत चुनाव"],"राजस्व/तहसील प्रशासन","Administration Concepts"
+);
+
+add(
+"BDO का कार्यक्षेत्र किससे सबसे अधिक संबंधित है?",
+"BDO's work is primarily associated with which area?",
+["खंड विकास प्रशासन","राजस्व मंडल","जिला न्यायालय","राज्य सचिवालय"],"खंड विकास प्रशासन","Administration Concepts"
+);
+
+add(
+"District Revenue Officer किस प्रकार के प्रशासन से जुड़ा पद है?",
+"District Revenue Officer is associated primarily with which administration?",
+["राजस्व प्रशासन","पुलिस प्रशासन","स्वास्थ्य प्रशासन","शिक्षा प्रशासन"],"राजस्व प्रशासन","Administration Concepts"
+);
+
+add(
+"एक जिले के अंदर Sub-Division किसके नीचे आता है?",
+"Within a district, a Sub-Division comes under which larger unit?",
+["District","Division","State","Village"],"District","Administration Concepts"
+);
+
+add(
+"एक Division के अंतर्गत मुख्यतः क्या आता है?",
+"What mainly comes under a Division?",
+["Districts","Only villages","Only blocks","Only police stations"],"Districts","Administration Concepts"
+);
+
+add(
+"एक Block का प्रशासनिक विकास अधिकारी किस पद से जुड़ा है?",
+"Which post is associated with development administration at block level?",
+["BDO","DC","Commissioner","DRO"],"BDO","Administration Concepts"
+);
+
+add(
+"राजस्व प्रशासन में Tehsil किससे नीचे की इकाई है?",
+"In revenue administration, a Tehsil is a unit below which level?",
+["District","State","Division","Country"],"District","Administration Concepts"
+);
+
+add(
+"SDO(C) और SDM का संबंध किस प्रकार का है?",
+"What is the relationship between SDO(C) and SDM?",
+["दोनों उप-मंडल स्तर के पदनाम हैं","दोनों गांव स्तर के पद हैं","एक राज्य और एक जिला अधिकारी है","दोनों केवल पुलिस पद हैं"],
+"दोनों उप-मंडल स्तर के पदनाम हैं","Administration Concepts"
+);
+
+add(
+"जिला प्रशासन में DC के साथ कौन-सा पद वरिष्ठ जिला प्रशासनिक ढांचे का हिस्सा है?",
+"Which post is part of the senior district administrative structure along with the DC?",
+["Additional Deputy Commissioner","Patwari only","Gram Secretary only","Lambardar only"],
+"Additional Deputy Commissioner","Administration Concepts"
+);
+
+add(
+"मंडल स्तर पर जिलों के बीच समन्वय कौन करता है?",
+"Who coordinates administration among districts at division level?",
+["Divisional Commissioner","BDO","Patwari","Sarpanch"],"Divisional Commissioner","Administration Concepts"
+);
+
+add(
+"भूमि अभिलेखों से संबंधित प्रशासनिक कार्य किस स्तर पर विशेष रूप से महत्वपूर्ण होते हैं?",
+"At which level are land-record administrative functions especially important?",
+["Tehsil","Division only","State only","Village school"],"Tehsil","Administration Concepts"
+);
+
+add(
+"विकास प्रशासन में Block किस स्तर और District के बीच महत्वपूर्ण कड़ी है?",
+"In development administration, a Block is an important link below which level?",
+["District","State","Division only","Village Panchayat only"],"District","Administration Concepts"
+);
+
+
+/* =========================================================
+   SECTION 13 : UNIQUE CURRENT-MIX QUESTIONS
+   ========================================================= */
+
+add(
+"कैथल के बारे में वर्तमान डेटा के अनुसार सही कथन कौन-सा है?",
+"Which statement about Kaithal is correct under the current data?",
+["यह करनाल मंडल में है","यह फरीदाबाद मंडल में है","यह हिसार मंडल में है","यह रोहतक मंडल में है"],
+"यह करनाल मंडल में है","Current Verification"
+);
+
+add(
+"नूंह के बारे में वर्तमान मंडलीय संरचना में सही कथन कौन-सा है?",
+"Which statement correctly describes Nuh's current division?",
+["यह फरीदाबाद मंडल में है","यह गुरुग्राम मंडल में है","यह करनाल मंडल में है","यह हिसार मंडल में है"],
+"यह फरीदाबाद मंडल में है","Current Verification"
+);
+
+add(
+"हांसी को वर्तमान में किस मंडल के पांच-जिला समूह में शामिल किया गया है?",
+"Hansi is currently included in which five-district division?",
+["हिसार मंडल","रोहतक मंडल","अंबाला मंडल","गुरुग्राम मंडल"],"हिसार मंडल","Current Verification"
+);
+
+add(
+"कौन-सा मंडल वर्तमान संरचना में पांच जिलों वाला है?",
+"Which division has five districts under the current structure?",
+["रोहतक मंडल और हिसार मंडल","करनाल और फरीदाबाद","अंबाला और गुरुग्राम","केवल करनाल"],
+"रोहतक मंडल और हिसार मंडल","Current Verification"
+);
+
+add(
+"कौन-सा मंडल वर्तमान संरचना में तीन जिलों वाला है?",
+"Which divisions have three districts under the current structure?",
+["करनाल, गुरुग्राम और फरीदाबाद","अंबाला, रोहतक और हिसार","केवल अंबाला","केवल हिसार"],
+"करनाल, गुरुग्राम और फरीदाबाद","Current Verification"
+);
+
+add(
+"वर्तमान संरचना में चार जिलों वाला मंडल कौन-सा है?",
+"Which division currently has four districts?",
+["अंबाला मंडल","करनाल मंडल","हिसार मंडल","गुरुग्राम मंडल"],"अंबाला मंडल","Current Verification"
+);
+
+add(
+"कुल 23 जिलों को छह मंडलों में बांटने पर सबसे अधिक जिलों वाले मंडल कितने हैं?",
+"How many divisions have the highest current district count?",
+["1","2","3","4"],"2","Current Verification"
+);
+
+add(
+"सबसे अधिक पांच जिलों वाले वर्तमान मंडल कौन-से हैं?",
+"Which current divisions have the highest count of five districts?",
+["रोहतक और हिसार","अंबाला और करनाल","गुरुग्राम और फरीदाबाद","करनाल और हिसार"],
+"रोहतक और हिसार","Current Verification"
+);
+
+add(
+"सबसे कम तीन जिलों वाले वर्तमान मंडल कौन-से हैं?",
+"Which current divisions have three districts each?",
+["करनाल, गुरुग्राम, फरीदाबाद","अंबाला, करनाल, रोहतक","हिसार, गुरुग्राम, रोहतक","केवल फरीदाबाद"],
+"करनाल, गुरुग्राम, फरीदाबाद","Current Verification"
+);
+
+add(
+"23 जिलों और 6 मंडलों की वर्तमान संरचना में औसतन एक मंडल में कितने से अधिक जिले आते हैं?",
+"With 23 districts and 6 divisions, what is the average number of districts per division?",
+["लगभग 2.8","लगभग 3.8","लगभग 4.8","लगभग 5.8"],"लगभग 3.8","Current Verification"
+);
+
+add(
+"हांसी के वर्तमान प्रशासनिक सेटअप में कौन-सा संयोजन सही है?",
+"Which combination is correct for Hansi's current administrative setup?",
+["3 तहसील + 1 उप-तहसील","2 तहसील + 2 उप-तहसील","4 तहसील + 1 उप-तहसील","3 तहसील + 2 उप-तहसील"],
+"3 तहसील + 1 उप-तहसील","Hansi Administration"
+);
+
+add(
+"हांसी की वर्तमान तीन तहसीलों में से कौन-सी हिसार जिले की पुरानी सामान्य सूची से अलग वर्तमान जिला-व्यवस्था में है?",
+"Which is among Hansi's current three tehsils after district creation?",
+["बास","अग्रोहा","आदमपुर","बरवाला"],"बास","Hansi Administration"
+);
+
+add(
+"हांसी की वर्तमान उप-तहसील का नाम किस विकल्प में सही है?",
+"Which option correctly names Hansi's current sub-tehsil?",
+["खेड़ी जालब","कुलां","भट्टू कलां","साहा"],"खेड़ी जालब","Hansi Administration"
+);
+
+add(
+"हांसी जिले के वर्तमान डेटा में 97 किससे संबंधित संख्या है?",
+"In Hansi's current district data, 97 refers to what?",
+["गांव","पुलिस थाने","ब्लॉक","तहसील"],"गांव","Hansi At a Glance"
+);
+
+add(
+"हांसी जिले के वर्तमान डेटा में 7 किससे संबंधित संख्या है?",
+"In Hansi's current district data, 7 refers to what?",
+["पुलिस थाने","ब्लॉक","तहसील","गांव"],"पुलिस थाने","Hansi At a Glance"
+);
+
+add(
+"हांसी जिले के वर्तमान डेटा में 3 किससे संबंधित संख्या है?",
+"In Hansi's current district data, 3 refers to what?",
+["ब्लॉक","पुलिस थाने","उप-तहसील","जिले"],"ब्लॉक","Hansi At a Glance"
+);
+
+add(
+"किस जिले के निर्माण ने हरियाणा के जिलों की संख्या 22 से बढ़ाकर 23 की?",
+"Which district's creation increased Haryana's district count from 22 to 23?",
+["हांसी","नूंह","पलवल","चरखी दादरी"],"हांसी","Current Verification"
+);
+
+add(
+"चरखी दादरी और हांसी के क्रम में सही कथन कौन-सा है?",
+"Which statement correctly distinguishes Charkhi Dadri and Hansi?",
+["चरखी दादरी 22वां और हांसी 23वां जिला है","हांसी 22वां और चरखी दादरी 23वां है","दोनों 23वें हैं","दोनों 22वें हैं"],
+"चरखी दादरी 22वां और हांसी 23वां जिला है","District Formation"
+);
+
+add(
+"निम्न में से कौन-सा जिला 2016 में 22वां जिला बना था, जबकि हांसी 2025 में 23वां जिला बना?",
+"Which district became the 22nd district in 2016, while Hansi became the 23rd in 2025?",
+["चरखी दादरी","पलवल","नूंह","फतेहाबाद"],"चरखी दादरी","District Formation"
+);
+
+add(
+"वर्तमान में नूंह, पलवल और फरीदाबाद का संबंध किस मंडल से है?",
+"Currently, Nuh, Palwal and Faridabad belong to which division?",
+["फरीदाबाद मंडल","गुरुग्राम मंडल","करनाल मंडल","अंबाला मंडल"],"फरीदाबाद मंडल","Current Verification"
+);
+
+add(
+"वर्तमान में करनाल, पानीपत और कैथल का संबंध किस मंडल से है?",
+"Currently, Karnal, Panipat and Kaithal belong to which division?",
+["करनाल मंडल","अंबाला मंडल","हिसार मंडल","रोहतक मंडल"],"करनाल मंडल","Current Verification"
+);
+
+add(
+"वर्तमान में हिसार, फतेहाबाद, जींद, सिरसा और हांसी किस मंडल में हैं?",
+"Currently, Hisar, Fatehabad, Jind, Sirsa and Hansi are in which division?",
+["हिसार मंडल","रोहतक मंडल","करनाल मंडल","गुरुग्राम मंडल"],"हिसार मंडल","Current Verification"
+);
+
+add(
+"वर्तमान में रोहतक, झज्जर, सोनीपत, भिवानी और चरखी दादरी किस मंडल में हैं?",
+"Currently, Rohtak, Jhajjar, Sonipat, Bhiwani and Charkhi Dadri are in which division?",
+["रोहतक मंडल","अंबाला मंडल","हिसार मंडल","फरीदाबाद मंडल"],"रोहतक मंडल","Current Verification"
+);
+
+add(
+"गुरुग्राम, रेवाड़ी और महेंद्रगढ़ किस मंडल का वर्तमान समूह है?",
+"Gurugram, Rewari and Mahendragarh form which current division group?",
+["गुरुग्राम मंडल","फरीदाबाद मंडल","करनाल मंडल","अंबाला मंडल"],"गुरुग्राम मंडल","Current Verification"
+);
+
+add(
+"अंबाला, पंचकूला, यमुनानगर और कुरुक्षेत्र किस मंडल का वर्तमान समूह है?",
+"Ambala, Panchkula, Yamunanagar and Kurukshetra form which current division group?",
+["अंबाला मंडल","करनाल मंडल","रोहतक मंडल","गुरुग्राम मंडल"],"अंबाला मंडल","Current Verification"
+);
+
+add(
+"महेंद्रगढ़ जिले का मुख्यालय कौन-सा है?",
+"What is the headquarters of Mahendragarh district?",
+["नारनौल","महेंद्रगढ़","रेवाड़ी","अटेली"],"नारनौल","District Headquarters"
+);
+
+add(
+"यमुनानगर जिले का जिला मुख्यालय कौन-सा है?",
+"What is the district headquarters of Yamunanagar district?",
+["जगाधरी","यमुनानगर शहर","अंबाला","पंचकूला"],"जगाधरी","District Headquarters"
+);
+
+add(
+"निम्न में से किस जिले का मुख्यालय जिले के नाम से अलग है?",
+"Which district has a headquarters different from the district name?",
+["महेंद्रगढ़","रोहतक","पानीपत","हिसार"],"महेंद्रगढ़","District Headquarters"
+);
+
+add(
+"निम्न में से किस जिले का मुख्यालय जगाधरी है?",
+"Which district has Jagadhri as its headquarters?",
+["यमुनानगर","अंबाला","कुरुक्षेत्र","करनाल"],"यमुनानगर","District Headquarters"
+);
+
+add(
+"निम्न में से किस जिले का मुख्यालय नारनौल है?",
+"Which district has Narnaul as its headquarters?",
+["महेंद्रगढ़","रेवाड़ी","नूंह","भिवानी"],"महेंद्रगढ़","District Headquarters"
+);
+
+
+/* =========================================================
+   SAFETY CHECK
+   ========================================================= */
+
+if(questions.length !== 160){
+    console.error("Question count error:",questions.length);
+}
+
+
+/* =========================================================
+   QUIZ ENGINE
+   ========================================================= */
+
+let current=0;
+
+let answers=questions.map(()=>({
+    selected:null,
+    options:[]
+}));
+
+
+function shuffle(arr){
+    let a=[...arr];
+
+    for(let i=a.length-1;i>0;i--){
+        const j=Math.floor(Math.random()*(i+1));
+        [a[i],a[j]]=[a[j],a[i]];
+    }
+
+    return a;
+}
+
+
+function prepareOptions(){
+
+    questions.forEach((q,i)=>{
+
+        let shuffled=shuffle(q.opts);
+
+        answers[i].options=shuffled;
+
+    });
+
+}
+
+
+function startQuiz(){
+
+    prepareOptions();
+
+    current=0;
+
+    answers.forEach(a=>a.selected=null);
+
+    document.getElementById("cover").style.display="none";
+    document.getElementById("quiz").style.display="block";
+    document.getElementById("result").style.display="none";
+    document.getElementById("review").style.display="none";
+
+    showQuestion();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+function showQuestion(){
+
+    const q=questions[current];
+
+    document.getElementById("qNumber").textContent=
+        `Question ${current+1}`;
+
+    document.getElementById("counter").textContent=
+        `${current+1} / ${questions.length}`;
+
+    document.getElementById("question").textContent=
+        q.h;
+
+    document.getElementById("english").textContent=
+        q.e;
+
+    document.getElementById("tag").textContent=
+        q.tag;
+
+    const box=document.getElementById("options");
+
+    box.innerHTML="";
+
+    answers[current].options.forEach(option=>{
+
+        const btn=document.createElement("button");
+
+        btn.className="option";
+
+        btn.textContent=option;
+
+        if(answers[current].selected===option){
+            btn.classList.add("selected");
+        }
+
+        btn.onclick=()=>selectAnswer(option);
+
+        box.appendChild(btn);
+
+    });
+
+
+    document.getElementById("prevBtn").disabled=
+        current===0;
+
+    document.getElementById("nextBtn").disabled=
+        answers[current].selected===null;
+
+    document.getElementById("nextBtn").style.display=
+        current===questions.length-1 ? "none" : "block";
+
+    document.getElementById("progressBar").style.width=
+        `${((current+1)/questions.length)*100}%`;
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+function selectAnswer(option){
+
+    answers[current].selected=option;
+
+    showQuestion();
+}
+
+
+function previousQuestion(){
+
+    if(current>0){
+
+        current--;
+
+        showQuestion();
+
+    }
+
+}
+
+
+function nextQuestion(){
+
+    if(answers[current].selected===null){
+
+        alert("कृपया पहले इस प्रश्न का उत्तर चुनें।");
+
+        return;
+
+    }
+
+    if(current<questions.length-1){
+
+        current++;
+
+        showQuestion();
+
+    }
+
+}
+
+
+/* =========================================================
+   SUBMIT CONFIRMATION
+   ========================================================= */
+
+function confirmSubmit(){
+
+    document.getElementById("submitModal").style.display="flex";
+
+}
+
+
+function closeSubmitModal(){
+
+    document.getElementById("submitModal").style.display="none";
+
+}
+
+
+/* =========================================================
+   SUBMIT QUIZ
+   ========================================================= */
+
+function submitQuiz(){
+
+    closeSubmitModal();
+
+    let attempted=0;
+    let correct=0;
+    let wrong=0;
+    let skipped=0;
+
+    answers.forEach((a,i)=>{
+
+        if(a.selected===null){
+
+            skipped++;
+
+        }else{
+
+            attempted++;
+
+            if(a.selected===questions[i].a){
+
+                correct++;
+
+            }else{
+
+                wrong++;
+
+            }
+
+        }
+
+    });
+
+
+    document.getElementById("quiz").style.display="none";
+    document.getElementById("result").style.display="block";
+    document.getElementById("review").style.display="block";
+
+    document.getElementById("score").textContent=
+        `${correct} / ${questions.length}`;
+
+    document.getElementById("attempted").textContent=
+        attempted;
+
+    document.getElementById("correct").textContent=
+        correct;
+
+    document.getElementById("wrong").textContent=
+        wrong;
+
+    document.getElementById("skipped").textContent=
+        skipped;
+
+    const percentage=
+        Math.round((correct/questions.length)*100);
+
+    document.getElementById("message").textContent=
+        `Attempted: ${attempted} | Skipped: ${skipped} | Score: ${percentage}%`;
+
+    buildReview();
+
+    window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* =========================================================
+   REVIEW
+   ========================================================= */
+
+function buildReview(){
+
+    const list=document.getElementById("reviewList");
+
+    list.innerHTML="";
+
+    questions.forEach((q,i)=>{
+
+        const a=answers[i];
+
+        const skipped=
+            a.selected===null;
+
+        const correct=
+            !skipped &&
+            a.selected===q.a;
+
+        const d=document.createElement("div");
+
+        d.className=
+            "review-item " +
+            (correct ? "correct" : "wrong");
+
+
+        const yourAnswer=
+            skipped
+            ? `<span style="color:#dc2626">Not Attempted / छोड़ा गया</span>`
+            : a.selected;
+
+
+        const status=
+            skipped
+            ? "⏭️ Skipped / छोड़ा गया"
+            : correct
+            ? "✅ Correct / सही"
+            : "❌ Wrong / गलत";
+
+
+        d.innerHTML=`
+
+        <b>Q${i+1}. ${q.h}</b>
+
+        <div class="small">
+        ${q.e}
+        </div>
+
+        <div class="ans">
+        Your Answer / आपका उत्तर:
+        ${yourAnswer}
+        </div>
+
+        <div class="ans">
+        Correct Answer / सही उत्तर:
+        ${q.a}
+        </div>
+
+        <div class="small"
+        style="margin-top:7px;font-weight:800">
+        ${status} • ${q.tag}
+        </div>
+
+        `;
+
+        list.appendChild(d);
+
+    });
+
+}
+
+
+/* =========================================================
+   RETEST
+   ========================================================= */
+
+function retest(){
+
+    document.getElementById("result").style.display="none";
+    document.getElementById("review").style.display="none";
+
+    answers=questions.map(()=>({
+        selected:null,
+        options:[]
+    }));
+
+    startQuiz();
+
+}
+
+
+/* =========================================================
+   FINAL COUNT DISPLAY
+   ========================================================= */
+
+document.getElementById("coverCount").textContent=
+    questions.length;
+
+document.getElementById("counter").textContent=
+    `1 / ${questions.length}`;
+
+</script>
+
+</body>
+</html>
