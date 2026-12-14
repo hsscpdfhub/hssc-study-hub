@@ -1,0 +1,3000 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>हरियाणा का भौगोलिक स्वरूप | By Anil</title>
+
+<style>
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+
+body{
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:#eef2f7;
+    color:#172033;
+}
+
+.page{
+    display:none;
+    min-height:100vh;
+}
+
+.page.active{
+    display:block;
+}
+
+/* ================= PREMIUM FRONT PAGE ================= */
+
+.front{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:
+    radial-gradient(circle at 10% 10%,rgba(255,255,255,.18),transparent 25%),
+    radial-gradient(circle at 90% 90%,rgba(255,255,255,.12),transparent 25%),
+    linear-gradient(135deg,#101936,#174a78,#087f8c);
+}
+
+.front-card{
+    width:100%;
+    max-width:530px;
+    background:#fff;
+    border-radius:30px;
+    overflow:hidden;
+    box-shadow:0 25px 70px rgba(0,0,0,.28);
+}
+
+.front-header{
+    background:linear-gradient(135deg,#14213d,#1f618d);
+    color:white;
+    padding:32px 24px 28px;
+    text-align:center;
+}
+
+.brand{
+    display:inline-block;
+    border:1px solid rgba(255,255,255,.4);
+    border-radius:30px;
+    padding:7px 18px;
+    font-size:13px;
+    font-weight:900;
+    letter-spacing:2px;
+    margin-bottom:18px;
+}
+
+.front-header h1{
+    font-size:28px;
+    line-height:1.35;
+    margin-bottom:6px;
+}
+
+.front-header .english{
+    font-size:15px;
+    opacity:.9;
+}
+
+.badges{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:8px;
+    margin-top:19px;
+}
+
+.badge{
+    padding:7px 11px;
+    border-radius:20px;
+    background:rgba(255,255,255,.13);
+    border:1px solid rgba(255,255,255,.2);
+    font-size:11px;
+    font-weight:800;
+}
+
+.front-body{
+    padding:23px;
+}
+
+.info-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:11px;
+    margin-bottom:20px;
+}
+
+.info{
+    background:#f5f8fc;
+    border:1px solid #e3e8ef;
+    border-radius:17px;
+    padding:16px 10px;
+    text-align:center;
+}
+
+.info-icon{
+    font-size:24px;
+    margin-bottom:5px;
+}
+
+.info strong{
+    display:block;
+    font-size:15px;
+}
+
+.info span{
+    display:block;
+    font-size:11px;
+    color:#697386;
+    margin-top:3px;
+}
+
+.topic{
+    background:linear-gradient(135deg,#f7fbff,#edf5ff);
+    border-left:5px solid #1f618d;
+    padding:14px;
+    border-radius:14px;
+    margin-bottom:16px;
+}
+
+.topic-title{
+    font-size:14px;
+    font-weight:900;
+    margin-bottom:5px;
+}
+
+.topic p{
+    font-size:12px;
+    line-height:1.65;
+    color:#596579;
+}
+
+.telegram{
+    display:block;
+    text-align:center;
+    text-decoration:none;
+    color:#fff;
+    background:linear-gradient(135deg,#0088cc,#0067a4);
+    padding:15px;
+    border-radius:14px;
+    font-weight:900;
+    margin-bottom:11px;
+}
+
+.start-btn{
+    width:100%;
+    border:0;
+    padding:16px;
+    border-radius:14px;
+    cursor:pointer;
+    background:linear-gradient(135deg,#ff7a18,#ff3d00);
+    color:#fff;
+    font-size:17px;
+    font-weight:900;
+    box-shadow:0 9px 22px rgba(255,80,0,.25);
+}
+
+.footer{
+    text-align:center;
+    margin-top:14px;
+    color:#7a8494;
+    font-size:10px;
+    line-height:1.6;
+}
+
+/* ================= QUIZ ================= */
+
+.quiz-container{
+    max-width:720px;
+    margin:auto;
+    padding:14px;
+}
+
+.quiz-header{
+    background:linear-gradient(135deg,#14213d,#1f618d);
+    color:white;
+    border-radius:18px;
+    padding:17px;
+    margin-bottom:14px;
+    box-shadow:0 8px 25px rgba(0,0,0,.15);
+}
+
+.header-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:10px;
+}
+
+.quiz-brand{
+    font-size:14px;
+    font-weight:900;
+}
+
+.timer{
+    background:rgba(255,255,255,.15);
+    border-radius:20px;
+    padding:7px 11px;
+    font-size:12px;
+    font-weight:900;
+}
+
+.progress-bg{
+    height:7px;
+    background:rgba(255,255,255,.18);
+    border-radius:20px;
+    margin-top:14px;
+    overflow:hidden;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:#ffb703;
+    transition:.3s;
+}
+
+.question-card{
+    background:white;
+    border-radius:20px;
+    padding:20px;
+    box-shadow:0 7px 25px rgba(24,39,75,.09);
+}
+
+.question-number{
+    color:#1f618d;
+    font-size:13px;
+    font-weight:900;
+    margin-bottom:7px;
+}
+
+.exam{
+    display:inline-block;
+    background:#edf5ff;
+    color:#1f618d;
+    padding:5px 9px;
+    border-radius:8px;
+    font-size:10px;
+    font-weight:800;
+    margin-bottom:13px;
+}
+
+.question{
+    font-size:18px;
+    font-weight:800;
+    line-height:1.55;
+    margin-bottom:17px;
+}
+
+.question-en{
+    display:block;
+    color:#667085;
+    font-size:14px;
+    font-weight:600;
+    margin-top:5px;
+}
+
+.options{
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+}
+
+.option{
+    border:2px solid #e4e8ef;
+    background:white;
+    border-radius:13px;
+    padding:12px;
+    cursor:pointer;
+    font-size:14px;
+    line-height:1.5;
+    transition:.2s;
+}
+
+.option:hover{
+    border-color:#1f618d;
+    background:#f5f9ff;
+}
+
+.option.selected{
+    border-color:#1f618d;
+    background:#edf5ff;
+}
+
+.letter{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:27px;
+    height:27px;
+    border-radius:50%;
+    background:#edf0f5;
+    margin-right:7px;
+    font-weight:900;
+}
+
+.buttons{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    margin-top:15px;
+}
+
+.buttons button{
+    border:0;
+    border-radius:12px;
+    padding:13px;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.previous{
+    background:#e9edf3;
+}
+
+.next{
+    background:#1f618d;
+    color:white;
+}
+
+.skip{
+    background:#fff3d8;
+    color:#936000;
+}
+
+.submit{
+    background:#16804a;
+    color:white;
+}
+
+.full{
+    grid-column:1/-1;
+}
+
+/* ================= RESULT ================= */
+
+.result-page{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    background:linear-gradient(135deg,#101936,#174a78,#087f8c);
+}
+
+.result-card{
+    width:100%;
+    max-width:530px;
+    background:#fff;
+    border-radius:25px;
+    padding:24px;
+    text-align:center;
+    box-shadow:0 25px 60px rgba(0,0,0,.25);
+}
+
+.result-brand{
+    font-size:12px;
+    color:#1f618d;
+    font-weight:900;
+    letter-spacing:1px;
+}
+
+.result-card h1{
+    margin-top:5px;
+    font-size:25px;
+}
+
+.result-sub{
+    color:#70798a;
+    font-size:12px;
+    margin:6px 0 18px;
+}
+
+.score-circle{
+    width:145px;
+    height:145px;
+    margin:0 auto 20px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#1f618d,#087f8c);
+    color:#fff;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+.score-circle strong{
+    font-size:35px;
+}
+
+.score-circle span{
+    font-size:12px;
+}
+
+.stats{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:8px;
+    margin-bottom:18px;
+}
+
+.stat{
+    background:#f5f7fa;
+    padding:13px 5px;
+    border-radius:13px;
+}
+
+.stat b{
+    display:block;
+    font-size:18px;
+}
+
+.stat span{
+    color:#687385;
+    font-size:10px;
+}
+
+.result-btn{
+    width:100%;
+    border:0;
+    border-radius:13px;
+    padding:14px;
+    margin-top:9px;
+    background:#1f618d;
+    color:white;
+    font-weight:900;
+    cursor:pointer;
+}
+
+.review{
+    margin-top:20px;
+    text-align:left;
+}
+
+.review-item{
+    background:#f7f8fa;
+    border-radius:13px;
+    padding:13px;
+    margin-bottom:9px;
+    font-size:13px;
+    line-height:1.55;
+}
+
+.review-en{
+    color:#667085;
+    margin-top:3px;
+}
+
+.correct{
+    color:#16804a;
+    font-weight:800;
+}
+
+.wrong{
+    color:#d62828;
+    font-weight:800;
+}
+
+.skipped{
+    color:#9a6200;
+    font-weight:800;
+}
+
+.answer{
+    margin-top:6px;
+}
+
+@media(max-width:430px){
+    .front-header h1{
+        font-size:24px;
+    }
+
+    .question{
+        font-size:16px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================================
+     START PAGE
+     ===================================================== -->
+
+<section id="startPage" class="page active">
+
+<div class="front">
+
+<div class="front-card">
+
+    <div class="front-header">
+
+        <div class="brand">BY ANIL</div>
+
+        <h1>हरियाणा का भौगोलिक स्वरूप</h1>
+
+        <div class="english">
+            Geographical Profile of Haryana
+        </div>
+
+        <div class="badges">
+
+            <div class="badge">PYQ FOCUSED</div>
+
+            <div class="badge">HINDI + ENGLISH</div>
+
+            <div class="badge">HSSC EXAM</div>
+
+            <div class="badge">MOCK TEST</div>
+
+        </div>
+
+    </div>
+
+
+    <div class="front-body">
+
+        <!-- संख्या JavaScript से आएगी -->
+        <div class="info-grid">
+
+            <div class="info">
+
+                <div class="info-icon">📝</div>
+
+                <strong>
+                    <span id="frontQuestionCount">0</span> प्रश्न
+                </strong>
+
+                <span>
+                    <span id="frontQuestionCountEn">0</span> Questions
+                </span>
+
+            </div>
+
+
+            <div class="info">
+
+                <div class="info-icon">🎯</div>
+
+                <strong>PYQ Focus</strong>
+
+                <span>Previous Year Questions</span>
+
+            </div>
+
+
+            <div class="info">
+
+                <div class="info-icon">🌐</div>
+
+                <strong>द्विभाषी टेस्ट</strong>
+
+                <span>Hindi + English</span>
+
+            </div>
+
+
+            <div class="info">
+
+                <div class="info-icon">⏱️</div>
+
+                <strong>Timed Test</strong>
+
+                <span>Exam Practice</span>
+
+            </div>
+
+        </div>
+
+
+        <div class="topic">
+
+            <div class="topic-title">
+                📚 टेस्ट में शामिल टॉपिक्स
+            </div>
+
+            <p>
+                हरियाणा की स्थिति एवं सीमाएँ, क्षेत्रफल,
+                अक्षांश-देशांतर, भौतिक स्वरूप, शिवालिक,
+                अरावली, मैदान, जलवायु, मिट्टी, नदियाँ,
+                झीलें, बाँध, वन एवं महत्वपूर्ण भौगोलिक तथ्य।
+            </p>
+
+        </div>
+
+
+        <a
+        class="telegram"
+        href="https://t.me/+8EcfNSVCMv05NjFl"
+        target="_blank">
+            📲 Click Here to Join Us
+        </a>
+
+
+        <button
+        class="start-btn"
+        onclick="startQuiz()">
+            🚀 START QUIZ
+        </button>
+
+
+        <div class="footer">
+
+            Haryana Geography Mock Test<br>
+
+            Designed for HSSC / Haryana Exams<br>
+
+            <b>By Anil</b>
+
+        </div>
+
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     QUIZ PAGE
+     ===================================================== -->
+
+<section id="quizPage" class="page">
+
+<div class="quiz-container">
+
+    <div class="quiz-header">
+
+        <div class="header-row">
+
+            <div class="quiz-brand">
+                HARYANA GEOGRAPHY • BY ANIL
+            </div>
+
+            <div class="timer" id="timer">
+                ⏱ 60:00
+            </div>
+
+        </div>
+
+
+        <div class="progress-bg">
+
+            <div
+            class="progress"
+            id="progress">
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="question-card">
+
+        <div
+        class="question-number"
+        id="questionNumber">
+        </div>
+
+
+        <div
+        class="exam"
+        id="exam">
+        </div>
+
+
+        <div
+        class="question"
+        id="question">
+        </div>
+
+
+        <div
+        class="options"
+        id="options">
+        </div>
+
+
+        <div class="buttons">
+
+            <button
+            class="previous"
+            onclick="previousQuestion()">
+                ← Previous
+            </button>
+
+
+            <button
+            class="next"
+            onclick="nextQuestion()">
+                Next →
+            </button>
+
+
+            <button
+            class="skip full"
+            onclick="skipQuestion()">
+                ⏭ Skip Question
+            </button>
+
+
+            <button
+            class="submit full"
+            onclick="submitQuiz(true)">
+                ✓ Submit Test
+            </button>
+
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     RESULT PAGE
+     ===================================================== -->
+
+<section id="resultPage" class="page">
+
+<div class="result-page">
+
+<div class="result-card">
+
+    <div class="result-brand">
+        HARYANA GEOGRAPHY • BY ANIL
+    </div>
+
+
+    <h1>
+        🎉 Test Completed!
+    </h1>
+
+
+    <div class="result-sub">
+        Geographical Profile of Haryana
+    </div>
+
+
+    <div class="score-circle">
+
+        <strong id="score">0</strong>
+
+        <span>
+            / <span id="resultTotal">0</span>
+        </span>
+
+    </div>
+
+
+    <div class="stats">
+
+        <div class="stat">
+
+            <b id="attempted">0</b>
+
+            <span>
+                Attempted
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <b id="skipped">0</b>
+
+            <span>
+                Skipped
+            </span>
+
+        </div>
+
+
+        <div class="stat">
+
+            <b id="accuracy">0%</b>
+
+            <span>
+                Accuracy
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <a
+    class="telegram"
+    href="https://t.me/+8EcfNSVCMv05NjFl"
+    target="_blank">
+        📲 Click Here to Join Us
+    </a>
+
+
+    <button
+    class="result-btn"
+    onclick="showReview()">
+        📖 Review Answers
+    </button>
+
+
+    <button
+    class="result-btn"
+    onclick="location.reload()">
+        🔄 Retry Quiz
+    </button>
+
+
+    <div
+    id="review"
+    class="review">
+    </div>
+
+</div>
+
+</div>
+
+</section>
+
+
+<script>
+
+/* =========================================================
+   QUESTIONS
+   =========================================================
+   इस सेट में कुल 120 प्रश्न हैं।
+   IMPORTANT:
+   Front page / Result page की संख्या manually नहीं लिखी गई।
+   JavaScript questions.length से स्वतः संख्या लेता है।
+   ========================================================= */
+
+const questions = [
+
+/* ================= PYQ ================= */
+
+{
+q:"हरियाणा का कुल क्षेत्रफल कितना है?",
+en:"What is the total area of Haryana?",
+o:[
+"44,212 वर्ग किमी / 44,212 sq km",
+"45,000 वर्ग किमी / 45,000 sq km",
+"43,000 वर्ग किमी / 43,000 sq km",
+"46,212 वर्ग किमी / 46,212 sq km"
+],
+a:0,
+e:"HSSC Group D — 17 Nov 2018, Shift 1"
+},
+
+{
+q:"हरियाणा की उत्तरी प्राकृतिक सीमा किससे निर्धारित होती है?",
+en:"Which feature forms Haryana's northern natural boundary?",
+o:[
+"शिवालिक पहाड़ियाँ / Shivalik Hills",
+"अरावली पर्वतमाला / Aravalli Range",
+"विंध्य पर्वत / Vindhya Range",
+"सतपुड़ा / Satpura"
+],
+a:0,
+e:"HSSC LDC — 28 Feb 2020, Shift 2"
+},
+
+{
+q:"हरियाणा के उत्तर-पूर्वी भाग में कौन-सी पर्वत श्रेणी स्थित है?",
+en:"Which mountain range is situated in north-eastern Haryana?",
+o:[
+"शिवालिक / Shivalik",
+"अरावली / Aravalli",
+"विंध्य / Vindhya",
+"सतपुड़ा / Satpura"
+],
+a:0,
+e:"HSSC LDC — 28 Feb 2020, Shift 1"
+},
+
+{
+q:"यमुना नदी हरियाणा की किस सीमा के साथ बहती है?",
+en:"Along which boundary does the Yamuna River flow in Haryana?",
+o:[
+"पूर्वी सीमा / Eastern boundary",
+"पश्चिमी सीमा / Western boundary",
+"दक्षिणी सीमा / Southern boundary",
+"उत्तरी सीमा / Northern boundary"
+],
+a:0,
+e:"HSSC Group D — 18 Nov 2018, Shift 1"
+},
+
+{
+q:"यमुना नदी हरियाणा में किस जिले से प्रवेश करती है?",
+en:"From which district does the Yamuna enter Haryana?",
+o:[
+"यमुनानगर / Yamunanagar",
+"अंबाला / Ambala",
+"करनाल / Karnal",
+"पानीपत / Panipat"
+],
+a:0,
+e:"HSSC Geography PYQ"
+},
+
+{
+q:"यमुना नदी हरियाणा में किस स्थान के पास प्रवेश करती है?",
+en:"Near which place does the Yamuna enter Haryana?",
+o:[
+"कलेसर / Kalesar",
+"हथिनीकुंड / Hathnikund",
+"जगाधरी / Jagadhri",
+"पिहोवा / Pehowa"
+],
+a:0,
+e:"HSSC Group D — 17 Nov 2018, Shift 2"
+},
+
+{
+q:"हरियाणा में अरावली पर्वतमाला का प्रमुख विस्तार किस क्षेत्र में है?",
+en:"In which region does the Aravalli Range have a major presence in Haryana?",
+o:[
+"गुरुग्राम क्षेत्र / Gurugram region",
+"करनाल क्षेत्र / Karnal region",
+"अंबाला क्षेत्र / Ambala region",
+"पंचकूला क्षेत्र / Panchkula region"
+],
+a:0,
+e:"HSSC Group D — 17 Nov 2018, Shift 1"
+},
+
+{
+q:"हरियाणा में कितने प्रमुख भौगोलिक राजस्व मंडल बताए जाते हैं?",
+en:"How many major geographical revenue divisions are there in Haryana?",
+o:[
+"6 / Six",
+"4 / Four",
+"5 / Five",
+"7 / Seven"
+],
+a:0,
+e:"HSSC Group D — 10 Nov 2018, Shift 2"
+},
+
+{
+q:"टांगरी नदी का उद्गम किस स्थान से माना जाता है?",
+en:"Where is the Tangri River considered to originate?",
+o:[
+"कालका / Kalka",
+"पिहोवा / Pehowa",
+"रेवाड़ी / Rewari",
+"सिरसा / Sirsa"
+],
+a:0,
+e:"HSSC CET Group C Mains — 6 Aug 2023"
+},
+
+{
+q:"मोर्नी पहाड़ियाँ किस क्षेत्र से संबंधित हैं?",
+en:"Morni Hills are associated with which geographical region?",
+o:[
+"शिवालिक / Shivalik",
+"अरावली / Aravalli",
+"विंध्य / Vindhya",
+"सतपुड़ा / Satpura"
+],
+a:0,
+e:"HSSC CET Group C Mains — 7 Aug 2023"
+},
+
+{
+q:"निम्नलिखित में से कौन हरियाणा के प्राकृतिक भौगोलिक प्रदेशों में शामिल नहीं है?",
+en:"Which of the following is NOT a natural geographical region of Haryana?",
+o:[
+"बुंदेलखंड पठार / Bundelkhand Plateau",
+"शिवालिक क्षेत्र / Shivalik Region",
+"अरावली क्षेत्र / Aravalli Region",
+"हरियाणा का मैदान / Haryana Plain"
+],
+a:0,
+e:"Haryana CET — 26 Jul 2025, Shift 1"
+},
+
+{
+q:"कलेसर राष्ट्रीय उद्यान किस जिले में स्थित है?",
+en:"Kalesar National Park is located in which district?",
+o:[
+"यमुनानगर / Yamunanagar",
+"पंचकूला / Panchkula",
+"अंबाला / Ambala",
+"करनाल / Karnal"
+],
+a:0,
+e:"HSSC ALM — 14 Mar 2020, Shift 1"
+},
+
+{
+q:"निम्न में से कौन हरियाणा की भौगोलिक विशेषता नहीं है?",
+en:"Which of the following is NOT a geographical feature of Haryana?",
+o:[
+"चंबल घाटी / Chambal Valley",
+"शिवालिक / Shivalik",
+"अरावली / Aravalli",
+"जलोढ़ मैदान / Alluvial Plain"
+],
+a:0,
+e:"HSSC Police SI — 2 Dec 2018"
+},
+
+{
+q:"हरियाणा की जलवायु किस प्रकार की है?",
+en:"What type of climate does Haryana have?",
+o:[
+"उपोष्णकटिबंधीय महाद्वीपीय / Sub-tropical continental",
+"उष्णकटिबंधीय समुद्री / Tropical maritime",
+"भूमध्यसागरीय / Mediterranean",
+"ध्रुवीय / Polar"
+],
+a:0,
+e:"Haryana Tehsil Welfare Officer — 2018"
+},
+
+{
+q:"हरियाणा में सबसे ठंडा महीना कौन-सा होता है?",
+en:"Which is the coldest month in Haryana?",
+o:[
+"जनवरी / January",
+"दिसंबर / December",
+"फरवरी / February",
+"नवंबर / November"
+],
+a:0,
+e:"HSSC 2016; Haryana Patwari 2015"
+},
+
+{
+q:"हरियाणा में ग्रीष्म ऋतु सामान्यतः किन महीनों में रहती है?",
+en:"The summer season in Haryana generally occurs during which months?",
+o:[
+"अप्रैल-जून / April-June",
+"जनवरी-मार्च / January-March",
+"जुलाई-सितंबर / July-September",
+"अक्टूबर-दिसंबर / October-December"
+],
+a:0,
+e:"HSSC 2019"
+},
+
+{
+q:"हरियाणा का सबसे गर्म महीना कौन-सा माना जाता है?",
+en:"Which is considered the hottest month in Haryana?",
+o:[
+"मई / May",
+"जून / June",
+"अप्रैल / April",
+"जुलाई / July"
+],
+a:0,
+e:"Haryana Field Cadre — 2020"
+},
+
+{
+q:"हरियाणा में शीत ऋतु का औसत तापमान लगभग कितना रहता है?",
+en:"What is the approximate average temperature during winter in Haryana?",
+o:[
+"12°C / 12°C",
+"8°C / 8°C",
+"16°C / 16°C",
+"20°C / 20°C"
+],
+a:0,
+e:"Haryana Police — 2016"
+},
+
+{
+q:"हरियाणा की औसत वार्षिक वर्षा लगभग कितनी है?",
+en:"What is the approximate average annual rainfall of Haryana?",
+o:[
+"40–60 सेमी / 40–60 cm",
+"20–30 सेमी / 20–30 cm",
+"70–90 सेमी / 70–90 cm",
+"100–120 सेमी / 100–120 cm"
+],
+a:0,
+e:"Haryana Accountant — 2018; PGT — 2016"
+},
+
+{
+q:"हरियाणा में सबसे अधिक वर्षा किस क्षेत्र में होती है?",
+en:"Which region receives the highest rainfall in Haryana?",
+o:[
+"उत्तर-पूर्वी क्षेत्र / North-eastern region",
+"दक्षिण-पश्चिमी क्षेत्र / South-western region",
+"पश्चिमी क्षेत्र / Western region",
+"दक्षिणी क्षेत्र / Southern region"
+],
+a:0,
+e:"Haryana Anganwadi — 2017"
+},
+
+{
+q:"हरियाणा में सर्वाधिक औसत वर्षा वाला जिला कौन-सा है?",
+en:"Which district has the highest average rainfall in Haryana?",
+o:[
+"अंबाला / Ambala",
+"सिरसा / Sirsa",
+"हिसार / Hisar",
+"फतेहाबाद / Fatehabad"
+],
+a:0,
+e:"HSSC 2019; Anganwadi 2017"
+},
+
+{
+q:"हरियाणा में सबसे कम वर्षा किस क्षेत्र में होती है?",
+en:"Which region receives the least rainfall in Haryana?",
+o:[
+"दक्षिण-पश्चिमी क्षेत्र / South-western region",
+"उत्तर-पूर्वी क्षेत्र / North-eastern region",
+"पूर्वी क्षेत्र / Eastern region",
+"उत्तर-पश्चिमी क्षेत्र / North-western region"
+],
+a:0,
+e:"HSSC 2017"
+},
+
+{
+q:"हरियाणा में सबसे कम वर्षा वाला जिला कौन-सा माना जाता है?",
+en:"Which district is considered to receive the least rainfall in Haryana?",
+o:[
+"सिरसा / Sirsa",
+"अंबाला / Ambala",
+"पंचकूला / Panchkula",
+"यमुनानगर / Yamunanagar"
+],
+a:0,
+e:"HSSC 2018"
+},
+
+{
+q:"हरियाणा का सबसे शुष्क क्षेत्र कौन-सा माना जाता है?",
+en:"Which is considered the driest region of Haryana?",
+o:[
+"महेंद्रगढ़ / Mahendragarh",
+"अंबाला / Ambala",
+"पंचकूला / Panchkula",
+"यमुनानगर / Yamunanagar"
+],
+a:0,
+e:"HSSC 2017"
+},
+
+{
+q:"पर्वतीय क्षेत्र में किस प्रकार की मिट्टी पाई जाती है?",
+en:"What type of soil is found in the mountainous region?",
+o:[
+"पथरीली मिट्टी / Rocky soil",
+"काली मिट्टी / Black soil",
+"लाल मिट्टी / Red soil",
+"लेटराइट मिट्टी / Laterite soil"
+],
+a:0,
+e:"Haryana Police SI — 2018"
+},
+
+{
+q:"मैदानी भागों की मिट्टी में मुख्यतः क्या पाया जाता है?",
+en:"What is mainly found in the soil of the plains?",
+o:[
+"रेत, गाद, चिकनी मिट्टी व कंकर / Sand, silt, clay and kankar",
+"केवल काली मिट्टी / Only black soil",
+"केवल लाल मिट्टी / Only red soil",
+"केवल लेटराइट / Only laterite"
+],
+a:0,
+e:"HSSC 2019"
+},
+
+{
+q:"'Rosali' किस प्रकार की मिट्टी को कहा जाता है?",
+en:"What type of soil is referred to as 'Rosali'?",
+o:[
+"अपेक्षाकृत बलुई-दोमट / Relatively sandy-loam",
+"काली मिट्टी / Black soil",
+"लाल मिट्टी / Red soil",
+"चिकनी मिट्टी / Clayey soil"
+],
+a:0,
+e:"PGT — 2016"
+},
+
+{
+q:"हिसार, भिवानी और सिरसा में अत्यंत हल्की मिट्टी का प्रमुख क्षेत्र पाया जाता है।",
+en:"Very light soil is found mainly in Hisar, Bhiwani and Sirsa.",
+o:[
+"सही / True",
+"गलत / False",
+"केवल हिसार / Only Hisar",
+"केवल सिरसा / Only Sirsa"
+],
+a:0,
+e:"HSSC 2016"
+},
+
+{
+q:"यमुनानगर में किस प्रकार की मिट्टी का उल्लेख मिलता है?",
+en:"Which type of soil is mentioned in Yamunanagar?",
+o:[
+"लाल चेस्टनट मिट्टी / Red Chestnut Soil",
+"काली कपासी मिट्टी / Black Cotton Soil",
+"लेटराइट मिट्टी / Laterite Soil",
+"जलोढ़ काली मिट्टी / Alluvial Black Soil"
+],
+a:0,
+e:"Haryana Fire Station Officer — 2018"
+},
+
+{
+q:"हरियाणा की बारहमासी नदी कौन-सी है?",
+en:"Which is the perennial river of Haryana?",
+o:[
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"मारकंडा / Markanda",
+"साहिबी / Sahibi"
+],
+a:0,
+e:"HSSC Clerk — 2016"
+},
+
+{
+q:"निम्न में से कौन-सा जिला यमुना नदी से सीमा साझा नहीं करता?",
+en:"Which district does NOT share a boundary with the Yamuna River?",
+o:[
+"रोहतक / Rohtak",
+"यमुनानगर / Yamunanagar",
+"करनाल / Karnal",
+"पानीपत / Panipat"
+],
+a:0,
+e:"HSSC 2016"
+},
+
+{
+q:"हथिनीकुंड बैराज किस नदी पर बना है?",
+en:"Hathnikund Barrage is built on which river?",
+o:[
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"सतलुज / Sutlej",
+"मारकंडा / Markanda"
+],
+a:0,
+e:"HSSC 2020"
+},
+
+{
+q:"पश्चिमी यमुना नहर का उद्गम परंपरागत रूप से किस स्थान से माना जाता है?",
+en:"Traditionally, the Western Yamuna Canal is considered to originate from which place?",
+o:[
+"ताजेवाला / Tajewala",
+"हथिनीकुंड / Hathnikund",
+"ओटू / Ottu",
+"पिहोवा / Pehowa"
+],
+a:0,
+e:"Mandi Supervisor — 2017"
+},
+
+{
+q:"वैदिक सभ्यता का हरियाणा में किस नदी से विशेष संबंध माना जाता है?",
+en:"Which river is particularly associated with Vedic civilisation in Haryana?",
+o:[
+"सरस्वती / Saraswati",
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"सतलुज / Sutlej"
+],
+a:0,
+e:"HSSC 2018"
+},
+
+{
+q:"आदि बद्री का संबंध किस प्राचीन नदी से जोड़ा जाता है?",
+en:"Adi Badri is associated with which ancient river?",
+o:[
+"सरस्वती / Saraswati",
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"मारकंडा / Markanda"
+],
+a:0,
+e:"Haryana Lab Attendant — 2018"
+},
+
+{
+q:"घग्घर नदी किस प्रकार की नदी है?",
+en:"What type of river is the Ghaggar?",
+o:[
+"मौसमी / Seasonal",
+"बारहमासी / Perennial",
+"हिमानी / Glacial",
+"समुद्री / Marine"
+],
+a:0,
+e:"HSSC Clerk — 2016"
+},
+
+{
+q:"घग्घर नदी हरियाणा के किस जिले से होकर नहीं गुजरती?",
+en:"Through which district does the Ghaggar NOT pass?",
+o:[
+"भिवानी / Bhiwani",
+"सिरसा / Sirsa",
+"फतेहाबाद / Fatehabad",
+"पंचकूला / Panchkula"
+],
+a:0,
+e:"Anganwadi — 2017"
+},
+
+{
+q:"ओटू बैराज किस नदी पर स्थित है?",
+en:"Ottu Barrage is situated on which river?",
+o:[
+"घग्घर-हकरा / Ghaggar-Hakra",
+"यमुना / Yamuna",
+"मारकंडा / Markanda",
+"साहिबी / Sahibi"
+],
+a:0,
+e:"HSSC 2020"
+},
+
+{
+q:"मारकंडा नदी का प्राचीन नाम क्या था?",
+en:"What was the ancient name of the Markanda River?",
+o:[
+"अरुणा / Aruna",
+"दृषद्वती / Drishadvati",
+"सरस्वती / Saraswati",
+"साबी / Sabi"
+],
+a:0,
+e:"Haryana Accountant — 2018"
+},
+
+{
+q:"मारकंडा नदी हरियाणा में किस जिले से प्रवेश करती है?",
+en:"Through which district does the Markanda River enter Haryana?",
+o:[
+"अंबाला / Ambala",
+"करनाल / Karnal",
+"हिसार / Hisar",
+"सिरसा / Sirsa"
+],
+a:0,
+e:"PGT — 2016"
+},
+
+{
+q:"टांगरी नदी किसकी सहायक नदी है?",
+en:"Tangri River is a tributary of which river?",
+o:[
+"मारकंडा / Markanda",
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"साहिबी / Sahibi"
+],
+a:0,
+e:"HSSC 2018"
+},
+
+{
+q:"सोलन के डगशाई क्षेत्र से निकलने वाली नदी कौन-सी है?",
+en:"Which river originates from the Dagshai area of Solan?",
+o:[
+"टांगरी / Tangri",
+"मारकंडा / Markanda",
+"घग्घर / Ghaggar",
+"इंदौरी / Indori"
+],
+a:0,
+e:"HSSC 2019"
+},
+
+{
+q:"शिवालिक क्षेत्र से निकलने वाली हरियाणा की नदी कौन-सी है?",
+en:"Which Haryana river originates from the Shivalik region?",
+o:[
+"टांगरी / Tangri",
+"साहिबी / Sahibi",
+"इंदौरी / Indori",
+"चौटांग / Chautang"
+],
+a:0,
+e:"HSSC 2019"
+},
+
+{
+q:"चौटांग नदी का उद्गम किस क्षेत्र के पास माना जाता है?",
+en:"Where is the Chautang River considered to originate?",
+o:[
+"नीम का थाना / Neem Ka Thana",
+"कालका / Kalka",
+"सोलन / Solan",
+"पिहोवा / Pehowa"
+],
+a:0,
+e:"PGT — 2016"
+},
+
+{
+q:"चौटांग नदी का ऋग्वैदिक नाम क्या था?",
+en:"What was the Rigvedic name of the Chautang River?",
+o:[
+"दृषद्वती / Drishadvati",
+"अरुणा / Aruna",
+"सरस्वती / Saraswati",
+"साबी / Sabi"
+],
+a:0,
+e:"PGT — 2016"
+},
+
+{
+q:"साहिबी नदी को किस अन्य नाम से भी जाना जाता है?",
+en:"By which other name is the Sahibi River known?",
+o:[
+"साबी / Sabi",
+"अरुणा / Aruna",
+"दृषद्वती / Drishadvati",
+"घग्घर / Ghaggar"
+],
+a:0,
+e:"HSSC 2018"
+},
+
+{
+q:"इंदौरी नदी का उद्गम किस क्षेत्र के पास माना जाता है?",
+en:"Where is the Indori River considered to originate?",
+o:[
+"इंदौर क्षेत्र / Indore region",
+"अरावली क्षेत्र / Aravalli region",
+"शिवालिक क्षेत्र / Shivalik region",
+"यमुनानगर / Yamunanagar"
+],
+a:0,
+e:"HSSC 2018"
+},
+
+{
+q:"लगभग 50 किमी लंबी गैर-बारहमासी नदी कौन-सी बताई जाती है?",
+en:"Which non-perennial river is stated to be about 50 km long?",
+o:[
+"इंदौरी / Indori",
+"यमुना / Yamuna",
+"मारकंडा / Markanda",
+"घग्घर / Ghaggar"
+],
+a:0,
+e:"HSSC 2019"
+},
+
+{
+q:"निम्न में से कौन-सी नदी हरियाणा में नहीं बहती?",
+en:"Which of the following rivers does NOT flow in Haryana?",
+o:[
+"ब्यास / Beas",
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"मारकंडा / Markanda"
+],
+a:0,
+e:"HSSC 2021"
+},
+
+{
+q:"निम्न में से कौन-सी नदी हरियाणा से होकर नहीं बहती?",
+en:"Which of the following rivers does NOT flow through Haryana?",
+o:[
+"गंगा / Ganga",
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"मारकंडा / Markanda"
+],
+a:0,
+e:"HSSC 2020"
+},
+
+{
+q:"कर्ण झील किस जिले से संबंधित है?",
+en:"Karna Lake is associated with which district?",
+o:[
+"करनाल / Karnal",
+"पलवल / Palwal",
+"गुरुग्राम / Gurugram",
+"फरीदाबाद / Faridabad"
+],
+a:0,
+e:"Haryana Geography PYQ"
+},
+
+{
+q:"सूरजकुंड किस जिले में स्थित है?",
+en:"Surajkund is located in which district?",
+o:[
+"फरीदाबाद / Faridabad",
+"गुरुग्राम / Gurugram",
+"पलवल / Palwal",
+"करनाल / Karnal"
+],
+a:0,
+e:"Haryana Geography PYQ"
+},
+
+{
+q:"डबचिक झील/पर्यटन स्थल किस जिले में है?",
+en:"Dabchick lake/tourist site is located in which district?",
+o:[
+"पलवल / Palwal",
+"फरीदाबाद / Faridabad",
+"गुरुग्राम / Gurugram",
+"करनाल / Karnal"
+],
+a:0,
+e:"Haryana Geography PYQ"
+},
+
+{
+q:"दामदमा झील किस जिले में स्थित है?",
+en:"Damdama Lake is located in which district?",
+o:[
+"गुरुग्राम / Gurugram",
+"पलवल / Palwal",
+"फरीदाबाद / Faridabad",
+"अंबाला / Ambala"
+],
+a:0,
+e:"Haryana Geography PYQ"
+},
+
+{
+q:"हरियाणा में वन क्षेत्र का लगभग कितना प्रतिशत उल्लेखित है?",
+en:"What approximate percentage of Haryana's area is mentioned as forest cover?",
+o:[
+"लगभग 3.63% / About 3.63%",
+"लगभग 10% / About 10%",
+"लगभग 15% / About 15%",
+"लगभग 20% / About 20%"
+],
+a:0,
+e:"HSSC 2019"
+},
+
+{
+q:"हरियाणा में सर्वाधिक वन क्षेत्र किस जिले में है?",
+en:"Which district has the highest forest area in Haryana?",
+o:[
+"पंचकूला / Panchkula",
+"फतेहाबाद / Fatehabad",
+"सिरसा / Sirsa",
+"हिसार / Hisar"
+],
+a:0,
+e:"HSSC 2020"
+},
+
+{
+q:"हरियाणा में सबसे कम वन क्षेत्र किस जिले में है?",
+en:"Which district has the lowest forest area in Haryana?",
+o:[
+"फतेहाबाद / Fatehabad",
+"पंचकूला / Panchkula",
+"यमुनानगर / Yamunanagar",
+"अंबाला / Ambala"
+],
+a:0,
+e:"HSSC 2017"
+},
+
+/* ================= REVISION ================= */
+
+{
+q:"हरियाणा का अधिकांश भाग किस प्रकार के मैदान में स्थित है?",
+en:"Most of Haryana lies in which type of plain?",
+o:[
+"जलोढ़ मैदान / Alluvial Plain",
+"लावा मैदान / Lava Plain",
+"तटीय मैदान / Coastal Plain",
+"कार्स्ट मैदान / Karst Plain"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की पूर्वी सीमा पर प्रमुख नदी कौन-सी है?",
+en:"Which major river forms the eastern boundary of Haryana?",
+o:[
+"यमुना / Yamuna",
+"घग्घर / Ghaggar",
+"सतलुज / Sutlej",
+"रावी / Ravi"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के दक्षिण-पश्चिमी भाग की जलवायु कैसी है?",
+en:"What is the climate like in south-western Haryana?",
+o:[
+"अधिक शुष्क / More arid",
+"अधिक आर्द्र / More humid",
+"समुद्री / Maritime",
+"अत्यधिक हिमानी / Glacial"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में वर्षा की मात्रा सामान्यतः किस दिशा में बढ़ती है?",
+en:"In which direction does rainfall generally increase in Haryana?",
+o:[
+"दक्षिण-पश्चिम से उत्तर-पूर्व / Southwest to Northeast",
+"उत्तर-पूर्व से दक्षिण-पश्चिम / Northeast to Southwest",
+"पूर्व से पश्चिम / East to West",
+"दक्षिण से उत्तर / South to North"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक स्थिति किस मैदान से जुड़ी है?",
+en:"Haryana's geographical location is associated with which plain?",
+o:[
+"सिंधु-गंगा मैदान / Indo-Gangetic Plain",
+"दक्कन का पठार / Deccan Plateau",
+"मालवा पठार / Malwa Plateau",
+"तटीय मैदान / Coastal Plain"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में अरावली पर्वतमाला मुख्यतः किस भाग में मिलती है?",
+en:"The Aravalli Range is mainly found in which part of Haryana?",
+o:[
+"दक्षिणी भाग / Southern part",
+"उत्तरी भाग / Northern part",
+"पूर्वी भाग / Eastern part",
+"मध्य भाग / Central part"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"शिवालिक पहाड़ियाँ हरियाणा के किस भाग में हैं?",
+en:"In which part of Haryana are the Shivalik Hills located?",
+o:[
+"उत्तर-पूर्व / Northeast",
+"दक्षिण-पश्चिम / Southwest",
+"दक्षिण-पूर्व / Southeast",
+"पश्चिम / West"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक बनावट में जलोढ़ मैदान का क्या महत्व है?",
+en:"What is the significance of the alluvial plain in Haryana's geography?",
+o:[
+"कृषि के लिए अत्यंत महत्वपूर्ण / Highly important for agriculture",
+"केवल खनन के लिए / Only for mining",
+"केवल पर्यटन के लिए / Only for tourism",
+"केवल उद्योग के लिए / Only for industry"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में कंकर किससे संबंधित है?",
+en:"Kankar in Haryana is associated with which soil material?",
+o:[
+"कैल्शियमयुक्त कंकरीली सामग्री / Calcareous nodular material",
+"कोयला / Coal",
+"लौह अयस्क / Iron ore",
+"ग्रेनाइट / Granite"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"खादर मिट्टी सामान्यतः किस क्षेत्र से संबंधित है?",
+en:"Khadar soil is generally associated with which area?",
+o:[
+"नदी का नवीन जलोढ़ क्षेत्र / Newer alluvial floodplain",
+"पुरानी पहाड़ियाँ / Old hills",
+"मरुस्थलीय क्षेत्र / Desert region",
+"पठारी क्षेत्र / Plateau region"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"बांगर मिट्टी किस प्रकार की जलोढ़ मिट्टी है?",
+en:"Bangar soil is what type of alluvial soil?",
+o:[
+"पुरानी जलोढ़ मिट्टी / Older alluvial soil",
+"नई जलोढ़ मिट्टी / Newer alluvial soil",
+"काली मिट्टी / Black soil",
+"लाल मिट्टी / Red soil"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में मिट्टी की प्रमुख समस्या क्या हो सकती है?",
+en:"What can be a major soil problem in Haryana?",
+o:[
+"मृदा अपरदन / Soil erosion",
+"ज्वालामुखी / Volcanism",
+"हिमस्खलन / Avalanche",
+"समुद्री लवणता / Marine salinity"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में सिंचाई के लिए कौन-सी नदी विशेष महत्व रखती है?",
+en:"Which river is particularly important for irrigation in Haryana?",
+o:[
+"यमुना / Yamuna",
+"नर्मदा / Narmada",
+"गोदावरी / Godavari",
+"कावेरी / Kaveri"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"पश्चिमी यमुना नहर किस प्रकार की नहर है?",
+en:"What type of canal is the Western Yamuna Canal?",
+o:[
+"सिंचाई नहर / Irrigation canal",
+"नौवहन नहर / Navigation canal",
+"समुद्री नहर / Sea canal",
+"जलनिकासी नहर / Drainage canal"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में नहर सिंचाई का प्रमुख उद्देश्य क्या है?",
+en:"What is the main purpose of canal irrigation in Haryana?",
+o:[
+"कृषि सिंचाई / Agricultural irrigation",
+"पर्यटन / Tourism",
+"खनन / Mining",
+"वन संरक्षण / Forest conservation"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की प्रमुख मौसमी नदी कौन-सी है?",
+en:"Which is a major seasonal river of Haryana?",
+o:[
+"घग्घर / Ghaggar",
+"यमुना / Yamuna",
+"गंगा / Ganga",
+"ब्रह्मपुत्र / Brahmaputra"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"सरस्वती नदी से संबंधित महत्वपूर्ण स्थल कौन-सा है?",
+en:"Which important site is associated with the Saraswati River?",
+o:[
+"आदि बद्री / Adi Badri",
+"दामदमा / Damdama",
+"सूरजकुंड / Surajkund",
+"मोरनी / Morni"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में जल संरक्षण के लिए कौन-सा उपाय उपयोगी है?",
+en:"Which measure is useful for water conservation in Haryana?",
+o:[
+"वर्षा जल संचयन / Rainwater harvesting",
+"अत्यधिक भू-जल दोहन / Excessive groundwater extraction",
+"वन कटाई / Deforestation",
+"जल की बर्बादी / Water wastage"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप को समझने के लिए कौन-से तत्व महत्वपूर्ण हैं?",
+en:"Which elements are important for understanding Haryana's geographical profile?",
+o:[
+"स्थलाकृति, जलवायु और अपवाह / Relief, climate and drainage",
+"केवल भाषा / Only language",
+"केवल जनसंख्या / Only population",
+"केवल उद्योग / Only industries"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के मैदानों की उपजाऊ मिट्टी का मुख्य स्रोत क्या है?",
+en:"What is the main source of fertile soil in Haryana's plains?",
+o:[
+"नदियों द्वारा लाई गई जलोढ़ सामग्री / Alluvial material brought by rivers",
+"ज्वालामुखीय राख / Volcanic ash",
+"समुद्री बालू / Sea sand",
+"हिमानी बर्फ / Glacial ice"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक स्थिति कृषि विकास के लिए क्यों अनुकूल है?",
+en:"Why is Haryana's geographical location favorable for agricultural development?",
+o:[
+"उपजाऊ मैदान, सिंचाई और अनुकूल जलवायु / Fertile plains, irrigation and suitable climate",
+"केवल समुद्री तट / Only a coastline",
+"केवल पहाड़ / Only mountains",
+"केवल मरुस्थल / Only desert"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में मानसून की वर्षा का कृषि पर क्या महत्व है?",
+en:"What is the importance of monsoon rainfall for agriculture in Haryana?",
+o:[
+"जल उपलब्धता में योगदान / Contributes to water availability",
+"कृषि को समाप्त करती है / Eliminates agriculture",
+"कोई प्रभाव नहीं / No effect",
+"केवल पर्यटन बढ़ाती है / Only increases tourism"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में शुष्कता की समस्या किस दिशा में अधिक दिखाई देती है?",
+en:"In which direction is aridity more pronounced in Haryana?",
+o:[
+"दक्षिण-पश्चिम / Southwest",
+"उत्तर-पूर्व / Northeast",
+"पूर्व / East",
+"उत्तर / North"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप में अरावली का क्या महत्व है?",
+en:"What is the significance of the Aravalli in Haryana's geographical profile?",
+o:[
+"दक्षिणी पहाड़ी भू-आकृति / Southern hilly relief",
+"पूर्वी नदी सीमा / Eastern river boundary",
+"उत्तर की जलोढ़ भूमि / Northern alluvial land",
+"पश्चिमी रेगिस्तान / Western desert"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के उत्तर-पूर्व में अधिक वर्षा का एक प्रमुख कारण क्या है?",
+en:"What is one major reason for higher rainfall in north-eastern Haryana?",
+o:[
+"शिवालिक एवं मानसूनी प्रभाव / Shivalik and monsoonal influence",
+"समुद्री तट / Coastline",
+"हिमानी क्षेत्र / Glacial region",
+"ज्वालामुखी / Volcano"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में भौगोलिक विविधता का कृषि पर क्या प्रभाव पड़ता है?",
+en:"What is the effect of geographical diversity on agriculture in Haryana?",
+o:[
+"फसलों एवं कृषि पद्धतियों में क्षेत्रीय अंतर / Regional variation in crops and farming",
+"कोई प्रभाव नहीं / No effect",
+"केवल पर्यटन / Only tourism",
+"केवल खनन / Only mining"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के मैदानों में जलोढ़ मिट्टी का निर्माण मुख्यतः किससे हुआ?",
+en:"Alluvial soil in Haryana's plains was mainly formed by what?",
+o:[
+"नदी निक्षेप / River deposition",
+"ज्वालामुखी / Volcanoes",
+"समुद्री निक्षेप / Marine deposition",
+"हिमानी निक्षेप / Glacial deposition"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में नदियों का अध्ययन किस भौगोलिक विषय से संबंधित है?",
+en:"The study of rivers in Haryana is related to which geographical aspect?",
+o:[
+"अपवाह तंत्र / Drainage system",
+"जनसंख्या घनत्व / Population density",
+"औद्योगिक उत्पादन / Industrial production",
+"परिवहन / Transport"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में भौतिक प्रदेशों का निर्माण किन प्रक्रियाओं से हुआ है?",
+en:"The physical regions of Haryana were formed by which processes?",
+o:[
+"अपक्षय, अपरदन एवं निक्षेपण / Weathering, erosion and deposition",
+"केवल ज्वालामुखी / Only volcanism",
+"केवल हिमपात / Only snowfall",
+"केवल समुद्री लहरें / Only sea waves"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में मृदा संरक्षण का प्रमुख उद्देश्य क्या है?",
+en:"What is the main objective of soil conservation in Haryana?",
+o:[
+"उपजाऊ मिट्टी को बचाना / To conserve fertile soil",
+"वन हटाना / To remove forests",
+"जल की बर्बादी / To waste water",
+"भूमि को बंजर बनाना / To make land barren"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में वन संरक्षण का भौगोलिक महत्व क्या है?",
+en:"What is the geographical importance of forest conservation in Haryana?",
+o:[
+"मृदा एवं जल संरक्षण / Soil and water conservation",
+"केवल सड़क निर्माण / Only road construction",
+"केवल खनन / Only mining",
+"जल प्रदूषण बढ़ाना / Increasing water pollution"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के किस क्षेत्र में प्राकृतिक वनस्पति अपेक्षाकृत अधिक हो सकती है?",
+en:"In which region of Haryana can natural vegetation be relatively more abundant?",
+o:[
+"अधिक वर्षा वाले उत्तर-पूर्वी क्षेत्र में / Higher-rainfall northeastern region",
+"अत्यधिक शुष्क दक्षिण-पश्चिम में / Extremely dry southwest",
+"केवल शहरी क्षेत्र / Only urban areas",
+"रेगिस्तानी क्षेत्र / Desert region"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के दक्षिणी भाग में अरावली की उपस्थिति किस भौगोलिक विशेषता को दर्शाती है?",
+en:"The presence of Aravalli in southern Haryana represents which geographical feature?",
+o:[
+"पर्वतीय/पहाड़ी भू-आकृति / Hilly landform",
+"तटीय भू-आकृति / Coastal landform",
+"डेल्टा / Delta",
+"हिमानी मैदान / Glacial plain"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में नदी घाटियों के पास कौन-सी मिट्टी अधिक उपजाऊ होती है?",
+en:"Which soil near river valleys is generally more fertile in Haryana?",
+o:[
+"नई जलोढ़ मिट्टी / Newer alluvial soil",
+"पथरीली मिट्टी / Rocky soil",
+"मरुस्थलीय मिट्टी / Desert soil",
+"लेटराइट मिट्टी / Laterite soil"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में नदियों का कृषि पर क्या प्रभाव है?",
+en:"What is the impact of rivers on agriculture in Haryana?",
+o:[
+"सिंचाई एवं उपजाऊ मिट्टी / Irrigation and fertile soil",
+"केवल पर्यटन / Only tourism",
+"केवल खनन / Only mining",
+"कृषि पर कोई प्रभाव नहीं / No impact"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में भू-जल का कृषि में क्या महत्व है?",
+en:"What is the importance of groundwater for agriculture in Haryana?",
+o:[
+"सिंचाई का महत्वपूर्ण स्रोत / Important source of irrigation",
+"केवल पेयजल / Only drinking water",
+"केवल उद्योग / Only industry",
+"कोई महत्व नहीं / No importance"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक विविधता का प्रमुख आधार क्या है?",
+en:"What is the main basis of Haryana's geographical diversity?",
+o:[
+"स्थलाकृति, जलवायु और मिट्टी / Relief, climate and soil",
+"केवल जनसंख्या / Only population",
+"केवल उद्योग / Only industries",
+"केवल सड़कें / Only roads"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में सिंचाई के प्रमुख साधनों में क्या शामिल है?",
+en:"What is included among the major means of irrigation in Haryana?",
+o:[
+"नहरें और नलकूप / Canals and tubewells",
+"केवल वर्षा / Only rainfall",
+"केवल झीलें / Only lakes",
+"केवल हिमपात / Only snowfall"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के पश्चिमी भाग में वर्षा की कमी का संबंध किस क्षेत्र से है?",
+en:"Low rainfall in western Haryana is associated with which climatic region?",
+o:[
+"शुष्क एवं अर्ध-शुष्क क्षेत्र / Arid and semi-arid region",
+"आर्द्र क्षेत्र / Humid region",
+"समुद्री क्षेत्र / Maritime region",
+"हिमानी क्षेत्र / Glacial region"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"घग्घर नदी का ऐतिहासिक संबंध किस प्राचीन नदी तंत्र से जोड़ा जाता है?",
+en:"Ghaggar River is historically associated with which ancient river system?",
+o:[
+"सरस्वती-हकरा / Saraswati-Hakra",
+"गंगा-ब्रह्मपुत्र / Ganga-Brahmaputra",
+"नर्मदा-ताप्ती / Narmada-Tapi",
+"गोदावरी-कृष्णा / Godavari-Krishna"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की नदियों में यमुना का महत्वपूर्ण भौगोलिक महत्व क्या है?",
+en:"What is an important geographical significance of Yamuna in Haryana?",
+o:[
+"पूर्वी सीमा एवं सिंचाई / Eastern boundary and irrigation",
+"पश्चिमी सीमा / Western boundary",
+"केवल पर्यटन / Only tourism",
+"केवल खनन / Only mining"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के किस क्षेत्र में पहाड़ी भू-आकृति अधिक स्पष्ट है?",
+en:"In which region of Haryana is hilly relief more prominent?",
+o:[
+"उत्तर-पूर्व और दक्षिण / Northeast and South",
+"मध्य मैदान / Central plain",
+"पश्चिमी मैदान / Western plain",
+"केवल उत्तर-पश्चिम / Northwest only"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में प्राकृतिक झीलों की तुलना में जलाशयों का महत्व क्यों है?",
+en:"Why are reservoirs important in Haryana?",
+o:[
+"सिंचाई एवं जल प्रबंधन / Irrigation and water management",
+"समुद्री व्यापार / Sea trade",
+"हिमपात / Snowfall",
+"ज्वालामुखी गतिविधि / Volcanic activity"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक स्थिति कृषि विकास के लिए किस कारण उपयोगी है?",
+en:"Why is Haryana's geographical location useful for agricultural development?",
+o:[
+"उपजाऊ मैदान और सिंचाई / Fertile plains and irrigation",
+"समुद्री तट / Coastline",
+"घने हिमनद / Dense glaciers",
+"ज्वालामुखीय भूमि / Volcanic land"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में वर्षा के वितरण में सबसे स्पष्ट क्षेत्रीय अंतर किसके बीच है?",
+en:"The clearest regional rainfall contrast in Haryana is between which areas?",
+o:[
+"उत्तर-पूर्व और दक्षिण-पश्चिम / Northeast and Southwest",
+"उत्तर और दक्षिण / North and South only",
+"पूर्व और पश्चिम only / East and West only",
+"मध्य और उत्तर / Central and North"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में भौगोलिक अध्ययन के लिए स्थलाकृति क्यों महत्वपूर्ण है?",
+en:"Why is relief important in the geographical study of Haryana?",
+o:[
+"यह जलवायु, मिट्टी और अपवाह को प्रभावित करती है / It influences climate, soil and drainage",
+"इसका कोई प्रभाव नहीं / It has no effect",
+"केवल उद्योग प्रभावित होते हैं / Only industries are affected",
+"केवल परिवहन प्रभावित होता है / Only transport is affected"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में जल संसाधनों के संरक्षण का सबसे उपयुक्त उद्देश्य क्या है?",
+en:"What is the main objective of conserving water resources in Haryana?",
+o:[
+"भविष्य के लिए जल उपलब्धता सुनिश्चित करना / Ensure water availability for the future",
+"भू-जल समाप्त करना / Deplete groundwater",
+"जल की बर्बादी बढ़ाना / Increase water wastage",
+"नदियों को सुखाना / Dry up rivers"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में वर्षा की अनियमितता का कृषि पर क्या प्रभाव पड़ सकता है?",
+en:"What can be the effect of irregular rainfall on agriculture in Haryana?",
+o:[
+"सिंचाई की आवश्यकता बढ़ सकती है / Irrigation requirement may increase",
+"कृषि पूरी तरह समाप्त हो जाती है / Agriculture completely ends",
+"कोई प्रभाव नहीं / No effect",
+"केवल पर्यटन प्रभावित होता है / Only tourism is affected"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप में जलोढ़ मैदान का सबसे महत्वपूर्ण आर्थिक महत्व क्या है?",
+en:"What is the most important economic significance of Haryana's alluvial plains?",
+o:[
+"कृषि / Agriculture",
+"समुद्री व्यापार / Sea trade",
+"हिम पर्यटन / Snow tourism",
+"ज्वालामुखीय ऊर्जा / Volcanic energy"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में मृदा अपरदन को कम करने के लिए कौन-सा उपाय उपयोगी है?",
+en:"Which measure is useful for reducing soil erosion in Haryana?",
+o:[
+"वनस्पति आवरण बढ़ाना / Increasing vegetation cover",
+"वनों की कटाई / Deforestation",
+"अत्यधिक चराई / Overgrazing",
+"भूमि को खुला छोड़ना / Leaving land bare"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के उत्तर-पूर्वी भाग में जल उपलब्धता अपेक्षाकृत कैसी है?",
+en:"How is water availability relatively in north-eastern Haryana?",
+o:[
+"अधिक / Higher",
+"बहुत कम / Very low",
+"शून्य / Zero",
+"समान रूप से कम / Uniformly low"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में भौगोलिक विविधता का प्रमुख कारण क्या है?",
+en:"What is a major reason for geographical diversity in Haryana?",
+o:[
+"विभिन्न स्थलाकृति और जलवायु / Varied relief and climate",
+"केवल जनसंख्या / Only population",
+"केवल भाषा / Only language",
+"केवल उद्योग / Only industries"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के दक्षिण-पश्चिमी भाग में किस प्रकार की कृषि परिस्थितियाँ मिलती हैं?",
+en:"What type of agricultural conditions are found in south-western Haryana?",
+o:[
+"कम वर्षा वाली परिस्थितियाँ / Low-rainfall conditions",
+"अत्यधिक वर्षा / Excessive rainfall",
+"हिमानी परिस्थितियाँ / Glacial conditions",
+"समुद्री परिस्थितियाँ / Maritime conditions"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में नदियों और नहरों का सबसे प्रमुख उपयोग क्या है?",
+en:"What is the most important use of rivers and canals in Haryana?",
+o:[
+"सिंचाई / Irrigation",
+"समुद्री परिवहन / Sea transport",
+"हिम पर्यटन / Snow tourism",
+"मत्स्य निर्यात / Fish export"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक स्थिति को समझने में मानचित्र का क्या महत्व है?",
+en:"What is the importance of maps in understanding Haryana's geography?",
+o:[
+"स्थिति, सीमाएँ और भौतिक विशेषताएँ समझने में / Understanding location, boundaries and physical features",
+"केवल जनसंख्या गिनने में / Only counting population",
+"केवल मौसम बताने में / Only predicting weather",
+"केवल भाषा समझने में / Only understanding language"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप में मैदान और पहाड़ियों का क्या संबंध है?",
+en:"What is the relationship between plains and hills in Haryana's geographical profile?",
+o:[
+"दोनों मिलकर भौतिक विविधता बनाते हैं / Both create physiographic diversity",
+"केवल मैदान पाए जाते हैं / Only plains exist",
+"केवल पहाड़ पाए जाते हैं / Only hills exist",
+"दोनों का कोई संबंध नहीं / No relationship"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में कृषि के लिए जलोढ़ मिट्टी क्यों महत्वपूर्ण है?",
+en:"Why is alluvial soil important for agriculture in Haryana?",
+o:[
+"यह सामान्यतः उपजाऊ होती है / It is generally fertile",
+"यह अत्यधिक पथरीली होती है / It is highly rocky",
+"इसमें जल नहीं रहता / It retains no water",
+"यह केवल पर्वतों पर मिलती है / It occurs only on mountains"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप में जलवायु का अध्ययन किस कारण महत्वपूर्ण है?",
+en:"Why is the study of climate important in Haryana's geography?",
+o:[
+"कृषि और जल संसाधनों को प्रभावित करती है / It affects agriculture and water resources",
+"केवल भाषा को प्रभावित करती है / It affects only language",
+"केवल परिवहन को प्रभावित करती है / It affects only transport",
+"इसका कोई महत्व नहीं / It has no importance"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में वन एवं पहाड़ी क्षेत्रों का संरक्षण क्यों आवश्यक है?",
+en:"Why is conservation of forests and hilly areas necessary in Haryana?",
+o:[
+"मृदा एवं जल संरक्षण के लिए / For soil and water conservation",
+"केवल भवन निर्माण के लिए / For construction only",
+"वन हटाने के लिए / To remove forests",
+"जल प्रदूषण बढ़ाने के लिए / To increase water pollution"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में जल संसाधनों पर दबाव का प्रमुख कारण क्या हो सकता है?",
+en:"What can be a major reason for pressure on water resources in Haryana?",
+o:[
+"अधिक सिंचाई एवं भू-जल दोहन / Intensive irrigation and groundwater extraction",
+"कम कृषि / Less agriculture",
+"कम जनसंख्या / Low population",
+"अधिक वन क्षेत्र / Large forest area"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप का सबसे उपयुक्त संक्षिप्त वर्णन क्या है?",
+en:"Which is the best brief description of Haryana's geographical profile?",
+o:[
+"मुख्यतः मैदान, साथ में शिवालिक व अरावली क्षेत्र / Mainly plains with Shivalik and Aravalli regions",
+"पूरी तरह पर्वतीय / Entirely mountainous",
+"पूरी तरह तटीय / Entirely coastal",
+"पूरी तरह पठारी / Entirely plateau"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में भौगोलिक परिस्थितियों के अनुसार वर्षा का वितरण कैसा है?",
+en:"How is rainfall distributed according to geographical conditions in Haryana?",
+o:[
+"उत्तर-पूर्व में अधिक और दक्षिण-पश्चिम में कम / Higher in northeast and lower in southwest",
+"हर जगह समान / Same everywhere",
+"दक्षिण-पश्चिम में अधिक / Higher in southwest",
+"केवल पश्चिम में अधिक / Higher only in west"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में नदियों के किनारे बसे मैदान कृषि के लिए क्यों अनुकूल हैं?",
+en:"Why are riverine plains favorable for agriculture in Haryana?",
+o:[
+"उपजाऊ जलोढ़ मिट्टी एवं जल उपलब्धता / Fertile alluvial soil and water availability",
+"केवल पथरीली भूमि / Rocky land only",
+"केवल खनिज / Minerals only",
+"समुद्री प्रभाव / Marine influence"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक विशेषताओं में झीलों का क्या महत्व है?",
+en:"What is the significance of lakes among Haryana's geographical features?",
+o:[
+"जल, पर्यटन और स्थानीय पारिस्थितिकी / Water, tourism and local ecology",
+"केवल समुद्री व्यापार / Only sea trade",
+"केवल खनन / Only mining",
+"केवल हिमपात / Only snowfall"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में जलवायु की महाद्वीपीय प्रकृति का एक परिणाम क्या है?",
+en:"What is one result of Haryana's continental climate?",
+o:[
+"तापमान में अधिक मौसमी अंतर / Greater seasonal temperature variation",
+"पूरे वर्ष समान तापमान / Same temperature throughout the year",
+"पूरे वर्ष हिमपात / Snowfall throughout the year",
+"समुद्री ज्वार / Sea tides"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में दक्षिण-पश्चिमी भाग की कम वर्षा किस प्रकार की परिस्थितियाँ उत्पन्न कर सकती है?",
+en:"What conditions can low rainfall in south-western Haryana create?",
+o:[
+"शुष्कता / Aridity",
+"अत्यधिक आर्द्रता / Excessive humidity",
+"हिमानी क्षेत्र / Glacial region",
+"समुद्री क्षेत्र / Maritime region"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में प्राकृतिक संसाधनों के अध्ययन में जल और मिट्टी क्यों महत्वपूर्ण हैं?",
+en:"Why are water and soil important in the study of natural resources of Haryana?",
+o:[
+"कृषि एवं मानव जीवन के लिए / For agriculture and human life",
+"केवल पर्यटन के लिए / Only for tourism",
+"केवल उद्योग के लिए / Only for industry",
+"इनका कोई महत्व नहीं / They have no importance"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप के अध्ययन में अपवाह तंत्र से क्या समझा जाता है?",
+en:"What is meant by drainage system in Haryana's geographical study?",
+o:[
+"नदियों और जलधाराओं का जाल / Network of rivers and streams",
+"केवल नहरें / Only canals",
+"केवल झीलें / Only lakes",
+"केवल कुएँ / Only wells"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में वर्षा जल संचयन किस समस्या को कम करने में सहायक हो सकता है?",
+en:"Rainwater harvesting can help reduce which problem in Haryana?",
+o:[
+"जल की कमी / Water scarcity",
+"मृदा निर्माण / Soil formation",
+"पर्वत निर्माण / Mountain formation",
+"तापमान वृद्धि / Temperature increase"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा के भौगोलिक स्वरूप में पर्वतीय क्षेत्र का विस्तार मैदानी क्षेत्र की तुलना में कैसा है?",
+en:"How is the extent of hilly areas compared with plains in Haryana?",
+o:[
+"बहुत कम / Much smaller",
+"बहुत अधिक / Much larger",
+"समान / Equal",
+"पूरी तरह अनुपस्थित / Completely absent"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा में कृषि उत्पादन के लिए सिंचाई क्यों महत्वपूर्ण है?",
+en:"Why is irrigation important for agricultural production in Haryana?",
+o:[
+"वर्षा की अनिश्चितता को कम करने के लिए / To reduce dependence on uncertain rainfall",
+"केवल पर्यटन बढ़ाने के लिए / To increase tourism",
+"केवल वन बढ़ाने के लिए / To increase forests only",
+"समुद्री व्यापार के लिए / For sea trade"
+],
+a:0,e:"Revision"
+},
+
+{
+q:"हरियाणा की भौगोलिक स्थिति का अध्ययन करते समय किन पड़ोसी क्षेत्रों पर ध्यान दिया जाता है?",
+en:"Which neighboring regions are considered while studying Haryana's geographical location?",
+o:[
+"पंजाब, हिमाचल प्रदेश, राजस्थान, उत्तर प्रदेश और दिल्ली / Punjab, Himachal Pradesh, Rajasthan, Uttar Pradesh and Delhi",
+"केवल गुजरात / Gujarat only",
+"केवल महाराष्ट्र / Maharashtra only",
+"केवल बंगाल / Bengal only"
+],
+a:0,
+e:"Revision"
+}
+
+];
+
+
+/* =========================================================
+   AUTOMATIC TOTAL COUNT
+   ========================================================= */
+
+const TOTAL_QUESTIONS = questions.length;
+
+
+/*
+   यह सबसे महत्वपूर्ण हिस्सा है।
+   अब संख्या कहीं manually नहीं लिखी गई।
+*/
+
+document.getElementById("frontQuestionCount").textContent =
+    TOTAL_QUESTIONS;
+
+document.getElementById("frontQuestionCountEn").textContent =
+    TOTAL_QUESTIONS;
+
+document.getElementById("resultTotal").textContent =
+    TOTAL_QUESTIONS;
+
+
+/* =========================================================
+   QUIZ ENGINE
+   ========================================================= */
+
+let current = 0;
+
+let answers =
+    new Array(TOTAL_QUESTIONS).fill(null);
+
+let shuffledOptions = [];
+
+let seconds = 60 * 60;
+
+let timerInterval = null;
+
+let finished = false;
+
+
+/* Shuffle */
+
+function shuffle(array){
+
+    let arr = [...array];
+
+    for(
+        let i = arr.length - 1;
+        i > 0;
+        i--
+    ){
+
+        let j =
+            Math.floor(Math.random() * (i + 1));
+
+        [arr[i],arr[j]] =
+            [arr[j],arr[i]];
+    }
+
+    return arr;
+}
+
+
+/* Prepare options */
+
+function prepareOptions(){
+
+    shuffledOptions =
+        questions.map(q =>
+
+            shuffle(
+                q.o.map((text,index)=>({
+                    text:text,
+                    original:index
+                }))
+            )
+
+        );
+}
+
+
+/* Start */
+
+function startQuiz(){
+
+    document
+    .getElementById("startPage")
+    .classList.remove("active");
+
+    document
+    .getElementById("quizPage")
+    .classList.add("active");
+
+    prepareOptions();
+
+    renderQuestion();
+
+    timerInterval =
+        setInterval(updateTimer,1000);
+}
+
+
+/* Render */
+
+function renderQuestion(){
+
+    const q =
+        questions[current];
+
+    document
+    .getElementById("questionNumber")
+    .textContent =
+        `Question ${current + 1} of ${TOTAL_QUESTIONS}`;
+
+
+    document
+    .getElementById("exam")
+    .textContent =
+        q.e || "Haryana Geography";
+
+
+    document
+    .getElementById("question")
+    .innerHTML =
+        q.q +
+        `<span class="question-en">
+        ${q.en}
+        </span>`;
+
+
+    const options =
+        document.getElementById("options");
+
+    options.innerHTML = "";
+
+
+    shuffledOptions[current]
+    .forEach((opt,i)=>{
+
+        const div =
+            document.createElement("div");
+
+        div.className =
+            "option";
+
+
+        if(
+            answers[current] ===
+            opt.original
+        ){
+
+            div.classList.add("selected");
+
+        }
+
+
+        div.innerHTML =
+
+            `<span class="letter">
+                ${String.fromCharCode(65+i)}
+             </span>
+             ${opt.text}`;
+
+
+        div.onclick = () =>
+            selectOption(opt.original);
+
+
+        options.appendChild(div);
+
+    });
+
+
+    document
+    .getElementById("progress")
+    .style.width =
+        ((current + 1) /
+        TOTAL_QUESTIONS * 100) + "%";
+}
+
+
+/* Select */
+
+function selectOption(index){
+
+    answers[current] =
+        index;
+
+    renderQuestion();
+}
+
+
+/* Next */
+
+function nextQuestion(){
+
+    if(
+        answers[current] === null
+    ){
+
+        alert(
+            "कृपया पहले कोई विकल्प चुनें या Skip दबाएँ।\n\n" +
+            "Please select an option or press Skip."
+        );
+
+        return;
+    }
+
+
+    if(
+        current <
+        TOTAL_QUESTIONS - 1
+    ){
+
+        current++;
+
+        renderQuestion();
+
+    }else{
+
+        submitQuiz(true);
+
+    }
+}
+
+
+/* Previous */
+
+function previousQuestion(){
+
+    if(current > 0){
+
+        current--;
+
+        renderQuestion();
+
+    }
+}
+
+
+/* Skip */
+
+function skipQuestion(){
+
+    answers[current] = -1;
+
+
+    if(
+        current <
+        TOTAL_QUESTIONS - 1
+    ){
+
+        current++;
+
+        renderQuestion();
+
+    }else{
+
+        submitQuiz(true);
+
+    }
+}
+
+
+/* Timer */
+
+function updateTimer(){
+
+    if(finished) return;
+
+    seconds--;
+
+
+    if(seconds <= 0){
+
+        seconds = 0;
+
+        submitQuiz(false);
+    }
+
+
+    let min =
+        Math.floor(seconds / 60);
+
+    let sec =
+        seconds % 60;
+
+
+    document
+    .getElementById("timer")
+    .textContent =
+        `⏱ ${String(min).padStart(2,"0")}:${String(sec).padStart(2,"0")}`;
+}
+
+
+/* Submit */
+
+function submitQuiz(confirmSubmit){
+
+    if(finished) return;
+
+
+    if(confirmSubmit){
+
+        const ok =
+            confirm(
+                "क्या आप टेस्ट Submit करना चाहते हैं?\n\n" +
+                "Do you want to submit the test?"
+            );
+
+
+        if(!ok) return;
+    }
+
+
+    finished = true;
+
+    clearInterval(timerInterval);
+
+    calculateResult();
+}
+
+
+/* Calculate */
+
+function calculateResult(){
+
+    let score = 0;
+
+    let attempted = 0;
+
+    let skipped = 0;
+
+
+    answers.forEach((ans,i)=>{
+
+        if(
+            ans === null ||
+            ans === -1
+        ){
+
+            skipped++;
+
+        }else{
+
+            attempted++;
+
+            if(
+                ans === questions[i].a
+            ){
+
+                score++;
+
+            }
+        }
+
+    });
+
+
+    let accuracy =
+        attempted > 0
+        ? Math.round(
+            score / attempted * 100
+          )
+        : 0;
+
+
+    document
+    .getElementById("quizPage")
+    .classList.remove("active");
+
+
+    document
+    .getElementById("resultPage")
+    .classList.add("active");
+
+
+    document
+    .getElementById("score")
+    .textContent =
+        score;
+
+
+    document
+    .getElementById("attempted")
+    .textContent =
+        attempted;
+
+
+    document
+    .getElementById("skipped")
+    .textContent =
+        skipped;
+
+
+    document
+    .getElementById("accuracy")
+    .textContent =
+        accuracy + "%";
+}
+
+
+/* Review */
+
+function showReview(){
+
+    const review =
+        document.getElementById("review");
+
+
+    review.innerHTML =
+        `<h3 style="margin-bottom:12px;">
+            📖 Answer Review
+         </h3>`;
+
+
+    questions.forEach((q,i)=>{
+
+        let user =
+            answers[i];
+
+
+        let status = "";
+
+
+        if(
+            user === null ||
+            user === -1
+        ){
+
+            status =
+                `<div class="skipped">
+                    ⏭ Skipped / छोड़ा गया
+                 </div>`;
+
+        }
+        else if(
+            user === q.a
+        ){
+
+            status =
+                `<div class="correct">
+                    ✓ Correct / सही
+                 </div>`;
+
+        }
+        else{
+
+            status =
+                `<div class="wrong">
+                    ✗ Wrong / गलत
+                 </div>`;
+        }
+
+
+        let userText =
+            (
+                user !== null &&
+                user !== -1
+            )
+            ? q.o[user]
+            : "Not Attempted / प्रयास नहीं किया";
+
+
+        let correctText =
+            q.o[q.a];
+
+
+        review.innerHTML += `
+
+        <div class="review-item">
+
+            <b>
+                Q${i+1}. ${q.q}
+            </b>
+
+            <div class="review-en">
+                ${q.en}
+            </div>
+
+            ${status}
+
+            <div class="answer">
+
+                <b>
+                    Your Answer / आपका उत्तर:
+                </b>
+
+                ${userText}
+
+            </div>
+
+
+            <div class="answer">
+
+                <b>
+                    Correct Answer / सही उत्तर:
+                </b>
+
+                <span class="correct">
+                    ${correctText}
+                </span>
+
+            </div>
+
+        </div>
+
+        `;
+    });
+}
+
+
+/* =========================================================
+   FINAL SAFETY CHECK
+   ========================================================= */
+
+console.log(
+    "TOTAL QUESTIONS IN THIS QUIZ =",
+    questions.length
+);
+
+</script>
+
+</body>
+</html>
