@@ -1,64 +1,71 @@
 <!DOCTYPE html>
-<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#103d32"><title>HSSC Study Hub | By Anil</title>
+<html lang="hi"><head><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#7a1a2a"><title>HSSC Study Hub | By Anil</title>
 <meta name="description" content="HSSC और SSC की PDF व HTML क्विज़ मुफ़्त में पढ़ें - By Anil">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--g:#103d32;--g2:#1b5844;--gold:#d9bb7a;--cream:#f7f3e9;--ink:#202a25;--mu:#68756e;--ln:#e7e2d6;--sh:0 14px 38px rgba(16,61,50,.12)}
-*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-a{text-decoration:none;color:inherit}.w{width:min(1100px,92%);margin:auto}
-header{background:linear-gradient(120deg,var(--g),var(--g2));color:#fff;overflow:hidden;position:relative}
-header:after{content:"";position:absolute;width:380px;height:380px;border:1px solid #d9bb7a35;border-radius:50%;right:-110px;top:30px;box-shadow:0 0 0 35px #ffffff06,0 0 0 75px #ffffff04}
-nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0;border-bottom:1px solid #ffffff22;position:relative;z-index:1}
-.logo{display:flex;gap:10px;align-items:center;font-weight:800}.mark{width:40px;height:40px;border:1px solid var(--gold);border-radius:12px;display:grid;place-items:center;color:var(--gold);font-size:20px}
-.tg{border:1px solid #d9bb7a99;padding:8px 14px;border-radius:10px;color:#f4dfad;font-size:14px}
-.hero{padding:56px 0 70px;position:relative;z-index:1}.eb{color:var(--gold);font-size:12px;font-weight:800;letter-spacing:2px}
-h1{font-family:Georgia,serif;font-size:clamp(34px,7vw,60px);line-height:1.1;margin:14px 0 12px}h1 span{color:var(--gold)}
-.hero p{color:#d6e1da;max-width:560px;line-height:1.7;margin:0}
-.btn{display:inline-block;margin-top:24px;margin-right:10px;padding:13px 20px;border-radius:12px;font-weight:700;border:0;cursor:pointer;font-size:15px}
-.b1{background:linear-gradient(135deg,#e8d19a,#c6a65e);color:#26352d}.b2{border:1px solid #ffffff66;color:#fff}
-.stats{display:flex;gap:26px;margin-top:34px;flex-wrap:wrap}.stats b{display:block;font-size:26px;color:var(--gold)}.stats small{color:#cfdcd4}
-main{padding:40px 0 60px}h2{font-family:Georgia,serif;font-size:28px;margin:0 0 4px}.sub{color:var(--mu);margin:0 0 20px;font-size:14px}
-.cats{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:26px}
-.cat{background:#fff;border:1px solid var(--ln);border-radius:18px;padding:20px;cursor:pointer;box-shadow:var(--sh);transition:.2s;text-align:left}
-.cat:hover,.cat.on{transform:translateY(-3px);border-color:#b99a59}.cat .ic{font-size:30px}.cat h3{margin:8px 0 3px}.cat p{margin:0;color:var(--mu);font-size:13px}
-.bar{display:flex;gap:10px;margin-bottom:18px}.bar input{flex:1;padding:14px;border:1px solid var(--ln);border-radius:12px;font-size:15px;outline:none}.bar input:focus{border-color:#b99a59}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:14px}
-.it{background:#fff;border:1px solid var(--ln);border-radius:16px;padding:16px;display:flex;gap:13px;transition:.2s}.it:hover{transform:translateY(-3px);box-shadow:var(--sh)}
-.fi{width:46px;height:46px;flex:0 0 46px;border-radius:12px;display:grid;place-items:center;font-size:21px;background:#f8e9e5}.fi.h{background:#e4f0e8}
-.it h4{margin:0 0 5px;font-size:15px;line-height:1.35}.it small{color:var(--mu)}.rd{display:inline-block;margin-top:9px;color:#fff;background:var(--g);padding:7px 14px;border-radius:9px;font-size:13px;font-weight:700}
-.em{grid-column:1/-1;text-align:center;padding:36px;background:#fff;border:1px dashed var(--ln);border-radius:15px;color:var(--mu)}
-.cta{margin-top:40px;background:linear-gradient(120deg,var(--g),var(--g2));color:#fff;border-radius:22px;padding:30px;text-align:center}.cta p{color:#d6e1da}
-footer{background:#0b2e26;color:#cfdcd4;padding:26px 0;text-align:center;font-size:14px}footer b{color:var(--gold)}
-@media(max-width:560px){.cats{grid-template-columns:1fr}}
+:root{--bg1:#f6e6e3;--bg2:#fdf7ee;--ink:#2b1d1f;--mu:#6b5a5c;--cd:#fffdf9;--ln:#ecdcd0;--mar:#7a1a2a;--mar2:#9b2a34;--sf:#d9741f;--gd:#c9a23d;--chip:#fbf0e3;--sh:0 10px 26px rgba(122,26,42,.12)}
+[data-theme=dark]{--bg1:#1d1215;--bg2:#150d10;--ink:#f5e9e6;--mu:#c9b3b0;--cd:#251a1d;--ln:#3a2a2e;--chip:#2f2125;--sh:0 10px 26px rgba(0,0,0,.4)}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:"Noto Sans Devanagari",Poppins,system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--bg1),var(--bg2)) fixed;padding:env(safe-area-inset-top) 0 calc(96px + env(safe-area-inset-bottom))}
+a{text-decoration:none;color:inherit}.w{width:min(720px,100% - 32px);margin:auto}
+.top{display:flex;align-items:center;gap:12px;padding:16px 0}
+.lg{width:58px;height:58px;flex:0 0 58px;border-radius:18px;display:grid;place-items:center;font-size:28px;color:#fff;background:linear-gradient(135deg,var(--mar),var(--mar2));box-shadow:var(--sh);border:1px solid #ffffff30}
+.top h1{margin:0;font-size:19px;line-height:1.25}.top small{color:var(--mu);font-size:13px;letter-spacing:.5px}
+.mn{margin-left:auto;width:52px;height:52px;border-radius:16px;border:1px solid var(--ln);background:var(--cd);font-size:24px;cursor:pointer;box-shadow:var(--sh)}
+.hero{position:relative;overflow:hidden;border-radius:28px;padding:26px 20px;color:#fff;background:linear-gradient(135deg,#6e1423,#8e2234 55%,#c9702a);box-shadow:var(--sh)}
+.hero:before{content:"";position:absolute;inset:-50%;background:repeating-conic-gradient(from 0deg at 50% 50%,#ffffff12 0 6deg,transparent 6deg 18deg);opacity:.55}
+.hero>*{position:relative}
+.eb{display:flex;align-items:center;gap:10px;color:#f0d18a;font:800 12px Poppins,sans-serif;letter-spacing:2.5px}.eb:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,#f0d18a,transparent)}
+.hero h2{font-size:30px;line-height:1.3;margin:12px 0 8px;font-weight:800}
+.hero p{margin:0;font-size:15px;line-height:1.75;color:#fbe9e4}
+.sts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.sts div{background:#ffffff22;border:1px solid #ffffff44;border-radius:18px;padding:14px 4px;text-align:center;backdrop-filter:blur(6px)}
+.sts b{display:block;font:700 28px Poppins,sans-serif}.sts small{font-size:13px;color:#fbe9e4}
+.nt{display:none;margin-top:16px;padding:14px 16px;border:1.5px dashed var(--gd);border-radius:18px;background:var(--chip);line-height:1.65;font-weight:600}
+.sh{display:flex;align-items:center;gap:10px;margin:28px 0 14px;font-size:20px;font-weight:800}.sh:before{content:"";width:5px;height:24px;border-radius:4px;background:linear-gradient(var(--sf),var(--mar))}.sh small{margin-left:auto;font-size:13px;color:var(--mu);font-weight:400}
+.md{position:relative;display:block;width:100%;text-align:left;font:inherit;color:inherit;background:var(--cd);border:2px solid var(--ln);border-radius:24px;padding:18px;margin-bottom:12px;box-shadow:var(--sh);cursor:pointer}
+.md.on{border-color:var(--gd)}.md .e{font-size:30px}.md b{display:block;font-size:20px;margin:6px 0 4px}.md span{color:var(--mu);font-size:14px;line-height:1.6}
+.md.on:after{content:"✓";position:absolute;right:16px;top:16px;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--sf),var(--mar));color:#fff;display:grid;place-items:center;font-weight:800}
+.q{width:100%;padding:15px 18px;border:2px solid var(--ln);border-radius:18px;font:inherit;font-size:15px;background:var(--cd);color:var(--ink);outline:none;margin-bottom:14px}.q:focus{border-color:var(--gd)}
+.it{display:flex;gap:13px;align-items:center;background:var(--cd);border:1px solid var(--ln);border-radius:22px;padding:14px;margin-bottom:11px;box-shadow:var(--sh)}
+.fi{width:52px;height:52px;flex:0 0 52px;border-radius:16px;display:grid;place-items:center;font-size:26px;background:var(--chip)}
+.it h4{margin:0 0 5px;font-size:15px;line-height:1.4}.tg{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--chip);border:1px solid var(--ln);font-size:12px;font-weight:700;color:var(--mar)}[data-theme=dark] .tg{color:#f0b3a8}
+.it small{color:var(--mu);font-size:12px;margin-left:6px}
+.rd{margin-left:auto;white-space:nowrap;padding:12px 16px;min-height:44px;display:flex;align-items:center;border-radius:14px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--mar2),var(--mar))}
+.em{text-align:center;padding:32px 16px;border:1.5px dashed var(--ln);border-radius:22px;color:var(--mu);line-height:1.7}
+.ft{text-align:center;color:var(--mu);font-size:13px;margin:26px 0 0;line-height:1.8}
+.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(transparent,var(--bg2) 35%)}
+.bar a,.bar button{flex:1;min-height:56px;border-radius:18px;font:700 15px Poppins,"Noto Sans Devanagari",sans-serif;display:flex;align-items:center;justify-content:center;gap:8px;cursor:pointer}
+.t1{color:#fff;border:0;background:linear-gradient(135deg,#2aa7f0,#0e4f96);box-shadow:0 8px 20px rgba(14,79,150,.35)}.t2{color:var(--ink);background:var(--cd);border:2px solid var(--ln)}
 </style></head><body>
-<header><div class="w">
-<nav><div class="logo"><div class="mark">📚</div>HSSC Study Hub</div><a class="tg" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">Telegram जुड़ें</a></nav>
-<div class="hero"><div class="eb">HSSC • SSC • हरियाणा GK</div>
-<h1>Study Today,<br><span>Lead Tomorrow</span></h1>
-<p>परीक्षा की तैयारी के लिए PDF और इंटरैक्टिव HTML क्विज़ — बिल्कुल मुफ़्त, सीधे फ़ोन पर पढ़ें।</p>
-<a class="btn b1" href="#lib">📖 पढ़ना शुरू करें</a><a class="btn b2" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">Telegram चैनल</a>
-<div class="stats"><div><b id="nA">0</b><small>कुल सामग्री</small></div><div><b id="nP">0</b><small>PDF</small></div><div><b id="nQ">0</b><small>HTML क्विज़</small></div></div>
-</div></div></header>
-<main class="w" id="lib">
-<h2>लाइब्रेरी</h2><p class="sub">श्रेणी चुनें या नाम से खोजें</p>
-<div class="cats">
-<button class="cat on" data-c="all"><div class="ic">🗂️</div><h3>सब कुछ</h3><p>सारी PDF और क्विज़</p></button>
-<button class="cat" data-c="pdf"><div class="ic">📄</div><h3>PDF By Anil</h3><p>प्रश्न बैंक व नोट्स</p></button>
-<button class="cat" data-c="html" style="grid-column:1/-1"><div class="ic">🧩</div><h3>HTML क्विज़ By Anil</h3><p>ऑनलाइन टेस्ट — खोलो और तुरंत हल करो</p></button>
+<div class="w">
+<div class="top"><div class="lg">📚</div><div><h1>HSSC Study Hub</h1><small>BY ANIL · Study Today, Lead Tomorrow</small></div><button class="mn" id="mn" aria-label="थीम बदलें">🌙</button></div>
+<section class="hero"><div class="eb">HSSC · SSC · HARYANA GK</div><h2>PDF और क्विज़,<br>सब एक जगह</h2><p>परीक्षा की तैयारी के लिए प्रश्न बैंक, नोट्स और इंटरैक्टिव HTML क्विज़, बिल्कुल मुफ़्त और सीधे फ़ोन पर।</p>
+<div class="sts"><div><b id="nA">0</b><small>कुल सामग्री</small></div><div><b id="nP">0</b><small>PDF</small></div><div><b id="nQ">0</b><small>क्विज़</small></div></div></section>
+<div class="nt" id="nt"></div>
+<div class="sh">श्रेणी चुनें<small>दोबारा दबाकर सब देखें</small></div>
+<button class="md" data-c="pdf"><div class="e">📖</div><b>PDF By Anil</b><span>प्रश्न बैंक, नोट्स और करंट अफेयर्स पढ़ने के लिए।</span></button>
+<button class="md" data-c="html"><div class="e">⏱️</div><b>HTML क्विज़</b><span>खोलो, उत्तर चुनो और तुरंत व्याख्या के साथ जाँचो।</span></button>
+<div class="sh" id="lib">लाइब्रेरी<small id="cnt"></small></div>
+<input class="q" id="q" type="search" placeholder="🔍 खोजें... (जैसे: हरियाणा, करंट अफेयर्स)">
+<div id="g"><div class="em">लोड हो रहा है…</div></div>
+<p class="ft">© 2026 HSSC Study Hub · By Anil<br>सर्वाधिकार सुरक्षित</p>
 </div>
-<div class="bar"><input id="q" type="search" placeholder="🔍 खोजें... (जैसे: हरियाणा, करंट अफेयर्स)"></div>
-<div class="grid" id="g"><div class="em">लोड हो रहा है…</div></div>
-<div class="cta"><h2>रोज़ नई सामग्री</h2><p>नई PDF और क्विज़ सबसे पहले पाने के लिए Telegram चैनल जॉइन करें।</p><a class="btn b1" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">Telegram पर जुड़ें</a></div>
-</main>
-<footer><b>HSSC Study Hub</b> • By Anil<br>© 2026 सर्वाधिकार सुरक्षित</footer>
+<div class="bar"><a class="t1" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">✈️ Telegram से जुड़ें</a><button class="t2" id="sh">🔗 शेयर करें</button></div>
 <script>
 let all=[],cat="all";const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){const t=$("#q").value.trim().toLowerCase();
-const l=all.filter(i=>(cat=="all"||i.type==cat)&&i.title.toLowerCase().includes(t));
-$("#g").innerHTML=l.length?l.map(i=>`<div class="it"><div class="fi ${i.type=="html"?"h":""}">${i.type=="html"?"🧩":"📄"}</div><div><h4>${esc(i.title)}</h4><small>${i.type=="html"?"HTML क्विज़":"PDF"} • ${esc(i.date||"")}</small><br><a class="rd" href="${encodeURI(i.url)}" target="_blank" rel="noopener">${i.type=="html"?"क्विज़ खोलें":"पढ़ें"} →</a></div></div>`).join(""):'<div class="em">अभी कुछ नहीं मिला। जल्द ही नई सामग्री आएगी 📚</div>'}
-document.querySelectorAll(".cat").forEach(b=>b.onclick=()=>{cat=b.dataset.c;document.querySelectorAll(".cat").forEach(x=>x.classList.toggle("on",x==b));render()});
+const l=all.filter(i=>(cat=="all"||i.type==cat)&&i.title.toLowerCase().includes(t));$("#cnt").textContent=l.length+" फ़ाइलें";
+$("#g").innerHTML=l.length?l.map(i=>`<div class="it"><div class="fi">${i.type=="html"?"⏱️":"📖"}</div><div><h4>${esc(i.title)}</h4><span class="tg">${i.type=="html"?"क्विज़":"PDF"}</span><small>${esc(i.date||"")}</small></div><a class="rd" href="${encodeURI(i.url)}" target="_blank" rel="noopener">${i.type=="html"?"खोलें":"पढ़ें"} →</a></div>`).join(""):'<div class="em">अभी कुछ नहीं मिला।<br>जल्द ही नई सामग्री आएगी 📚</div>'}
+document.querySelectorAll(".md").forEach(b=>b.onclick=()=>{cat=cat==b.dataset.c?"all":b.dataset.c;document.querySelectorAll(".md").forEach(x=>x.classList.toggle("on",x.dataset.c==cat));render();$("#lib").scrollIntoView({behavior:"smooth"})});
 $("#q").oninput=render;
-fetch("library.json?v="+Date.now()).then(r=>r.json()).then(d=>{all=(d.items||[]).slice().reverse();
-$("#nA").textContent=all.length;$("#nP").textContent=all.filter(i=>i.type=="pdf").length;$("#nQ").textContent=all.filter(i=>i.type=="html").length;render()}).catch(()=>{$("#g").innerHTML='<div class="em">सामग्री लोड नहीं हो सकी। पेज रीफ़्रेश करें।</div>'});
+$("#sh").onclick=()=>{const d={title:"HSSC Study Hub",text:"HSSC/SSC की PDF और क्विज़ मुफ़्त पढ़ें",url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("लिंक कॉपी हो गया"))};
+function th(m){document.documentElement.dataset.theme=m;$("#mn").textContent=m=="dark"?"☀️":"🌙"}
+try{th(localStorage.getItem("th")||"light")}catch(e){th("light")}
+$("#mn").onclick=()=>{const m=document.documentElement.dataset.theme=="dark"?"light":"dark";th(m);try{localStorage.setItem("th",m)}catch(e){}};
+fetch("library.json?v="+Date.now()).then(r=>r.json()).then(d=>{if(d.notice){$("#nt").textContent="📢 "+d.notice;$("#nt").style.display="block"}
+all=(d.items||[]).slice().reverse();$("#nA").textContent=all.length;$("#nP").textContent=all.filter(i=>i.type=="pdf").length;$("#nQ").textContent=all.filter(i=>i.type=="html").length;render()}).catch(()=>{$("#g").innerHTML='<div class="em">सामग्री लोड नहीं हो सकी। पेज रीफ़्रेश करें।</div>'});
 </script></body></html>
