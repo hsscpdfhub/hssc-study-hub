@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Haryana Rivers, Dams & Lakes | BY ANIL</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+    font-family:Arial,"Noto Sans Devanagari",sans-serif;
+    background:linear-gradient(135deg,#07111f,#102a43,#07111f);
+    color:#fff;
+    min-height:100vh;
+}
+.container{max-width:900px;margin:auto;padding:15px}
+.glass{
+    background:rgba(255,255,255,.08);
+    border:1px solid rgba(255,255,255,.16);
+    backdrop-filter:blur(15px);
+    box-shadow:0 15px 40px rgba(0,0,0,.3);
+    border-radius:24px;
+}
+.hero{
+    padding:28px 18px;
+    text-align:center;
+    margin-bottom:18px;
+    background:linear-gradient(145deg,rgba(0,198,255,.18),rgba(255,0,153,.12));
+}
+.brand{
+    display:inline-block;
+    padding:7px 18px;
+    border-radius:30px;
+    background:linear-gradient(90deg,#00d4ff,#7b61ff,#ff3cac);
+    font-weight:800;
+    letter-spacing:1px;
+    margin-bottom:12px;
+}
+h1{font-size:27px;line-height:1.25}
+.subtitle{margin-top:9px;color:#c9d8e8;font-size:14px}
+.stats{
+    display:flex;
+    justify-content:center;
+    gap:8px;
+    flex-wrap:wrap;
+    margin-top:18px;
+}
+.stat{
+    background:rgba(255,255,255,.09);
+    padding:8px 13px;
+    border-radius:12px;
+    font-size:12px;
+}
+.section{padding:18px;margin-bottom:16px}
+.section h2{font-size:18px;margin-bottom:14px}
+.exam-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:9px;
+}
+.exam{
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.06);
+    color:white;
+    border-radius:14px;
+    padding:13px 7px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.exam.active{
+    background:linear-gradient(90deg,#00b4db,#0083b0);
+    border-color:#50e6ff;
+}
+.start{
+    width:100%;
+    margin-top:15px;
+    padding:16px;
+    border:0;
+    border-radius:16px;
+    background:linear-gradient(90deg,#ff512f,#dd2476);
+    color:#fff;
+    font-size:17px;
+    font-weight:800;
+    cursor:pointer;
+}
+.join{
+    display:block;
+    text-decoration:none;
+    color:#fff;
+    text-align:center;
+    padding:13px;
+    margin-top:12px;
+    border-radius:15px;
+    background:linear-gradient(90deg,#11998e,#38ef7d);
+    font-weight:800;
+}
+.hidden{display:none!important}
+
+.topbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    margin-bottom:12px;
+}
+.progressbox{
+    flex:1;
+    height:10px;
+    background:rgba(255,255,255,.12);
+    border-radius:20px;
+    overflow:hidden;
+}
+.progress{
+    height:100%;
+    width:0%;
+    background:linear-gradient(90deg,#00e5ff,#ff3cac);
+    transition:.3s;
+}
+.counter{font-size:13px;color:#b9c9da;white-space:nowrap}
+
+.qcard{padding:20px}
+.badge{
+    display:inline-block;
+    padding:6px 10px;
+    border-radius:10px;
+    font-size:11px;
+    font-weight:bold;
+    margin-bottom:12px;
+}
+.pyq{background:#0c9b72}
+.practice{background:#7957d5}
+.qnum{color:#8eeaff;font-size:13px;font-weight:bold;margin-bottom:8px}
+.question{
+    font-size:20px;
+    line-height:1.5;
+    margin-bottom:18px;
+}
+.options{display:grid;gap:10px}
+.option{
+    padding:14px;
+    border:1px solid rgba(255,255,255,.15);
+    background:rgba(255,255,255,.055);
+    border-radius:14px;
+    cursor:pointer;
+    transition:.2s;
+    line-height:1.4;
+}
+.option:hover{background:rgba(255,255,255,.11)}
+.option.selected{
+    border-color:#00d4ff;
+    background:rgba(0,212,255,.14);
+}
+.option.correct{
+    border-color:#00e676!important;
+    background:rgba(0,230,118,.16)!important;
+}
+.option.wrong{
+    border-color:#ff5252!important;
+    background:rgba(255,82,82,.16)!important;
+}
+.examtag{
+    margin-top:14px;
+    color:#aabbd0;
+    font-size:12px;
+}
+.nav{
+    display:flex;
+    gap:10px;
+    margin-top:18px;
+}
+.nav button{
+    flex:1;
+    padding:13px;
+    border:0;
+    border-radius:14px;
+    cursor:pointer;
+    font-weight:bold;
+}
+.prev{background:#26384d;color:white}
+.next{background:#00a8cc;color:white}
+.submit{background:#e91e63;color:white}
+
+.result{text-align:center;padding:25px}
+.score{
+    font-size:42px;
+    font-weight:900;
+    margin:15px 0;
+    background:linear-gradient(90deg,#00e5ff,#ff3cac);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+.resultgrid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:10px;
+    margin:20px 0;
+}
+.rbox{
+    padding:15px;
+    background:rgba(255,255,255,.07);
+    border-radius:14px;
+}
+.review-item{
+    text-align:left;
+    padding:16px;
+    margin-bottom:12px;
+    border-radius:15px;
+    background:rgba(255,255,255,.06);
+}
+.review-q{font-weight:bold;line-height:1.45}
+.review-a{margin-top:8px;font-size:13px}
+.green{color:#55ef9a}
+.red{color:#ff7373}
+.yellow{color:#ffd54f}
+
+.footer{
+    text-align:center;
+    color:#9db0c4;
+    font-size:11px;
+    padding:18px 5px;
+}
+@media(max-width:500px){
+    .container{padding:9px}
+    h1{font-size:23px}
+    .question{font-size:18px}
+    .qcard{padding:16px}
+    .exam-grid{grid-template-columns:repeat(2,1fr)}
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<!-- HOME -->
+<div id="home">
+<div class="hero glass">
+    <div class="brand">BY ANIL</div>
+    <h1>हरियाणा की नदियाँ, बाँध एवं झीलें</h1>
+    <div class="subtitle">Haryana Rivers, Dams & Lakes — PYQ + Practice Quiz</div>
+
+    <div class="stats">
+        <div class="stat">130 Unique Questions</div>
+        <div class="stat">No Repeated Questions</div>
+        <div class="stat">Hindi + English</div>
+        <div class="stat">+1 / −0.25</div>
+    </div>
+</div>
+
+<div class="section glass">
+<h2>🎯 Exam Select</h2>
+
+<div class="exam-grid">
+<button class="exam active" data-exam="ALL">All Exams</button>
+<button class="exam" data-exam="GROUPD">Group D</button>
+<button class="exam" data-exam="CLERK">Clerk</button>
+<button class="exam" data-exam="POLICE">Police</button>
+<button class="exam" data-exam="CET">CET</button>
+<button class="exam" data-exam="GRAM">Gram Sachiv</button>
+<button class="exam" data-exam="OTHER">Other / Practice</button>
+</div>
+
+<button class="start" onclick="startQuiz()">🚀 Start Quiz</button>
+
+<a class="join" href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank">
+📲 Click Here to Join Us
+</a>
+</div>
+
+<div class="footer">
+HARYANA GK • HSSC • SSC • BY ANIL
+</div>
+</div>
+
+
+<!-- QUIZ -->
+<div id="quiz" class="hidden">
+
+<div class="topbar">
+<div class="progressbox">
+<div id="progress" class="progress"></div>
+</div>
+<div id="counter" class="counter"></div>
+</div>
+
+<div class="qcard glass">
+<div id="badge"></div>
+<div id="qnum" class="qnum"></div>
+<div id="question" class="question"></div>
+<div id="options" class="options"></div>
+<div id="examtag" class="examtag"></div>
+
+<div class="nav">
+<button class="prev" onclick="previousQuestion()">← Previous</button>
+<button class="next" id="nextBtn" onclick="nextQuestion()">Next →</button>
+<button class="submit hidden" id="submitBtn" onclick="submitQuiz()">Submit</button>
+</div>
+</div>
+
+<div class="footer">BY ANIL • Haryana GK Quiz</div>
+</div>
+
+
+<!-- RESULT -->
+<div id="result" class="hidden">
+<div class="result glass">
+<div class="brand">BY ANIL</div>
+<h2>🎉 Quiz Result</h2>
+<div id="score" class="score"></div>
+
+<div class="resultgrid">
+<div class="rbox">Total<br><b id="totalR"></b></div>
+<div class="rbox">Attempted<br><b id="attemptR"></b></div>
+<div class="rbox">Skipped<br><b id="skipR"></b></div>
+<div class="rbox">Correct<br><b class="green" id="correctR"></b></div>
+<div class="rbox">Wrong<br><b class="red" id="wrongR"></b></div>
+<div class="rbox">Percentage<br><b id="percentR"></b></div>
+</div>
+
+<h3 id="status"></h3>
+
+<button class="start" onclick="showReview()">📖 Review Answers</button>
+<button class="start" onclick="location.reload()">🔄 Retest</button>
+
+<a class="join" href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank">
+📲 Click Here to Join Us
+</a>
+</div>
+
+<div id="review" class="section glass hidden">
+<h2>📚 Answer Review</h2>
+<div id="reviewList"></div>
+</div>
+</div>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   QUESTION BANK
+   130 UNIQUE QUESTIONS
+   PYQ = VERIFIED/TRACEABLE
+   PRACTICE = ADDITIONAL PRACTICE
+========================================================= */
+
+const questions = [
+
+/* ================= PYQ ================= */
+
+{
+q:"यमुना नदी हरियाणा में किस जिले से प्रवेश करती है?",
+o:["फरीदाबाद","यमुनानगर","करनाल","पानीपत"],
+a:1,type:"PYQ",exam:"HSSC 2016",cat:"GROUPD"
+},
+
+{
+q:"हरियाणा की बारहमासी (Perennial) नदी कौन-सी है?",
+o:["सरस्वती","साहिबी","मारकंडा","यमुना"],
+a:3,type:"PYQ",exam:"HSSC Clerk 2016",cat:"CLERK"
+},
+
+{
+q:"हरियाणा का कौन-सा जिला यमुना नदी की सीमा से नहीं लगता?",
+o:["पानीपत","रोहतक","यमुनानगर","सोनीपत"],
+a:1,type:"PYQ",exam:"HSSC 2016",cat:"OTHER"
+},
+
+{
+q:"पश्चिमी यमुना नहर को यमुना नदी से किस स्थान पर निकाला गया था?",
+o:["ताजेवाला","करनाल","शाहाबाद","जगाधरी"],
+a:0,type:"PYQ",exam:"HSSC 2021/2019/2017",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में कौन-सा बाँध स्थित है?",
+o:["भाखड़ा नांगल","अनंगपुर बाँध","रंजीत सागर","दामसल बाँध"],
+a:1,type:"PYQ",exam:"HSSC Deputy Ranger 2015",cat:"OTHER"
+},
+
+{
+q:"मसानी बाँध किस नदी पर बनाया गया है?",
+o:["यमुना","साहिबी","घग्गर","मारकंडा"],
+a:1,type:"PYQ",exam:"HSSC CET Group C, 06 Aug 2023",cat:"CET"
+},
+
+{
+q:"मसानी बाँध हरियाणा के किस जिले में स्थित है?",
+o:["रेवाड़ी","सिरसा","नूंह","पंचकूला"],
+a:0,type:"PYQ",exam:"HSSC CET Group C, 06 Aug 2023",cat:"CET"
+},
+
+{
+q:"ओटू बैराज हरियाणा में किस नदी पर स्थित है?",
+o:["साहिबी","टांगरी","घग्गर-हकरा","यमुना"],
+a:2,type:"PYQ",exam:"HSSC Gram Sachiv, 09 Jan 2021 Shift 2",cat:"GRAM"
+},
+
+{
+q:"हरियाणा में कौन-सा बाँध/बैराज स्थित है?",
+o:["विहार","ओटू बैराज","तुलसी","अष्टी"],
+a:1,type:"PYQ",exam:"HSSC LDC, 28 Feb 2020 Shift 3",cat:"CLERK"
+},
+
+{
+q:"अनंगपुर बाँध हरियाणा के किस जिले में स्थित है?",
+o:["फरीदाबाद","भिवानी","करनाल","पानीपत"],
+a:0,type:"PYQ",exam:"HSSC 2018",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा हरियाणा में बाँध है?",
+o:["कौशल्या बाँध","बिलासपुर बाँध","मैथन बाँध","इंदिरा सागर बाँध"],
+a:0,type:"PYQ",exam:"HSSC 2020",cat:"OTHER"
+},
+
+{
+q:"दमदमा झील किस जिले में स्थित है?",
+o:["फरीदाबाद","गुरुग्राम","रोहतक","हिसार"],
+a:1,type:"PYQ",exam:"HSSC Group D, 17 Nov 2018 Shift 1",cat:"GROUPD"
+},
+
+{
+q:"हरियाणा की सबसे बड़ी प्राकृतिक झील कौन-सी मानी जाती है?",
+o:["सूरजकुंड","सुखना झील","दमदमा झील","तिलयार झील"],
+a:2,type:"PYQ",exam:"HSSC 2020",cat:"OTHER"
+},
+
+{
+q:"दमदमा हरियाणा में किसका नाम है?",
+o:["सबसे ऊँची चोटी","सबसे लंबी नदी","सबसे बड़ी झील","सबसे बड़ा टाइगर रिजर्व"],
+a:2,type:"PYQ",exam:"HSSC LDC, 29 Feb 2020 Shift 3",cat:"CLERK"
+},
+
+{
+q:"हरियाणा की निम्न में से कौन-सी झील गुरुग्राम में स्थित है?",
+o:["बड़खल","करनाल","दमदमा","धौज"],
+a:2,type:"PYQ",exam:"HSSC 2020",cat:"OTHER"
+},
+
+{
+q:"बड़खल झील किस जिले में स्थित है?",
+o:["सिरसा","पानीपत","फरीदाबाद","कुरुक्षेत्र"],
+a:2,type:"PYQ",exam:"HSSC Gram Sachiv / HSSC 2020",cat:"GRAM"
+},
+
+{
+q:"बड़खल झील का निर्माण किस वर्ष हुआ था?",
+o:["1940","1947","1950","1974"],
+a:1,type:"PYQ",exam:"Haryana CET, 05 Nov 2022 Shift 1",cat:"CET"
+},
+
+{
+q:"1947 में दो छोटी पहाड़ियों को जोड़कर कौन-सी झील बनाई गई थी?",
+o:["करना झील","दमदमा झील","बड़खल झील","हथनीकुंड"],
+a:2,type:"PYQ",exam:"HSSC Gram Sachiv, 09 Jan 2021 Shift 1",cat:"GRAM"
+},
+
+{
+q:"हरियाणा के फर्रुखनगर क्षेत्र में स्थित झील कौन-सी है?",
+o:["सुल्तानपुर झील","दमदमा झील","खलीलपुर झील","कोटला झील"],
+a:0,type:"PYQ",exam:"HSSC ALM, 14 Nov 2021",cat:"OTHER"
+},
+
+{
+q:"करनाल जिले की प्रसिद्ध झील का नाम क्या है?",
+o:["करना झील","बड़खल झील","ब्लू बर्ड झील","कोटला झील"],
+a:0,type:"PYQ",exam:"HSSC 2019 / Clerk 2019",cat:"CLERK"
+},
+
+{
+q:"कोटला झील हरियाणा के किस जिले में स्थित है?",
+o:["नूंह","पलवल","रेवाड़ी","महेंद्रगढ़"],
+a:0,type:"PYQ",exam:"HSSC PGT 2015",cat:"OTHER"
+},
+
+{
+q:"कौन-सी झील हरियाणा के हिसार जिले से संबंधित है?",
+o:["ब्लू बर्ड झील","बड़खल झील","करना झील","सुल्तानपुर झील"],
+a:0,type:"PYQ",exam:"HSSC Clerk 2015",cat:"CLERK"
+},
+
+{
+q:"सूरजकुंड का निर्माण किस राजा से संबंधित माना जाता है?",
+o:["राजा सूरजपाल","राजा हर्ष","राजा अनंगपाल","राजा पृथ्वीराज"],
+a:0,type:"PYQ",exam:"HSSC 2021",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में स्थित झीलों का सही समूह कौन-सा है?",
+o:["दमदमा, कोटला, खलीलपुर","वूलर, चिलिका, लोकटक","सांभर, डल, वूलर","पुष्कर, लोकटक, डल"],
+a:0,type:"PYQ",exam:"HSSC PGT 2016",cat:"OTHER"
+},
+
+{
+q:"कौन-सा युग्म गलत रूप से मिलाया गया है?",
+o:["कोटला—नूंह","बड़खल—फरीदाबाद","दमदमा—गुरुग्राम","सुखना—चंडीगढ़"],
+a:0,type:"PYQ",exam:"HSSC JE Civil, 10 Apr 2018 Shift 2",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में ओटू बैराज किस जिले में स्थित है?",
+o:["सिरसा","रेवाड़ी","पंचकूला","फरीदाबाद"],
+a:0,type:"PYQ",exam:"HSSC 2020",cat:"OTHER"
+},
+
+{
+q:"चौधरी देवी लाल पर्यटक परिसर किस बाँध के पास स्थित है?",
+o:["ओटू बाँध","पथराला बाँध","अनंगपुर बाँध","कौशल्या बाँध"],
+a:0,type:"PYQ",exam:"Haryana GK PYQ",cat:"OTHER"
+},
+
+{
+q:"पश्चिमी यमुना नहर किस नदी से संबंधित प्रमुख नहर है?",
+o:["यमुना","घग्गर","साहिबी","मारकंडा"],
+a:0,type:"PYQ",exam:"HSSC",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में यमुना नदी मुख्यतः किस दिशा में राज्य की सीमा बनाती है?",
+o:["पश्चिमी","पूर्वी","दक्षिणी","उत्तरी"],
+a:1,type:"PYQ",exam:"Haryana GK PYQ",cat:"OTHER"
+},
+
+/* ================= PRACTICE ================= */
+
+{
+q:"यमुना नदी हरियाणा की किस प्रकार की प्रमुख नदी है?",
+o:["बारहमासी","केवल वर्षाकालीन","भूमिगत","हिमानी झील की नदी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की पूर्वी सीमा बनाने वाली प्रमुख नदी कौन-सी है?",
+o:["घग्गर","यमुना","साहिबी","दृषद्वती"],
+a:1,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"घग्गर नदी हरियाणा में सामान्यतः किस प्रकार की नदी मानी जाती है?",
+o:["बारहमासी","मौसमी","हिमानी","समुद्री"],
+a:1,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"घग्गर नदी हरियाणा के किस भाग में अधिक महत्वपूर्ण है?",
+o:["दक्षिण-पश्चिमी","दक्षिण-पूर्वी","केवल पहाड़ी","पूर्वी अरावली"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"मारकंडा नदी का संबंध हरियाणा के किस क्षेत्र से अधिक है?",
+o:["उत्तर-पूर्वी हरियाणा","दक्षिणी हरियाणा","पश्चिमी रेगिस्तान","अरावली का दक्षिणी भाग"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"टांगरी नदी का उद्गम हरियाणा के किस पहाड़ी क्षेत्र से माना जाता है?",
+o:["मोरनी पहाड़ियाँ","अरावली","शिवालिक से बाहर","मेवात की पहाड़ियाँ"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"साहिबी नदी का हरियाणा के दक्षिणी भाग से मुख्यतः क्या संबंध है?",
+o:["दक्षिण-पश्चिमी जल निकासी","हिमालयी जल निकासी","समुद्री जल निकासी","केवल सिंचाई नहर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"साहिबी नदी से संबंधित प्रमुख बाँध कौन-सा है?",
+o:["मसानी","ओटू","अनंगपुर","कौशल्या"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"साहिबी नदी का जल अंततः किस दिशा की जल निकासी प्रणाली से जुड़ता है?",
+o:["यमुना-नजफगढ़ प्रणाली","गोदावरी प्रणाली","नर्मदा प्रणाली","सतलुज प्रणाली"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"दक्षिणी हरियाणा की आंतरिक जल निकासी से जुड़ी नदी कौन-सी है?",
+o:["कृष्णावती","यमुना","सतलुज","रावी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"दक्षिणी हरियाणा में द्रौण/आंतरिक जल निकासी की प्रकृति किस प्रकार की है?",
+o:["अंतर्देशीय जल निकासी","समुद्री जल निकासी","हिमानी जल निकासी","डेल्टा जल निकासी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"चौतंग नदी किस व्यापक जल निकासी तंत्र से ऐतिहासिक रूप से जोड़ी जाती है?",
+o:["घग्गर प्रणाली","नर्मदा प्रणाली","गंगा डेल्टा","ब्रह्मपुत्र"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"सरस्वती की प्राचीन धारा से हरियाणा में किस क्षेत्र का ऐतिहासिक संबंध माना जाता है?",
+o:["उत्तर-पश्चिमी हरियाणा","दक्षिणी अरावली","नूंह का पठार","दक्षिणी मेवात"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की उत्तरी जल निकासी मुख्यतः किस भौगोलिक क्षेत्र से संबंधित है?",
+o:["शिवालिक","अरावली का दक्षिणी सिरा","थार मरुस्थल","दक्कन पठार"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की दक्षिणी जल निकासी पर किस पर्वतमाला का प्रभाव है?",
+o:["अरावली","हिमालय","सतपुड़ा","पूर्वी घाट"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"अनंगपुर बाँध किस प्रकार की प्राचीन जल संरचना का उदाहरण माना जाता है?",
+o:["गुरुत्व बाँध","समुद्री बाँध","हिमानी बाँध","तटीय बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"अनंगपुर बाँध किस प्राचीन राजवंश से संबंधित माना जाता है?",
+o:["तोमर","मौर्य","चोल","सातवाहन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"अनंगपुर बाँध का ऐतिहासिक निर्माण किस शताब्दी से जोड़ा जाता है?",
+o:["8वीं शताब्दी","12वीं शताब्दी","16वीं शताब्दी","19वीं शताब्दी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"अनंगपुर बाँध का प्रमुख उपयोग किससे संबंधित रहा है?",
+o:["जल संचयन एवं सिंचाई","समुद्री परिवहन","बंदरगाह निर्माण","मछली निर्यात"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"अनंगपुर बाँध किस ऐतिहासिक क्षेत्र के निकट है?",
+o:["फरीदाबाद","सिरसा","हिसार","पंचकूला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ओटू बैराज के जलाशय को पुराने नाम से किस झील/जलाशय से जोड़ा जाता है?",
+o:["धनूर","सूरजकुंड","करना","तिलयार"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ओटू बैराज का प्रमुख संबंध किस प्रकार की नदी से है?",
+o:["मौसमी घग्गर प्रणाली","हिमानी नदी","समुद्री नदी","दक्षिण भारतीय नदी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ओटू बैराज का प्रमुख महत्व किस क्षेत्र में है?",
+o:["सिंचाई","समुद्री व्यापार","जलविद्युत उत्पादन का राष्ट्रीय केंद्र","बंदरगाह"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ओटू बैराज हरियाणा के किस क्षेत्र में स्थित है?",
+o:["सिरसा क्षेत्र","पंचकूला क्षेत्र","गुरुग्राम क्षेत्र","नूंह क्षेत्र"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कौशल्या बाँध किस जिले से संबंधित है?",
+o:["पंचकूला","रेवाड़ी","सिरसा","फरीदाबाद"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कौशल्या बाँध किस नदी/धारा पर बनाया गया है?",
+o:["कौशल्या नदी","साहिबी","घग्गर","यमुना"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कौशल्या बाँध हरियाणा के किस भौगोलिक भाग में स्थित है?",
+o:["उत्तर-पूर्वी हरियाणा","दक्षिण-पश्चिमी हरियाणा","दक्षिणी रेगिस्तानी भाग","पश्चिमी मैदान"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"पथराला बाँध किस नदी से संबंधित है?",
+o:["सोम्ब","यमुना","साहिबी","घग्गर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"पथराला बाँध किस क्षेत्र से संबंधित है?",
+o:["यमुनानगर क्षेत्र","सिरसा क्षेत्र","रेवाड़ी क्षेत्र","गुरुग्राम क्षेत्र"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"मसानी बाँध किस प्रकार की जल संरचना से संबंधित है?",
+o:["बाँध/जलाशय","झील का प्राकृतिक तट","समुद्री बंदरगाह","हिमानी झील"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"मसानी बाँध किस जिले के दक्षिणी हरियाणा क्षेत्र में स्थित है?",
+o:["रेवाड़ी","पंचकूला","सिरसा","कुरुक्षेत्र"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"मसानी बाँध से संबंधित नदी कौन-सी है?",
+o:["साहिबी","यमुना","टांगरी","मारकंडा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"सुल्तानपुर झील किस जिले में स्थित है?",
+o:["गुरुग्राम","हिसार","करनाल","सिरसा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"सुल्तानपुर झील किस प्रसिद्ध संरक्षण क्षेत्र से संबंधित है?",
+o:["सुल्तानपुर राष्ट्रीय उद्यान","कालेसर राष्ट्रीय उद्यान","नाहर अभयारण्य","अभयारण्य अबूबशहर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"सुल्तानपुर झील किस प्रकार के पक्षी आवास के लिए प्रसिद्ध है?",
+o:["प्रवासी पक्षी","केवल समुद्री पक्षी","केवल मरुस्थलीय पक्षी","केवल पर्वतीय पक्षी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"भिंडावास झील किस जिले में स्थित है?",
+o:["झज्जर","सिरसा","नूंह","फरीदाबाद"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"भिंडावास क्षेत्र किस कारण से विशेष रूप से जाना जाता है?",
+o:["पक्षी संरक्षण/वन्यजीव","खनन बंदरगाह","समुद्री तट","हिमानी पर्यटन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"भिंडावास से संबंधित संरक्षित क्षेत्र का स्वरूप क्या है?",
+o:["वन्यजीव अभयारण्य","राष्ट्रीय उद्यान","टाइगर रिजर्व","बायोस्फीयर रिजर्व"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कर्ण झील किस जिले से संबंधित है?",
+o:["करनाल","गुरुग्राम","हिसार","रेवाड़ी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कर्ण झील का नाम किस महाभारत पात्र से संबंधित है?",
+o:["कर्ण","अर्जुन","भीम","युधिष्ठिर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कर्ण झील किस प्रकार की झील के रूप में जानी जाती है?",
+o:["मानव निर्मित/कृत्रिम झील","हिमानी झील","समुद्री झील","ज्वालामुखीय झील"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ब्रहम सरोवर किस जिले में स्थित है?",
+o:["कुरुक्षेत्र","करनाल","पानीपत","अंबाला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ब्रहम सरोवर का प्रमुख धार्मिक संबंध किस स्थान से है?",
+o:["कुरुक्षेत्र","पिंजौर","सिरसा","रेवाड़ी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ब्रहम सरोवर विशेष रूप से किस पर्व/धार्मिक अवसर पर प्रसिद्ध है?",
+o:["सूर्य ग्रहण स्नान","ओणम","पोंगल","बिहू"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"तिलयार झील किस जिले में स्थित है?",
+o:["रोहतक","सिरसा","फरीदाबाद","नूंह"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"तिलयार झील किस शहर के पर्यटन क्षेत्र से संबंधित है?",
+o:["रोहतक","हिसार","अंबाला","पलवल"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ब्लू बर्ड झील किस जिले में स्थित है?",
+o:["हिसार","करनाल","गुरुग्राम","पंचकूला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ब्लू बर्ड झील मुख्यतः किस प्रकार के पर्यटन से जुड़ी है?",
+o:["मनोरंजन एवं जल पर्यटन","समुद्री पर्यटन","हिमानी पर्यटन","रेगिस्तानी सफारी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कोटला झील किस क्षेत्र से संबंधित है?",
+o:["नूंह/मेवात","सिरसा","अंबाला","कुरुक्षेत्र"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"कोटला झील का संबंध किस भौगोलिक क्षेत्र से अधिक है?",
+o:["अरावली क्षेत्र","शिवालिक क्षेत्र","यमुना बाढ़ मैदान","घग्गर मैदान"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"खलीलपुर झील किस क्षेत्र से संबंधित है?",
+o:["नूंह/मेवात क्षेत्र","पंचकूला","सिरसा","करनाल"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"खलीलपुर झील के संदर्भ में कौन-सा जिला सबसे उपयुक्त है?",
+o:["नूंह","अंबाला","कुरुक्षेत्र","सिरसा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"बासई झील किस जिले से संबंधित है?",
+o:["गुरुग्राम","रेवाड़ी","रोहतक","सिरसा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"बासई झील किस प्रकार के जीव-जंतुओं के लिए महत्वपूर्ण मानी जाती है?",
+o:["पक्षी","समुद्री कछुए","हिम तेंदुए","याक"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"बड़खल झील किस पर्वतमाला के निकट स्थित है?",
+o:["अरावली","हिमालय","सतपुड़ा","विंध्य"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"बड़खल झील किस शहर के निकट प्रसिद्ध पर्यटन स्थल रही है?",
+o:["फरीदाबाद","सिरसा","करनाल","पंचकूला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"दमदमा झील किस पर्वतमाला की तलहटी से संबंधित है?",
+o:["अरावली","हिमालय","सतपुड़ा","पूर्वी घाट"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"दमदमा झील का जल मुख्यतः किस प्राकृतिक स्रोत से भरता है?",
+o:["मानसूनी वर्षा","समुद्री ज्वार","हिमनद","नदी डेल्टा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"दमदमा झील किस प्रकार के पर्यटन के लिए प्रसिद्ध है?",
+o:["जल एवं साहसिक पर्यटन","समुद्री पर्यटन","हिम पर्यटन","मरुस्थलीय पर्यटन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की झीलों में से कौन-सी गुरुग्राम क्षेत्र से संबंधित है?",
+o:["दमदमा","तिलयार","ब्लू बर्ड","कर्ण"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की झीलों में से कौन-सी रोहतक से संबंधित है?",
+o:["तिलयार","दमदमा","बड़खल","कोटला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की झीलों में से कौन-सी हिसार से संबंधित है?",
+o:["ब्लू बर्ड","सुल्तानपुर","कर्ण","दमदमा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की झीलों में से कौन-सी करनाल से संबंधित है?",
+o:["कर्ण झील","बड़खल","कोटला","सुल्तानपुर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की झीलों में से कौन-सी फरीदाबाद से संबंधित है?",
+o:["बड़खल","कर्ण","तिलयार","ब्लू बर्ड"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की झीलों में से कौन-सी झज्जर से संबंधित है?",
+o:["भिंडावास","दमदमा","कर्ण","कोटला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की झीलों में से कौन-सी कुरुक्षेत्र से संबंधित है?",
+o:["ब्रह्म सरोवर","ब्लू बर्ड","बड़खल","दमदमा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की कौन-सी झील धार्मिक पर्यटन के लिए सबसे अधिक प्रसिद्ध है?",
+o:["ब्रह्म सरोवर","ब्लू बर्ड","तिलयार","बासई"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में पक्षी संरक्षण की दृष्टि से कौन-सा जल क्षेत्र महत्वपूर्ण है?",
+o:["भिंडावास","अनंगपुर","ओटू","मसानी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में प्रवासी पक्षियों के लिए प्रसिद्ध झील/क्षेत्र कौन-सा है?",
+o:["सुल्तानपुर","अनंगपुर बाँध","ओटू बैराज","कौशल्या बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"पश्चिमी यमुना नहर का मुख्य स्रोत किस नदी से है?",
+o:["यमुना","घग्गर","साहिबी","टांगरी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"पश्चिमी यमुना नहर का हरियाणा में प्रमुख महत्व किससे है?",
+o:["सिंचाई","समुद्री परिवहन","मत्स्य निर्यात","बंदरगाह"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"पश्चिमी यमुना नहर की शुरुआत से संबंधित ऐतिहासिक स्थान कौन-सा है?",
+o:["ताजेवाला","ओटू","मसानी","सुल्तानपुर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"गुरुग्राम नहर का प्रमुख संबंध किस नदी प्रणाली से है?",
+o:["यमुना प्रणाली","घग्गर प्रणाली","साहिबी प्रणाली","मारकंडा प्रणाली"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"आगरा नहर का हरियाणा के किस जिले/क्षेत्र से संबंध है?",
+o:["फरीदाबाद","सिरसा","पंचकूला","हिसार"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में नहर सिंचाई का सबसे प्रमुख उद्देश्य क्या है?",
+o:["कृषि सिंचाई","समुद्री परिवहन","पर्यटन","बंदरगाह निर्माण"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की नदी घाटियों में बाढ़ की समस्या किस नदी के साथ अधिक जुड़ी है?",
+o:["यमुना","साहिबी","कृष्णावती","दोहान"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"यमुना नदी का हरियाणा में सबसे प्रमुख भौगोलिक महत्व क्या है?",
+o:["पूर्वी सीमा का निर्माण","पश्चिमी सीमा का निर्माण","अरावली का निर्माण","मरुस्थल निर्माण"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"घग्गर नदी का जल अंततः किस प्रकार की निकासी से संबंधित है?",
+o:["अंतर्देशीय निकासी","समुद्र में सीधे डेल्टा","गंगा डेल्टा","बंगाल की खाड़ी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में जल संरक्षण के लिए छोटे बाँधों का मुख्य लाभ क्या है?",
+o:["वर्षाजल संचयन","समुद्री जल उत्पादन","हिम निर्माण","तेल उत्पादन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"अरावली क्षेत्र में बने जलाशयों का मुख्य लाभ क्या है?",
+o:["वर्षाजल संग्रहण","समुद्री व्यापार","नदी नौवहन","हिमानी जल उत्पादन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"दक्षिणी हरियाणा में जल संरक्षण की आवश्यकता का प्रमुख कारण क्या है?",
+o:["कम एवं अनिश्चित वर्षा","अत्यधिक हिमपात","समुद्री ज्वार","घने हिमनद"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की कौन-सी प्रमुख नदी हिमालयी क्षेत्र से निकलती है?",
+o:["यमुना","साहिबी","कृष्णावती","दोहान"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"साहिबी, कृष्णावती और दोहान किस क्षेत्र की नदियों से संबंधित हैं?",
+o:["दक्षिणी हरियाणा","उत्तर-पूर्वी हरियाणा","यमुना बाढ़ क्षेत्र","शिवालिक क्षेत्र"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"मारकंडा नदी किस प्रकार की नदी है?",
+o:["मौसमी नदी","समुद्री नदी","हिमानी नदी","डेल्टा नदी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"टांगरी नदी का संबंध हरियाणा के किस जिले/क्षेत्र से अधिक माना जाता है?",
+o:["पंचकूला एवं आसपास","सिरसा","रेवाड़ी","नूंह"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में शिवालिक से निकलने वाली नदियों की सामान्य विशेषता क्या है?",
+o:["मौसमी प्रवाह एवं वर्षा पर निर्भरता","समुद्री ज्वार पर निर्भरता","हिमनदों से पूरे वर्ष समान प्रवाह","केवल भूमिगत प्रवाह"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में अरावली क्षेत्र से निकलने वाली नदियाँ सामान्यतः किस प्रकार की हैं?",
+o:["मौसमी/अंतर्देशीय प्रवाह वाली","हिमानी","समुद्री","बारहमासी हिमालयी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की जल निकासी प्रणाली को व्यापक रूप से कितने प्रमुख भागों में बाँटा जाता है?",
+o:["2","3","4","5"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की उत्तरी जल निकासी का मुख्य आधार क्या है?",
+o:["शिवालिक क्षेत्र की धाराएँ","अरावली की पहाड़ियाँ","समुद्री तट","थार मरुस्थल"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की दक्षिणी जल निकासी का मुख्य आधार क्या है?",
+o:["अरावली क्षेत्र","हिमालय","शिवालिक","समुद्री तट"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में किस नदी को राज्य की सबसे महत्वपूर्ण बारहमासी नदी माना जाता है?",
+o:["यमुना","घग्गर","साहिबी","मारकंडा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की नदी-झील प्रणाली में मानसून का महत्व क्यों है?",
+o:["अधिकांश मौसमी नदियों व जलाशयों को जल मिलता है","समुद्र का जल बढ़ता है","हिमनद बनते हैं","रेगिस्तान समाप्त होता है"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में जलाशयों का कृषि क्षेत्र में प्रमुख उपयोग क्या है?",
+o:["सिंचाई जल उपलब्ध कराना","समुद्री मछली पालन","बंदरगाह संचालन","नौसैनिक उपयोग"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"किस प्रकार की झील वर्षाजल और स्थानीय अपवाह से भर सकती है?",
+o:["जलाशयी/मानसून आधारित झील","समुद्री लैगून","हिमानी झील","ज्वालामुखीय झील"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के दक्षिणी भाग में जल संकट से निपटने के लिए कौन-सा उपाय उपयोगी है?",
+o:["वर्षाजल संचयन","अधिक भूजल दोहन","वन कटाई","जल निकासी बढ़ाना"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में भूजल पुनर्भरण के लिए कौन-सी संरचना उपयोगी है?",
+o:["चेक डैम","समुद्री बंदरगाह","रेलगाड़ी पुल","खनन गड्ढा"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"बाँध का मूल उद्देश्य क्या है?",
+o:["जल का संचयन एवं नियंत्रण","समुद्री सीमा बनाना","हिमालय बनाना","रेगिस्तान बढ़ाना"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"बैराज और बाँध में प्रमुख अंतर किससे संबंधित है?",
+o:["बैराज में जल प्रवाह नियंत्रण के लिए गेटों की भूमिका अधिक होती है","बैराज हमेशा समुद्र पर होता है","बाँध में कभी जल संचयन नहीं होता","दोनों में कोई अंतर नहीं"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में प्राचीन जल प्रबंधन का प्रमुख उदाहरण कौन-सा है?",
+o:["अनंगपुर बाँध","सुल्तानपुर झील","ब्लू बर्ड झील","तिलयार झील"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के किस बाँध को प्राचीन हाइड्रोलिक इंजीनियरिंग से जोड़ा जाता है?",
+o:["अनंगपुर","ओटू","मसानी","कौशल्या"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के किस जलाशय/बैराज का संबंध घग्गर-हकरा नदी से है?",
+o:["ओटू","मसानी","कौशल्या","अनंगपुर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के किस बाँध का संबंध साहिबी नदी से है?",
+o:["मसानी","ओटू","पथराला","कौशल्या"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के किस बाँध का संबंध सोम्ब नदी से है?",
+o:["पथराला","मसानी","ओटू","अनंगपुर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के किस बाँध का संबंध कौशल्या नदी से है?",
+o:["कौशल्या बाँध","मसानी बाँध","ओटू बैराज","अनंगपुर बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा बाँध फरीदाबाद क्षेत्र से संबंधित है?",
+o:["अनंगपुर","ओटू","कौशल्या","पथराला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा बाँध पंचकूला क्षेत्र से संबंधित है?",
+o:["कौशल्या","मसानी","ओटू","अनंगपुर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा बाँध रेवाड़ी क्षेत्र से संबंधित है?",
+o:["मसानी","कौशल्या","ओटू","पथराला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा बैराज सिरसा क्षेत्र से संबंधित है?",
+o:["ओटू","अनंगपुर","मसानी","कौशल्या"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में जल निकायों का सबसे महत्वपूर्ण पर्यावरणीय लाभ क्या है?",
+o:["जैव विविधता एवं पक्षी आवास","खनन बढ़ाना","वन कटाई","शहरी प्रदूषण बढ़ाना"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"झीलों में प्रवासी पक्षियों के आने का प्रमुख कारण क्या है?",
+o:["जल एवं भोजन की उपलब्धता","रेगिस्तानी रेत","समुद्री ज्वार","हिमनद"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"सुल्तानपुर और भिंडावास जैसे जल क्षेत्रों का महत्व किससे जुड़ा है?",
+o:["पक्षी जैव विविधता","खनिज उत्पादन","समुद्री व्यापार","कोयला खनन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"ब्रह्म सरोवर किस प्रकार का प्रमुख जल निकाय है?",
+o:["धार्मिक/ऐतिहासिक सरोवर","समुद्री लैगून","हिमानी झील","ज्वालामुखीय झील"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में पर्यटन की दृष्टि से दमदमा झील का महत्व किस कारण है?",
+o:["प्राकृतिक दृश्य एवं जल आधारित गतिविधियाँ","समुद्री तट","हिम पर्वत","ज्वालामुखी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"फरीदाबाद की प्रसिद्ध जल-पर्यटन पहचान में कौन-सी झील प्रमुख है?",
+o:["बड़खल","तिलयार","कर्ण","सुल्तानपुर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"रोहतक की प्रसिद्ध झील कौन-सी है?",
+o:["तिलयार","दमदमा","बड़खल","कोटला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"करनाल की प्रसिद्ध झील कौन-सी है?",
+o:["कर्ण झील","सुल्तानपुर","ब्लू बर्ड","बड़खल"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हिसार की प्रसिद्ध झील कौन-सी है?",
+o:["ब्लू बर्ड","कर्ण","दमदमा","भिंडावास"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"गुरुग्राम की सबसे प्रसिद्ध प्राकृतिक झील के रूप में कौन-सी जानी जाती है?",
+o:["दमदमा","तिलयार","कर्ण","ब्लू बर्ड"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"झज्जर जिले की प्रमुख झील/जल क्षेत्र कौन-सा है?",
+o:["भिंडावास","दमदमा","कर्ण","कोटला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"नूंह क्षेत्र की प्रमुख झील कौन-सी है?",
+o:["कोटला","तिलयार","ब्लू बर्ड","कर्ण"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में जल संरक्षण की प्राचीन परंपरा का उदाहरण कौन-सा है?",
+o:["अनंगपुर बाँध","ब्लू बर्ड झील","तिलयार झील","सुल्तानपुर झील"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में नदी आधारित सिंचाई के विकास में किसका सबसे अधिक योगदान है?",
+o:["नहर प्रणाली","समुद्री बंदरगाह","हिमानी झील","रेगिस्तानी कुएँ"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"यमुना आधारित नहर प्रणाली का हरियाणा में प्रमुख लाभ क्या है?",
+o:["सिंचाई जल की उपलब्धता","समुद्री परिवहन","मछली निर्यात","बंदरगाह निर्माण"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के जल संसाधनों के संरक्षण के लिए कौन-सा उपाय उचित है?",
+o:["वर्षाजल संचयन","अत्यधिक भूजल दोहन","नदियों में कचरा डालना","जलाशयों को भरना"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"जलाशय में गाद जमा होने की प्रक्रिया को क्या कहा जाता है?",
+o:["सिल्टेशन","वाष्पीकरण","अवसादन रहित प्रवाह","वाष्पोत्सर्जन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"बाँधों में सिल्टेशन का प्रमुख प्रभाव क्या होता है?",
+o:["जल संग्रहण क्षमता घट सकती है","जल क्षमता हमेशा बढ़ती है","नदी समाप्त हो जाती है","वर्षा बढ़ जाती है"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"नदी के किनारे बाढ़ से बचाव के लिए कौन-सी संरचना उपयोगी हो सकती है?",
+o:["तटबंध","समुद्री बंदरगाह","खनन कुआँ","पवन चक्की"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की जल निकासी प्रणाली में 'अपवाह' का अर्थ क्या है?",
+o:["भूमि से जल का बहाव","केवल भूजल","समुद्री ज्वार","बर्फ का निर्माण"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"मानसून के दौरान मौसमी नदियों में जल प्रवाह क्यों बढ़ता है?",
+o:["वर्षा बढ़ने के कारण","समुद्री ज्वार के कारण","हिमनद बनने के कारण","भूकंप के कारण"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा के जल संसाधनों में झीलों का एक प्रमुख उपयोग क्या है?",
+o:["पर्यटन एवं जैव विविधता संरक्षण","समुद्री नौवहन","तेल उत्पादन","कोयला उत्पादन"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"किस जल निकाय का संबंध धार्मिक पर्यटन से सबसे अधिक है?",
+o:["ब्रह्म सरोवर","ब्लू बर्ड","तिलयार","बासई"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"किस जल निकाय का संबंध पक्षी संरक्षण से सबसे अधिक है?",
+o:["सुल्तानपुर","अनंगपुर बाँध","मसानी बाँध","ओटू बैराज"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में अरावली क्षेत्र से संबंधित प्रसिद्ध झील कौन-सी है?",
+o:["दमदमा","तिलयार","कर्ण","ब्लू बर्ड"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में ऐतिहासिक जल इंजीनियरिंग का सबसे प्रमुख उदाहरण कौन-सा है?",
+o:["अनंगपुर बाँध","सुल्तानपुर झील","तिलयार झील","ब्लू बर्ड झील"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा युग्म सही है?",
+o:["मसानी—साहिबी","ओटू—यमुना","कौशल्या—घग्गर","पथराला—साहिबी"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा युग्म सही है?",
+o:["अनंगपुर—फरीदाबाद","ओटू—रेवाड़ी","मसानी—सिरसा","कौशल्या—नूंह"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा युग्म सही है?",
+o:["दमदमा—गुरुग्राम","बड़खल—सिरसा","कर्ण—हिसार","तिलयार—करनाल"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा युग्म सही है?",
+o:["भिंडावास—झज्जर","सुल्तानपुर—सिरसा","ब्लू बर्ड—करनाल","कर्ण—गुरुग्राम"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा युग्म सही है?",
+o:["ब्रह्म सरोवर—कुरुक्षेत्र","कोटला—रोहतक","तिलयार—नूंह","बड़खल—करनाल"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा युग्म गलत है?",
+o:["मसानी—घग्गर","ओटू—घग्गर","अनंगपुर—फरीदाबाद","कौशल्या—पंचकूला"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"निम्न में से कौन-सा युग्म गलत है?",
+o:["बड़खल—हिसार","दमदमा—गुरुग्राम","कर्ण—करनाल","तिलयार—रोहतक"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की प्रमुख नदी-आधारित सीमा कौन-सी है?",
+o:["यमुना","घग्गर","साहिबी","कृष्णावती"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में सबसे अधिक परीक्षा-उपयोगी नदी-नहर संयोजन कौन-सा है?",
+o:["यमुना—पश्चिमी यमुना नहर","साहिबी—आगरा नहर","घग्गर—गुरुग्राम नहर","कृष्णावती—पश्चिमी यमुना नहर"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में 'बाँध' आधारित सबसे प्राचीन जल संरचना के रूप में किसका नाम महत्वपूर्ण है?",
+o:["अनंगपुर","कौशल्या","मसानी","ओटू"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में 'बैराज' शब्द से सबसे अधिक किस संरचना का संबंध है?",
+o:["ओटू बैराज","अनंगपुर बाँध","मसानी बाँध","कौशल्या बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की किस जल संरचना का संबंध 8वीं शताब्दी से है?",
+o:["अनंगपुर बाँध","मसानी बाँध","ओटू बैराज","कौशल्या बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की किस जल संरचना का संबंध सिरसा से है?",
+o:["ओटू बैराज","अनंगपुर बाँध","मसानी बाँध","कौशल्या बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की किस जल संरचना का संबंध रेवाड़ी से है?",
+o:["मसानी बाँध","ओटू बैराज","कौशल्या बाँध","पथराला बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की किस जल संरचना का संबंध पंचकूला से है?",
+o:["कौशल्या बाँध","मसानी बाँध","ओटू बैराज","अनंगपुर बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की किस जल संरचना का संबंध यमुनानगर से है?",
+o:["पथराला बाँध","मसानी बाँध","ओटू बैराज","अनंगपुर बाँध"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा की कौन-सी नदी उत्तर-पूर्वी भाग की जल निकासी में महत्वपूर्ण है?",
+o:["मारकंडा","साहिबी","कृष्णावती","दोहान"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में जल निकासी के अध्ययन में 'शिवालिक' का संबंध किससे है?",
+o:["उत्तरी नदियों के उद्गम क्षेत्र से","दक्षिणी अरावली नदियों से","समुद्री जल से","रेगिस्तानी झीलों से"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+},
+
+{
+q:"हरियाणा में जल निकासी के अध्ययन में 'अरावली' का संबंध किससे है?",
+o:["दक्षिणी एवं दक्षिण-पश्चिमी मौसमी धाराओं से","हिमालयी बारहमासी नदियों से","समुद्री धाराओं से","ब्रह्मपुत्र से"],
+a:0,type:"Practice",exam:"Practice",cat:"OTHER"
+}
+
+];
+
+/* =========================================================
+   ENGINE
+========================================================= */
+
+let selectedExam="ALL";
+let quizQuestions=[];
+let current=0;
+let answers=[];
+let submitted=false;
+
+/* Remove accidental exact duplicates automatically */
+function removeDuplicates(arr){
+    const seen=new Set();
+    return arr.filter(x=>{
+        const key=x.q.trim().toLowerCase();
+        if(seen.has(key)) return false;
+        seen.add(key);
+        return true;
+    });
+}
+
+function shuffle(arr){
+    return arr.sort(()=>Math.random()-0.5);
+}
+
+document.querySelectorAll(".exam").forEach(btn=>{
+    btn.addEventListener("click",()=>{
+        document.querySelectorAll(".exam").forEach(x=>x.classList.remove("active"));
+        btn.classList.add("active");
+        selectedExam=btn.dataset.exam;
+    });
+});
+
+function startQuiz(){
+
+    let bank=removeDuplicates(questions);
+
+    if(selectedExam==="ALL"){
+        quizQuestions=shuffle([...bank]);
+    }else if(selectedExam==="OTHER"){
+        quizQuestions=shuffle(bank.filter(x=>x.type==="Practice"));
+    }else{
+        let filtered=bank.filter(x=>x.cat===selectedExam);
+
+        /* Exam-specific PYQs first, then practice */
+        if(filtered.length<10){
+            filtered=bank.filter(x=>x.type==="PYQ");
+        }
+
+        quizQuestions=shuffle([...filtered]);
+    }
+
+    current=0;
+    answers=new Array(quizQuestions.length).fill(null);
+    submitted=false;
+
+    document.getElementById("home").classList.add("hidden");
+    document.getElementById("result").classList.add("hidden");
+    document.getElementById("quiz").classList.remove("hidden");
+
+    renderQuestion();
+}
+
+function renderQuestion(){
+
+    const q=quizQuestions[current];
+
+    document.getElementById("counter").textContent=
+        `${current+1} / ${quizQuestions.length}`;
+
+    document.getElementById("progress").style.width=
+        `${((current+1)/quizQuestions.length)*100}%`;
+
+    document.getElementById("qnum").textContent=
+        `QUESTION ${current+1}`;
+
+    const badge=document.getElementById("badge");
+    badge.textContent=q.type==="PYQ"?"✓ VERIFIED PYQ":"PRACTICE";
+    badge.className="badge "+(q.type==="PYQ"?"pyq":"practice");
+
+    document.getElementById("question").textContent=q.q;
+
+    const options=document.getElementById("options");
+    options.innerHTML="";
+
+    q.o.forEach((op,i)=>{
+        const div=document.createElement("div");
+        div.className="option";
+        div.innerHTML=`<b>${String.fromCharCode(65+i)}.</b> ${op}`;
+
+        if(answers[current]===i){
+            div.classList.add("selected");
+        }
+
+        div.onclick=()=>{
+            if(submitted)return;
+
+            answers[current]=i;
+
+            document.querySelectorAll(".option")
+                .forEach(x=>x.classList.remove("selected"));
+
+            div.classList.add("selected");
+        };
+
+        options.appendChild(div);
+    });
+
+    document.getElementById("examtag").innerHTML=
+        q.type==="PYQ"
+        ? `📌 Exam: <b>${q.exam}</b>`
+        : `📘 Category: <b>Additional Practice</b>`;
+
+    document.querySelector(".prev").style.visibility=
+        current===0?"hidden":"visible";
+
+    if(current===quizQuestions.length-1){
+        document.getElementById("nextBtn").classList.add("hidden");
+        document.getElementById("submitBtn").classList.remove("hidden");
+    }else{
+        document.getElementById("nextBtn").classList.remove("hidden");
+        document.getElementById("submitBtn").classList.add("hidden");
+    }
+}
+
+function nextQuestion(){
+    if(current<quizQuestions.length-1){
+        current++;
+        renderQuestion();
+    }
+}
+
+function previousQuestion(){
+    if(current>0){
+        current--;
+        renderQuestion();
+    }
+}
+
+function submitQuiz(){
+
+    submitted=true;
+
+    let correct=0,wrong=0,skipped=0;
+
+    quizQuestions.forEach((q,i)=>{
+        if(answers[i]===null) skipped++;
+        else if(answers[i]===q.a) correct++;
+        else wrong++;
+    });
+
+    const marks=(correct-(wrong*0.25));
+    const percentage=(marks/quizQuestions.length)*100;
+
+    document.getElementById("quiz").classList.add("hidden");
+    document.getElementById("result").classList.remove("hidden");
+
+    document.getElementById("score").textContent=
+        `${marks.toFixed(2)} / ${quizQuestions.length}`;
+
+    document.getElementById("totalR").textContent=quizQuestions.length;
+    document.getElementById("attemptR").textContent=correct+wrong;
+    document.getElementById("skipR").textContent=skipped;
+    document.getElementById("correctR").textContent=correct;
+    document.getElementById("wrongR").textContent=wrong;
+    document.getElementById("percentR").textContent=
+        `${percentage.toFixed(2)}%`;
+
+    const status=document.getElementById("status");
+
+    if(percentage>=40){
+        status.innerHTML=
+            `<span class="green">🎉 PASS — बहुत बढ़िया!</span>`;
+    }else{
+        status.innerHTML=
+            `<span class="red">❌ FAIL — एक बार फिर अभ्यास करें।</span>`;
+    }
+}
+
+function showReview(){
+
+    const review=document.getElementById("review");
+    review.classList.remove("hidden");
+
+    const list=document.getElementById("reviewList");
+    list.innerHTML="";
+
+    quizQuestions.forEach((q,i)=>{
+
+        const user=answers[i];
+
+        let status="";
+        if(user===null){
+            status=`<div class="review-a yellow">⏭ Skipped</div>`;
+        }else if(user===q.a){
+            status=`<div class="review-a green">✓ Correct</div>`;
+        }else{
+            status=`
+            <div class="review-a red">
+                ✗ Wrong
+                <br>
+                Your Answer: ${q.o[user]}
+            </div>`;
+        }
+
+        const item=document.createElement("div");
+        item.className="review-item";
+
+        item.innerHTML=`
+            <div class="qnum">Q${i+1} • ${q.type}</div>
+            <div class="review-q">${q.q}</div>
+            ${status}
+            <div class="review-a green">
+                Correct Answer: <b>${q.o[q.a]}</b>
+            </div>
+            <div class="review-a">
+                ${q.type==="PYQ" ? "📌 "+q.exam : "📘 Additional Practice"}
+            </div>
+        `;
+
+        list.appendChild(item);
+    });
+
+    window.scrollTo({
+        top:document.body.scrollHeight,
+        behavior:"smooth"
+    });
+}
+
+/* =========================================================
+   SAFETY CHECK
+========================================================= */
+
+console.log("Total questions:",removeDuplicates(questions).length);
+
+const uniqueQuestions=new Set(
+    questions.map(x=>x.q.trim().toLowerCase())
+);
+
+console.log(
+    "Duplicate questions:",
+    questions.length-uniqueQuestions.size
+);
+
+</script>
+
+</body>
+</html>
