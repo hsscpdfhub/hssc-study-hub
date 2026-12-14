@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="hi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Admin | HSSC Study Hub</title>
+<style>
+body{margin:0;background:#f7f3e9;font-family:system-ui,-apple-system,sans-serif;color:#202a25}
+.w{width:min(640px,92%);margin:22px auto}.card{background:#fff;border:1px solid #e7e2d6;border-radius:18px;padding:20px;margin-bottom:16px;box-shadow:0 10px 30px rgba(16,61,50,.08)}
+h1{font-family:Georgia,serif;color:#103d32;margin:0 0 4px}h3{margin:0 0 12px}label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
+input{width:100%;padding:12px;border:1px solid #ddd6c4;border-radius:10px;font-size:15px;box-sizing:border-box}
+button{margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:#103d32;color:#fff;font-weight:700;font-size:15px;cursor:pointer}button.d{background:#a34e42;margin:0;padding:7px 12px;font-size:12px}button:disabled{opacity:.5}
+.r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
+#m{margin-top:12px;font-size:14px;line-height:1.5}.ok{color:#176346}.er{color:#a34e42}small{color:#68756e}
+</style></head><body><div class="w">
+<h1>🔐 Admin पैनल</h1><small>सिर्फ़ आपका GitHub टोकन ही अपलोड की अनुमति देता है — बाकी लोग यहाँ कुछ नहीं कर सकते।</small>
+<div class="card"><h3>1) कनेक्शन (एक बार)</h3>
+<label>GitHub यूज़रनेम</label><input id="u" placeholder="जैसे: anil123">
+<label>Repository नाम</label><input id="r" placeholder="जैसे: hssc-study-hub">
+<label>GitHub Token</label><input id="t" type="password" placeholder="github_pat_...">
+<button onclick="save()">सेव करें</button></div>
+<div class="card"><h3>2) नई फ़ाइल अपलोड</h3>
+<label>शीर्षक (जो वेबसाइट पर दिखेगा)</label><input id="ti" placeholder="जैसे: हरियाणा GK 5000 प्रश्न बैंक">
+<label>फ़ाइल (PDF या HTML)</label><input id="f" type="file" accept=".pdf,.html,.htm">
+<button id="up" onclick="upload()">⬆️ अपलोड करें</button><div id="m"></div></div>
+<div class="card"><h3>3) अपलोड की गई फ़ाइलें</h3><div id="l"><small>कनेक्शन सेव करके "रीफ़्रेश" दबाएँ</small></div><button onclick="load()">🔄 रीफ़्रेश</button></div>
+</div><script>
+const $=s=>document.getElementById(s),L=localStorage;
+["u","r","t"].forEach(k=>$(k).value=L.getItem("h_"+k)||"");
+function save(){["u","r","t"].forEach(k=>L.setItem("h_"+k,$(k).value.trim()));msg("✅ सेव हो गया","ok");load()}
+function msg(t,c){$("m").className=c;$("m").textContent=t}
+const api=p=>`https://api.github.com/repos/${$("u").value.trim()}/${$("r").value.trim()}/contents/${p}`;
+const H=()=>({Authorization:"Bearer "+$("t").value.trim(),Accept:"application/vnd.github+json"});
+const b64=buf=>{let s="",b=new Uint8Array(buf);for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)};
+const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify(o,null,1))));
+async function getLib(){const r=await fetch(api("library.json")+"?t="+Date.now(),{headers:H()});if(!r.ok)throw new Error("library.json नहीं मिली - यूज़रनेम/रेपो/टोकन जाँचें");
+const j=await r.json();const txt=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,"")),c=>c.charCodeAt(0)));return{data:JSON.parse(txt),sha:j.sha}}
+async function putLib(data,sha,m){const r=await fetch(api("library.json"),{method:"PUT",headers:H(),body:JSON.stringify({message:m,content:enc(data),sha})});if(!r.ok)throw new Error("लिस्ट अपडेट नहीं हुई")}
+async function upload(){const f=$("f").files[0],ti=$("ti").value.trim();
+if(!ti||!f)return msg("शीर्षक और फ़ाइल दोनों चुनें","er");
+const ext=f.name.split(".").pop().toLowerCase();if(!["pdf","html","htm"].includes(ext))return msg("सिर्फ़ PDF या HTML","er");
+if(f.size>25*1024*1024)return msg("फ़ाइल 25MB से छोटी रखें","er");
+$("up").disabled=true;msg("अपलोड हो रहा है… रुकें","");
+try{const name=Date.now()+"."+(ext=="pdf"?"pdf":"html");
+const r=await fetch(api("files/"+name),{method:"PUT",headers:H(),body:JSON.stringify({message:"add "+name,content:b64(await f.arrayBuffer())})});
+if(!r.ok)throw new Error("फ़ाइल अपलोड फेल - टोकन की अनुमति (Contents: Read & write) जाँचें");
+const {data,sha}=await getLib();data.items.push({id:name,title:ti,type:ext=="pdf"?"pdf":"html",url:"files/"+name,date:new Date().toLocaleDateString("en-IN")});
+await putLib(data,sha,"add entry");
+msg("✅ अपलोड हो गया! 1-2 मिनट में वेबसाइट पर दिखेगा।","ok");$("ti").value="";$("f").value="";load()}
+catch(e){msg("❌ "+e.message,"er")}$("up").disabled=false}
+async function load(){try{const {data}=await getLib();$("l").innerHTML=data.items.length?data.items.slice().reverse().map(i=>`<div class="r"><span>${i.type=="pdf"?"📄":"🧩"} ${i.title.replace(/</g,"&lt;")}</span><button class="d" onclick="del('${i.id}')">हटाएँ</button></div>`).join(""):"<small>अभी कुछ नहीं</small>"}catch(e){$("l").innerHTML='<small class="er">'+e.message+'</small>'}}
+async function del(id){if(!confirm("पक्का हटाना है?"))return;try{const {data,sha}=await getLib();data.items=data.items.filter(i=>i.id!=id);await putLib(data,sha,"remove entry");
+const g=await fetch(api("files/"+id),{headers:H()});if(g.ok){const j=await g.json();await fetch(api("files/"+id),{method:"DELETE",headers:H(),body:JSON.stringify({message:"remove "+id,sha:j.sha})})}load()}catch(e){alert(e.message)}}
+</script></body></html>
