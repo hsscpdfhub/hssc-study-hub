@@ -1,0 +1,4058 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>HSSC Agriculture & Animal Husbandry Quiz | By Anil</title>
+
+<style>
+*{box-sizing:border-box}
+:root{
+ --green:#0f8b4c;
+ --dark:#063b27;
+ --lime:#b7e36a;
+ --gold:#ffbd35;
+ --orange:#ff7b38;
+ --red:#e63946;
+ --blue:#2474ff;
+ --bg:#f2f7f4;
+ --white:#fff;
+ --muted:#66736c;
+ --shadow:0 12px 35px rgba(0,0,0,.12);
+}
+body{
+ margin:0;
+ font-family:Arial,"Noto Sans Devanagari",sans-serif;
+ background:linear-gradient(135deg,#eaf8ef,#f9fff3);
+ color:#17251d;
+}
+button,select{font-family:inherit}
+.app{
+ max-width:720px;
+ margin:auto;
+ min-height:100vh;
+ padding-bottom:30px;
+}
+.topbar{
+ position:sticky;
+ top:0;
+ z-index:20;
+ background:rgba(255,255,255,.95);
+ backdrop-filter:blur(10px);
+ border-bottom:1px solid #dce8df;
+ padding:10px 14px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+}
+.brand{
+ font-weight:900;
+ color:var(--dark);
+ letter-spacing:.5px;
+}
+.brand small{
+ display:block;
+ font-size:10px;
+ color:var(--green);
+}
+.by{
+ font-weight:900;
+ color:#d46a00;
+}
+.screen{display:none;padding:14px}
+.screen.active{display:block}
+
+/* HERO */
+.hero{
+ min-height:600px;
+ border-radius:30px;
+ overflow:hidden;
+ position:relative;
+ background:
+ linear-gradient(180deg,rgba(5,64,39,.03),rgba(5,64,39,.22)),
+ linear-gradient(145deg,#e9fbdc,#c9efaa 48%,#8fd36d);
+ box-shadow:var(--shadow);
+ margin-top:10px;
+}
+.sun{
+ position:absolute;
+ width:130px;height:130px;
+ border-radius:50%;
+ background:#ffd75a;
+ right:25px;top:28px;
+ box-shadow:0 0 45px rgba(255,190,50,.65);
+}
+.hill1,.hill2{
+ position:absolute;
+ bottom:125px;
+ width:120%;
+ height:180px;
+ border-radius:50% 50% 0 0;
+ background:#67ad51;
+ left:-10%;
+}
+.hill2{
+ bottom:90px;
+ background:#3d9345;
+ opacity:.9;
+}
+.crop{
+ position:absolute;
+ bottom:62px;
+ left:0;
+ right:0;
+ height:125px;
+ background:
+ repeating-linear-gradient(80deg,
+ #237a35 0px,#237a35 7px,
+ transparent 7px,transparent 18px);
+ opacity:.9;
+ transform:skewY(-4deg);
+}
+.field-lines{
+ position:absolute;
+ bottom:0;
+ width:100%;
+ height:100px;
+ background:repeating-linear-gradient(
+  168deg,
+  rgba(255,214,104,.65) 0px,
+  rgba(255,214,104,.65) 3px,
+  transparent 3px,
+  transparent 25px
+ );
+}
+.cow{
+ position:absolute;
+ left:18px;
+ bottom:85px;
+ width:255px;
+ height:205px;
+}
+.cow-body{
+ position:absolute;
+ width:180px;
+ height:105px;
+ background:#fffdf8;
+ border:5px solid #4b3629;
+ border-radius:55% 48% 42% 48%;
+ left:45px;
+ top:48px;
+ box-shadow:inset -18px -8px 0 #e9d8c7;
+}
+.spot{
+ position:absolute;
+ background:#704d39;
+ border-radius:50%;
+}
+.s1{width:54px;height:43px;left:86px;top:68px;transform:rotate(20deg)}
+.s2{width:36px;height:30px;left:153px;top:95px}
+.s3{width:31px;height:27px;left:64px;top:113px}
+.head{
+ position:absolute;
+ width:75px;
+ height:76px;
+ left:4px;
+ top:42px;
+ background:#fffdf8;
+ border:5px solid #4b3629;
+ border-radius:48% 45% 55% 48%;
+ z-index:3;
+}
+.head .spot{
+ width:30px;height:27px;left:31px;top:10px;
+}
+.eye{
+ position:absolute;
+ width:9px;height:9px;
+ background:#17120f;
+ border-radius:50%;
+ right:14px;top:25px;
+}
+.nose{
+ position:absolute;
+ width:38px;height:25px;
+ border-radius:50%;
+ background:#d99587;
+ bottom:3px;left:17px;
+ border:3px solid #4b3629;
+}
+.horn{
+ position:absolute;
+ width:35px;height:22px;
+ border-top:7px solid #ead9a8;
+ border-radius:50%;
+ top:25px;
+}
+.h1{left:3px;transform:rotate(-25deg)}
+.h2{right:3px;transform:rotate(25deg)}
+.ear{
+ position:absolute;
+ width:40px;height:25px;
+ background:#9b684b;
+ border:4px solid #4b3629;
+ border-radius:80% 20%;
+ top:30px;
+}
+.e1{left:-22px;transform:rotate(25deg)}
+.e2{right:-21px;transform:rotate(-25deg)}
+.leg{
+ position:absolute;
+ width:20px;height:62px;
+ background:#fffdf8;
+ border:5px solid #4b3629;
+ border-top:none;
+ bottom:-50px;
+ border-radius:0 0 12px 12px;
+}
+.l1{left:65px}.l2{left:103px}.l3{left:169px}.l4{left:204px}
+.tail{
+ position:absolute;
+ width:65px;height:60px;
+ right:2px;top:75px;
+ border-right:6px solid #4b3629;
+ border-radius:50%;
+}
+.tail:after{
+ content:"";
+ position:absolute;
+ right:-12px;bottom:-3px;
+ width:25px;height:25px;
+ background:#5b3e2c;
+ border-radius:50%;
+}
+.heroText{
+ position:absolute;
+ z-index:8;
+ left:20px;right:20px;
+ top:22px;
+ text-align:center;
+}
+.kicker{
+ display:inline-block;
+ background:#063b27;
+ color:#fff;
+ padding:7px 15px;
+ border-radius:30px;
+ font-weight:900;
+ font-size:13px;
+ letter-spacing:1px;
+}
+.hero h1{
+ margin:12px 0 3px;
+ color:#063b27;
+ font-size:29px;
+ line-height:1.05;
+ text-shadow:0 2px 0 rgba(255,255,255,.6);
+}
+.hero h2{
+ margin:4px 0;
+ color:#fff;
+ font-size:18px;
+ letter-spacing:2px;
+ text-shadow:0 2px 5px #24572b;
+}
+.hero .anil{
+ display:inline-block;
+ margin-top:7px;
+ background:linear-gradient(90deg,#ff8b35,#ffbf35);
+ color:#fff;
+ padding:7px 17px;
+ border-radius:20px;
+ font-weight:900;
+ box-shadow:0 5px 15px rgba(0,0,0,.15);
+}
+.info-card{
+ position:absolute;
+ left:15px;right:15px;
+ bottom:15px;
+ z-index:10;
+ background:rgba(255,255,255,.94);
+ border-radius:22px;
+ padding:15px;
+ box-shadow:0 8px 25px rgba(0,0,0,.12);
+}
+.info-grid{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:8px;
+ text-align:center;
+}
+.info-grid div{
+ background:#eef9f0;
+ border-radius:14px;
+ padding:9px 4px;
+}
+.info-grid b{display:block;color:var(--dark);font-size:17px}
+.info-grid span{font-size:10px;color:#68756e}
+.join{
+ display:block;
+ width:100%;
+ border:0;
+ margin-top:12px;
+ padding:14px;
+ border-radius:15px;
+ color:white;
+ background:linear-gradient(90deg,#0c9b55,#08763e);
+ font-weight:900;
+ font-size:16px;
+ text-decoration:none;
+ text-align:center;
+ box-shadow:0 6px 15px rgba(0,120,65,.25);
+}
+
+/* SETUP */
+.panel{
+ background:#fff;
+ border-radius:22px;
+ padding:16px;
+ box-shadow:var(--shadow);
+ margin-top:12px;
+}
+.panel h3{margin:0 0 12px;color:var(--dark)}
+.select{
+ width:100%;
+ padding:13px;
+ border:2px solid #dce9df;
+ border-radius:13px;
+ background:#fff;
+ font-size:15px;
+}
+.start{
+ width:100%;
+ border:0;
+ margin-top:12px;
+ padding:15px;
+ border-radius:15px;
+ color:#fff;
+ background:linear-gradient(90deg,#ff7a30,#ffb22e);
+ font-size:17px;
+ font-weight:900;
+ cursor:pointer;
+}
+.note{
+ background:#f1faf4;
+ border-left:5px solid var(--green);
+ padding:10px;
+ border-radius:10px;
+ font-size:12px;
+ line-height:1.55;
+}
+
+/* QUIZ */
+.quizHeader{
+ background:#fff;
+ border-radius:18px;
+ padding:12px;
+ box-shadow:0 5px 18px rgba(0,0,0,.08);
+}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(3,1fr);
+ gap:7px;
+ margin-bottom:10px;
+}
+.stat{
+ background:#f3f8f4;
+ border-radius:11px;
+ text-align:center;
+ padding:7px;
+}
+.stat b{display:block;color:var(--dark)}
+.stat span{font-size:10px;color:#6c7971}
+.progress{
+ height:9px;
+ background:#e3ebe5;
+ border-radius:20px;
+ overflow:hidden;
+}
+.progress i{
+ display:block;
+ height:100%;
+ width:0;
+ background:linear-gradient(90deg,#0a9a52,#b2d94e);
+ transition:.3s;
+}
+.pyqStrip{
+ display:none;
+ margin-top:10px;
+ background:linear-gradient(90deg,#fff4cf,#fff9e8);
+ border:1px solid #f3cf70;
+ color:#684900;
+ border-radius:13px;
+ padding:10px;
+ font-size:12px;
+ font-weight:800;
+ line-height:1.4;
+}
+.qcard{
+ margin-top:12px;
+ background:#fff;
+ border-radius:22px;
+ padding:17px;
+ box-shadow:var(--shadow);
+}
+.qmeta{
+ display:flex;
+ justify-content:space-between;
+ gap:7px;
+ flex-wrap:wrap;
+ margin-bottom:10px;
+}
+.badge{
+ padding:5px 9px;
+ border-radius:20px;
+ font-size:10px;
+ font-weight:900;
+ background:#eaf6ed;
+ color:#08743c;
+}
+.badge.extra{
+ background:#fff1e6;
+ color:#c55d13;
+}
+.qtitle{
+ font-size:19px;
+ font-weight:900;
+ line-height:1.48;
+ color:#1a281f;
+}
+.options{margin-top:15px}
+.option{
+ width:100%;
+ border:2px solid #e3ebe5;
+ background:#fff;
+ padding:12px;
+ border-radius:14px;
+ margin:8px 0;
+ text-align:left;
+ cursor:pointer;
+ font-size:15px;
+ transition:.2s;
+}
+.option:hover{border-color:#80bd98}
+.option.correct{
+ border-color:#159447;
+ background:#e9f9ee;
+ color:#075c2e;
+}
+.option.wrong{
+ border-color:#e33c4c;
+ background:#fff0f1;
+ color:#a30e20;
+}
+.option.disabled{cursor:default}
+.feedback{
+ margin-top:12px;
+ padding:12px;
+ border-radius:14px;
+ display:none;
+ font-size:13px;
+ line-height:1.5;
+}
+.feedback.show{display:block}
+.feedback.ok{background:#e9f9ee;border:1px solid #91d8a9}
+.feedback.bad{background:#fff0f1;border:1px solid #efa3ab}
+.source{
+ margin-top:12px;
+ background:#f6f8f7;
+ border-radius:12px;
+ padding:9px;
+ font-size:10px;
+ color:#68746d;
+ line-height:1.5;
+}
+.navBtns{
+ display:grid;
+ grid-template-columns:1fr 1fr;
+ gap:8px;
+ margin-top:12px;
+}
+.navBtns button{
+ border:0;
+ padding:12px 7px;
+ border-radius:13px;
+ font-weight:900;
+ cursor:pointer;
+}
+.prev{background:#edf1f5;color:#34404b}
+.next{background:#dff5e6;color:#08713b}
+.skip{background:#fff0d9;color:#985b00}
+.submit{background:#ffe1e4;color:#b21c2b}
+.navBtns button:disabled{opacity:.4;cursor:not-allowed}
+
+/* NAVIGATOR */
+.navigator{
+ margin-top:12px;
+ background:#fff;
+ border-radius:18px;
+ padding:12px;
+ box-shadow:0 6px 20px rgba(0,0,0,.08);
+}
+.navgrid{
+ display:grid;
+ grid-template-columns:repeat(8,1fr);
+ gap:5px;
+ margin-top:8px;
+ max-height:180px;
+ overflow:auto;
+}
+.navnum{
+ border:0;
+ padding:8px 2px;
+ border-radius:8px;
+ font-size:10px;
+ font-weight:900;
+ background:#edf2ee;
+ color:#405049;
+}
+.navnum.current{background:#0b8e4b;color:#fff}
+.navnum.answered{background:#ccefd9;color:#08713b}
+.navnum.skipped{background:#ffe2a9;color:#7a5100}
+
+/* RESULT */
+.resultHero{
+ text-align:center;
+ background:linear-gradient(145deg,#073c27,#0d8150);
+ color:#fff;
+ border-radius:25px;
+ padding:25px 15px;
+ box-shadow:var(--shadow);
+}
+.score{
+ font-size:52px;
+ font-weight:900;
+}
+.resultStats{
+ display:grid;
+ grid-template-columns:repeat(2,1fr);
+ gap:8px;
+ margin-top:14px;
+}
+.resultStats div{
+ background:rgba(255,255,255,.12);
+ padding:11px;
+ border-radius:13px;
+}
+.review{
+ margin-top:12px;
+ background:#fff;
+ border-radius:20px;
+ padding:14px;
+ box-shadow:var(--shadow);
+}
+.reviewItem{
+ border-bottom:1px solid #e4eae6;
+ padding:13px 0;
+}
+.reviewItem:last-child{border-bottom:0}
+.reviewQ{font-weight:900;line-height:1.5}
+.reviewAns{
+ margin-top:7px;
+ font-size:12px;
+ line-height:1.5;
+}
+.restart{
+ width:100%;
+ border:0;
+ padding:14px;
+ border-radius:14px;
+ background:linear-gradient(90deg,#0c934d,#076d3b);
+ color:#fff;
+ font-weight:900;
+ margin-top:10px;
+}
+.warning{
+ display:none;
+ background:#ffe2e2;
+ color:#9b1520;
+ padding:10px;
+ border-radius:10px;
+ margin:10px;
+ font-weight:900;
+}
+@media(max-width:430px){
+ .hero{min-height:580px}
+ .hero h1{font-size:25px}
+ .cow{transform:scale(.88);transform-origin:left bottom}
+ .qtitle{font-size:17px}
+ .option{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<header class="topbar">
+ <div class="brand">
+  HSSC QUIZ
+  <small>AGRICULTURE • ANIMAL HUSBANDRY</small>
+ </div>
+ <div class="by">BY ANIL</div>
+</header>
+
+<div id="countWarning" class="warning"></div>
+
+<!-- START -->
+<section id="startScreen" class="screen active">
+
+ <div class="hero">
+
+  <div class="sun"></div>
+  <div class="hill1"></div>
+  <div class="hill2"></div>
+  <div class="crop"></div>
+  <div class="field-lines"></div>
+
+  <!-- COW + FARM ILLUSTRATION -->
+  <div class="cow">
+   <div class="cow-body">
+    <div class="spot s1"></div>
+    <div class="spot s2"></div>
+    <div class="spot s3"></div>
+    <div class="leg l1"></div>
+    <div class="leg l2"></div>
+    <div class="leg l3"></div>
+    <div class="leg l4"></div>
+    <div class="tail"></div>
+   </div>
+   <div class="head">
+    <div class="spot"></div>
+    <div class="eye"></div>
+    <div class="nose"></div>
+    <div class="horn h1"></div>
+    <div class="horn h2"></div>
+    <div class="ear e1"></div>
+    <div class="ear e2"></div>
+   </div>
+  </div>
+
+  <div class="heroText">
+   <div class="kicker">HSSC EXAM SPECIAL</div>
+   <h1>AGRICULTURE &<br>ANIMAL HUSBANDRY</h1>
+   <h2>कृषि एवं पशुपालन • HSSC</h2>
+   <div class="anil">✦ BY ANIL ✦</div>
+  </div>
+
+  <div class="info-card">
+   <div class="info-grid">
+    <div><b>162</b><span>QUESTIONS</span></div>
+    <div><b>PYQ</b><span>HSSC FOCUS</span></div>
+    <div><b>MCQ</b><span>EXAM PRACTICE</span></div>
+   </div>
+   <a class="join" href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank">
+    🚀 Click Here to Join Us
+   </a>
+  </div>
+
+ </div>
+
+ <div class="panel">
+  <h3>🎯 प्रश्न स्रोत चुनें</h3>
+
+  <select id="filterSelect" class="select">
+   <option value="ALL">📚 All Questions — सभी प्रश्न</option>
+   <option value="PYQ">🔥 All HSSC PYQs</option>
+   <option value="MALE">👮 Male Constable</option>
+   <option value="FEMALE">👮‍♀️ Female Constable</option>
+   <option value="AGRI">🌾 Agriculture Inspector</option>
+   <option value="EXTRA">📖 HSSC Pattern / Fact-Checked Extra</option>
+  </select>
+
+  <div class="note" style="margin-top:12px">
+   <b>महत्वपूर्ण:</b> PYQ टैग वाले प्रश्नों के साथ उपलब्ध पेपर की तारीख/shift दिखाई जाएगी।
+   Extra प्रश्नों को जानबूझकर PYQ नहीं बताया गया है।
+  </div>
+
+  <button class="start" onclick="startQuiz()">🚜 QUIZ START करें →</button>
+ </div>
+
+</section>
+
+
+<!-- QUIZ -->
+<section id="quizScreen" class="screen">
+
+ <div class="quizHeader">
+  <div class="stats">
+   <div class="stat"><b id="qCounter">1/162</b><span>QUESTION</span></div>
+   <div class="stat"><b id="answeredCount">0</b><span>ANSWERED</span></div>
+   <div class="stat"><b id="skippedCount">0</b><span>SKIPPED</span></div>
+  </div>
+  <div class="progress"><i id="progressBar"></i></div>
+ </div>
+
+ <div id="pyqStrip" class="pyqStrip"></div>
+
+ <div class="qcard">
+  <div class="qmeta">
+   <span id="statusBadge" class="badge">HSSC PYQ</span>
+   <span id="topicBadge" class="badge">Agriculture</span>
+  </div>
+
+  <div id="question" class="qtitle"></div>
+  <div id="options" class="options"></div>
+
+  <div id="feedback" class="feedback"></div>
+
+  <div id="source" class="source"></div>
+
+  <div class="navBtns">
+   <button class="prev" id="prevBtn" onclick="previousQuestion()">← Previous Question</button>
+   <button class="next" id="nextBtn" onclick="nextQuestion()">Next Question →</button>
+   <button class="skip" onclick="skipQuestion()">⏭ Skip</button>
+   <button class="submit" onclick="finalSubmit()">🏁 Final Submit</button>
+  </div>
+ </div>
+
+ <div class="navigator">
+  <b>🔢 Question Navigator</b>
+  <div style="font-size:10px;color:#6b776f;margin-top:4px">
+   Green = Answered • Yellow = Skipped • Dark = Current
+  </div>
+  <div id="navGrid" class="navgrid"></div>
+ </div>
+
+ <a class="join" href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank">
+  🚀 Click Here to Join Us
+ </a>
+
+</section>
+
+
+<!-- RESULT -->
+<section id="resultScreen" class="screen">
+
+ <div class="resultHero">
+  <div style="font-size:13px;font-weight:800">AGRICULTURE & ANIMAL HUSBANDRY</div>
+  <div class="score" id="scoreText">0%</div>
+  <div id="performance"></div>
+
+  <div class="resultStats">
+   <div><b id="rTotal">0</b><small>Total</small></div>
+   <div><b id="rAttempted">0</b><small>Attempted</small></div>
+   <div><b id="rCorrect">0</b><small>Correct</small></div>
+   <div><b id="rWrong">0</b><small>Wrong</small></div>
+   <div><b id="rSkipped">0</b><small>Skipped</small></div>
+   <div><b>BY ANIL</b><small>Creator</small></div>
+  </div>
+ </div>
+
+ <button class="restart" onclick="restartQuiz()">🔄 Restart Quiz</button>
+
+ <a class="join" href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank">
+  🚀 Click Here to Join Us
+ </a>
+
+ <div class="review">
+  <h3>📋 Question-wise Review</h3>
+  <div id="reviewList"></div>
+ </div>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =========================================================
+   HSSC AGRICULTURE & ANIMAL HUSBANDRY
+   162 QUESTION BANK
+   ========================================================= */
+
+const Q=[];
+
+function add(q,o,a,e,topic,type="EXTRA",source="HSSC Pattern / Fact-Checked Extra",date="",filter="EXTRA"){
+ Q.push({
+  q:q,o:o,a:a,e:e,topic:topic,type:type,
+  source:source,date:date,filter:filter
+ });
+}
+
+/* =========================================================
+   VERIFIED / SOURCE-BACKED PYQs
+   ========================================================= */
+
+add(
+ "हरियाणा में कृषि उपज का विनियमन किस अधिनियम के अंतर्गत किया जाता है?",
+ ["Punjab Agricultural Produce Markets Act, 1961","Punjab Agricultural Produce Markets Act, 1981","Haryana Agricultural Produce Markets Act, 1971","None of these"],
+ 0,
+ "हरियाणा में कृषि उपज के विनियमन के लिए Punjab Agricultural Produce Markets Act, 1961 लागू रहा है।",
+ "Agricultural Marketing","PYQ",
+ "HSSC Female Police Constable Official Paper — 19 Sept 2021, Shift 2",
+ "19 सितम्बर 2021 • Shift 2","FEMALE"
+);
+
+add(
+ "हरियाणा किस Agro-Climatic Zone में आता है?",
+ ["Upper Gangetic Plains Region","Trans-Gangetic Plains Region","Lower Gangetic Plains Region","None"],
+ 1,
+ "हरियाणा को Trans-Gangetic Plains Region में रखा जाता है।",
+ "Agro-climate","PYQ",
+ "HSSC Female Police Constable Previous Year Paper — 19 Sept 2021",
+ "19 सितम्बर 2021","FEMALE"
+);
+
+add(
+ "CCSHAU, हिसार द्वारा विकसित रोग-प्रतिरोधी मटर की किस्म HFP-1428 किस फसल की है?",
+ ["गेहूँ","मटर","जौ","चना"],
+ 1,
+ "HFP-1428 मटर की रोग-प्रतिरोधी किस्म है।",
+ "Crop Varieties","PYQ",
+ "HSSC Female Police Constable Official Paper — 19 Sept 2021, Shift 2",
+ "19 सितम्बर 2021 • Shift 2","FEMALE"
+);
+
+add(
+ "CCSHAU, हिसार द्वारा जारी WH 1270 किस फसल की नई किस्म है?",
+ ["गेहूँ","अखरोट","जौ","चना"],
+ 0,
+ "WH 1270 गेहूँ की किस्म है।",
+ "Crop Varieties","PYQ",
+ "HSSC Female Police Constable Previous Year Paper — 19 Sept 2021",
+ "19 सितम्बर 2021","FEMALE"
+);
+
+add(
+ "एशिया का सबसे बड़ा पशुपालन फार्म हरियाणा में कहाँ स्थित है?",
+ ["अम्बाला","भिवानी","हिसार","रोहतक"],
+ 2,
+ "Government Livestock Farm, Hisar को एशिया के बड़े/सबसे बड़े पशुपालन फार्म के रूप में प्रश्नों में पूछा गया है।",
+ "Animal Husbandry","PYQ",
+ "HSSC Police Constable — 7 Aug 2021, Shift 2",
+ "7 अगस्त 2021 • Shift 2","MALE"
+);
+
+add(
+ "गाय और भैंस किस कुल (Family) से संबंधित हैं?",
+ ["Equidae","Bovidae","Suidae","Canidae"],
+ 1,
+ "गाय और भैंस Bovidae कुल के सदस्य हैं।",
+ "Animal Classification","PYQ",
+ "HSSC Police Constable — 7 Aug 2021, Shift 2",
+ "7 अगस्त 2021 • Shift 2","MALE"
+);
+
+add(
+ "निम्न में से किस पशु के खुर अविभाजित (undivided) होते हैं?",
+ ["घोड़ा","भैंस","गाय","बकरी"],
+ 0,
+ "घोड़े का hoof एक प्रमुख अविभाजित खुर माना जाता है।",
+ "Animal Husbandry","PYQ",
+ "HSSC Police Constable — 7 Aug 2021, Shift 2",
+ "7 अगस्त 2021 • Shift 2","MALE"
+);
+
+add(
+ "उर्वरक उत्पादन, मछली उत्पादन, अनाज उत्पादन और दूध उत्पादन क्रमशः किस क्रांति से संबंधित हैं?",
+ ["Brown, Blue, Green, White","Green, Blue, White, Brown","White, Green, Blue, Brown","Blue, Brown, Green, White"],
+ 0,
+ "Brown—fertilizer, Blue—fisheries, Green—food grains/crops, White—milk.",
+ "Agricultural Revolutions","PYQ",
+ "HSSC Police Constable — 7 Aug 2021, Shift 2",
+ "7 अगस्त 2021 • Shift 2","MALE"
+);
+
+add(
+ "Haryana की कृषि उपज के विपणन से संबंधित प्रश्नों में Agricultural Marketing Board का गठन किस वर्ष हुआ था?",
+ ["1966","1969","1971","1975"],
+ 1,
+ "Haryana State Agricultural Marketing Board का गठन 1 अगस्त 1969 को हुआ था।",
+ "Agricultural Marketing","PYQ",
+ "HSSC Female Police Constable — 19 Sept 2021, Shift 2",
+ "19 सितम्बर 2021 • Shift 2","FEMALE"
+);
+
+add(
+ "भारत के कृषि मंत्रालय ने डिजिटल कृषि के pilot project के लिए किस technology company के साथ MoU किया था?",
+ ["Facebook","Microsoft","Google","IBM"],
+ 1,
+ "प्रश्न में Microsoft को सही उत्तर दिया गया था।",
+ "Digital Agriculture","PYQ",
+ "HSSC Female Police Constable — 19 Sept 2021, Shift 2",
+ "19 सितम्बर 2021 • Shift 2","FEMALE"
+);
+
+add(
+ "Central Soil Salinity Research Institute (CSSRI) हरियाणा में कहाँ स्थित है?",
+ ["करनाल","हिसार","पानीपत","रोहतक"],
+ 0,
+ "CSSRI करनाल में स्थित है।",
+ "Soil Science","PYQ",
+ "HSSC Female Police Constable — 19 Sept 2021",
+ "19 सितम्बर 2021","FEMALE"
+);
+
+add(
+ "Haryana से संबंधित प्रश्न में राज्य को किस agricultural region में रखा गया है?",
+ ["Trans-Gangetic Plains","Eastern Coastal Plains","Lower Gangetic Plains","Western Himalayas"],
+ 0,
+ "Haryana का agro-climatic classification Trans-Gangetic Plains Region है।",
+ "Agro-climate","PYQ",
+ "HSSC Female Police Constable — 19 Sept 2021",
+ "19 सितम्बर 2021","FEMALE"
+);
+
+add(
+ "Agriculture Inspector 2016 के प्रश्न में cow के प्रथम दूध (colostrum) को calf को कम-से-कम कितने समय तक देने की बात पूछी गई थी?",
+ ["12 घंटे","24 घंटे","48 घंटे","10 घंटे"],
+ 1,
+ "उपलब्ध प्रश्नपत्र में सही विकल्प 24 घंटे दिया गया है।",
+ "Dairy Science","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Morning Session",
+ "2016 • Morning","AGRI"
+);
+
+add(
+ "Agriculture Inspector 2016 में पूछा गया था: किस poultry system में birds केवल house में confined रहते हैं?",
+ ["Semi Intensive","Extensive","Folding Unit","Intensive"],
+ 3,
+ "Intensive system में birds controlled housing में रखे जाते हैं।",
+ "Poultry","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Morning Session",
+ "2016 • Morning","AGRI"
+);
+
+add(
+ "Agriculture Inspector 2016 में animals को किस प्रकार के feed में अधिक रुचि होने का प्रश्न पूछा गया था?",
+ ["Powdered","Finely powdered","Raw","Pelleted"],
+ 3,
+ "प्रश्नपत्र के अनुसार सही उत्तर Pelleted feed है।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Morning Session",
+ "2016 • Morning","AGRI"
+);
+
+add(
+ "24 घंटे के लिए पशु को पोषण देने वाला ration क्या कहलाता है?",
+ ["Food-Water Ration","Nutrient Ration","Balanced Ration","Maintenance Ration"],
+ 2,
+ "Balanced ration में आवश्यक nutrients उचित मात्रा/अनुपात में होते हैं।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "दूध उत्पादन के लिए कौन-सा feed nutrient विशेष रूप से आवश्यक है?",
+ ["Protein","Amino acid","Simple carbohydrates","Minerals"],
+ 0,
+ "दूध उत्पादन के लिए पर्याप्त protein महत्वपूर्ण है।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "निम्न में से dry roughages का उदाहरण कौन-सा है?",
+ ["Hay, straws and fodders","Green clover, alfalfa, corn","Ash, corn, grass","Grass, corn, cotton seed"],
+ 0,
+ "Hay और straw dry roughage के सामान्य उदाहरण हैं।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "Calf को mother से अलग करने की विधि क्या कहलाती है?",
+ ["Ripple Method","Sucking Method","Lactating Method","Weaning Method"],
+ 3,
+ "Weaning में calf को दूध पिलाने की अवस्था से अलग किया जाता है।",
+ "Dairy Science","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Afternoon Session",
+ "2016 • Afternoon","AGRI"
+);
+
+add(
+ "Semi-intensive poultry system कब अपनाया जाता है?",
+ ["जब free space सीमित हो","जब birds कम हों","जब food सीमित हो","जब sunlight सीमित हो"],
+ 0,
+ "Semi-intensive system में उपलब्ध space की सीमा के कारण controlled/open दोनों व्यवस्थाएँ मिलती हैं।",
+ "Poultry","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "एक ही उम्र के chicks का एक batch क्या कहलाता है?",
+ ["Grower","Brood","Capon","Broody"],
+ 1,
+ "एक batch में एक समान आयु के chicks को brood कहा जाता है।",
+ "Poultry","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "पशुओं के लिए सबसे आवश्यक और सस्ता nutrient कौन-सा है?",
+ ["Water","Protein","Vitamins","Carbohydrates"],
+ 0,
+ "Water livestock nutrition का अत्यंत आवश्यक nutrient है।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "पशुओं के लिए feed में अधिक molasses देने से मुख्य समस्या क्या हो सकती है?",
+ ["अन्य feed की digestibility प्रभावित हो सकती है","Amino acid बढ़ता है","छोटी आंत सूजती है","Vitamin C बढ़ता है"],
+ 0,
+ "बहुत अधिक molasses feed digestion को प्रभावित कर सकता है।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "पशु/पक्षियों के लिए भोजन के रूप में cattle या livestock को दिया जाने वाला material क्या कहलाता है?",
+ ["Grower","Fodder","Straw only","Leaves only"],
+ 1,
+ "Fodder पशुओं के भोजन के लिए प्रयुक्त feed material है।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "Starch और sugar किस प्रकार के feed components हैं?",
+ ["Crude protein","Minerals","Simple carbohydrates","Vitamins"],
+ 2,
+ "Starch और sugars carbohydrates के रूप हैं।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "Relatively high fibre और low energy वाले feeds को क्या कहा जाता है?",
+ ["Roughages","Concentrates","Water","Minerals"],
+ 0,
+ "Roughages में fibre अधिक और digestible energy अपेक्षाकृत कम होती है।",
+ "Animal Nutrition","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "गाय के बच्चे को जन्म देने की प्रक्रिया को क्या कहते हैं?",
+ ["Peddling","Fecundity","Calving","Sterility"],
+ 2,
+ "Cattle में parturition को calving कहा जाता है।",
+ "Dairy Science","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Evening Session",
+ "2016 • Evening","AGRI"
+);
+
+add(
+ "Indoor booths में straw, sawdust या leaves फैलाने वाली poultry housing system कौन-सी है?",
+ ["Extensive","Free Range","Battery","Deep Litter"],
+ 3,
+ "Deep litter system में floor पर litter material की परत रखी जाती है।",
+ "Poultry","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Evening Session",
+ "2016 • Evening","AGRI"
+);
+
+add(
+ "अनाज को harvested plant से chaff से अलग करने के लिए कौन-सा equipment प्रयोग होता है?",
+ ["Thresher","Seed drill","Sprayer","Plough"],
+ 0,
+ "Thresher grain को plant material से अलग करने के लिए प्रयोग होता है।",
+ "Farm Machinery","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "फसल में weeds हटाने के लिए कौन-सा agricultural implement उपयोगी है?",
+ ["Plough","Hoe","Cultivator","Moat"],
+ 1,
+ "Hoe का प्रयोग निराई-गुड़ाई और weeds हटाने में किया जाता है।",
+ "Farm Implements","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016",
+ "2016","AGRI"
+);
+
+add(
+ "Potato digger का मुख्य उपयोग क्या है?",
+ ["Tubers को clean करना","Tubers काटना","Tubers thresh करना","Potato tubers को harvest करके expose करना"],
+ 3,
+ "Potato digger आलू के tubers को जमीन से निकालने/उजागर करने में मदद करता है।",
+ "Farm Machinery","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Tilling का अर्थ क्या है?",
+ ["फसल पर medicine डालना","बीज बोना","पौधों की वृद्धि के लिए उपयुक्त soil condition बनाना","सूखी branches काटना"],
+ 2,
+ "Tilling अर्थात जुताई soil को crop growth के लिए तैयार करने की प्रक्रिया है।",
+ "Farm Operations","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Kharif crops का सही उदाहरण कौन-सा है?",
+ ["Rice और wheat","Groundnut और peas","Rice और maize","Barley और maize"],
+ 2,
+ "Rice और maize सामान्य Kharif crops हैं।",
+ "Cropping Seasons","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Rabi crops का सही उदाहरण कौन-सा है?",
+ ["Barley और wheat","Groundnut और wheat","Rice और barley","Peas और maize"],
+ 0,
+ "Wheat और barley Rabi season की प्रमुख crops हैं।",
+ "Cropping Seasons","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "ऐसी breeding method जिसमें offspring दोनों parents से बेहतर प्रदर्शन कर सकता है, क्या कहलाती है?",
+ ["Cross hybridisation","Heterosis","Self-pollination","Mutation"],
+ 1,
+ "Heterosis या hybrid vigour में hybrid parent forms से superior हो सकता है।",
+ "Plant Breeding","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Desired pure-line variety बनाने के लिए कौन-सी विधि उपयोगी है?",
+ ["Cross hybridisation","Heterosis","Self-pollination","Mutation"],
+ 2,
+ "Self-pollination pure lines के development में महत्वपूर्ण है।",
+ "Plant Breeding","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Plant tissue culture में culture के लिए उपयोग किए जाने वाले plant part को क्या कहते हैं?",
+ ["Callus","Stock","Anther","Explant"],
+ 3,
+ "Explant वह plant tissue/part है जिसे culture medium पर रखा जाता है।",
+ "Plant Biotechnology","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Shoot formation को induce करने वाला plant hormone कौन-सा है?",
+ ["Auxin","Cytokinin","Florigen","Vernalin"],
+ 1,
+ "Cytokinin shoot proliferation/formation में महत्वपूर्ण भूमिका निभाता है।",
+ "Plant Growth Regulators","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Sonalika और Kalyan Sona किस फसल की high-yielding varieties हैं?",
+ ["Rice","Wheat","Maize","Ragi"],
+ 1,
+ "Sonalika और Kalyan Sona wheat की प्रसिद्ध varieties हैं।",
+ "Crop Varieties","PYQ",
+ "HSSC Agriculture Inspector Advt. 6/2016 — Soil Conservation",
+ "2016","AGRI"
+);
+
+add(
+ "Sharbati Sonora किस फसल की mutant variety है?",
+ ["Rice","Maize","Wheat","Pea"],
+ 2,
+ "Sharbati Sonora गेहूँ की mutant variety है।",
+ "Crop Varieties","PYQ",
+ "HSSC Agriculture Inspector Soil Conservation — 2016",
+ "2016","AGRI"
+);
+
+add(
+ "Citrus canker किस प्रकार के pathogen से होने वाला रोग है?",
+ ["Bacteria","Virus","Fungus","Nematode"],
+ 0,
+ "Citrus canker एक bacterial disease है।",
+ "Plant Pathology","PYQ",
+ "HSSC Agriculture Inspector Soil Conservation — 2016",
+ "2016","AGRI"
+);
+
+add(
+ "Atlas 66 wheat variety किस विशेषता के लिए विकसित की गई थी?",
+ ["Increased iron content","Low nitrogen and sugar content","High protein content","Pest resistance"],
+ 2,
+ "Atlas 66 high-protein wheat variety के रूप में प्रसिद्ध है।",
+ "Crop Breeding","PYQ",
+ "HSSC Agriculture Inspector Soil Conservation — 2016",
+ "2016","AGRI"
+);
+
+
+/* =========================================================
+   PYQ-BASED / HSSC AGRICULTURE-ANIMAL HUSBANDRY BANK
+   ========================================================= */
+
+add("हरियाणा में सबसे अधिक गेहूँ उत्पादन के लिए प्रसिद्ध जिला कौन-सा माना जाता है?",
+["करनाल","नूंह","चरखी दादरी","पंचकूला"],0,
+"करनाल Haryana के प्रमुख wheat-producing districts में है।","Haryana Agriculture","PYQ-BASED",
+"HSSC Agriculture Inspector 2016 question theme","", "AGRI");
+
+add("Haryana की कौन-सी फसल खरीफ की प्रमुख फसल है?",
+["गेहूँ","सरसों","धान","चना"],2,
+"धान मुख्यतः खरीफ season में बोया जाता है।","Cropping Seasons","PYQ-BASED","HSSC Agriculture PYQ theme","","AGRI");
+
+add("अरहर को सामान्यतः किस नाम से जाना जाता है?",
+["Red gram","Black gram","Green gram","Horse gram"],0,
+"अरहर = pigeon pea = red gram.","Pulses","PYQ-BASED","HSSC Police 2021 agriculture question theme","","MALE");
+
+add("हरियाणा की मुख्य रबी फसल कौन-सी है?",
+["गेहूँ","कपास","धान","बाजरा"],0,
+"गेहूँ Haryana की प्रमुख Rabi crop है।","Haryana Agriculture","PYQ-BASED","HSSC Agriculture PYQ theme","","EXTRA");
+
+add("हरियाणा की प्रमुख खरीफ तिलहनी फसल कौन-सी है?",
+["सरसों","मूंगफली","तिल","सोयाबीन"],1,
+"मूंगफली खरीफ oilseed crop है।","Oilseeds","PYQ-BASED","HSSC Agriculture PYQ theme","","EXTRA");
+
+add("पौधों की complete plant बनने की क्षमता को क्या कहते हैं?",
+["Heterosis","Totipotency","Dormancy","Etiolation"],1,
+"Totipotency एक plant cell की पूर्ण पौधा बनाने की क्षमता है।","Plant Biotechnology","PYQ-BASED","HSSC Agriculture Inspector theme","","AGRI");
+
+add("Cross hybridization में pollen किससे किस पर transfer किया जाता है?",
+["Male to female stigma","Female to male stigma","Root to leaf","Leaf to root"],0,
+"Desired cross में male parent का pollen female parent के stigma पर रखा जाता है।","Plant Breeding","PYQ-BASED","HSSC Agriculture Inspector 2016","","AGRI");
+
+add("मक्का का वैज्ञानिक नाम क्या है?",
+["Triticum aestivum","Oryza sativa","Zea mays","Cicer arietinum"],2,
+"Maize का botanical name Zea mays है।","Crop Science","HSSC Pattern Extra");
+
+add("गेहूँ का वैज्ञानिक नाम क्या है?",
+["Triticum aestivum","Zea mays","Oryza sativa","Gossypium arboreum"],0,
+"Triticum aestivum bread wheat का botanical name है।","Crop Science","HSSC Pattern Extra");
+
+add("धान का वैज्ञानिक नाम क्या है?",
+["Oryza sativa","Triticum aestivum","Zea mays","Cajanus cajan"],0,
+"Oryza sativa cultivated rice का botanical name है।","Crop Science","HSSC Pattern Extra");
+
+add("चना किस botanical genus से संबंधित है?",
+["Cicer","Cajanus","Pisum","Vigna"],0,
+"Gram/chickpea का genus Cicer है।","Pulses","HSSC Pattern Extra");
+
+add("अरहर का botanical name क्या है?",
+["Cajanus cajan","Cicer arietinum","Vigna radiata","Pisum sativum"],0,
+"Pigeon pea का botanical name Cajanus cajan है।","Pulses","HSSC Pattern Extra");
+
+add("मूंग का botanical name क्या है?",
+["Vigna radiata","Cajanus cajan","Cicer arietinum","Vigna mungo"],0,
+"Green gram = Vigna radiata.","Pulses","HSSC Pattern Extra");
+
+add("उड़द का botanical name क्या है?",
+["Vigna mungo","Vigna radiata","Cicer arietinum","Pisum sativum"],0,
+"Black gram = Vigna mungo.","Pulses","HSSC Pattern Extra");
+
+add("सरसों मुख्यतः किस प्रकार की crop है?",
+["Oilseed","Fibre crop","Sugar crop","Beverage crop"],0,
+"Mustard प्रमुख oilseed crop है।","Oilseeds","HSSC Pattern Extra");
+
+add("कपास किस प्रकार की crop है?",
+["Fibre crop","Pulse crop","Oilseed","Tuber crop"],0,
+"Cotton एक प्रमुख fibre crop है।","Fibre Crops","HSSC Pattern Extra");
+
+add("गन्ने से मुख्य रूप से क्या प्राप्त होता है?",
+["Sugar","Oil","Protein isolate","Fibre only"],0,
+"Sugarcane sugar industry की मुख्य raw material crop है।","Cash Crops","HSSC Pattern Extra");
+
+add("कपास का botanical genus कौन-सा है?",
+["Gossypium","Triticum","Oryza","Zea"],0,
+"Cotton Gossypium genus से संबंधित है।","Fibre Crops","HSSC Pattern Extra");
+
+add("Green Revolution मुख्यतः किससे संबंधित है?",
+["Food-grain production","Milk production","Fish production","Egg production"],0,
+"Green Revolution का मुख्य focus food-grain productivity बढ़ाना था।","Agricultural Revolutions","HSSC Pattern Extra");
+
+add("White Revolution किससे संबंधित है?",
+["Milk","Fish","Oilseeds","Eggs"],0,
+"White Revolution = milk/dairy production.","Agricultural Revolutions","HSSC Pattern Extra");
+
+add("Blue Revolution किससे संबंधित है?",
+["Fisheries","Milk","Wheat","Fertilizers"],0,
+"Blue Revolution fisheries production से जुड़ी है।","Agricultural Revolutions","HSSC Pattern Extra");
+
+add("Yellow Revolution किससे संबंधित है?",
+["Oilseed production","Milk","Fish","Wheat"],0,
+"Yellow Revolution oilseed production से संबंधित है।","Agricultural Revolutions","HSSC Pattern Extra");
+
+add("भारत में Green Revolution के प्रमुख वैज्ञानिक किसे कहा जाता है?",
+["M. S. Swaminathan","Verghese Kurien","Norman Borlaug","M. Visvesvaraya"],0,
+"भारत में Green Revolution के प्रमुख architects में M. S. Swaminathan का नाम प्रमुख है।","Agricultural History","HSSC Pattern Extra");
+
+add("भारत में White Revolution के जनक किसे कहा जाता है?",
+["Verghese Kurien","M. S. Swaminathan","Norman Borlaug","C. Subramaniam"],0,
+"Dr. Verghese Kurien को White Revolution का father कहा जाता है।","Dairy Development","HSSC Pattern Extra");
+
+add("पौधे में nitrogen की कमी का सामान्य लक्षण क्या है?",
+["पुरानी पत्तियों का पीला पड़ना","नई पत्तियों का नीला होना","फलों का काला होना","जड़ों का नीला होना"],0,
+"Nitrogen mobile nutrient है, इसलिए deficiency पहले older leaves में chlorosis दिखा सकती है।","Plant Nutrition","HSSC Pattern Extra");
+
+add("Phosphorus की कमी सामान्यतः किससे जुड़ी होती है?",
+["जड़ विकास में कमी","बहुत अधिक chlorophyll","अत्यधिक branching","अत्यधिक flowering"],0,
+"Phosphorus root development और energy transfer में महत्वपूर्ण है।","Plant Nutrition","HSSC Pattern Extra");
+
+add("Potassium का प्रमुख कार्य क्या है?",
+["Water regulation और enzyme activation","DNA का निर्माण ही केवल","केवल flower colour","केवल seed coat"],0,
+"Potassium plant water relations और अनेक enzymes को regulate करता है।","Plant Nutrition","HSSC Pattern Extra");
+
+add("Urea में nitrogen लगभग कितना होता है?",
+["46%","18%","60%","10%"],0,
+"Commercial urea में लगभग 46% nitrogen होता है।","Fertilizers","HSSC Pattern Extra");
+
+add("DAP का पूरा नाम क्या है?",
+["Diammonium Phosphate","Double Ammonium Potash","Di-Acid Phosphate","Direct Ammonium Product"],0,
+"DAP = Diammonium Phosphate.","Fertilizers","HSSC Pattern Extra");
+
+add("Vermicompost बनाने में किसका उपयोग किया जाता है?",
+["Earthworms","Honey bees","Silkworms","Termites only"],0,
+"Earthworms organic waste decomposition में मदद करते हैं।","Organic Farming","HSSC Pattern Extra");
+
+add("Green manure का उदाहरण कौन-सा है?",
+["Dhaincha","Wheat","Cotton","Potato"],0,
+"Dhaincha (Sesbania) green manure crop के रूप में प्रयुक्त होती है।","Organic Farming","HSSC Pattern Extra");
+
+add("मिट्टी की pH 7 से कम हो तो मिट्टी कैसी होती है?",
+["अम्लीय","क्षारीय","तटस्थ","लवण-मुक्त"],0,
+"pH below 7 acidic condition दर्शाता है।","Soil Science","HSSC Pattern Extra");
+
+add("मिट्टी की pH 7 से अधिक हो तो?",
+["क्षारीय","अम्लीय","तटस्थ","केवल sandy"],0,
+"pH above 7 alkaline/basic soil को दर्शाता है।","Soil Science","HSSC Pattern Extra");
+
+add("मिट्टी की जल धारण क्षमता किस soil में सामान्यतः अधिक होती है?",
+["Clay soil","Sandy soil","Gravel","Rock"],0,
+"Clay particles छोटे होते हैं और water holding capacity अधिक होती है।","Soil Science","HSSC Pattern Extra");
+
+add("Sandy soil में water drainage कैसा होता है?",
+["तेज","बहुत धीमा","बिल्कुल नहीं","स्थिर"],0,
+"Sand में बड़े pores होने के कारण drainage तेज होती है।","Soil Science","HSSC Pattern Extra");
+
+add("Crop rotation का प्रमुख लाभ क्या है?",
+["Soil fertility और pest management में मदद","केवल irrigation बढ़ाना","केवल harvesting रोकना","केवल seed size बढ़ाना"],0,
+"Rotation nutrient balance और pest/disease cycles को manage करने में मदद करता है।","Agronomy","HSSC Pattern Extra");
+
+add("Mixed cropping का अर्थ क्या है?",
+["एक ही field में एक से अधिक crops साथ उगाना","केवल एक crop उगाना","केवल fruit trees लगाना","केवल fodder उगाना"],0,
+"Mixed cropping में एक field में एक से अधिक crops उगाई जाती हैं।","Agronomy","HSSC Pattern Extra");
+
+add("Intercropping क्या है?",
+["दो या अधिक crops को निश्चित row arrangement में साथ उगाना","केवल एक crop","केवल orchard","केवल nursery"],0,
+"Intercropping में crops spatial arrangement के साथ grow की जाती हैं।","Agronomy","HSSC Pattern Extra");
+
+add("Weed किसे कहा जाता है?",
+["अनचाहा पौधा जो crop के साथ उगता है","मुख्य crop","सिर्फ fertilizer","सिर्फ insect"],0,
+"Weed unwanted plant है जो crop production में competition करता है।","Weed Science","HSSC Pattern Extra");
+
+add("Herbicide किसके नियंत्रण के लिए प्रयोग होता है?",
+["Weeds","Insects only","Fungi only","Rodents only"],0,
+"Herbicides weeds को control करने के लिए उपयोग होते हैं।","Plant Protection","HSSC Pattern Extra");
+
+add("Insecticide किसके नियंत्रण के लिए प्रयोग होता है?",
+["Insects","Weeds","Fungi","Nematodes only"],0,
+"Insecticides insects के management में उपयोग होते हैं।","Plant Protection","HSSC Pattern Extra");
+
+add("Fungicide किसके नियंत्रण के लिए प्रयोग होता है?",
+["Fungi","Insects","Weeds","Birds"],0,
+"Fungicides fungal diseases/pathogens के विरुद्ध प्रयोग होते हैं।","Plant Protection","HSSC Pattern Extra");
+
+add("Nematode क्या है?",
+["Microscopic roundworm","Fungus","Virus","Bacterium"],0,
+"Nematodes microscopic roundworms का समूह हैं।","Plant Protection","HSSC Pattern Extra");
+
+add("Drip irrigation में पानी कहाँ दिया जाता है?",
+["Root zone के पास","पूरे field में बाढ़ की तरह","केवल पत्तियों पर","केवल हवा में"],0,
+"Drip system root zone के पास controlled water देता है।","Irrigation","HSSC Pattern Extra");
+
+add("Sprinkler irrigation किस स्थिति में विशेष रूप से उपयोगी हो सकती है?",
+["Uneven land / light soils","केवल deep pond","केवल flooded rice","केवल forests"],0,
+"Sprinkler uneven land और कई soil conditions में उपयोगी है।","Irrigation","HSSC Pattern Extra");
+
+add("धान की फसल में सामान्यतः किसकी आवश्यकता अधिक होती है?",
+["Water","Salt","Oil","Dry heat only"],0,
+"Rice water-demanding crop है, हालांकि modern systems water saving भी करते हैं।","Agronomy","HSSC Pattern Extra");
+
+add("गेहूँ मुख्यतः किस season की crop है?",
+["Rabi","Kharif","Zaid only","Perennial only"],0,
+"Wheat भारत की प्रमुख Rabi crop है।","Cropping Seasons","HSSC Pattern Extra");
+
+add("बाजरा मुख्यतः किस season की crop है?",
+["Kharif","Rabi","Winter only","Perennial"],0,
+"Pearl millet/Bajra मुख्यतः Kharif crop है।","Cereal Crops","HSSC Pattern Extra");
+
+add("सरसों मुख्यतः किस season में बोई जाती है?",
+["Rabi","Kharif","Zaid","Monsoon perennial"],0,
+"Mustard प्रमुख Rabi oilseed crop है।","Oilseeds","HSSC Pattern Extra");
+
+add("चना मुख्यतः किस season की pulse है?",
+["Rabi","Kharif","Summer perennial","Monsoon fruit"],0,
+"Gram/chickpea प्रमुख Rabi pulse है।","Pulses","HSSC Pattern Extra");
+
+add("मूंग की फसल किस season में भी उगाई जाती है?",
+["Kharif और Zaid दोनों में","केवल winter","केवल monsoon","केवल perennial"],0,
+"Moong को Kharif के साथ Zaid season में भी उगाया जाता है।","Pulses","HSSC Pattern Extra");
+
+add("Horticulture में मुख्यतः क्या शामिल है?",
+["Fruits, vegetables और ornamental crops","केवल cereals","केवल livestock","केवल fisheries"],0,
+"Horticulture fruits, vegetables, flowers आदि का क्षेत्र है।","Horticulture","HSSC Pattern Extra");
+
+add("Pomology किसका अध्ययन है?",
+["Fruits","Vegetables","Flowers","Soils"],0,
+"Pomology fruit science है।","Horticulture","HSSC Pattern Extra");
+
+add("Olericulture किसका अध्ययन है?",
+["Vegetable crops","Fruit crops","Milk","Soil"],0,
+"Olericulture vegetable science है।","Horticulture","HSSC Pattern Extra");
+
+add("Floriculture किससे संबंधित है?",
+["Flower crops","Milk","Cereals","Animal feed"],0,
+"Floriculture flowers की cultivation से संबंधित है।","Horticulture","HSSC Pattern Extra");
+
+add("Dairy farming का मुख्य उद्देश्य क्या है?",
+["Milk production","Egg production","Honey production","Silk production"],0,
+"Dairy farming milk-producing animals पर केंद्रित है।","Dairy","HSSC Pattern Extra");
+
+add("भारत में buffalo की प्रसिद्ध dairy breed कौन-सी है?",
+["Murrah","Sahiwal","Gir","Kangayam"],0,
+"Murrah Haryana की प्रसिद्ध buffalo breed है।","Animal Breeds","HSSC Pattern Extra");
+
+add("Murrah buffalo मुख्यतः किस राज्य से प्रसिद्ध रूप से जुड़ी है?",
+["Haryana","Kerala","Assam","Odisha"],0,
+"Murrah breed Haryana से विशेष रूप से जुड़ी है।","Animal Breeds","HSSC Pattern Extra");
+
+add("Sahiwal किस प्रकार का पशु है?",
+["Cattle breed","Buffalo breed","Goat breed","Sheep breed"],0,
+"Sahiwal cattle की प्रसिद्ध dairy breed है।","Animal Breeds","HSSC Pattern Extra");
+
+add("Gir किसकी प्रसिद्ध breed है?",
+["Cattle","Buffalo","Sheep","Goat"],0,
+"Gir एक प्रमुख cattle breed है।","Animal Breeds","HSSC Pattern Extra");
+
+add("Nili-Ravi किसकी breed है?",
+["Buffalo","Cattle","Goat","Sheep"],0,
+"Nili-Ravi buffalo breed है।","Animal Breeds","HSSC Pattern Extra");
+
+add("Haryana की famous cattle breed कौन-सी है?",
+["Hariana","Murrah","Nili-Ravi","Jamunapari"],0,
+"Hariana Haryana से जुड़ी प्रसिद्ध cattle breed है।","Animal Breeds","HSSC Pattern Extra");
+
+add("Jamunapari किस पशु की breed है?",
+["Goat","Buffalo","Cattle","Sheep"],0,
+"Jamunapari एक प्रसिद्ध goat breed है।","Animal Breeds","HSSC Pattern Extra");
+
+add("Angora किस animal के wool/hair से संबंधित breed name है?",
+["Rabbit","Cow","Buffalo","Hen"],0,
+"Angora rabbits/other animals के fine hair/wool context में प्रसिद्ध है।","Animal Husbandry","HSSC Pattern Extra");
+
+add("Poultry farming मुख्यतः किसके लिए की जाती है?",
+["Eggs और meat","Milk","Wool","Silk"],0,
+"Poultry production का मुख्य focus eggs और meat है।","Poultry","HSSC Pattern Extra");
+
+add("Broiler किस production के लिए पाले जाते हैं?",
+["Meat","Eggs only","Wool","Milk"],0,
+"Broilers meat production के लिए selected chickens हैं।","Poultry","HSSC Pattern Extra");
+
+add("Layer birds किस production के लिए रखे जाते हैं?",
+["Eggs","Milk","Wool","Leather"],0,
+"Layers egg production के लिए रखे जाते हैं।","Poultry","HSSC Pattern Extra");
+
+add("Capon किससे संबंधित term है?",
+["Castrated male chicken","Female calf","Buffalo calf","Sheep"],0,
+"Capon castrated male chicken को कहा जाता है।","Poultry","HSSC Pattern Extra");
+
+add("Artificial insemination का मुख्य उद्देश्य क्या है?",
+["Selected semen से breeding","Feed preparation","Vaccination","Milking"],0,
+"AI में selected male का semen female reproductive tract में introduce किया जाता है।","Animal Breeding","HSSC Pattern Extra");
+
+add("Animal breeding का प्रमुख उद्देश्य क्या है?",
+["Desired traits सुधारना","केवल रंग बदलना","केवल weight घटाना","केवल feed कम करना"],0,
+"Breeding programmes productive और desirable traits सुधारने के लिए चलाए जाते हैं।","Animal Breeding","HSSC Pattern Extra");
+
+add("Livestock में vaccination का मुख्य उद्देश्य क्या है?",
+["Disease prevention","Milk colour change","Weight loss","Feed drying"],0,
+"Vaccination infectious diseases से protection के लिए होती है।","Animal Health","HSSC Pattern Extra");
+
+add("FMD का पूरा नाम क्या है?",
+["Foot and Mouth Disease","Food Milk Disease","Farm Meat Disorder","Fever Milk Disease"],0,
+"FMD = Foot and Mouth Disease.","Animal Diseases","HSSC Pattern Extra");
+
+add("Anthrax किस प्रकार का रोग है?",
+["Bacterial","Viral","Fungal","Nutritional"],0,
+"Anthrax Bacillus anthracis से होने वाला bacterial disease है।","Animal Diseases","HSSC Pattern Extra");
+
+add("Black Quarter किससे संबंधित है?",
+["Cattle disease","Poultry breed","Crop variety","Irrigation method"],0,
+"Black Quarter/Blackleg cattle में महत्वपूर्ण bacterial disease है।","Animal Diseases","HSSC Pattern Extra");
+
+add("Mastitis मुख्यतः किस अंग को प्रभावित करता है?",
+["Udder","Horn","Hoof","Tail"],0,
+"Mastitis mammary gland/udder की inflammation है।","Dairy Diseases","HSSC Pattern Extra");
+
+add("Colostrum क्या है?",
+["जन्म के बाद का पहला दूध","पानी","Fodder","Mineral mixture"],0,
+"Colostrum birth के बाद produced first milk है, antibodies से rich होता है।","Dairy Science","HSSC Pattern Extra");
+
+add("Calf को colostrum जल्दी देने का मुख्य लाभ क्या है?",
+["Immunity","Horn growth","Hair colour","Hoof size"],0,
+"Colostrum immunoglobulins के कारण passive immunity देता है।","Dairy Science","HSSC Pattern Extra");
+
+add("Balanced ration में क्या होना चाहिए?",
+["आवश्यक nutrients उचित मात्रा में","केवल protein","केवल water","केवल minerals"],0,
+"Balanced ration में animal की आवश्यकता के अनुसार सभी आवश्यक nutrients होते हैं।","Animal Nutrition","HSSC Pattern Extra");
+
+add("Roughage में सामान्यतः क्या अधिक होता है?",
+["Fibre","Sugar only","Salt only","Water only"],0,
+"Roughages fibre-rich feeds होते हैं।","Animal Nutrition","HSSC Pattern Extra");
+
+add("Concentrate feed में सामान्यतः क्या होता है?",
+["Nutrients की अधिक concentration और कम fibre","केवल straw","केवल water","केवल soil"],0,
+"Concentrates में nutrients की density अधिक होती है।","Animal Nutrition","HSSC Pattern Extra");
+
+add("Silage किसका preserved feed है?",
+["Green fodder","Dry soil","Milk","Egg"],0,
+"Silage fermented/preserved green forage है।","Animal Nutrition","HSSC Pattern Extra");
+
+add("Hay क्या है?",
+["सूखा हुआ forage","Fermented milk","Green manure only","Mineral salt"],0,
+"Hay properly dried forage है।","Animal Nutrition","HSSC Pattern Extra");
+
+add("Livestock में mineral mixture क्यों दिया जाता है?",
+["Mineral deficiencies रोकने के लिए","केवल पानी बढ़ाने के लिए","केवल colour बदलने के लिए","केवल vaccination के लिए"],0,
+"Mineral mixture essential mineral requirements पूरा करने में मदद करता है।","Animal Nutrition","HSSC Pattern Extra");
+
+add("Deworming का उद्देश्य क्या है?",
+["Internal parasites का नियंत्रण","Bacterial vaccination","Milking","Feed grinding"],0,
+"Deworming internal parasitic worms को control करने के लिए की जाती है।","Animal Health","HSSC Pattern Extra");
+
+add("Poultry में brooding का अर्थ क्या है?",
+["Chicks को आवश्यक heat देना","Eggs बेचना","Feed काटना","Birds vaccinate करना ही"],0,
+"Brooding में chicks को प्रारंभिक अवस्था में suitable temperature दिया जाता है।","Poultry","HSSC Pattern Extra");
+
+add("Deep litter poultry system में litter material का उपयोग क्यों किया जाता है?",
+["Floor management और moisture/waste absorption के लिए","Egg colour बदलने के लिए","Birds का DNA बदलने के लिए","Feed बनाना"],0,
+"Deep litter bedding moisture और droppings management में मदद करती है।","Poultry","HSSC Pattern Extra");
+
+add("Poultry में ventilation का मुख्य उद्देश्य क्या है?",
+["Fresh air और moisture/heat management","केवल light बंद करना","Feed रोकना","Eggs freeze करना"],0,
+"Ventilation air quality, temperature और humidity control में मदद करता है।","Poultry","HSSC Pattern Extra");
+
+add("Artificial incubation में eggs को क्या दिया जाता है?",
+["Controlled temperature और humidity","केवल sunlight","केवल cold air","केवल feed"],0,
+"Hatchery में temperature और humidity नियंत्रित की जाती है।","Poultry","HSSC Pattern Extra");
+
+add("Agricultural implements में seed drill का उपयोग किसलिए होता है?",
+["Seed placement/sowing","Harvesting milk","Weed burning","Animal vaccination"],0,
+"Seed drill seed को उचित depth/spacing पर sow करती है।","Farm Machinery","HSSC Pattern Extra");
+
+add("Cultivator का प्रमुख उपयोग क्या है?",
+["Soil tillage और weed control","Milk extraction","Egg incubation","Fruit packing"],0,
+"Cultivator primary/secondary tillage और weed control में उपयोगी है।","Farm Machinery","HSSC Pattern Extra");
+
+add("Plough का मुख्य काम क्या है?",
+["Soil को turn/loosen करना","Milk cooling","Egg grading","Animal vaccination"],0,
+"Plough soil inversion और primary tillage में प्रयोग होता है।","Farm Machinery","HSSC Pattern Extra");
+
+add("Harvester का प्रमुख काम क्या है?",
+["Crop harvesting","Seed germination","Milk testing","Animal breeding"],0,
+"Harvesters mature crops को काटने/collect करने के लिए उपयोग होते हैं।","Farm Machinery","HSSC Pattern Extra");
+
+add("Threshing का अर्थ क्या है?",
+["Grain को harvested plant material से अलग करना","Seed बोना","Irrigation करना","Weed spray करना"],0,
+"Threshing grain को stalk/chaff से अलग करने की प्रक्रिया है।","Post Harvest","HSSC Pattern Extra");
+
+add("Winnowing किस प्रक्रिया से संबंधित है?",
+["Grain और lighter chaff को हवा से अलग करना","Plant breeding","Animal breeding","Irrigation"],0,
+"Winnowing में हवा के द्वारा lighter chaff अलग किया जाता है।","Post Harvest","HSSC Pattern Extra");
+
+add("Agriculture में MSP का पूरा नाम क्या है?",
+["Minimum Support Price","Maximum Selling Price","Market Supply Plan","Minimum Seed Production"],0,
+"MSP = Minimum Support Price.","Agricultural Economics","HSSC Pattern Extra");
+
+add("Kharif crops सामान्यतः किस season में बोई जाती हैं?",
+["Monsoon","Winter","Late spring only","Autumn only"],0,
+"Kharif crops monsoon rainfall के साथ जुड़ी होती हैं।","Cropping Seasons","HSSC Pattern Extra");
+
+add("Rabi crops सामान्यतः कब बोई जाती हैं?",
+["Winter season","Monsoon","Peak summer","Only autumn"],0,
+"Rabi crops cool season में बोई जाती हैं और spring में harvest होती हैं।","Cropping Seasons","HSSC Pattern Extra");
+
+add("Zaid crops किस अवधि में उगाई जाती हैं?",
+["Rabi और Kharif के बीच","केवल winter","केवल monsoon","केवल perennial"],0,
+"Zaid crops Rabi harvest और Kharif sowing के बीच की गर्म अवधि में उगती हैं।","Cropping Seasons","HSSC Pattern Extra");
+
+add("Photoperiodism किससे संबंधित है?",
+["Day length के प्रति plant response","Soil pH","Animal feed","Irrigation pressure"],0,
+"Photoperiodism plants का day/night length के प्रति response है।","Plant Physiology","HSSC Pattern Extra");
+
+add("Photosynthesis में पौधे मुख्यतः किस gas को लेते हैं?",
+["Carbon dioxide","Oxygen","Nitrogen gas","Hydrogen"],0,
+"Photosynthesis में CO₂ carbon source है।","Plant Physiology","HSSC Pattern Extra");
+
+add("Leguminous plants में nitrogen fixation में कौन मदद करता है?",
+["Rhizobium","Yeast","Amoeba","Virus"],0,
+"Rhizobium bacteria legume roots में symbiotic nitrogen fixation करते हैं।","Soil Microbiology","HSSC Pattern Extra");
+
+add("Rhizobium कहाँ पाया जाता है?",
+["Legume root nodules","Flower petals","Fruit skin","Animal rumen only"],0,
+"Rhizobium legumes की root nodules में symbiotic association बनाता है।","Soil Microbiology","HSSC Pattern Extra");
+
+add("Organic farming में मुख्य जोर किस पर होता है?",
+["Organic inputs और ecological management","केवल synthetic chemicals","केवल heavy machinery","केवल irrigation"],0,
+"Organic farming natural/organic inputs और ecological processes को महत्व देती है।","Organic Farming","HSSC Pattern Extra");
+
+add("Biofertilizer का उदाहरण कौन-सा है?",
+["Rhizobium","Urea","DAP","Potash"],0,
+"Rhizobium एक microbial biofertilizer है।","Biofertilizers","HSSC Pattern Extra");
+
+add("Soil erosion का अर्थ क्या है?",
+["Topsoil का हटना","Seed germination","Crop pollination","Milk secretion"],0,
+"Wind/water आदि से fertile topsoil का removal soil erosion है।","Soil Conservation","HSSC Pattern Extra");
+
+add("Contour farming किसके नियंत्रण में उपयोगी है?",
+["Water erosion","Milk disease","Poultry disease","Seed dormancy"],0,
+"Contour cultivation slope पर runoff और erosion कम करने में मदद करती है।","Soil Conservation","HSSC Pattern Extra");
+
+add("Shelterbelts का उपयोग किसके नियंत्रण में किया जाता है?",
+["Wind erosion","Milk production","Egg production","Fungal infection"],0,
+"Trees/vegetation wind speed कम करके wind erosion घटाते हैं।","Soil Conservation","HSSC Pattern Extra");
+
+add("Mulching का प्रमुख लाभ क्या है?",
+["Soil moisture conservation और weed suppression","केवल animal feeding","Egg hatching","Milk processing"],0,
+"Mulch soil surface cover करके evaporation और weeds कम कर सकता है।","Agronomy","HSSC Pattern Extra");
+
+add("Nursery में मुख्यतः क्या तैयार किया जाता है?",
+["Seedlings/young plants","Milk","Eggs","Fertilizer"],0,
+"Nursery में young seedlings को establish किया जाता है।","Horticulture","HSSC Pattern Extra");
+
+add("Grafting किससे संबंधित horticultural propagation method है?",
+["दो plant parts को जोड़ना","केवल seed drying","Animal vaccination","Milk processing"],0,
+"Grafting में scion और rootstock को जोड़कर नया plant तैयार किया जाता है।","Horticulture","HSSC Pattern Extra");
+
+add("Layering किसका method है?",
+["Vegetative propagation","Animal breeding","Soil testing","Irrigation"],0,
+"Layering vegetative propagation की विधि है।","Horticulture","HSSC Pattern Extra");
+
+add("Cutting द्वारा propagation में क्या उपयोग किया जाता है?",
+["Plant part such as stem/root/leaf","केवल pollen","केवल fruit","केवल seed coat"],0,
+"Cutting में suitable vegetative plant part से नया plant develop कराया जाता है।","Horticulture","HSSC Pattern Extra");
+
+add("Transplanting का अर्थ क्या है?",
+["Seedlings को nursery से main field में लगाना","Grain thresh करना","Milk निकालना","Egg incubate करना"],0,
+"Transplanting established seedlings को final field में shift करना है।","Agronomy","HSSC Pattern Extra");
+
+add("Seed treatment का प्रमुख उद्देश्य क्या है?",
+["Seed-borne diseases/pests से protection और better establishment","केवल seed colour बदलना","केवल irrigation","केवल harvesting"],0,
+"Seed treatment germination/establishment और disease protection में मदद करता है।","Seed Science","HSSC Pattern Extra");
+
+add("Seed germination के लिए सामान्यतः किसकी आवश्यकता होती है?",
+["Water, suitable temperature और oxygen","केवल fertilizer","केवल sunlight","केवल pesticide"],0,
+"Most seeds को germination के लिए moisture, suitable temperature और oxygen चाहिए।","Seed Science","HSSC Pattern Extra");
+
+add("Seed dormancy का अर्थ क्या है?",
+["Suitable conditions के बावजूद germination का अस्थायी रुकना","Seed का हमेशा मर जाना","Fruit formation","Animal breeding"],0,
+"Dormancy germination को temporarily prevent करने वाली physiological condition है।","Seed Science","HSSC Pattern Extra");
+
+add("Agricultural extension का उद्देश्य क्या है?",
+["Farmers तक useful knowledge/technology पहुँचाना","केवल tax collection","केवल animal sale","केवल land registration"],0,
+"Extension farmers को improved practices और technologies अपनाने में मदद करती है।","Agricultural Extension","HSSC Pattern Extra");
+
+add("ICAR का पूरा नाम क्या है?",
+["Indian Council of Agricultural Research","Indian Crop Agriculture Registry","Indian Council of Animal Roads","International Council of Agriculture Research"],0,
+"ICAR = Indian Council of Agricultural Research.","Agricultural Institutions","HSSC Pattern Extra");
+
+add("CCSHAU कहाँ स्थित है?",
+["Hisar","Karnal","Rohtak","Ambala"],0,
+"Chaudhary Charan Singh Haryana Agricultural University Hisar में स्थित है।","Agricultural Institutions","HSSC Pattern Extra");
+
+add("National Dairy Research Institute (NDRI) हरियाणा में कहाँ स्थित है?",
+["Karnal","Hisar","Sirsa","Panipat"],0,
+"NDRI Karnal में स्थित है।","Dairy Institutions","HSSC Pattern Extra");
+
+add("Central Institute for Research on Buffaloes (CIRB) हरियाणा के किस शहर से जुड़ा है?",
+["Hisar","Karnal","Gurugram","Ambala"],0,
+"CIRB Hisar में स्थित प्रमुख buffalo research institute है।","Animal Institutions","HSSC Pattern Extra");
+
+add("पशुपालन में breeding programme का एक मुख्य लक्ष्य क्या है?",
+["High productive ability / desirable traits","केवल रंग","केवल horn length","केवल age बढ़ाना"],0,
+"Breeding programmes का उद्देश्य desired productive traits को improve करना है।","Animal Breeding","PYQ-BASED","HSSC Police SI / Agriculture PYQ theme","","EXTRA");
+
+add("Single Cell Protein (SCP) किससे संबंधित है?",
+["Microbial biomass used as protein source","Soil water","Crop disease","Milk fat"],0,
+"SCP microbial biomass से प्राप्त protein source है।","Animal/Food Nutrition","PYQ-BASED","HSSC Agriculture Inspector PYQ theme","","AGRI");
+
+add("Plant breeding में pre-existing genetic variability क्यों महत्वपूर्ण है?",
+["Selection और improvement के लिए","केवल irrigation के लिए","केवल harvesting के लिए","केवल soil testing के लिए"],0,
+"Breeding selection के लिए genetic variation आवश्यक आधार है।","Plant Breeding","PYQ-BASED","HSSC Agriculture Inspector PYQ theme","","AGRI");
+
+
+/* =========================================================
+   EXTRA FACT-CHECKED QUESTIONS
+   ========================================================= */
+
+add("कृषि विज्ञान में Agronomy किससे संबंधित है?",
+["Crop production और soil management","Animal surgery","Milk processing only","Fish breeding only"],0,
+"Agronomy field crops, crop production और soil management से संबंधित discipline है।","Agronomy");
+
+add("Animal Husbandry का मुख्य विषय क्या है?",
+["पालतू/आर्थिक पशुओं का प्रबंधन एवं उत्पादन","केवल wild animals","केवल crops","केवल soil"],0,
+"Animal husbandry livestock management, breeding, feeding और production से जुड़ा है।","Animal Husbandry");
+
+add("Ruminants में प्रमुख microbial fermentation कहाँ होती है?",
+["Rumen","Liver","Kidney","Lung"],0,
+"Rumen में microbial fermentation होती है।","Animal Physiology");
+
+add("गाय किस प्रकार का animal है?",
+["Ruminant","Non-ruminant","Bird","Aquatic"],0,
+"Cattle ruminant animals हैं।","Animal Physiology");
+
+add("भैंस किस प्रकार का animal है?",
+["Ruminant","Bird","Reptile","Non-ruminant bird"],0,
+"Buffalo भी ruminant livestock है।","Animal Physiology");
+
+add("Rumen में मुख्यतः किस प्रकार की digestion महत्वपूर्ण है?",
+["Microbial fermentation","Photosynthesis","Filtration","Incubation"],0,
+"Rumen microbes fibre और अन्य feed components को ferment करते हैं।","Animal Nutrition");
+
+add("Poultry में vaccination का उद्देश्य क्या है?",
+["Disease prevention","Egg colour बदलना","Feather cutting","Feed grinding"],0,
+"Vaccination poultry diseases से protection देती है।","Poultry Health");
+
+add("Hen के egg production के लिए कौन-सा mineral विशेष रूप से महत्वपूर्ण है?",
+["Calcium","Sodium chloride only","Iron only","Silicon"],0,
+"Calcium eggshell formation में महत्वपूर्ण है।","Poultry Nutrition");
+
+add("Eggshell मुख्यतः किस mineral compound से बनता है?",
+["Calcium carbonate","Sodium chloride","Iron oxide","Potassium nitrate"],0,
+"Eggshell मुख्यतः calcium carbonate से बना होता है।","Poultry Science");
+
+add("Milk में प्रमुख sugar कौन-सी है?",
+["Lactose","Sucrose","Fructose only","Maltose"],0,
+"Lactose milk sugar है।","Dairy Science");
+
+add("Milk का प्रमुख protein कौन-सा है?",
+["Casein","Keratin","Collagen only","Gluten"],0,
+"Casein milk का प्रमुख protein है।","Dairy Science");
+
+add("Butter मुख्यतः किस component से rich होता है?",
+["Fat","Protein","Fibre","Starch"],0,
+"Butter milk fat से मुख्यतः बना dairy product है।","Dairy Science");
+
+add("Pasteurization का मुख्य उद्देश्य क्या है?",
+["Harmful microorganisms को कम करना","Milk को freeze करना","Fat पूरी तरह हटाना","Milk को powder बनाना"],0,
+"Pasteurization controlled heating से harmful microbes को कम करती है।","Dairy Science");
+
+add("Lactometer किसे मापने के लिए उपयोग किया जाता है?",
+["Milk specific gravity","Soil pH","Rainfall","Animal temperature"],0,
+"Lactometer milk की specific gravity assess करने के लिए उपयोग होता है।","Dairy Technology");
+
+add("Fertilizer और manure में मुख्य अंतर क्या है?",
+["Fertilizers concentrated nutrient sources होते हैं; manure organic material है","दोनों बिल्कुल समान हैं","Manure हमेशा synthetic है","Fertilizer केवल animal feed है"],0,
+"Fertilizers concentrated nutrients देते हैं, manure organic matter और nutrients देता है।","Soil Fertility");
+
+add("Compost क्या है?",
+["Decomposed organic material","Synthetic pesticide","Animal vaccine","Mineral oil"],0,
+"Compost decomposed organic residues से बनता है।","Organic Farming");
+
+add("Bio-control में क्या उपयोग किया जाता है?",
+["Living organisms/natural enemies","केवल urea","केवल DAP","केवल irrigation"],0,
+"Biological control pests के natural enemies/biological agents का उपयोग करता है।","Plant Protection");
+
+add("Ladybird beetles किस प्रकार के pest management में उपयोगी हैं?",
+["Biological control of aphids आदि","Weed control","Soil tillage","Irrigation"],0,
+"Ladybird beetles कई aphids जैसे pests को खाते हैं।","Biological Control");
+
+add("Neem-based products agriculture में किस रूप में उपयोग हो सकते हैं?",
+["Botanical pest management","Chemical fertilizer only","Irrigation only","Seed storage building"],0,
+"Neem compounds botanical pest management में उपयोग किए जाते हैं।","Plant Protection");
+
+add("IPM का पूरा नाम क्या है?",
+["Integrated Pest Management","Indian Plant Marketing","Integrated Poultry Management","Irrigation Production Method"],0,
+"IPM = Integrated Pest Management.","Plant Protection");
+
+add("Crop disease management में resistant varieties का लाभ क्या है?",
+["Disease loss कम करना","केवल irrigation बढ़ाना","केवल seed size घटाना","केवल soil pH बदलना"],0,
+"Resistant varieties disease pressure में yield loss कम करने में मदद करती हैं।","Plant Pathology");
+
+add("Rust diseases सामान्यतः किस pathogen group से जुड़ी हैं?",
+["Fungi","Bacteria only","Viruses only","Insects"],0,
+"Rust diseases fungal pathogens से होती हैं।","Plant Pathology");
+
+add("Late blight किस crop से प्रसिद्ध रूप से जुड़ा है?",
+["Potato","Wheat","Cotton","Mustard"],0,
+"Potato late blight Phytophthora infestans से जुड़ा प्रसिद्ध disease है।","Plant Pathology");
+
+add("Red rot किस crop का महत्वपूर्ण disease है?",
+["Sugarcane","Wheat","Rice","Gram"],0,
+"Red rot sugarcane का प्रमुख disease है।","Plant Pathology");
+
+add("Brown rust किस crop का disease है?",
+["Wheat","Cotton","Sugarcane","Potato"],0,
+"Brown rust wheat disease है।","Plant Pathology");
+
+add("Transpiration में plant से मुख्यतः क्या निकलता है?",
+["Water vapour","Sugar","Protein","Nitrogen fertilizer"],0,
+"Transpiration leaves से water vapour loss है।","Plant Physiology");
+
+add("Stomata का प्रमुख कार्य क्या है?",
+["Gas exchange और transpiration regulation","Seed storage","Root anchorage","Fruit cutting"],0,
+"Stomata gas exchange और water loss regulation में महत्वपूर्ण हैं।","Plant Physiology");
+
+add("Root का एक प्रमुख कार्य क्या है?",
+["Water/mineral absorption और anchorage","Photosynthesis only","Flower pollination","Egg production"],0,
+"Roots absorb water/minerals और plant को anchor करते हैं।","Plant Physiology");
+
+add("Leaf का मुख्य photosynthetic pigment कौन-सा है?",
+["Chlorophyll","Hemoglobin","Keratin","Melanin"],0,
+"Chlorophyll photosynthesis का प्रमुख pigment है।","Plant Physiology");
+
+add("Pollination में pollen कहाँ transfer होता है?",
+["Anther से stigma तक","Root से stem","Leaf से root","Fruit से seed"],0,
+"Pollination में pollen anther से stigma तक transfer होता है।","Plant Reproduction");
+
+add("Self-pollination क्या है?",
+["Same flower/plant के pollen का stigma पर पहुँचना","दो अलग species का crossing","Root cutting","Seed drying"],0,
+"Self-pollination same plant के flowers/parts के बीच pollen transfer है।","Plant Reproduction");
+
+add("Cross-pollination क्या है?",
+["Different plants of same species के बीच pollen transfer","Same flower only","Root propagation","Leaf cutting"],0,
+"Cross-pollination में genetically distinct plants of same species के बीच pollen transfer होता है।","Plant Reproduction");
+
+add("Hybrid किससे बनता है?",
+["Genetically different parents के cross से","केवल selfing से","केवल mutation से","केवल grafting से"],0,
+"Hybrid generally selected genetically different parents के cross से produced offspring है।","Plant Breeding");
+
+add("Mutation breeding में किसका उपयोग होता है?",
+["Induced genetic variation","केवल irrigation","केवल manure","केवल harvesting"],0,
+"Mutation breeding induced mutations से useful variation create/select करती है।","Plant Breeding");
+
+add("Germplasm क्या है?",
+["Genetic resources/material of a crop or species","Only fertilizer","Only soil","Only water"],0,
+"Germplasm crop/species की genetic diversity का resource है।","Plant Genetic Resources");
+
+add("Ex situ conservation का अर्थ क्या है?",
+["Natural habitat के बाहर conservation","Natural habitat में ही conservation","केवल field irrigation","केवल seed sowing"],0,
+"Ex situ conservation original habitat के बाहर genetic resources को conserve करती है।","Plant Genetic Resources");
+
+add("In situ conservation का अर्थ क्या है?",
+["Natural habitat में conservation","Laboratory में ही conservation","Cold storage only","Seed bank only"],0,
+"In situ conservation organisms/genetic resources को उनके natural habitat में conserve करती है।","Plant Genetic Resources");
+
+add("Seed bank किस conservation से जुड़ा है?",
+["Ex situ conservation","Only in situ","Animal breeding","Milk processing"],0,
+"Seed banks ex situ conservation का प्रमुख साधन हैं।","Plant Genetic Resources");
+
+add("Agricultural meteorology किससे संबंधित है?",
+["Weather/climate और agriculture का संबंध","Animal surgery","Milk testing","Egg grading"],0,
+"Agrometeorology weather/climate information को agricultural decisions से जोड़ती है।","Agrometeorology");
+
+add("Weather forecast किसानों के लिए किसमें उपयोगी है?",
+["Sowing, irrigation और spraying decisions","केवल animal colour","केवल milk fat","केवल seed DNA"],0,
+"Forecast farm operations के timing में मदद करता है।","Agrometeorology");
+
+add("Drought का agriculture पर प्रमुख प्रभाव क्या हो सकता है?",
+["Water stress और yield reduction","अत्यधिक water availability","केवल egg production बढ़ना","केवल soil nitrogen बढ़ना"],0,
+"Drought water availability घटाकर crop stress और yield loss कर सकता है।","Agrometeorology");
+
+add("Flood से agriculture में कौन-सी समस्या हो सकती है?",
+["Waterlogging और crop damage","केवल drought","केवल soil drying","केवल seed dormancy"],0,
+"Flooding waterlogging और crop damage कर सकती है।","Agrometeorology");
+
+add("Waterlogging में soil में किसकी कमी हो सकती है?",
+["Oxygen","Water","Clay","Nitrogen fertilizer only"],0,
+"Excess water soil pores से oxygen को displace कर सकता है।","Soil Science");
+
+add("Saline soil में किसकी अधिकता समस्या बन सकती है?",
+["Soluble salts","Organic carbon only","Earthworms","Freshwater"],0,
+"Excess soluble salts plant growth को प्रभावित करते हैं।","Soil Science");
+
+add("Gypsum किस प्रकार की problematic soil में सुधार के लिए उपयोगी है?",
+["Sodic/alkali soil","Pure sandy soil only","Acid sulphate only","Rock soil"],0,
+"Gypsum sodic soils के reclamation में calcium source के रूप में उपयोगी है।","Soil Reclamation");
+
+add("Liming किस प्रकार की soil के लिए उपयोगी है?",
+["Acidic soil","Strongly alkaline soil only","Pure saline water","Rock"],0,
+"Lime soil acidity neutralize करने में मदद करता है।","Soil Reclamation");
+
+add("Soil organic matter का एक लाभ क्या है?",
+["Structure, water holding और nutrient cycling में मदद","केवल soil colour बदलना","केवल pest बढ़ाना","केवल salinity बढ़ाना"],0,
+"Organic matter soil structure और water/nutrient dynamics सुधारता है।","Soil Science");
+
+add("Farmyard manure (FYM) में मुख्यतः क्या होता है?",
+["Animal dung, urine और bedding material","Only urea","Only DAP","Only sand"],0,
+"FYM livestock dung/urine और bedding residues से बनता है।","Manures");
+
+add("Green manure crop को soil में कब incorporate किया जाता है?",
+["Green stage पर, flowering से पहले/आसपास","Harvest के वर्षों बाद","केवल dry season में","केवल animal feeding के लिए"],0,
+"Green manure को succulent stage पर soil में incorporate करने से organic matter/nitrogen contribution होता है।","Organic Farming");
+
+add("Legumes soil fertility में किस nutrient cycle में मदद करते हैं?",
+["Nitrogen","Silicon only","Sodium","Chlorine"],0,
+"Legumes Rhizobium association से atmospheric nitrogen fixation में मदद करते हैं।","Soil Fertility");
+
+add("Farm pond का उपयोग किसलिए हो सकता है?",
+["Water harvesting और supplemental irrigation","Milk storage","Egg incubation","Seed mutation"],0,
+"Farm ponds rainwater harvesting और supplemental irrigation में उपयोगी हो सकते हैं।","Water Management");
+
+add("Rainwater harvesting का कृषि में प्रमुख लाभ क्या है?",
+["Water conservation","केवल soil colour","केवल pest increase","केवल crop drying"],0,
+"Rainwater harvesting available water को conserve करती है।","Water Management");
+
+add("Micro-irrigation में कौन-से systems आते हैं?",
+["Drip और sprinkler","Flood only","Canal only","Pond only"],0,
+"Drip और sprinkler micro/pressurized irrigation systems हैं।","Irrigation");
+
+add("Precision agriculture का उद्देश्य क्या है?",
+["Inputs को site-specific और efficient तरीके से manage करना","केवल traditional ploughing","केवल animal breeding","केवल milk production"],0,
+"Precision farming data/GPS/sensors आदि से inputs को efficiently manage करती है।","Modern Agriculture");
+
+add("Soil testing का मुख्य उद्देश्य क्या है?",
+["Nutrient status और soil properties जानना","केवल seed colour","केवल animal age","केवल rainfall"],0,
+"Soil testing fertilizer and soil management recommendations में मदद करती है।","Soil Science");
+
+add("Farmers के लिए soil health card जैसी जानकारी किसमें मदद करती है?",
+["Soil nutrient management","Egg incubation","Animal breeding only","Milk processing"],0,
+"Soil nutrient status जानकर balanced nutrient application की योजना बनाई जा सकती है।","Soil Management");
+
+add("Animal identification का एक सामान्य तरीका क्या है?",
+["Ear tag","Soil pH strip","Seed drill","Crop harvester"],0,
+"Livestock identification में ear tags commonly used होते हैं।","Livestock Management");
+
+add("Quarantine का मुख्य उद्देश्य क्या है?",
+["Disease introduction/spread को रोकना","Feed production","Milk fat बढ़ाना","Egg size बढ़ाना"],0,
+"Quarantine potentially infected/new animals को isolate करके disease spread रोकती है।","Animal Health");
+
+add("Biosecurity का उद्देश्य क्या है?",
+["Disease entry और spread रोकना","केवल feed weight बढ़ाना","केवल milk colour बदलना","केवल breeding रोकना"],0,
+"Biosecurity farm पर pathogens के entry/spread को minimize करती है।","Animal Health");
+
+add("Animal housing में ventilation क्यों आवश्यक है?",
+["Fresh air और harmful gases/moisture control के लिए","केवल feed storage","केवल breeding","केवल vaccination"],0,
+"Ventilation animal comfort और air quality सुधारती है।","Livestock Management");
+
+add("Livestock housing में साफ पानी की उपलब्धता क्यों आवश्यक है?",
+["Hydration और health के लिए","केवल colour","केवल horn growth","केवल vaccination"],0,
+"Clean water livestock health, digestion और production के लिए essential है।","Animal Nutrition");
+
+add("Ruminant animals में cud chewing को क्या कहा जाता है?",
+["Rumination","Incubation","Transpiration","Germination"],0,
+"Rumination में regurgitated feed को दोबारा chew किया जाता है।","Animal Physiology");
+
+add("Milk secretion को किस term से कहा जाता है?",
+["Lactation","Ovulation","Gestation","Rumination"],0,
+"Lactation milk production/secretion की अवस्था है।","Dairy Science");
+
+add("Pregnancy period in cattle लगभग कितना होता है?",
+["9 months","3 months","18 months","24 months"],0,
+"Cattle gestation लगभग 9 months होती है।","Animal Reproduction");
+
+add("Buffalo में gestation period लगभग कितना होता है?",
+["लगभग 10 महीने","2 महीने","4 महीने","18 महीने"],0,
+"Buffalo gestation cattle से थोड़ा लंबा, लगभग 10 महीने होता है।","Animal Reproduction");
+
+add("Animal breeding में pedigree क्या दर्शाती है?",
+["Ancestry/lineage","Feed composition","Milk fat","Disease vaccine"],0,
+"Pedigree animal की ancestry और genetic lineage की जानकारी देती है।","Animal Breeding");
+
+add("Heritability किससे संबंधित है?",
+["Variation में genetic contribution","Only feed intake","Only disease","Only water"],0,
+"Heritability observed variation में genetic contribution का measure है।","Animal Breeding");
+
+add("Crossbreeding का उद्देश्य क्या हो सकता है?",
+["Different breeds के desirable traits combine करना","केवल disease फैलाना","केवल feed कम करना","केवल colour हटाना"],0,
+"Crossbreeding breeds के desirable traits combine करने के लिए की जाती है।","Animal Breeding");
+
+add("Dairy animals में mastitis control के लिए क्या महत्वपूर्ण है?",
+["Udder hygiene","Only extra salt","Only sunlight","Only deworming"],0,
+"Milking hygiene और udder cleanliness mastitis prevention में महत्वपूर्ण हैं।","Dairy Health");
+
+add("Milk fever किस nutrient/mineral imbalance से मुख्यतः जुड़ा है?",
+["Calcium","Iron","Iodine","Sodium"],0,
+"Milk fever/hypocalcemia calving around low blood calcium से जुड़ा है।","Dairy Health");
+
+add("Poultry में debeaking का उद्देश्य क्या है?",
+["Cannibalism/feather pecking control में मदद","Egg incubation","Disease vaccination","Feed fermentation"],0,
+"Beak trimming कुछ management systems में injurious pecking/cannibalism control के लिए की जाती है।","Poultry Management");
+
+add("Brooding के दौरान chicks को क्या चाहिए?",
+["Suitable heat, feed, water और ventilation","केवल cold air","केवल darkness","केवल soil"],0,
+"Young chicks को controlled warmth और basic management चाहिए।","Poultry Management");
+
+add("Poultry feed में protein का मुख्य महत्व क्या है?",
+["Growth और tissue formation","केवल shell colour","केवल water absorption","केवल ventilation"],0,
+"Protein growth, tissue repair और production के लिए आवश्यक है।","Poultry Nutrition");
+
+add("Layer birds के ration में calcium क्यों महत्वपूर्ण है?",
+["Eggshell formation","Feather colour only","Water intake only","Disease diagnosis"],0,
+"Calcium eggshell mineralization के लिए essential है।","Poultry Nutrition");
+
+add("Broiler birds में selection मुख्यतः किस trait के लिए होती है?",
+["Rapid growth/meat yield","Milk yield","Wool","Eggshell only"],0,
+"Broilers rapid growth और meat production के लिए selected होते हैं।","Poultry Breeding");
+
+add("Animal feed में vitamins का प्रमुख कार्य क्या है?",
+["Regulatory/metabolic functions","केवल energy का एकमात्र source","केवल fibre","केवल water"],0,
+"Vitamins metabolic and regulatory functions में महत्वपूर्ण होते हैं।","Animal Nutrition");
+
+add("Minerals का एक प्रमुख कार्य क्या है?",
+["Bones, metabolism और physiological functions","केवल energy","केवल fibre","केवल water"],0,
+"Minerals skeletal और अनेक physiological processes में आवश्यक हैं।","Animal Nutrition");
+
+add("Protein का basic building block क्या है?",
+["Amino acids","Fatty acids only","Glucose only","Minerals"],0,
+"Proteins amino acids से बने होते हैं।","Animal Nutrition");
+
+add("Carbohydrates का प्रमुख nutritional role क्या है?",
+["Energy supply","Antibody only","Bone only","DNA only"],0,
+"Carbohydrates major energy source हैं।","Animal Nutrition");
+
+add("Fats की energy density carbohydrates की तुलना में कैसी होती है?",
+["अधिक","कम","शून्य","समान हमेशा"],0,
+"Fat प्रति gram अधिक energy प्रदान करता है।","Animal Nutrition");
+
+add("Silage preservation मुख्यतः किस process से होती है?",
+["Fermentation under anaerobic conditions","Photosynthesis","Dry burning","Freezing only"],0,
+"Silage lactic fermentation के माध्यम से preserved forage है।","Animal Nutrition");
+
+add("Animal husbandry में culling का अर्थ क्या है?",
+["Unfit/low-performing animals को herd से हटाना","Vaccination","Milking","Feeding"],0,
+"Culling herd improvement और management के लिए unsuitable animals को remove करना है।","Livestock Management");
+
+add("Livestock record keeping में क्या दर्ज किया जा सकता है?",
+["Birth, breeding, production और health records","केवल weather","केवल soil pH","केवल crop colour"],0,
+"Records breeding, production, health और identification management में उपयोगी हैं।","Livestock Management");
+
+add("Agriculture में farm mechanization का एक लाभ क्या है?",
+["Timeliness और labour efficiency","केवल soil erosion बढ़ाना","केवल disease फैलाना","केवल seed dormancy"],0,
+"Mechanization farm operations को timely और efficient बना सकती है।","Farm Mechanization");
+
+add("Combine harvester मुख्यतः किन operations को combine कर सकता है?",
+["Harvesting और threshing/cleaning","Irrigation और sowing only","Milking और feeding","Vaccination और breeding"],0,
+"Combine harvesting, threshing और basic grain separation operations combine करता है।","Farm Machinery");
+
+add("Rotavator का उपयोग किसलिए होता है?",
+["Soil preparation/tillage","Milk processing","Egg incubation","Animal vaccination"],0,
+"Rotavator rotary tillage और seedbed preparation में उपयोगी है।","Farm Machinery");
+
+add("Zero tillage का प्रमुख लाभ क्या हो सकता है?",
+["Soil disturbance और कुछ cultivation costs कम करना","हर बार deep ploughing","केवल waterlogging बढ़ाना","केवल weeds बढ़ाना"],0,
+"Zero/minimum tillage soil disturbance और fuel/labour use कम कर सकता है।","Conservation Agriculture");
+
+add("Conservation agriculture का एक principle क्या है?",
+["Minimum soil disturbance","Only burning residues","Maximum soil inversion","No crop rotation"],0,
+"Conservation agriculture minimum disturbance, soil cover और diversification पर जोर देती है।","Conservation Agriculture");
+
+add("Crop residue management क्यों महत्वपूर्ण है?",
+["Soil health और pollution control के लिए","केवल crop colour","केवल animal age","केवल seed size"],0,
+"Residue retention/management soil organic matter और air-quality concerns में महत्वपूर्ण है।","Conservation Agriculture");
+
+add("Stubble burning से प्रमुख environmental समस्या क्या हो सकती है?",
+["Air pollution","Milk increase","Egg increase","Soil nitrogen always increase"],0,
+"Residue burning particulate matter और air pollution बढ़ा सकती है।","Agricultural Environment");
+
+add("Agroforestry क्या है?",
+["Trees और crops/livestock का integrated land-use system","केवल forest","केवल crop","केवल animal farm"],0,
+"Agroforestry में trees को agricultural systems के साथ integrate किया जाता है।","Agroforestry");
+
+add("Silviculture किससे संबंधित है?",
+["Forest cultivation/management","Milk production","Poultry","Crop harvesting"],0,
+"Silviculture forest trees की cultivation और management से संबंधित है।","Agroforestry");
+
+add("Beekeeping को क्या कहा जाता है?",
+["Apiculture","Sericulture","Pisciculture","Olericulture"],0,
+"Apiculture = beekeeping.","Allied Agriculture");
+
+add("Silkworm rearing को क्या कहा जाता है?",
+["Sericulture","Apiculture","Pisciculture","Dairy"],0,
+"Sericulture = silkworm rearing and silk production.","Allied Agriculture");
+
+add("Fish farming को क्या कहा जाता है?",
+["Pisciculture","Apiculture","Sericulture","Pomology"],0,
+"Pisciculture fish culture/farming है।","Allied Agriculture");
+
+add("Mushroom cultivation किस क्षेत्र से जुड़ी है?",
+["Horticulture/agricultural enterprise","Animal breeding only","Poultry only","Soil testing only"],0,
+"Mushroom cultivation horticulture/agri-enterprise में शामिल की जाती है।","Horticulture");
+
+add("Bee colony में honey collection का मुख्य insect कौन-सा है?",
+["Honey bee","Silkworm","Housefly","Grasshopper"],0,
+"Honey bees honey production के लिए पाली जाती हैं।","Apiculture");
+
+add("Honey bee colony में queen का मुख्य कार्य क्या है?",
+["Egg laying","Honey collection only","Hive cleaning only","Pollen eating only"],0,
+"Queen का primary reproductive role egg laying है।","Apiculture");
+
+add("Honey bee worker मुख्यतः क्या करती है?",
+["Foraging, nursing और hive work","केवल egg laying","केवल mating","केवल sleeping"],0,
+"Worker bees कई colony tasks करती हैं, including foraging and nursing.","Apiculture");
+
+add("Agricultural marketing में grading का उद्देश्य क्या है?",
+["Produce को quality standards के आधार पर classify करना","केवल seed germination","केवल animal breeding","केवल irrigation"],0,
+"Grading quality characteristics के आधार पर produce classification है।","Agricultural Marketing");
+
+add("Warehouse का कृषि में एक प्रमुख उपयोग क्या है?",
+["Produce storage","Animal vaccination","Seed pollination","Milk secretion"],0,
+"Warehouses harvested produce को सुरक्षित रखने में मदद करते हैं।","Agricultural Marketing");
+
+add("Cold storage किस प्रकार की commodities के लिए विशेष उपयोगी है?",
+["Perishable fruits/vegetables","Dry wheat only","Stone","Metal"],0,
+"Cold storage perishables की shelf life बढ़ाने में मदद करता है।","Post Harvest");
+
+add("Post-harvest losses कम करने का एक तरीका क्या है?",
+["Proper storage और handling","केवल burning","केवल over-irrigation","केवल late harvesting"],0,
+"Proper harvesting, handling, grading और storage losses कम करते हैं।","Post Harvest");
+
+add("Agricultural diversification का अर्थ क्या है?",
+["Different crops/enterprises अपनाना","केवल wheat","केवल rice","केवल one livestock"],0,
+"Diversification production risk और income opportunities manage करने में मदद कर सकता है।","Agricultural Economics");
+
+add("Farm income में livestock integration का लाभ क्या हो सकता है?",
+["Additional income और nutrient recycling","केवल land loss","केवल water waste","केवल disease"],0,
+"Integrated crop-livestock systems income diversification और manure recycling दे सकते हैं।","Integrated Farming");
+
+add("Integrated farming system में क्या combine हो सकता है?",
+["Crops + livestock + other farm enterprises","Only crop","Only animal","Only fish"],0,
+"Integrated farming multiple enterprises को resource recycling के साथ जोड़ती है।","Integrated Farming");
+
+add("Farmers Producer Organisation (FPO) का एक उद्देश्य क्या है?",
+["Collective marketing और bargaining power","केवल animal vaccination","केवल seed germination","केवल irrigation"],0,
+"FPO collective procurement/marketing और bargaining improve कर सकते हैं।","Agricultural Economics");
+
+add("Agricultural extension में demonstration का उद्देश्य क्या है?",
+["Improved practice को practically दिखाना","केवल crop काटना","केवल soil बेचने","केवल animal breeding"],0,
+"Demonstration farmers को practice practically समझने में मदद करती है।","Agricultural Extension");
+
+add("Kisan advisory में weather information क्यों महत्वपूर्ण है?",
+["Farm operations की timing के लिए","केवल animal colour","केवल crop name","केवल milk fat"],0,
+"Weather forecast sowing, irrigation, spraying और harvesting decisions में उपयोगी है।","Agrometeorology");
+
+add("Agriculture में GIS का उपयोग किसमें हो सकता है?",
+["Spatial mapping और resource management","केवल milk processing","केवल egg hatching","केवल animal feeding"],0,
+"GIS spatial information mapping और farm/resource planning में उपयोगी है।","Digital Agriculture");
+
+add("Remote sensing agriculture में किस काम आ सकती है?",
+["Crop monitoring और land assessment","केवल milk production","केवल animal vaccination","केवल egg grading"],0,
+"Satellite/drone remote sensing crop health और land assessment में उपयोगी है।","Digital Agriculture");
+
+add("Drone agriculture में किस कार्य में उपयोगी हो सकता है?",
+["Crop monitoring और targeted spraying","केवल milk milking","केवल animal breeding","केवल grain cooking"],0,
+"Drones monitoring और कुछ precision application tasks में उपयोग किए जाते हैं।","Digital Agriculture");
+
+add("Farmer Producer Organisation का short form क्या है?",
+["FPO","FPM","FDO","FPOC"],0,
+"FPO = Farmer Producer Organisation.","Agricultural Economics");
+
+add("Agricultural census मुख्यतः किससे संबंधित data देता है?",
+["Operational holdings और agricultural structure","Milk temperature only","Egg size only","Animal DNA only"],0,
+"Agricultural census agricultural holdings और structure से संबंधित data provide करता है।","Agricultural Statistics");
+
+add("Crop yield का सामान्य अर्थ क्या है?",
+["Unit area से प्राप्त crop production","Total rainfall","Seed weight only","Animal weight"],0,
+"Yield आमतौर पर per unit area production को दर्शाता है।","Agricultural Statistics");
+
+add("Cropping intensity किससे संबंधित है?",
+["एक वर्ष में cultivated area का कितनी बार उपयोग हुआ","केवल rainfall","केवल fertilizer","केवल animal population"],0,
+"Cropping intensity gross cropped area और net sown area के संबंध को दर्शाती है।","Agricultural Economics");
+
+add("Net sown area क्या है?",
+["वह area जिस पर वर्ष में कम-से-कम एक बार crop बोई जाती है","सभी forests","केवल irrigation canals","केवल pasture"],0,
+"Net sown area में year में कम-से-कम एक बार cropped land शामिल होती है।","Agricultural Statistics");
+
+add("Gross cropped area क्या दर्शाती है?",
+["सभी crop areas को counting करके total cropped area","केवल uncultivated land","केवल forest","केवल pasture"],0,
+"Repeated cropping को शामिल करके total cropped area gross cropped area कहलाता है।","Agricultural Statistics");
+
+add("Agricultural drought का मुख्य कारण क्या है?",
+["Crop water requirement की तुलना में अपर्याप्त soil moisture","अत्यधिक fertilizer","अधिक milk","अधिक poultry"],0,
+"Agricultural drought crop water stress से जुड़ी होती है।","Agrometeorology");
+
+add("Irrigation scheduling का उद्देश्य क्या है?",
+["Right time और right amount water देना","केवल flood करना","केवल crop काटना","केवल seed treatment"],0,
+"Scheduling water use efficiency और crop needs को balance करती है।","Irrigation");
+
+add("Water-use efficiency बढ़ाने का एक तरीका क्या है?",
+["Drip irrigation और proper scheduling","Uncontrolled flooding","Open evaporation","Over-irrigation"],0,
+"Efficient irrigation systems और scheduling water productivity बढ़ा सकते हैं।","Irrigation");
+
+add("Soil texture किन particles के relative proportion पर आधारित है?",
+["Sand, silt और clay","Only organic matter","Only stones","Only water"],0,
+"Soil texture sand, silt और clay fractions से निर्धारित होती है।","Soil Science");
+
+add("Soil structure किससे संबंधित है?",
+["Soil particles के aggregation/arrangement से","केवल colour","केवल pH","केवल temperature"],0,
+"Soil structure particles के aggregates और arrangement को दर्शाती है।","Soil Science");
+
+add("Humus क्या है?",
+["Decomposed/stabilized organic matter","Synthetic fertilizer","Animal vaccine","Pure sand"],0,
+"Humus stable decomposed organic matter का भाग है।","Soil Science");
+
+add("Soil microbes का एक महत्वपूर्ण कार्य क्या है?",
+["Nutrient cycling और decomposition","केवल irrigation","केवल harvesting","केवल animal breeding"],0,
+"Microbes decomposition और nutrient transformations में महत्वपूर्ण हैं।","Soil Microbiology");
+
+add("Nitrogen fixation का अर्थ क्या है?",
+["Atmospheric nitrogen को usable nitrogen compounds में बदलना","Nitrogen को atmosphere में छोड़ना","केवल nitrate washing","केवल fertilizer packing"],0,
+"Biological nitrogen fixation atmospheric N₂ को biologically usable forms में बदलती है।","Soil Microbiology");
+
+add("Phosphorus plant में किस process से विशेष रूप से जुड़ा है?",
+["Energy transfer (ATP)","केवल water absorption","केवल pollination","केवल disease"],0,
+"Phosphorus ATP और energy transfer में essential है।","Plant Nutrition");
+
+add("Potassium का एक प्रमुख physiological role क्या है?",
+["Stomatal regulation","DNA base बनाना only","Protein को ही बनाना","Pollen को destroy करना"],0,
+"Potassium stomatal regulation और enzyme activation में महत्वपूर्ण है।","Plant Nutrition");
+
+add("Micronutrient का उदाहरण कौन-सा है?",
+["Zinc","Nitrogen","Phosphorus","Potassium"],0,
+"Zinc plant का essential micronutrient है।","Plant Nutrition");
+
+add("Macronutrient का उदाहरण कौन-सा है?",
+["Nitrogen","Zinc","Boron","Copper"],0,
+"Nitrogen plant macronutrient है।","Plant Nutrition");
+
+add("Boron किस category का nutrient है?",
+["Micronutrient","Macronutrient","Primary nutrient only","No nutrient"],0,
+"Boron essential micronutrient है।","Plant Nutrition");
+
+add("Zinc deficiency को सुधारने के लिए क्या उपयोग किया जा सकता है?",
+["Zinc fertilizer","Urea only","Gypsum only","Lime only"],0,
+"Zinc-deficient soils में zinc fertilizers उपयोगी हो सकते हैं।","Plant Nutrition");
+
+add("Fertilizer application में soil test क्यों उपयोगी है?",
+["Nutrient requirement के अनुसार recommendation के लिए","केवल seed colour","केवल crop height","केवल animal health"],0,
+"Soil test nutrient status जानकर site-specific recommendation में मदद करता है।","Soil Fertility");
+
+add("Haryana में agriculture से जुड़ी प्रमुख university कौन-सी है?",
+["CCSHAU","IIT Bombay","NIT Trichy","AIIMS Delhi"],0,
+"CCSHAU Haryana की प्रमुख agricultural university है।","Haryana Agriculture");
+
+add("CCSHAU का पूरा नाम क्या है?",
+["Chaudhary Charan Singh Haryana Agricultural University","Central Council for Crop Health and Animal University","Chaudhary Charan Haryana Animal University","Central Haryana Agricultural Union"],0,
+"CCSHAU का पूरा नाम Chaudhary Charan Singh Haryana Agricultural University है।","Haryana Agriculture");
+
+add("Government Livestock Farm Haryana में किस शहर से जुड़ा है?",
+["Hisar","Karnal","Gurugram","Ambala"],0,
+"Government Livestock Farm Hisar Haryana से जुड़ा है।","Animal Husbandry");
+
+add("Animal Husbandry में pedigree selection का उपयोग किसलिए होता है?",
+["वंशावली के आधार पर breeding animals चुनना","केवल feed खरीदना","केवल vaccination","केवल housing"],0,
+"Pedigree selection ancestry/performance records के आधार पर selection करती है।","Animal Breeding");
+
+add("Progeny testing किसे evaluate करने के लिए उपयोगी है?",
+["Breeding value of parents","Soil fertility","Crop yield only","Egg shell colour"],0,
+"Progeny performance से parent के genetic merit का assessment किया जा सकता है।","Animal Breeding");
+
+add("Artificial insemination का एक लाभ क्या है?",
+["Superior male germplasm का wider use","Disease हमेशा बढ़ना","Feed requirement zero","Pregnancy impossible"],0,
+"AI selected superior sires के genetics को बड़े number of females तक पहुँचाने में मदद करती है।","Animal Breeding");
+
+add("Livestock में heat detection क्यों महत्वपूर्ण है?",
+["Timely breeding के लिए","केवल feeding","केवल vaccination","केवल milk testing"],0,
+"Correct heat detection AI/natural service की timing के लिए जरूरी है।","Animal Reproduction");
+
+add("Calving के बाद lactation कब शुरू होती है?",
+["Parturition के बाद","Birth से वर्षों पहले","Only before pregnancy","Never"],0,
+"Parturition के बाद mammary glands milk production शुरू करती हैं।","Dairy Science");
+
+add("Dairy animals में clean milking equipment क्यों जरूरी है?",
+["Milk contamination और mastitis risk कम करने के लिए","केवल milk colour","केवल animal height","केवल feed cost"],0,
+"Clean equipment milk hygiene और udder health के लिए महत्वपूर्ण है।","Dairy Management");
+
+add("Milk quality में somatic cell count किससे संबंधित हो सकता है?",
+["Udder health/mastitis","Soil pH","Crop yield","Egg shell"],0,
+"Elevated somatic cell count often indicates udder inflammation/mastitis issues।","Dairy Science");
+
+add("Poultry में hatchability किससे संबंधित है?",
+["Fertile eggs से chicks निकलने की सफलता","Milk production","Wool production","Crop germination"],0,
+"Hatchability fertile eggs से successful chick emergence को दर्शाती है।","Poultry");
+
+add("Fertile egg के लिए क्या आवश्यक है?",
+["Male और female breeding तथा proper incubation","केवल sunlight","केवल feed","केवल water"],0,
+"Fertility के लिए breeding आवश्यक है; incubation embryo development के लिए।","Poultry");
+
+add("Animal manure का agriculture में एक लाभ क्या है?",
+["Organic matter और nutrients देना","केवल soil erosion बढ़ाना","केवल salinity बढ़ाना","केवल weed production"],0,
+"Manure nutrients और organic matter soil में जोड़ता है।","Integrated Farming");
+
+add("Crop-livestock integration में manure का उपयोग किसमें किया जा सकता है?",
+["Organic fertilizer के रूप में","केवल pesticide","केवल seed","केवल irrigation"],0,
+"Livestock manure crop fields के लिए nutrient source हो सकता है।","Integrated Farming");
+
+add("Fodder crops का मुख्य उद्देश्य क्या है?",
+["Livestock feed supply","Human medicine only","Soil testing","Pest trapping"],0,
+"Fodder crops livestock feeding के लिए उगाई जाती हैं।","Fodder Production");
+
+add("Legume fodder का एक लाभ क्या है?",
+["Protein-rich feed और nitrogen fixation","केवल fibre zero","केवल water production","केवल disease"],0,
+"Legume fodders अक्सर protein-rich होते हैं और legumes nitrogen fixation करते हैं।","Fodder Production");
+
+add("Berseem किस प्रकार की crop है?",
+["Fodder crop","Oilseed","Fibre crop","Tuber"],0,
+"Berseem प्रमुख winter fodder crop है।","Fodder Production");
+
+add("Sorghum का fodder form किस नाम से भी जाना जाता है?",
+["Jowar fodder","Berseem","Lucerne only","Napier only"],0,
+"Sorghum/Jowar एक important fodder crop भी है।","Fodder Production");
+
+add("Lucerne को किस रूप में जाना जाता है?",
+["Important perennial fodder crop","Oilseed","Cereal","Fiber crop"],0,
+"Lucerne/alfalfa high-quality fodder crop है।","Fodder Production");
+
+add("Animal feed में fibre का प्रमुख महत्व क्या है?",
+["Ruminant digestion और rumen function","केवल egg shell","केवल milk colour","केवल vaccination"],0,
+"Fibre ruminant digestive function और rumen health के लिए important है।","Animal Nutrition");
+
+add("Ruminants में cellulose digestion में कौन मदद करता है?",
+["Rumen microbes","Kidney cells","Red blood cells","Bone cells"],0,
+"Rumen microbes cellulose को ferment/digest करने में मदद करते हैं।","Animal Nutrition");
+
+add("Animal health में isolation का उद्देश्य क्या है?",
+["Sick animal से disease spread कम करना","Feed बढ़ाना","Milk fat बढ़ाना","Breeding speed बढ़ाना"],0,
+"Isolation infectious disease spread को कम करने के लिए किया जाता है।","Animal Health");
+
+add("Veterinary public health में zoonotic disease क्या है?",
+["Animal से human में transmit हो सकने वाला disease","केवल plant disease","केवल soil disease","केवल crop pest"],0,
+"Zoonoses animals और humans के बीच transmit हो सकने वाली infections हैं।","Animal Health");
+
+add("Brucellosis किस प्रकार की problem हो सकती है?",
+["Zoonotic bacterial disease","Crop disease","Fungal crop disease","Nutrient deficiency"],0,
+"Brucellosis bacterial zoonotic disease है और livestock reproductive problems से जुड़ सकती है।","Animal Health");
+
+add("Rabies किस प्रकार का disease है?",
+["Viral zoonotic disease","Bacterial crop disease","Fungal disease","Nutritional disease"],0,
+"Rabies viral zoonotic disease है।","Animal Health");
+
+add("Animal welfare में Five Freedoms किससे संबंधित हैं?",
+["Animal well-being","Crop yield","Soil fertility","Irrigation"],0,
+"Five Freedoms animal welfare principles से संबंधित हैं।","Animal Welfare");
+
+add("Livestock welfare में clean drinking water क्यों जरूरी है?",
+["Health और welfare के लिए","केवल colour","केवल breeding","केवल milk packaging"],0,
+"Clean water basic animal welfare और health requirement है।","Animal Welfare");
+
+add("Agricultural biodiversity का लाभ क्या है?",
+["Resilience और genetic resources","केवल pest increase","केवल water loss","केवल yield reduction"],0,
+"Diversity systems को environmental and biological stresses के प्रति resilient बना सकती है।","Biodiversity");
+
+add("Climate-smart agriculture का उद्देश्य क्या है?",
+["Productivity, adaptation और emissions/resilience को address करना","केवल irrigation बढ़ाना","केवल fertilizer बढ़ाना","केवल livestock हटाना"],0,
+"Climate-smart agriculture productivity, adaptation और mitigation/resilience को साथ address करती है।","Climate Smart Agriculture");
+
+add("Drought-tolerant varieties का उद्देश्य क्या है?",
+["Low-water conditions में better performance","केवल अधिक water use","केवल disease increase","केवल soil salinity"],0,
+"Drought-tolerant varieties water stress में productivity बनाए रखने के लिए विकसित की जाती हैं।","Crop Improvement");
+
+add("Integrated Nutrient Management का उद्देश्य क्या है?",
+["Organic और inorganic nutrient sources का balanced use","केवल urea","केवल manure","केवल no fertilizer"],0,
+"INM nutrient sources को integrated तरीके से उपयोग करता है।","Soil Fertility");
+
+add("Integrated Pest Management में first preference किसकी हो सकती है?",
+["Preventive/cultural/biological measures","Uncontrolled pesticide use","No monitoring","Only burning"],0,
+"IPM prevention, monitoring और least-risk effective control measures को integrate करता है।","Plant Protection");
+
+add("Economic threshold level pest management में क्या बताती है?",
+["वह pest level जहाँ control action economically justified हो सकता है","Soil pH","Seed rate","Milk yield"],0,
+"Economic threshold action timing तय करने में मदद करती है ताकि economic damage से पहले control किया जा सके।","Entomology");
+
+add("Beneficial insects का agriculture में क्या महत्व है?",
+["Pollination और biological pest control","केवल crop damage","केवल soil erosion","केवल irrigation"],0,
+"Bees pollination और predators parasitoids pest control में योगदान देते हैं।","Entomology");
+
+add("Honey bees agriculture में किस service के लिए बहुत महत्वपूर्ण हैं?",
+["Pollination","Soil tillage","Irrigation","Harvesting"],0,
+"Bees कई crops की pollination में महत्वपूर्ण भूमिका निभाती हैं।","Apiculture");
+
+add("Agriculture में pollinators की कमी का प्रभाव क्या हो सकता है?",
+["Fruit/seed set कम हो सकता है","Milk production बढ़ना","Soil pH बदलना","Animal weight बढ़ना"],0,
+"Pollinator-dependent crops में inadequate pollination yield/fruit set घटा सकती है।","Pollination");
+
+add("Seed rate का अर्थ क्या है?",
+["Unit area के लिए recommended seed quantity","Total fertilizer","Animal feed","Water requirement"],0,
+"Seed rate प्रति unit area बोए जाने वाले seed की मात्रा है।","Agronomy");
+
+add("Plant population crop yield को कैसे प्रभावित करती है?",
+["Optimum population resource use और yield के लिए महत्वपूर्ण है","Population का कोई effect नहीं","केवल soil colour","केवल animal health"],0,
+"Too high/low population competition और resource use को प्रभावित करती है।","Agronomy");
+
+add("Row spacing का महत्व क्या है?",
+["Plant competition और resource capture को प्रभावित करना","केवल crop colour","केवल seed storage","केवल milk"],0,
+"Spacing light, water, nutrients और air movement को प्रभावित करता है।","Agronomy");
+
+add("Harvesting बहुत देर से करने पर क्या हो सकता है?",
+["Yield/quality losses बढ़ सकते हैं","हमेशा yield double","Disease zero","Water requirement zero"],0,
+"Late harvesting से shattering, lodging, quality deterioration आदि हो सकते हैं।","Harvest Management");
+
+add("Post-harvest drying का उद्देश्य क्या है?",
+["Moisture कम करके safe storage में मदद करना","केवल colour change","केवल breeding","केवल irrigation"],0,
+"Proper drying storage mould and spoilage risk कम करती है।","Post Harvest");
+
+add("Grain storage में high moisture का क्या जोखिम है?",
+["Fungal growth और spoilage","हमेशा better quality","Disease zero","Seed weight always double"],0,
+"High moisture storage fungi/insects और quality deterioration का risk बढ़ाती है।","Grain Storage");
+
+add("Stored grain pests को control करने के लिए क्या जरूरी है?",
+["Clean storage, monitoring और appropriate control","केवल extra water","केवल fertilizer","केवल harvesting late"],0,
+"Sanitation, moisture control, monitoring और appropriate pest management जरूरी हैं।","Grain Storage");
+
+add("Agriculture में farm budgeting का उद्देश्य क्या है?",
+["Costs और returns की planning","केवल crop disease diagnosis","केवल seed treatment","केवल animal vaccination"],0,
+"Farm budget expected costs, returns और profitability assess करने में मदद करता है।","Farm Management");
+
+add("Break-even point किससे संबंधित है?",
+["जहाँ total revenue और total cost बराबर हों","Only rainfall","Only yield","Only seed rate"],0,
+"Break-even पर total revenue total cost के बराबर होता है।","Agricultural Economics");
+
+add("Agricultural insurance का उद्देश्य क्या है?",
+["Crop/production risk से financial protection","केवल seed quality","केवल irrigation","केवल animal breeding"],0,
+"Crop insurance farmers को specified production risks से financial protection देती है।","Agricultural Economics");
+
+add("Kisan Credit Card का मुख्य उद्देश्य क्या है?",
+["Agricultural credit access","Only crop storage","Only animal vaccination","Only weather forecast"],0,
+"KCC farmers को short-term agricultural credit access में मदद करता है।","Agricultural Finance");
+
+add("Cooperative marketing का एक लाभ क्या है?",
+["Collective bargaining और marketing efficiency","केवल soil testing","केवल animal breeding","केवल irrigation"],0,
+"Collective marketing farmers की bargaining और market access improve कर सकती है।","Agricultural Marketing");
+
+add("Agri-value chain में क्या शामिल हो सकता है?",
+["Production से processing, marketing और consumer तक activities","केवल sowing","केवल harvesting","केवल irrigation"],0,
+"Value chain farm-to-market activities की पूरी श्रृंखला को cover करती है।","Agricultural Marketing");
+
+add("Food processing से क्या लाभ हो सकता है?",
+["Value addition और shelf life बढ़ाना","केवल soil erosion","केवल pest increase","केवल water loss"],0,
+"Processing value addition और shelf life में मदद कर सकती है।","Food Processing");
+
+add("Cold chain का उद्देश्य क्या है?",
+["Perishable products को controlled temperature में रखना","केवल dry grain ploughing","केवल animal breeding","केवल crop pollination"],0,
+"Cold chain perishables की quality और shelf life बनाए रखने में मदद करती है।","Post Harvest");
+
+add("Agricultural entrepreneurship में क्या शामिल हो सकता है?",
+["Farm-based processing, services और agri-business","केवल crop harvesting","केवल government office","केवल animal vaccination"],0,
+"Agri-entrepreneurship production से आगे value-added and service businesses को शामिल कर सकता है।","Agri Business");
+
+add("Sustainable agriculture का मुख्य उद्देश्य क्या है?",
+["आज की productivity के साथ future resources की रक्षा","केवल maximum chemical use","केवल soil exhaustion","केवल water wastage"],0,
+"Sustainability productivity और natural-resource conservation का balance है।","Sustainable Agriculture");
+
+add("Soil conservation का मुख्य उद्देश्य क्या है?",
+["Soil loss और degradation कम करना","केवल crop colour","केवल animal weight","केवल milk fat"],0,
+"Soil conservation erosion और degradation को कम करती है।","Soil Conservation");
+
+add("Terracing किस क्षेत्र में उपयोगी हो सकती है?",
+["Sloping/hilly land","Flat flooded field only","Poultry house","Dairy shed"],0,
+"Terraces slope runoff और erosion कम करने में मदद करती हैं।","Soil Conservation");
+
+add("Strip cropping का उपयोग किसलिए किया जाता है?",
+["Erosion control","Milk production","Egg production","Animal breeding"],0,
+"Strip cropping wind/water erosion control में उपयोगी हो सकती है।","Soil Conservation");
+
+add("Windbreak का उद्देश्य क्या है?",
+["Wind speed और wind erosion कम करना","Irrigation बढ़ाना","Milk fat बढ़ाना","Egg hatchability बढ़ाना"],0,
+"Windbreaks हवा की गति कम करके erosion और crop damage घटा सकते हैं।","Soil Conservation");
+
+add("Agricultural extension में farmer field school किस पर जोर देता है?",
+["Participatory learning और field-based problem solving","Only lecture","Only crop sale","Only animal vaccination"],0,
+"Farmer field schools participatory field learning को promote करते हैं।","Agricultural Extension");
+
+add("ICT in agriculture का उपयोग किसलिए हो सकता है?",
+["Market, weather और advisory information","केवल soil ploughing","केवल milk extraction","केवल animal vaccination"],0,
+"ICT farmers को market prices, weather और technical advisories तक access दे सकती है।","Digital Agriculture");
+
+add("e-NAM किससे संबंधित है?",
+["Electronic agricultural market","Animal vaccination","Soil testing","Poultry hatchery"],0,
+"e-NAM agricultural markets को digital platform से जोड़ने की initiative है।","Agricultural Marketing");
+
+add("Minimum Support Price किसका उदाहरण है?",
+["Agricultural price support mechanism","Animal vaccine","Crop disease","Irrigation system"],0,
+"MSP price support mechanism है।","Agricultural Economics");
+
+add("Food security में agriculture की भूमिका क्या है?",
+["Adequate food availability और access में योगदान","केवल export","केवल fodder","केवल animal breeding"],0,
+"Agriculture food availability and livelihoods का आधार है।","Food Security");
+
+add("Nutrition-sensitive agriculture का focus क्या है?",
+["Agriculture को better nutrition outcomes से जोड़ना","केवल wheat yield","केवल milk colour","केवल animal weight"],0,
+"Nutrition-sensitive agriculture diverse and nutritious diets के outcomes को ध्यान में रखती है।","Nutrition");
+
+add("Millets किस category में आते हैं?",
+["Nutritious coarse/small millets cereals","Pulses only","Oilseeds only","Fibre crops only"],0,
+"Millets cereal grains का diverse group हैं।","Cereals");
+
+add("Bajra का English name क्या है?",
+["Pearl millet","Finger millet","Sorghum","Barley"],0,
+"Bajra = pearl millet.","Cereal Crops");
+
+add("Jowar का English name क्या है?",
+["Sorghum","Pearl millet","Wheat","Oat"],0,
+"Jowar = sorghum.","Cereal Crops");
+
+add("Ragi का English name क्या है?",
+["Finger millet","Pearl millet","Sorghum","Barley"],0,
+"Ragi = finger millet.","Cereal Crops");
+
+add("Barley का botanical name क्या है?",
+["Hordeum vulgare","Triticum aestivum","Oryza sativa","Zea mays"],0,
+"Barley = Hordeum vulgare.","Cereal Crops");
+
+add("Oat मुख्यतः किसका भी अच्छा source है?",
+["Fodder/feed","Fibre only","Oil only","Sugar"],0,
+"Oats are also widely used as fodder/feed crop.","Fodder Crops");
+
+add("Maize का एक प्रमुख उपयोग क्या है?",
+["Food, feed और industrial uses","Only medicine","Only fibre","Only milk"],0,
+"Maize has food, feed and industrial uses.","Cereal Crops");
+
+add("Cotton fibre किस plant part से प्राप्त होता है?",
+["Seed hairs/lint","Root","Flower only","Stem bark only"],0,
+"Cotton lint is derived from seed epidermal hairs.","Fibre Crops");
+
+add("Sugarcane का economic product मुख्यतः क्या है?",
+["Sucrose/sugar","Protein","Cotton fibre","Oil"],0,
+"Sugarcane is the major commercial source of sucrose.","Cash Crops");
+
+add("Groundnut का मुख्य उपयोग किस रूप में है?",
+["Oilseed और food","Fibre only","Sugar","Milk"],0,
+"Groundnut is an oilseed and food crop.","Oilseeds");
+
+add("Soybean किस category में आता है?",
+["Oilseed and protein-rich legume","Cereal only","Fibre only","Tuber"],0,
+"Soybean is a protein-rich legume and major oilseed crop.","Oilseeds");
+
+add("Sunflower किस category की crop है?",
+["Oilseed","Cereal","Fibre","Pulse"],0,
+"Sunflower is an important oilseed crop.","Oilseeds");
+
+add("Mustard में मुख्यतः किसका उत्पादन होता है?",
+["Edible oil","Sugar","Fibre","Milk"],0,
+"Mustard is grown mainly as an oilseed.","Oilseeds");
+
+add("Pulse crops का एक लाभ क्या है?",
+["Protein source और nitrogen fixation में योगदान","केवल fibre","केवल sugar","केवल oil"],0,
+"Legume pulses are protein-rich and can contribute to nitrogen fixation.","Pulses");
+
+add("Pulse crop में Rhizobium का क्या महत्व है?",
+["Nitrogen fixation","Milk production","Egg production","Pest feeding"],0,
+"Rhizobium forms nodules and fixes atmospheric nitrogen.","Pulses");
+
+add("Crop calendar किसमें मदद करता है?",
+["Sowing, interculture और harvesting timing","केवल animal breeding","केवल milk testing","केवल egg grading"],0,
+"Crop calendar farm operations की planning में मदद करता है.","Farm Management");
+
+add("Agricultural season में sowing time क्यों महत्वपूर्ण है?",
+["Temperature, rainfall और crop duration के कारण","केवल soil colour","केवल animal weight","केवल market name"],0,
+"Timely sowing climate और crop growth requirements से जुड़ी है.","Agronomy");
+
+add("Lodging का अर्थ क्या है?",
+["Crop plants का जमीन की ओर गिरना","Seed germination","Fruit ripening","Animal disease"],0,
+"Lodging में mature crop stems/plants bend or fall.","Crop Production");
+
+add("Harvest index किससे संबंधित है?",
+["Economic yield और biological yield का ratio","Only rainfall","Only fertilizer","Only animal weight"],0,
+"Harvest index economic yield as a fraction of biological yield दर्शाता है.","Crop Physiology");
+
+add("Economic yield क्या है?",
+["वह plant part जो आर्थिक रूप से उपयोगी/harvested है","Total root biomass always","Only leaves","Only stem"],0,
+"Economic yield crop का commercially useful harvested portion है.","Crop Production");
+
+add("Photosynthesis में oxygen का क्या होता है?",
+["By-product के रूप में release होती है","Absorb होकर sugar बनाती है","Soil में जाती है","Animal feed बनती है"],0,
+"Oxygen photosynthesis में water splitting से by-product के रूप में release होती है.","Plant Physiology");
+
+add("Plant respiration में क्या होता है?",
+["Energy release","केवल oxygen production","केवल seed storage","केवल water absorption"],0,
+"Respiration organic molecules से energy release करती है.","Plant Physiology");
+
+add("Transpiration mainly कहाँ होती है?",
+["Leaves through stomata","Roots only","Seeds only","Fruits only"],0,
+"Most transpiration occurs through leaf stomata.","Plant Physiology");
+
+add("Auxin का प्रमुख role क्या है?",
+["Cell elongation और rooting आदि","Only shoot flowering","Only disease control","Only nitrogen fixation"],0,
+"Auxin cell elongation, rooting and apical dominance में महत्वपूर्ण है.","Plant Growth Regulators");
+
+add("Gibberellin का एक प्रमुख effect क्या है?",
+["Stem elongation","Only root death","Only disease","Only seed storage"],0,
+"Gibberellins promote stem elongation and influence germination/flowering.","Plant Growth Regulators");
+
+add("Ethylene किस प्रकार का plant hormone है?",
+["Gaseous hormone","Protein fertilizer","Mineral","Pesticide"],0,
+"Ethylene is a gaseous plant hormone.","Plant Growth Regulators");
+
+add("Abscisic acid (ABA) किससे जुड़ा है?",
+["Stress response और stomatal closure","Only flowering","Only nitrogen fixation","Only fruit colour"],0,
+"ABA drought stress responses and stomatal closure में महत्वपूर्ण है.","Plant Growth Regulators");
+
+add("Plant hormone cytokinin का प्रमुख effect क्या है?",
+["Cell division","Only root death","Only disease","Only soil formation"],0,
+"Cytokinins promote cell division and shoot development.","Plant Growth Regulators");
+
+add("Tissue culture में sterile conditions क्यों जरूरी हैं?",
+["Contamination रोकने के लिए","केवल plant colour","केवल water saving","केवल pollination"],0,
+"Sterility contamination by microbes को prevent करती है.","Plant Biotechnology");
+
+add("Callus क्या है?",
+["Undifferentiated mass of plant cells","Seed coat","Animal tissue","Soil particle"],0,
+"Callus is an unorganized mass of dividing plant cells.","Plant Biotechnology");
+
+add("Micropropagation का लाभ क्या है?",
+["Rapid multiplication of plants","Only soil testing","Only animal breeding","Only harvesting"],0,
+"Micropropagation enables rapid clonal multiplication.","Plant Biotechnology");
+
+add("Disease-free planting material किससे मिल सकता है?",
+["Meristem/tissue culture techniques","Only flood irrigation","Only manure","Only harvesting"],0,
+"Meristem culture can help produce pathogen-free planting material.","Plant Biotechnology");
+
+add("Haryana agriculture में wheat-rice system का संबंध किस season sequence से है?",
+["Rabi wheat + Kharif rice","Kharif wheat + Rabi rice","Zaid wheat + perennial rice","Only winter"],0,
+"Wheat is Rabi and rice is generally Kharif in this system.","Haryana Agriculture");
+
+add("धान की nursery से seedlings को field में लगाने की प्रक्रिया क्या है?",
+["Transplanting","Threshing","Winnowing","Ginning"],0,
+"Rice seedlings are often transplanted into main field.","Rice Production");
+
+add("Cotton से fibre निकालने की प्रक्रिया क्या कहलाती है?",
+["Ginning","Threshing","Winnowing","Milling"],0,
+"Ginning separates cotton lint from seeds.","Fibre Crops");
+
+add("Wheat grain processing में bran क्या है?",
+["Outer grain layers","Embryo only","Pure starch only","Root"],0,
+"Bran is the outer layers of cereal grain.","Post Harvest");
+
+add("Cereal grain में embryo किससे संबंधित है?",
+["Future plant","Only starch","Only fibre","Only husk"],0,
+"Embryo is the living germ that can develop into a new plant.","Seed Science");
+
+add("Seed viability का अर्थ क्या है?",
+["Seed की जीवित और germinate करने की क्षमता","Seed colour","Seed weight only","Seed price"],0,
+"Viability indicates whether seed is alive and capable of germination.","Seed Science");
+
+add("Seed vigour किससे संबंधित है?",
+["Rapid and strong seedling establishment","Only seed colour","Only seed size","Only seed price"],0,
+"Vigour describes seed's potential for rapid, uniform emergence and strong seedlings.","Seed Science");
+
+add("Certified seed का उद्देश्य क्या है?",
+["Maintaining quality and varietal purity standards","Only low yield","Only colour","Only animal feed"],0,
+"Certified seed follows prescribed quality and genetic purity standards.","Seed Certification");
+
+add("Seed certification में genetic purity क्यों महत्वपूर्ण है?",
+["Variety की identity और performance बनाए रखने के लिए","केवल water saving","केवल disease increase","केवल animal breeding"],0,
+"Genetic purity ensures seed belongs to the claimed variety.","Seed Certification");
+
+add("Agricultural quarantine का उद्देश्य क्या है?",
+["Exotic pests/diseases के entry को रोकना","केवल irrigation","केवल milk processing","केवल crop harvesting"],0,
+"Plant quarantine helps prevent introduction and spread of harmful pests/pathogens.","Plant Protection");
+
+add("Pesticide residue का अर्थ क्या है?",
+["Harvested food पर/में pesticide का remaining amount","Only fertilizer","Only water","Only seed"],0,
+"Residues are remaining pesticide-related substances after application.","Food Safety");
+
+add("Pre-harvest interval क्या है?",
+["Last pesticide application और harvest के बीच का prescribed time","Sowing और germination time","Animal gestation","Milk storage"],0,
+"PHI helps ensure residues decline before harvest.","Food Safety");
+
+add("Agricultural produce की grading से consumer को क्या लाभ हो सकता है?",
+["Quality information और standardization","केवल soil fertility","केवल animal health","केवल irrigation"],0,
+"Grading helps communicate quality and standardize produce.","Agricultural Marketing");
+
+add("Agri-processing का एक उदाहरण कौन-सा है?",
+["Wheat milling","Seed sowing","Animal vaccination","Soil ploughing"],0,
+"Milling wheat into flour is agricultural processing.","Food Processing");
+
+add("Rice milling में मुख्य उद्देश्य क्या है?",
+["Husk/bran layers हटाकर edible rice प्राप्त करना","केवल seed germination","केवल irrigation","केवल crop disease control"],0,
+"Rice milling removes husk and may remove bran layers depending on degree of milling.","Post Harvest");
+
+add("Oilseed processing में oil extraction किससे संबंधित है?",
+["Groundnut/mustard/soybean जैसे oilseeds","Wheat only","Rice only","Cotton fibre only"],0,
+"Oilseeds are processed to extract edible/industrial oils.","Oilseeds");
+
+add("Livestock farm में record of milk yield किसके लिए उपयोगी है?",
+["Selection और herd management","केवल soil testing","केवल crop sowing","केवल weather"],0,
+"Production records support selection, feeding and management decisions.","Dairy Management");
+
+add("Animal identification में tattoo का उपयोग किसलिए हो सकता है?",
+["Permanent identification","Feed mixing","Vaccination only","Milking"],0,
+"Tattoo can serve as an animal identification method.","Livestock Management");
+
+add("Dairy herd में dry period क्या है?",
+["Calving से पहले वह अवधि जब milking बंद होती है","Only disease period","Only feeding period","Only breeding ban"],0,
+"Dry period allows udder and cow to recover before next lactation.","Dairy Management");
+
+add("Dairy animal में body condition score किसका indicator है?",
+["Nutritional/body reserve status","Only milk colour","Only breed name","Only age"],0,
+"BCS estimates body fat/energy reserves and nutritional status.","Dairy Management");
+
+add("Animal nutrition में feed conversion ratio क्या बताता है?",
+["Feed input के मुकाबले production/output efficiency","Only disease rate","Only milk colour","Only vaccination"],0,
+"FCR compares feed consumed to output such as weight gain/production.","Animal Nutrition");
+
+add("Poultry में feed conversion ratio किसके लिए उपयोगी है?",
+["Feed efficiency of meat/egg production","Only hatchability","Only disease","Only ventilation"],0,
+"FCR is a key measure of poultry feed efficiency.","Poultry Nutrition");
+
+add("Poultry litter management का उद्देश्य क्या है?",
+["Moisture, ammonia और hygiene control","Only egg colour","Only breeding","Only feed production"],0,
+"Good litter management improves air quality and bird health.","Poultry Management");
+
+add("Ammonia in poultry house mainly किससे बढ़ सकती है?",
+["Wet litter/manure decomposition","Dry clean litter","Fresh air only","Clean water only"],0,
+"Ammonia can build up from decomposition of nitrogenous waste in wet litter.","Poultry Management");
+
+add("Animal shed में drainage क्यों आवश्यक है?",
+["Waste water और urine removal","केवल feed storage","केवल breeding","केवल vaccination"],0,
+"Proper drainage improves hygiene and reduces moisture-related problems.","Livestock Housing");
+
+add("Livestock housing orientation का उद्देश्य क्या हो सकता है?",
+["Ventilation, sunlight और climate comfort सुधारना","Only milk colour","Only feed cost","Only vaccination"],0,
+"Proper orientation can improve natural ventilation and thermal comfort.","Livestock Housing");
+
+add("Animal handling में low-stress handling का लाभ क्या है?",
+["Animal welfare और worker safety","केवल milk colour","केवल egg size","केवल crop yield"],0,
+"Calm handling reduces stress and injury risk.","Animal Welfare");
+
+add("Good agricultural practices (GAP) का उद्देश्य क्या है?",
+["Safe, sustainable and quality production","Only fertilizer use","Only animal breeding","Only irrigation"],0,
+"GAP covers food safety, environment, worker safety and quality practices.","Sustainable Agriculture");
+
+add("Traceability का अर्थ क्या है?",
+["Product की history/location को supply chain में track करना","केवल soil testing","केवल animal breeding","केवल irrigation"],0,
+"Traceability allows tracking products through stages of the supply chain.","Food Safety");
+
+add("Farm-level traceability किसमें मदद कर सकती है?",
+["Food safety और quality assurance","केवल crop colour","केवल rainfall","केवल animal weight"],0,
+"Traceability supports recalls, quality control and source verification.","Food Safety");
+
+add("Agricultural supply chain में cold storage का स्थान कहाँ हो सकता है?",
+["Farm से market तक perishables की controlled storage में","केवल seed sowing","केवल animal vaccination","केवल soil testing"],0,
+"Cold chain helps preserve perishables during storage and transport.","Supply Chain");
+
+add("Fruits में ripening को प्रभावित करने वाला hormone कौन-सा है?",
+["Ethylene","Auxin only","Cytokinin only","ABA only"],0,
+"Ethylene is a major ripening hormone in many fruits.","Horticulture");
+
+add("Climacteric fruit का उदाहरण कौन-सा है?",
+["Mango","Grape","Strawberry","Citrus"],0,
+"Mango is a climacteric fruit showing ethylene-associated ripening.","Horticulture");
+
+add("Non-climacteric fruit का उदाहरण कौन-सा है?",
+["Grape","Mango","Banana","Apple"],0,
+"Grape is generally non-climacteric.","Horticulture");
+
+add("Drip irrigation fruit orchards में क्यों उपयोगी है?",
+["Root zone targeted water delivery","केवल leaves wash करना","केवल soil erosion बढ़ाना","केवल disease spread"],0,
+"Drip can efficiently deliver water near tree root zones.","Horticulture");
+
+add("Protected cultivation में क्या उपयोग किया जाता है?",
+["Greenhouse/polyhouse structures","Only open fields","Only forests","Only animal sheds"],0,
+"Protected cultivation uses structures such as greenhouse/polyhouse.","Horticulture");
+
+add("Polyhouse का एक लाभ क्या है?",
+["Controlled growing environment","केवल soil erosion","केवल animal breeding","केवल crop burning"],0,
+"Polyhouses allow partial control of temperature, humidity and other conditions.","Protected Cultivation");
+
+add("Kitchen garden का उद्देश्य क्या है?",
+["Household vegetables/herbs production","Only animal feed","Only timber","Only cotton"],0,
+"Kitchen gardens produce vegetables, herbs and sometimes fruits for household use.","Horticulture");
+
+add("Nursery hardening का उद्देश्य क्या है?",
+["Seedlings को field conditions के लिए acclimatize करना","केवल seed drying","केवल fertilizer mixing","केवल irrigation stop"],0,
+"Hardening gradually acclimatizes seedlings to outdoor conditions.","Horticulture");
+
+add("Pruning का अर्थ क्या है?",
+["Unwanted plant parts/branches की selective removal","Seed sowing","Animal breeding","Milk processing"],0,
+"Pruning removes selected branches/shoots to manage growth and productivity.","Horticulture");
+
+add("Training in horticulture का उद्देश्य क्या है?",
+["Plant architecture को desired shape/support देना","Only soil testing","Only harvesting","Only irrigation"],0,
+"Training directs plant growth using supports/branch arrangement.","Horticulture");
+
+add("Orchard क्या है?",
+["Fruit-bearing trees का planned plantation","Only wheat field","Only dairy farm","Only poultry house"],0,
+"Orchard is an area planted with fruit trees.","Horticulture");
+
+add("A nursery में seedling density बहुत अधिक होने से क्या समस्या हो सकती है?",
+["Competition और weak seedlings","Always higher vigour","No disease","No water need"],0,
+"Overcrowding increases competition and disease risk.","Horticulture");
+
+add("Agricultural research में replicated experiments क्यों किए जाते हैं?",
+["Reliable comparison और variation estimation के लिए","केवल crop colour","केवल animal weight","केवल marketing"],0,
+"Replication improves reliability and helps estimate experimental variability.","Agricultural Research");
+
+add("Control treatment agricultural experiment में क्यों रखा जाता है?",
+["Comparison baseline के लिए","केवल fertilizer storage","केवल irrigation","केवल harvesting"],0,
+"Control provides a baseline to compare treatment effects.","Agricultural Research");
+
+add("Randomization experiment में क्यों उपयोगी है?",
+["Bias और systematic effects कम करने के लिए","केवल seed cleaning","केवल animal breeding","केवल soil erosion"],0,
+"Randomization helps reduce bias and distributes uncontrolled variation.","Agricultural Research");
+
+add("Agricultural statistics में mean क्या है?",
+["Arithmetic average","Highest value only","Lowest value only","Range only"],0,
+"Mean is arithmetic average.","Agricultural Statistics");
+
+add("Agriculture में sample survey क्यों किया जाता है?",
+["Large population से representative information लेने के लिए","केवल soil ploughing","केवल animal feeding","केवल crop harvesting"],0,
+"Sampling provides estimates without surveying every unit.","Agricultural Statistics");
+
+add("Farmer field demonstration किस प्रकार का extension method है?",
+["Learning by seeing/doing","Only written exam","Only radio","Only taxation"],0,
+"Demonstrations show practical results of recommended practices.","Agricultural Extension");
+
+add("Agricultural advisory में local language का लाभ क्या है?",
+["Farmer comprehension बढ़ाना","केवल yield घटाना","केवल irrigation","केवल disease"],0,
+"Local-language communication improves accessibility and understanding.","Agricultural Extension");
+
+add("Farmer training का उद्देश्य क्या है?",
+["Knowledge and skill improvement","Only tax collection","Only crop storage","Only animal vaccination"],0,
+"Training improves practical knowledge and skills.","Agricultural Extension");
+
+add("Agri-clinics जैसी services का उद्देश्य क्या हो सकता है?",
+["Farmers को technical/agricultural advisory देना","केवल crop selling","केवल animal slaughter","केवल food processing"],0,
+"Agri advisory services provide technical and farm-management guidance.","Agricultural Extension");
+
+add("Haryana में agriculture के लिए canal irrigation का महत्व क्यों है?",
+["Supplemental/assured water supply","केवल crop colour","केवल animal breeding","केवल seed storage"],0,
+"Canal networks can provide irrigation where rainfall is insufficient.","Haryana Agriculture");
+
+add("Haryana के semi-arid areas में water conservation क्यों महत्वपूर्ण है?",
+["Limited rainfall और water stress के कारण","केवल milk production","केवल egg production","केवल forest growth"],0,
+"Water availability constraints make efficient water management important.","Haryana Agriculture");
+
+add("Haryana में wheat और rice की खेती किस irrigation need से प्रभावित होती है?",
+["Seasonal water availability और crop water requirement","केवल animal breed","केवल market colour","केवल seed price"],0,
+"Both crops have different seasonal water needs and irrigation requirements.","Haryana Agriculture");
+
+add("Agricultural residue management का बेहतर विकल्प क्या हो सकता है?",
+["Residue incorporation, mulching या useful utilization","Open burning only","Dumping in canals","Burning near villages"],0,
+"Residue incorporation, mulching and value-use are preferable to open burning.","Haryana Agriculture");
+
+add("Crop diversification Haryana में किस risk को कम कर सकती है?",
+["Market और climatic risk","केवल animal disease","केवल milk fat","केवल egg size"],0,
+"Diversification can spread climatic and market risks.","Haryana Agriculture");
+
+add("Dairy farming में balanced ration से क्या फायदा हो सकता है?",
+["Health, reproduction और milk production support","केवल coat colour","केवल horn growth","केवल disease spread"],0,
+"Balanced nutrition supports production, health and reproduction.","Dairy Management");
+
+add("Haryana में buffalo-based dairy farming में कौन-सी breed विशेष रूप से महत्वपूर्ण है?",
+["Murrah","Jersey","Holstein only","Sahiwal only"],0,
+"Murrah is an important buffalo breed associated with Haryana.","Haryana Animal Husbandry");
+
+add("Haryana में cattle improvement के लिए crossbreeding का उद्देश्य क्या हो सकता है?",
+["Milk production और adaptability traits improve करना","केवल colour change","केवल disease spread","केवल feed reduction"],0,
+"Crossbreeding can combine productivity with adaptation traits.","Haryana Animal Husbandry");
+
+add("Animal husbandry में hygienic milking का पहला basic step क्या है?",
+["Clean hands/udder और clean equipment","Only feed increase","Only water reduction","Only breeding"],0,
+"Clean udder, hands and equipment are fundamental to hygienic milking.","Dairy Management");
+
+add("Milk को जल्दी cool करने का उद्देश्य क्या है?",
+["Microbial growth slow करना","Milk fat zero करना","Milk colour change","Protein remove करना"],0,
+"Rapid cooling slows microbial growth and preserves milk quality.","Dairy Technology");
+
+add("Dairy animal में clean bedding क्यों जरूरी है?",
+["Udder cleanliness और animal comfort","Only horn size","Only milk colour","Only feed cost"],0,
+"Clean bedding supports hygiene, comfort and udder health.","Dairy Management");
+
+add("Animal nutrition में water deprivation का क्या प्रभाव हो सकता है?",
+["Feed intake और production प्रभावित हो सकते हैं","Always higher production","No effect","Only coat colour"],0,
+"Water is essential for digestion, metabolism and production.","Animal Nutrition");
+
+add("Poultry में clean drinking water क्यों जरूरी है?",
+["Growth, egg production और health के लिए","केवल feather colour","केवल hatchability","केवल housing"],0,
+"Water is critical for poultry health and production.","Poultry Management");
+
+add("Poultry vaccination schedule किस आधार पर तय होता है?",
+["Disease risk, age और local programme","केवल feather colour","केवल egg size","केवल soil pH"],0,
+"Vaccination programmes depend on age, disease risk and veterinary recommendations.","Poultry Health");
+
+add("Hatchery sanitation का उद्देश्य क्या है?",
+["Microbial contamination कम करना","केवल egg colour","केवल feed increase","केवल bird weight"],0,
+"Clean hatchery environments reduce contamination and chick disease risk.","Poultry");
+
+add("Animal manure को खुले में लंबे समय तक रखने से क्या समस्या हो सकती है?",
+["Nutrient loss और odour/environmental issues","Always higher nutrient efficiency","No effect","Only milk production"],0,
+"Poor manure storage can cause nutrient losses and environmental problems.","Manure Management");
+
+add("Composting में microbial activity किसमें मदद करती है?",
+["Organic matter decomposition","Only irrigation","Only pollination","Only animal breeding"],0,
+"Microbes decompose organic materials during composting.","Organic Farming");
+
+add("Vermicompost में earthworms का मुख्य योगदान क्या है?",
+["Organic material breakdown और nutrient-rich castings","Only pollination","Only irrigation","Only seed treatment"],0,
+"Earthworms fragment organic matter and produce nutrient-rich casts.","Organic Farming");
+
+add("Agriculture में renewable energy का एक example क्या है?",
+["Solar pump","Coal-fired boiler only","Diesel only","Petrol generator only"],0,
+"Solar pumps use renewable solar energy for irrigation.","Sustainable Agriculture");
+
+add("Solar irrigation pump का एक लाभ क्या है?",
+["Diesel dependence कम करना","Water requirement double करना","Only soil erosion","Only crop disease"],0,
+"Solar pumps can reduce dependence on diesel where suitable.","Farm Energy");
+
+add("Farm machinery maintenance का लाभ क्या है?",
+["Efficiency और breakdown risk control","केवल crop colour","केवल animal health","केवल rainfall"],0,
+"Regular maintenance improves efficiency and reduces unexpected breakdowns.","Farm Mechanization");
+
+add("Tractor PTO का पूरा नाम क्या है?",
+["Power Take-Off","Plant Transport Operation","Primary Tillage Output","Power Tillage Only"],0,
+"PTO = Power Take-Off.","Farm Machinery");
+
+add("Tractor में hydraulic system किस काम आता है?",
+["Implements lifting/control आदि","Milk cooling","Egg incubation","Seed germination"],0,
+"Hydraulics help lift and control mounted implements.","Farm Machinery");
+
+add("Agricultural implements की calibration क्यों की जाती है?",
+["Correct application/seed/fertilizer rate के लिए","केवल colour","केवल crop disease","केवल animal health"],0,
+"Calibration ensures equipment applies the intended rate accurately.","Farm Machinery");
+
+add("Fertilizer broadcasting का अर्थ क्या है?",
+["Fertilizer को field surface पर uniformly spread करना","Only root dipping","Only foliar spray","Only seed treatment"],0,
+"Broadcasting is uniform surface application.","Fertilizer Application");
+
+add("Foliar spray में fertilizer कहाँ apply होता है?",
+["Leaves पर","Roots only","Seeds only","Soil below 2 m"],0,
+"Foliar application sprays nutrients onto leaves.","Fertilizer Application");
+
+add("Fertigation क्या है?",
+["Irrigation water के साथ fertilizers देना","Animal vaccination","Seed drying","Crop harvesting"],0,
+"Fertigation combines irrigation and fertilizer application.","Irrigation");
+
+add("Drip fertigation का लाभ क्या है?",
+["Nutrients को root zone में efficiently deliver करना","केवल soil erosion","केवल crop burning","केवल animal breeding"],0,
+"Drip fertigation targets water and nutrients near the root zone.","Irrigation");
+
+add("Agricultural mulch में plastic film का उपयोग किसलिए किया जा सकता है?",
+["Moisture conservation और weed control","Only animal feed","Only milk cooling","Only disease spread"],0,
+"Mulch films can conserve moisture and suppress weeds.","Agronomy");
+
+add("Raised bed planting का एक लाभ क्या है?",
+["Drainage और root-zone management में मदद","Always waterlogging","Only animal housing","Only seed storage"],0,
+"Raised beds can improve drainage and root-zone conditions.","Agronomy");
+
+add("Conservation tillage का मुख्य उद्देश्य क्या है?",
+["Soil disturbance कम करना और residue/soil cover रखना","Maximum ploughing","Only burning","Only irrigation"],0,
+"Conservation tillage minimizes disturbance and often retains soil cover.","Conservation Agriculture");
+
+add("Soil erosion में सबसे अधिक नुकसान किस layer का होता है?",
+["Topsoil","Bedrock","Subsoil always only","Groundwater"],0,
+"Topsoil is the most fertile layer and is particularly vulnerable to erosion.","Soil Conservation");
+
+add("Agriculture में shelterbelt में सामान्यतः क्या लगाया जाता है?",
+["Trees/shrubs","Only wheat","Only rice","Only livestock"],0,
+"Shelterbelts consist of trees/shrubs arranged to reduce wind speed.","Soil Conservation");
+
+add("Wind erosion किन conditions में अधिक होती है?",
+["Dry bare soil और तेज हवा","Waterlogged soil","Heavy rainfall only","Dense forest"],0,
+"Dry bare soils are vulnerable to wind erosion.","Soil Conservation");
+
+add("Water erosion में runoff का क्या role है?",
+["Soil particles को transport करना","Only soil formation","Only crop pollination","Only animal breeding"],0,
+"Runoff can detach and transport soil particles.","Soil Conservation");
+
+add("Check dam का उपयोग किसलिए हो सकता है?",
+["Runoff slow करना और water harvesting","Only crop pollination","Only milk storage","Only animal housing"],0,
+"Check dams slow runoff and can aid water harvesting/groundwater recharge.","Water Management");
+
+add("Watershed management का उद्देश्य क्या है?",
+["Water, soil और vegetation resources का integrated management","Only animal breeding","Only crop harvesting","Only milk production"],0,
+"Watershed management integrates land and water resource conservation.","Water Management");
+
+add("Rainfed agriculture में सबसे महत्वपूर्ण natural resource कौन-सा है?",
+["Rainfall/water availability","Only milk","Only fertilizer","Only animal breed"],0,
+"Rainfall is the primary water source in rainfed farming.","Rainfed Agriculture");
+
+add("Drought escape क्या है?",
+["Crop का life cycle जल्दी पूरा करना ताकि drought से बच सके","Only irrigation increase","Only fertilizer increase","Only animal breeding"],0,
+"Drought escape involves completing the crop cycle before severe water stress.","Crop Improvement");
+
+add("Drought avoidance क्या है?",
+["Plant द्वारा water stress को कम करने की क्षमता","Only early harvesting","Only seed storage","Only soil erosion"],0,
+"Drought avoidance involves maintaining plant water status through roots/transpiration regulation.","Crop Improvement");
+
+add("Drought tolerance क्या है?",
+["Low water status में physiological function बनाए रखना","Only irrigation","Only harvesting","Only fertilizer"],0,
+"Drought tolerance means maintaining function/productivity under water deficit.","Crop Improvement");
+
+add("Agriculture में climate-resilient varieties क्यों विकसित की जाती हैं?",
+["Climate stresses में stable production के लिए","Only crop colour","Only animal feed","Only market price"],0,
+"Resilient varieties help cope with heat, drought, floods and other stresses.","Crop Improvement");
+
+add("Heat stress crop में क्या कर सकता है?",
+["Flowering/filling और yield प्रभावित करना","Always increase yield","Only root colour","Only animal weight"],0,
+"High temperatures can reduce fertility, grain filling and yield in sensitive crops.","Climate Smart Agriculture");
+
+add("Cold stress किस crop stage पर विशेष नुकसान कर सकता है?",
+["Sensitive germination/flowering stages","Only harvest storage always","Only animal feeding","Only soil testing"],0,
+"Cold/frost can damage sensitive developmental stages.","Agrometeorology");
+
+add("Frost protection in orchards में कौन-सा उपाय उपयोगी हो सकता है?",
+["Irrigation/smudge/wind machines as locally appropriate","Only deep ploughing","Only fertilizer","Only animal feed"],0,
+"Frost management can use appropriate irrigation or other local protective methods.","Horticulture");
+
+add("Fruit orchard में pollination के लिए bees क्यों useful हैं?",
+["Pollen transfer","Only soil tillage","Only irrigation","Only fruit storage"],0,
+"Bees facilitate pollen transfer between flowers.","Horticulture");
+
+add("Mango का commercial propagation सामान्यतः किस method से भी किया जाता है?",
+["Grafting","Only seed in all cases","Only leaf cutting","Only root division"],0,
+"Many mango cultivars are commercially propagated by grafting.","Horticulture");
+
+add("Banana का propagation सामान्यतः किससे होता है?",
+["Suckers/tissue culture","Only seeds commercially","Only pollen","Only roots"],0,
+"Banana is commonly propagated through suckers and tissue culture.","Horticulture");
+
+add("Potato का edible portion क्या है?",
+["Tuber","Root only","Fruit","Seed"],0,
+"Potato is a modified stem tuber.","Horticulture");
+
+add("Onion का edible portion किस प्रकार का modified organ है?",
+["Bulb","Tuber","Rhizome","Root only"],0,
+"Onion forms a bulb consisting of modified leaf bases.","Horticulture");
+
+add("Ginger का edible part क्या है?",
+["Rhizome","Bulb","Tuber","Fruit"],0,
+"Ginger is a rhizome.","Horticulture");
+
+add("Turmeric का edible part क्या है?",
+["Rhizome","Bulb","Seed","Fruit"],0,
+"Turmeric is a rhizomatous crop.","Horticulture");
+
+add("Carrot का edible part मुख्यतः क्या है?",
+["Taproot","Stem","Leaf only","Fruit"],0,
+"Carrot is a modified taproot.","Vegetable Science");
+
+add("Radish का edible part क्या है?",
+["Root","Stem","Fruit","Seed"],0,
+"Radish is a root vegetable.","Vegetable Science");
+
+add("Tomato botanical classification में क्या है?",
+["Fruit","Root","Tuber","Bulb"],0,
+"Botanically tomato is a fruit.","Vegetable Science");
+
+add("Potato belongs to which family?",
+["Solanaceae","Fabaceae","Poaceae","Brassicaceae"],0,
+"Potato is a Solanaceae crop.","Crop Botany");
+
+add("Wheat belongs to which family?",
+["Poaceae","Fabaceae","Solanaceae","Malvaceae"],0,
+"Wheat is a grass in family Poaceae.","Crop Botany");
+
+add("Gram belongs to which family?",
+["Fabaceae","Poaceae","Solanaceae","Asteraceae"],0,
+"Chickpea is a legume in Fabaceae.","Crop Botany");
+
+add("Mustard belongs to which family?",
+["Brassicaceae","Poaceae","Fabaceae","Solanaceae"],0,
+"Mustard belongs to Brassicaceae.","Crop Botany");
+
+add("Cotton belongs to which family?",
+["Malvaceae","Poaceae","Fabaceae","Solanaceae"],0,
+"Cotton belongs to Malvaceae.","Crop Botany");
+
+add("Rice belongs to which family?",
+["Poaceae","Fabaceae","Brassicaceae","Solanaceae"],0,
+"Rice is a grass in Poaceae.","Crop Botany");
+
+add("Maize is generally a?",
+["Cereal","Pulse","Oilseed","Fibre crop"],0,
+"Maize is a cereal crop.","Cereal Crops");
+
+add("Gram is generally classified as?",
+["Pulse","Cereal","Oilseed","Fibre"],0,
+"Chickpea is a pulse/legume crop.","Pulses");
+
+add("Groundnut is generally classified as?",
+["Oilseed","Cereal","Fibre","Tuber"],0,
+"Groundnut is a major oilseed crop.","Oilseeds");
+
+add("Cotton is generally classified as?",
+["Fibre crop","Cereal","Pulse","Oilseed"],0,
+"Cotton is a major fibre crop.","Fibre Crops");
+
+add("Sugarcane is generally classified as?",
+["Sugar crop","Pulse","Oilseed","Fibre only"],0,
+"Sugarcane is a sugar crop.","Cash Crops");
+
+add("Agriculture में crop rotation में legume शामिल करने का लाभ क्या है?",
+["Nitrogen contribution और soil fertility support","Only waterlogging","Only pest increase","Only erosion"],0,
+"Legumes can improve nitrogen availability through biological fixation.","Crop Rotation");
+
+add("Monocropping का अर्थ क्या है?",
+["Repeatedly growing same crop in a field/system","Growing many crops together","Only orchard","Only livestock"],0,
+"Monocropping involves repeated cultivation of the same crop.","Cropping Systems");
+
+add("Multiple cropping का अर्थ क्या है?",
+["एक year में same land पर more than one crop लेना","Only one crop every five years","Only orchard","Only livestock"],0,
+"Multiple cropping involves more than one crop cycle/use of land in a year.","Cropping Systems");
+
+add("Relay cropping में क्या होता है?",
+["Next crop previous crop harvest से पहले establish की जाती है","Only one crop","Only orchard","Only livestock"],0,
+"Relay cropping overlaps crop cycles by sowing next crop before harvest of first.","Cropping Systems");
+
+add("Catch crop का उद्देश्य क्या हो सकता है?",
+["Short-duration crop between main crops","Only perennial orchard","Only livestock","Only forestry"],0,
+"Catch crops utilize otherwise vacant periods between main crops.","Cropping Systems");
+
+add("Fallow land क्या है?",
+["Temporarily uncropped land","Only forest","Only pasture always","Only orchard"],0,
+"Fallow is land left uncropped for a period.","Land Management");
+
+add("Agricultural land use planning का उद्देश्य क्या है?",
+["Land suitability के अनुसार appropriate use","Only crop burning","Only animal breeding","Only irrigation"],0,
+"Land-use planning matches land capability/suitability with uses.","Land Management");
+
+add("Land capability classification किससे संबंधित है?",
+["Land की sustainable use capability","Only milk production","Only crop colour","Only seed price"],0,
+"Land capability assesses limitations and suitable uses.","Land Management");
+
+add("Soil conservation farming में residue cover का क्या लाभ है?",
+["Raindrop impact और evaporation कम करना","Only pest increase","Only animal health","Only milk"],0,
+"Residue cover protects soil and conserves moisture.","Conservation Agriculture");
+
+add("Agricultural extension में KVK का पूरा नाम क्या है?",
+["Krishi Vigyan Kendra","Kisan Vikas Kosh","Krishi Value Kendra","Kisan Veterinary Kendra"],0,
+"KVK = Krishi Vigyan Kendra.","Agricultural Extension");
+
+add("KVK का मुख्य कार्य क्या है?",
+["Farmers तक agricultural technologies और training पहुँचाना","Only tax collection","Only animal slaughter","Only market regulation"],0,
+"KVKs conduct demonstrations, training and technology transfer.","Agricultural Extension");
+
+add("ICAR किस sector की apex research organization है?",
+["Agricultural research and education","Police","Railways","Banking"],0,
+"ICAR coordinates agricultural research and education in India.","Agricultural Institutions");
+
+add("Agriculture university का मुख्य role क्या है?",
+["Teaching, research और extension","Only marketing","Only animal sale","Only irrigation"],0,
+"Agricultural universities combine education, research and extension.","Agricultural Institutions");
+
+add("Animal science education में veterinary medicine किससे संबंधित है?",
+["Animal health and disease treatment","Crop irrigation","Soil science only","Market grading"],0,
+"Veterinary medicine focuses on animal health, disease diagnosis and treatment.","Veterinary Science");
+
+add("Livestock production में genetic improvement का एक आधार क्या है?",
+["Selection","Only vaccination","Only housing","Only feed grinding"],0,
+"Selection identifies animals with desirable traits for breeding.","Animal Breeding");
+
+add("Natural selection और artificial selection में अंतर क्या है?",
+["Artificial selection human-directed होता है","दोनों हमेशा identical हैं","Artificial selection only in crops","Natural selection only in farms"],0,
+"Artificial selection is directed by humans; natural selection occurs through environmental/reproductive pressures.","Animal Breeding");
+
+add("Inbreeding का सामान्य अर्थ क्या है?",
+["Related animals के बीच mating","Different species crossing","Only vaccination","Only feeding"],0,
+"Inbreeding involves mating related individuals.","Animal Breeding");
+
+add("Inbreeding का एक potential effect क्या है?",
+["Inbreeding depression","Always maximum hybrid vigour","Only increased milk","No genetic effect"],0,
+"High inbreeding can expose deleterious recessive alleles and cause inbreeding depression.","Animal Breeding");
+
+add("Outcrossing क्या है?",
+["Unrelated individuals of same breed/species का mating","Different species only","Only AI","Only vaccination"],0,
+"Outcrossing mates unrelated individuals within a breed/species.","Animal Breeding");
+
+add("Crossbreeding में heterosis का लाभ क्या हो सकता है?",
+["Hybrid performance improvement","Only disease spread","Only feed reduction","Only colour loss"],0,
+"Crossbreeding can exploit heterosis/hybrid vigour.","Animal Breeding");
+
+add("Animal genetic resources को conserve करना क्यों जरूरी है?",
+["Future breeding and biodiversity के लिए","Only milk colour","Only animal housing","Only feed storage"],0,
+"Genetic resources provide options for future improvement and resilience.","Animal Genetic Resources");
+
+add("Livestock census किससे संबंधित data देता है?",
+["Animal population and composition","Only crop yield","Only rainfall","Only soil pH"],0,
+"Livestock census records animal populations by species/categories.","Livestock Statistics");
+
+add("Haryana में livestock sector किसानों को क्या दे सकता है?",
+["Milk, meat, eggs and supplementary income","Only crop residue","Only irrigation","Only fertilizer"],0,
+"Livestock provides products and diversified farm income.","Haryana Animal Husbandry");
+
+add("Integrated crop-livestock system में crop residues का उपयोग किस रूप में हो सकता है?",
+["Animal feed","Only pesticide","Only seed","Only irrigation"],0,
+"Many crop residues can be processed/used as livestock feed where nutritionally appropriate.","Integrated Farming");
+
+add("Animal manure crop farming में किसके रूप में वापस जा सकता है?",
+["Nutrient-rich organic amendment","Only pesticide","Only herbicide","Only seed"],0,
+"Manure can return nutrients and organic matter to soil.","Integrated Farming");
+
+add("Farm waste management का उद्देश्य क्या है?",
+["Waste को resource में बदलना और pollution कम करना","Only burning","Only dumping","Only irrigation"],0,
+"Composting, biogas and recycling can reduce pollution and recover resources.","Integrated Farming");
+
+add("Biogas मुख्यतः किससे बनाया जा सकता है?",
+["Animal dung/organic waste","Only sand","Only fertilizer","Only seeds"],0,
+"Anaerobic digestion of dung and organic wastes produces biogas.","Renewable Agriculture");
+
+add("Biogas plant में anaerobic digestion का अर्थ क्या है?",
+["Oxygen की अनुपस्थिति में microbial decomposition","Only sunlight reaction","Only burning","Only drying"],0,
+"Anaerobic digestion occurs without oxygen.","Renewable Agriculture");
+
+add("Biogas slurry का उपयोग किसमें हो सकता है?",
+["Organic manure","Only pesticide","Only irrigation water","Only seed"],0,
+"Digested slurry can be used as nutrient-rich organic manure.","Integrated Farming");
+
+add("Farm-level solar dryer का उद्देश्य क्या है?",
+["Agricultural produce drying","Animal breeding","Milk vaccination","Soil testing"],0,
+"Solar dryers use solar heat for controlled drying of produce.","Post Harvest");
+
+add("Value addition का उदाहरण कौन-सा है?",
+["Tomato को processed product में बदलना","Only sowing","Only ploughing","Only irrigation"],0,
+"Processing raw produce into higher-value products is value addition.","Food Processing");
+
+add("Agriculture में grading और standardization से क्या लाभ है?",
+["Market transparency और better pricing support","Only disease increase","Only irrigation","Only animal breeding"],0,
+"Standardization improves quality comparison and market transparency.","Agricultural Marketing");
+
+add("Farmer markets का एक लाभ क्या हो सकता है?",
+["Direct marketing and reduced intermediaries","Only soil testing","Only animal vaccination","Only crop disease"],0,
+"Direct marketing can connect producers and consumers more closely.","Agricultural Marketing");
+
+add("Digital agriculture में satellite imagery किस काम आ सकती है?",
+["Crop area/health monitoring","Milk testing","Egg incubation","Animal breeding"],0,
+"Satellite imagery supports crop mapping and monitoring.","Digital Agriculture");
+
+add("IoT sensors agriculture में किसके लिए उपयोगी हो सकते हैं?",
+["Soil moisture और environmental monitoring","Only animal slaughter","Only crop burning","Only grain milling"],0,
+"Sensors can monitor soil moisture, temperature and other field variables.","Digital Agriculture");
+
+add("Smart irrigation controller किस information का उपयोग कर सकता है?",
+["Soil moisture/weather data","Only milk fat","Only egg colour","Only animal breed"],0,
+"Smart irrigation can use moisture and weather data to schedule irrigation.","Digital Agriculture");
+
+add("Agricultural drones में multispectral imagery का उपयोग किसमें हो सकता है?",
+["Crop stress/vegetation assessment","Only soil ploughing","Only milk production","Only animal breeding"],0,
+"Multispectral data can indicate vegetation condition and stress.","Digital Agriculture");
+
+add("Farm management software किस काम में मदद कर सकता है?",
+["Records, costs, inputs और farm planning","Only animal vaccination","Only crop harvesting","Only milk cooling"],0,
+"Farm software can manage records, costs, inputs and planning.","Digital Agriculture");
+
+add("Climate-smart livestock management में क्या शामिल हो सकता है?",
+["Heat stress management और efficient feed/water use","Only increasing stocking density","Only burning residues","Only reducing water"],0,
+"Climate-smart livestock practices improve resilience and resource efficiency.","Climate Smart Agriculture");
+
+add("Heat stress in dairy animals से क्या प्रभावित हो सकता है?",
+["Feed intake और milk production","Only horn colour","Only soil pH","Only crop yield"],0,
+"Heat stress can reduce feed intake and milk yield.","Dairy Management");
+
+add("Heat stress कम करने के लिए dairy shed में क्या उपयोगी है?",
+["Shade, ventilation और adequate water","Only closed windows","Only no water","Only more stocking"],0,
+"Shade, airflow and water help manage heat stress.","Dairy Management");
+
+add("Poultry heat stress में क्या जरूरी है?",
+["Ventilation, cooling और clean water","Only closed house","Only no water","Only extra litter"],0,
+"Cooling, ventilation and water are important during heat stress.","Poultry Management");
+
+add("Animal stocking density बहुत अधिक होने से क्या समस्या हो सकती है?",
+["Stress, disease spread और poor welfare","Always higher health","No effect","Only crop yield"],0,
+"Overcrowding increases stress, pathogen transmission and welfare problems.","Animal Welfare");
+
+add("Biosecurity में footbath का उपयोग किसलिए हो सकता है?",
+["Boot disinfection","Milk cooling","Feed grinding","Egg grading"],0,
+"Footbaths can reduce pathogen transfer via footwear when properly managed.","Farm Biosecurity");
+
+add("Quarantine period का पालन क्यों किया जाता है?",
+["New animals में disease risk assess करने के लिए","Only feeding","Only milking","Only breeding"],0,
+"Quarantine helps identify disease before mixing new animals with the herd.","Animal Health");
+
+add("Animal vaccination records क्यों रखने चाहिए?",
+["Disease prevention programme track करने के लिए","Only crop yield","Only soil fertility","Only market price"],0,
+"Records help ensure animals receive appropriate vaccines at the right time.","Animal Health");
+
+add("Deworming schedule किस आधार पर तय होना चाहिए?",
+["Veterinary/local parasite risk और animal condition","Only crop season","Only weather colour","Only market price"],0,
+"Parasite control should be risk-based and guided by veterinary advice.","Animal Health");
+
+add("Antibiotic misuse का प्रमुख जोखिम क्या है?",
+["Antimicrobial resistance","Higher soil fertility","More pollination","Higher egg shell"],0,
+"Misuse of antimicrobials contributes to antimicrobial resistance.","Veterinary Public Health");
+
+add("Withdrawal period का पालन क्यों जरूरी है?",
+["Animal products में drug residues सुरक्षित सीमा में रखने के लिए","Only feed increase","Only milk colour","Only breeding"],0,
+"Withdrawal periods reduce drug residues in milk/meat/eggs before human consumption.","Veterinary Public Health");
+
+add("Dairy milk collection में clean containers क्यों जरूरी हैं?",
+["Milk contamination कम करने के लिए","Only fat increase","Only animal height","Only feed conversion"],0,
+"Clean containers help maintain milk hygiene and quality.","Dairy Technology");
+
+add("Milk chilling centre का उद्देश्य क्या है?",
+["Milk temperature जल्दी कम करना","Only milk colour","Only feed storage","Only breeding"],0,
+"Rapid chilling slows bacterial multiplication and maintains quality.","Dairy Technology");
+
+add("Animal by-products में hide/skin किस industry में उपयोग हो सकते हैं?",
+["Leather industry","Sugar industry","Cement only","Fertilizer only"],0,
+"Hides and skins are raw materials for leather processing.","Animal Products");
+
+add("Wool मुख्यतः किस animal से प्राप्त होती है?",
+["Sheep","Cow","Buffalo","Hen"],0,
+"Sheep are major wool-producing livestock.","Animal Products");
+
+add("Mohair किस animal से प्राप्त होता है?",
+["Angora goat","Buffalo","Cow","Hen"],0,
+"Angora goats produce mohair.","Animal Products");
+
+add("Cashmere/Pashmina किस animal से जुड़ी है?",
+["Goat","Cow","Buffalo","Hen"],0,
+"Pashmina is fine fibre from specific goats.","Animal Products");
+
+add("Sericulture में silk fibre किससे प्राप्त होती है?",
+["Silkworm cocoon","Bee hive","Sheep wool","Cotton seed"],0,
+"Silk is obtained from silkworm cocoons.","Allied Agriculture");
+
+add("Aquaculture का अर्थ क्या है?",
+["Aquatic organisms का farming","Only crop farming","Only poultry","Only dairy"],0,
+"Aquaculture is farming of aquatic organisms.","Allied Agriculture");
+
+add("Integrated fish-crop farming का एक benefit क्या है?",
+["Resource recycling","Only water loss","Only soil erosion","Only crop disease"],0,
+"Integrated systems can recycle nutrients and water between enterprises.","Integrated Farming");
+
+add("Fish pond में dissolved oxygen क्यों महत्वपूर्ण है?",
+["Fish respiration और survival के लिए","Only soil colour","Only crop pollination","Only seed germination"],0,
+"Fish require dissolved oxygen for respiration.","Aquaculture");
+
+add("Agriculture में water quality testing क्यों महत्वपूर्ण है?",
+["Irrigation suitability और salinity risk assess करने के लिए","Only animal breeding","Only egg production","Only crop colour"],0,
+"Water quality affects soil salinity and crop suitability.","Irrigation");
+
+add("EC of irrigation water किससे संबंधित है?",
+["Electrical conductivity/salt concentration indicator","Only pH","Only temperature","Only rainfall"],0,
+"EC is a common indicator of dissolved salts in irrigation water.","Soil & Water");
+
+add("SAR irrigation water किससे संबंधित है?",
+["Sodium hazard","Nitrogen","Phosphorus","Organic carbon"],0,
+"Sodium Adsorption Ratio indicates sodium hazard in irrigation water.","Soil & Water");
+
+add("Agricultural drainage का उद्देश्य क्या है?",
+["Excess water हटाना","Only irrigation increase","Only fertilizer application","Only seed treatment"],0,
+"Drainage removes excess water and helps prevent waterlogging.","Water Management");
+
+add("Subsurface drainage किस problem में उपयोगी हो सकती है?",
+["Waterlogging","Only drought","Only crop pollination","Only animal disease"],0,
+"Subsurface drainage can lower water table and control waterlogging.","Water Management");
+
+add("Rainfed farming में mulching का लाभ क्या है?",
+["Evaporation कम करना","Only soil erosion increase","Only pest increase","Only crop burning"],0,
+"Mulch reduces evaporation and conserves soil moisture.","Rainfed Agriculture");
+
+add("Dry farming किन conditions में की जाती है?",
+["Low rainfall areas with moisture conservation practices","Flooded areas only","High rainfall forests","Dairy sheds"],0,
+"Dry farming is practiced in low rainfall areas with moisture conservation.","Rainfed Agriculture");
+
+add("Agricultural drought-resistant practice कौन-सी है?",
+["Moisture conservation and drought-tolerant varieties","Over-irrigation","Open burning","Late sowing always"],0,
+"Moisture conservation and suitable varieties improve drought resilience.","Rainfed Agriculture");
+
+add("Crop insurance में premium क्या है?",
+["Insurance policy के लिए paid amount","Crop yield","Seed rate","Fertilizer dose"],0,
+"Premium is the amount paid for insurance coverage.","Agricultural Finance");
+
+add("Agricultural loan में interest क्या है?",
+["Borrowed money की cost","Crop yield","Seed purity","Soil pH"],0,
+"Interest is the cost of borrowing money.","Agricultural Finance");
+
+add("Farm records में input cost का example क्या है?",
+["Seed, fertilizer और labour cost","Only rainfall","Only animal colour","Only crop name"],0,
+"Input costs include seed, fertilizer, labour, fuel and other production expenses.","Farm Management");
+
+add("Gross return क्या है?",
+["Total revenue from farm outputs","Only profit after all costs","Only fertilizer cost","Only labour cost"],0,
+"Gross return is total value/revenue before deducting all costs.","Farm Management");
+
+add("Net return किससे निकाला जाता है?",
+["Gross return minus relevant costs","Gross return plus costs always","Only yield","Only rainfall"],0,
+"Net return is the return remaining after costs.","Farm Management");
+
+add("Benefit-cost ratio में क्या compare होता है?",
+["Benefits और costs","Only rainfall","Only seed weight","Only animal age"],0,
+"B:C ratio compares benefits/returns with costs.","Farm Economics");
+
+add("Agricultural productivity बढ़ाने का sustainable तरीका कौन-सा है?",
+["Efficient inputs + improved varieties + soil/water conservation","Only more chemical use","Only more irrigation","Only more land clearing"],0,
+"Sustainable productivity combines improved technology with resource conservation.","Sustainable Agriculture");
+
+add("Food grain storage में moisture control क्यों जरूरी है?",
+["Mould और insect damage कम करने के लिए","Only colour","Only seed size","Only animal breeding"],0,
+"Proper moisture reduces storage fungi and pest problems.","Grain Storage");
+
+add("Hermetic storage का मुख्य principle क्या है?",
+["Air-tight storage से insect respiration/oxygen availability सीमित करना","Only open drying","Only irrigation","Only animal feeding"],0,
+"Hermetic storage limits gas exchange and can suppress storage insects.","Grain Storage");
+
+add("Pest monitoring में pheromone traps का उपयोग किसलिए हो सकता है?",
+["Specific insect monitoring","Only weed control","Only irrigation","Only animal breeding"],0,
+"Pheromone traps help monitor certain insect populations.","Entomology");
+
+add("Light trap किसके monitoring में उपयोगी हो सकता है?",
+["Nocturnal insects","Weeds","Fungi","Soil microbes"],0,
+"Light traps attract and monitor many nocturnal insects.","Entomology");
+
+add("Sticky traps agriculture में किसके monitoring में उपयोगी हैं?",
+["Small flying insects","Soil nutrients","Animal diseases","Crop roots"],0,
+"Sticky cards are used for monitoring flying pests such as whiteflies/aphids/thrips.","Entomology");
+
+add("Biological control में parasitoid क्या करता है?",
+["Host insect पर/अंदर develop होकर उसे मारता है","Crop को fertilize करता है","Soil plough करता है","Animal feed देता है"],0,
+"Parasitoids develop on/in hosts and eventually kill them.","Biological Control");
+
+add("Predator insect क्या करता है?",
+["Other pests को खाता है","Soil बनाता है","Milk produce करता है","Seed germinate करता है"],0,
+"Predators consume other organisms/pests.","Biological Control");
+
+add("Pollination में honey bee किस चीज को transfer करती है?",
+["Pollen","Root","Water","Soil"],0,
+"Bees transfer pollen among flowers.","Pollination");
+
+add("Seed treatment fungicide का उद्देश्य क्या है?",
+["Seed-borne fungal pathogens control करना","Only insects in field","Only irrigation","Only harvesting"],0,
+"Fungicidal seed treatment can protect seeds/seedlings from seed-borne/soil-borne fungi.","Seed Protection");
+
+add("Seed priming का उद्देश्य क्या है?",
+["Germination/emergence performance improve करना","Only colour","Only disease spread","Only harvest"],0,
+"Priming hydrates seeds under controlled conditions to improve germination uniformity.","Seed Science");
+
+add("Plant population और seed rate में क्या संबंध है?",
+["Seed rate population establishment को प्रभावित करती है","कोई संबंध नहीं","Only animal weight","Only milk"],0,
+"Seed rate is a key factor affecting plant population.","Agronomy");
+
+add("Weed competition crop yield को क्यों घटा सकती है?",
+["Water, nutrients, light और space के लिए competition","Only colour","Only pollination","Only animal health"],0,
+"Weeds compete for key resources.","Weed Science");
+
+add("Critical weed-free period का महत्व क्या है?",
+["Early crop stage में weeds control करके yield loss कम करना","Only harvest storage","Only animal breeding","Only irrigation"],0,
+"Maintaining weed-free conditions during critical periods protects yield.","Weed Science");
+
+add("Mechanical weed control का example कौन-सा है?",
+["Hoeing","Insecticide spraying","Fungicide seed treatment","Vaccination"],0,
+"Hoeing is mechanical weed control.","Weed Management");
+
+add("Cultural weed control का example क्या है?",
+["Crop rotation","Only herbicide","Only hand hoeing","Only animal breeding"],0,
+"Crop rotation can disrupt weed populations and is a cultural practice.","Weed Management");
+
+add("Integrated weed management का उद्देश्य क्या है?",
+["Multiple weed control methods combine करना","Only one herbicide forever","Only burning","No control"],0,
+"IWM combines cultural, mechanical, biological and chemical methods appropriately.","Weed Management");
+
+add("Herbicide selectivity का अर्थ क्या है?",
+["कुछ weeds को crop की तुलना में अधिक प्रभावित करना","All plants always equally","Only animals affected","Only soil affected"],0,
+"Selective herbicides control target weeds while relatively sparing the crop when used correctly.","Weed Management");
+
+add("Pre-emergence herbicide कब apply होता है?",
+["Crop/weed emergence से पहले, according to label","Harvest के बाद only","Animal birth के बाद","Milk processing के बाद"],0,
+"Pre-emergence refers to application before target plants emerge, as specified on label.","Weed Management");
+
+add("Post-emergence herbicide कब apply होता है?",
+["Target crop/weeds emerge होने के बाद","Before sowing always","Only after harvest","Only in winter"],0,
+"Post-emergence application occurs after emergence.","Weed Management");
+
+add("Pesticide label क्यों महत्वपूर्ण है?",
+["Dose, safety और application instructions के लिए","Only crop colour","Only seed weight","Only animal breed"],0,
+"Labels provide legally important directions, dose and safety information.","Plant Protection");
+
+add("PPE का agriculture में pesticide application के दौरान उद्देश्य क्या है?",
+["Operator exposure कम करना","Only crop yield","Only soil fertility","Only irrigation"],0,
+"Personal protective equipment reduces applicator exposure to pesticides.","Farm Safety");
+
+add("Agricultural safety में pesticide containers का reuse क्यों नहीं करना चाहिए?",
+["Residue contamination और accidental poisoning risk","Only crop colour","Only seed quality","Only milk"],0,
+"Improper reuse can cause contamination and poisoning.","Farm Safety");
+
+add("Farm worker safety में machinery guards क्यों जरूरी हैं?",
+["Moving parts से injury रोकना","Only fuel saving","Only crop yield","Only animal breeding"],0,
+"Guards protect workers from moving machinery parts.","Farm Safety");
+
+add("Tractor rollover risk कम करने में ROPS का उपयोग क्या है?",
+["Operator protection","Fuel increase","Crop irrigation","Seed storage"],0,
+"ROPS = Roll-Over Protective Structure.","Farm Safety");
+
+add("Agricultural worker को pesticide spraying में हवा की दिशा क्यों देखनी चाहिए?",
+["Drift/exposure कम करने के लिए","Only crop colour","Only seed rate","Only animal age"],0,
+"Wind direction affects spray drift and operator exposure.","Farm Safety");
+
+add("Farm first aid kit का उद्देश्य क्या है?",
+["Minor injuries के immediate response में मदद","Only crop harvesting","Only animal feeding","Only soil testing"],0,
+"First aid supplies provide immediate basic care before further medical attention.","Farm Safety");
+
+add("Animal handling में halter का उपयोग किसलिए हो सकता है?",
+["Animal control/leading","Feed mixing","Milking machine","Vaccination storage"],0,
+"Halter helps control and lead animals safely.","Livestock Handling");
+
+add("Cattle identification में ear tag किसलिए लगाया जाता है?",
+["Individual identification","Only disease treatment","Only feeding","Only milking"],0,
+"Ear tags provide individual identification.","Livestock Management");
+
+add("Animal breeding records में service date क्यों दर्ज की जाती है?",
+["Expected calving and reproductive management के लिए","Only feed cost","Only milk colour","Only crop yield"],0,
+"Service date helps estimate pregnancy/calving and manage reproduction.","Animal Reproduction");
+
+add("Gestation diagnosis में veterinary services का महत्व क्या है?",
+["Pregnancy status और reproductive management","Only feed preparation","Only crop irrigation","Only egg grading"],0,
+"Pregnancy diagnosis supports reproductive and feeding management.","Animal Reproduction");
+
+add("Calf starter feed का उद्देश्य क्या है?",
+["Young calf को solid feed adaptation और rumen development support करना","Only milk colour","Only vaccination","Only housing"],0,
+"Calf starter supports early rumen development and transition to solid feed.","Dairy Nutrition");
+
+add("Colostrum में antibodies को क्या कहा जाता है?",
+["Immunoglobulins","Starch","Cellulose","Sucrose"],0,
+"Colostrum is rich in immunoglobulins.","Dairy Science");
+
+add("Newborn calf में passive immunity मुख्यतः किससे मिलती है?",
+["Colostrum","Hay only","Water only","Mineral mixture only"],0,
+"Colostrum provides maternal antibodies for passive immunity.","Dairy Science");
+
+add("Animal nutrition में palatability का अर्थ क्या है?",
+["Feed को animal द्वारा willingly eat करने की acceptability","Only nutrient density","Only digestibility","Only price"],0,
+"Palatability is how acceptable/appealing feed is to the animal.","Animal Nutrition");
+
+add("Digestibility का अर्थ क्या है?",
+["Feed nutrient का वह हिस्सा जो animal द्वारा digest/absorb किया जा सकता है","Only feed price","Only water content","Only colour"],0,
+"Digestibility measures the proportion of feed nutrients that can be digested/absorbed.","Animal Nutrition");
+
+add("Feed additives का उपयोग किसलिए किया जा सकता है?",
+["Performance, preservation या health support के लिए","Only soil fertility","Only irrigation","Only crop harvesting"],0,
+"Feed additives may serve nutritional, preservation or health-related functions.","Animal Nutrition");
+
+add("Probiotics livestock feed में किसलिए उपयोगी हो सकते हैं?",
+["Beneficial microbes support करने के लिए","Only deworming","Only vaccination","Only milk cooling"],0,
+"Probiotics are beneficial microorganisms intended to support gut health.","Animal Nutrition");
+
+add("Mycotoxins animal feed में क्यों चिंता का विषय हैं?",
+["Feed safety और animal health के कारण","Only crop colour","Only irrigation","Only breeding"],0,
+"Mycotoxins from molds can harm livestock health and performance.","Feed Safety");
+
+add("Feed storage में moisture control क्यों जरूरी है?",
+["Mold/mycotoxin risk कम करने के लिए","Only feed colour","Only animal breed","Only crop yield"],0,
+"Low enough moisture helps prevent mold growth and spoilage.","Feed Storage");
+
+add("Animal feed में aflatoxin contamination किससे जुड़ी हो सकती है?",
+["Mold contamination","Only minerals","Only water","Only vaccination"],0,
+"Aflatoxins are produced by certain Aspergillus molds.","Feed Safety");
+
+add("Dairy animal ration में roughage का महत्व क्या है?",
+["Rumen function और fibre supply","Only egg production","Only vaccination","Only crop harvesting"],0,
+"Roughage supplies fibre essential for rumen function.","Dairy Nutrition");
+
+add("Milk yield पर nutrition का क्या प्रभाव है?",
+["Adequate balanced nutrition production support करता है","No effect","Only colour effect","Only horn effect"],0,
+"Nutrition strongly influences milk production and composition.","Dairy Nutrition");
+
+add("Dairy cow में dry matter intake क्या दर्शाता है?",
+["Feed से water हटाने के बाद consumed material","Only water intake","Only milk yield","Only mineral intake"],0,
+"Dry matter intake is feed consumed excluding water.","Dairy Nutrition");
+
+add("Lactation peak का महत्व क्या है?",
+["Milk production curve के high production stage से संबंधित","Only disease","Only breeding","Only feed storage"],0,
+"Peak lactation is the high-production phase after calving.","Dairy Management");
+
+add("Poultry में lighting programme किसे प्रभावित कर सकता है?",
+["Feed intake, activity और egg production","Only soil fertility","Only crop yield","Only animal vaccination"],0,
+"Lighting affects bird activity and reproductive/egg production responses.","Poultry Management");
+
+add("Poultry egg grading में किन factors को देखा जा सकता है?",
+["Size/weight और quality characteristics","Only soil pH","Only animal breed","Only crop height"],0,
+"Egg grading can consider size/weight and internal/external quality.","Poultry Products");
+
+add("Egg candling का उद्देश्य क्या है?",
+["Internal egg quality/fertility assessment","Only feed mixing","Only vaccination","Only soil testing"],0,
+"Candling uses light to inspect egg contents/development.","Poultry Hatchery");
+
+add("Poultry incubation temperature का महत्व क्या है?",
+["Embryo development के लिए","Only feed storage","Only soil fertility","Only animal vaccination"],0,
+"Proper temperature is essential for embryo development during incubation.","Poultry Hatchery");
+
+add("Hatchery humidity किसे प्रभावित करती है?",
+["Egg water loss और hatchability","Only soil pH","Only milk fat","Only crop yield"],0,
+"Incubation humidity affects egg moisture loss and hatch results.","Poultry Hatchery");
+
+add("Chick debeaking के दौरान welfare क्यों महत्वपूर्ण है?",
+["Stress और injury कम करने के लिए","Only feed cost","Only egg colour","Only crop yield"],0,
+"Proper welfare practices reduce pain, stress and injury.","Poultry Welfare");
+
+add("Free-range poultry system में birds को क्या मिलता है?",
+["Outdoor access/space, management system के अनुसार","Only cages","Only deep litter indoors","Only water"],0,
+"Free-range systems provide outdoor access subject to management and standards.","Poultry Systems");
+
+add("Battery cage system किससे संबंधित है?",
+["Caged poultry housing","Dairy housing","Fish pond","Crop nursery"],0,
+"Battery cages are poultry housing units for laying birds.","Poultry Systems");
+
+add("Extensive poultry system की विशेषता क्या है?",
+["More outdoor space और lower stocking intensity","Only indoor cages","Only hatchery","Only feed mill"],0,
+"Extensive/free-range systems generally provide more outdoor area where practiced.","Poultry Systems");
+
+add("Semi-intensive poultry system क्या combine कर सकता है?",
+["Housing और controlled outdoor/open area","Only cages","Only pond","Only forest"],0,
+"Semi-intensive systems combine housing with limited outdoor access.","Poultry Systems");
+
+add("Animal shed में adequate space क्यों जरूरी है?",
+["Welfare, movement और disease control के लिए","Only milk colour","Only egg size","Only crop yield"],0,
+"Adequate space improves welfare, movement and hygiene.","Livestock Housing");
+
+add("Livestock farm में foot rot risk किससे बढ़ सकता है?",
+["Wet/dirty flooring","Clean dry flooring","Good drainage","Proper hygiene"],0,
+"Wet dirty conditions can increase hoof/foot problems.","Livestock Health");
+
+add("Hoof trimming का उद्देश्य क्या है?",
+["Overgrown hooves को maintain करना","Only milk cooling","Only feed storage","Only crop sowing"],0,
+"Regular hoof care maintains mobility and reduces foot problems.","Livestock Management");
+
+add("Animal lameness का एक common cause क्या हो सकता है?",
+["Hoof/leg problems","Only milk colour","Only crop yield","Only soil pH"],0,
+"Hoof and limb problems are common causes of lameness.","Livestock Health");
+
+add("Dairy animals में body temperature check किसलिए उपयोगी है?",
+["Health/fever assessment","Only milk colour","Only breeding","Only feed quality"],0,
+"Temperature can help detect illness when interpreted with other signs.","Veterinary Care");
+
+add("Animal health में clinical signs का record क्यों जरूरी है?",
+["Diagnosis और treatment monitoring","Only crop yield","Only irrigation","Only marketing"],0,
+"Records support diagnosis, follow-up and herd health management.","Veterinary Care");
+
+add("Veterinary diagnosis में laboratory testing का लाभ क्या है?",
+["Disease confirmation/identification में सहायता","Only feed storage","Only crop irrigation","Only breeding"],0,
+"Lab tests can support confirmation of infectious, parasitic or metabolic diseases.","Veterinary Science");
+
+add("Anthelmintics किसके लिए उपयोग होते हैं?",
+["Worm/helminth parasites control","Bacteria vaccination","Fungal crop disease","Weed control"],0,
+"Anthelmintics are drugs used against parasitic worms.","Animal Health");
+
+add("Antibiotics किसके विरुद्ध काम करते हैं?",
+["Bacteria, appropriate drugs के अनुसार","All viruses","All fungi","All parasites"],0,
+"Antibiotics target susceptible bacteria; they do not treat viruses.","Veterinary Medicine");
+
+add("Vaccines का काम क्या है?",
+["Immune response stimulate करना","Directly kill every pathogen immediately","Increase feed","Increase milk fat directly"],0,
+"Vaccines stimulate adaptive immune protection.","Veterinary Immunology");
+
+add("Biosecurity में visitor control क्यों महत्वपूर्ण है?",
+["Pathogen entry risk कम करने के लिए","Only milk yield","Only feed intake","Only crop yield"],0,
+"Visitors can mechanically introduce pathogens to farms.","Farm Biosecurity");
+
+add("Farm disinfection से पहले cleaning क्यों जरूरी है?",
+["Organic matter हटाने से disinfectant effectiveness बढ़ती है","Only colour change","Only feed increase","Only milk production"],0,
+"Organic matter can reduce disinfectant effectiveness.","Farm Biosecurity");
+
+add("Animal isolation area में क्या होना चाहिए?",
+["Separate equipment and hygiene controls","Only common feed","Only common water","No cleaning"],0,
+"Isolation areas should reduce cross-contamination.","Farm Biosecurity");
+
+add("Livestock farm में all-in all-out management किसमें उपयोगी है?",
+["Disease control and batch management","Only crop yield","Only irrigation","Only soil testing"],0,
+"All-in/all-out systems can break disease cycles between batches.","Livestock Management");
+
+add("Poultry all-in all-out system का लाभ क्या है?",
+["Batch-wise sanitation and disease control","Only egg colour","Only feed price","Only crop yield"],0,
+"Emptying and cleaning houses between batches can reduce pathogen carryover.","Poultry Management");
+
+add("Animal welfare assessment में behaviour क्यों देखा जाता है?",
+["Stress, discomfort और health संकेतों के लिए","Only breed identification","Only milk fat","Only crop yield"],0,
+"Behaviour changes can indicate stress, pain or poor welfare.","Animal Welfare");
+
+add("Livestock transport में overcrowding क्यों avoid करना चाहिए?",
+["Stress, injury और heat risk कम करने के लिए","Only milk colour","Only feed cost","Only crop yield"],0,
+"Overcrowding increases stress and injury risk during transport.","Animal Welfare");
+
+add("Agricultural biodiversity में crop genetic diversity का लाभ क्या है?",
+["Disease/climate resilience और breeding options","Only fertilizer cost","Only water use","Only animal weight"],0,
+"Genetic diversity provides resilience and breeding resources.","Plant Genetic Resources");
+
+add("Seed storage में low temperature और low moisture क्यों उपयोगी हो सकते हैं?",
+["Seed longevity बढ़ाने के लिए","Only colour","Only animal health","Only irrigation"],0,
+"Cool, dry storage generally prolongs seed viability.","Seed Storage");
+
+add("Orthodox seeds सामान्यतः किस तरह store की जा सकती हैं?",
+["Dry और cool conditions में","Only wet","Only sunlight","Only water"],0,
+"Orthodox seeds tolerate drying and can be stored under cool dry conditions.","Seed Storage");
+
+add("Recalcitrant seeds की विशेषता क्या है?",
+["Drying/freezing के प्रति sensitivity","Very long storage after drying always","Only crop colour","Only animal feed"],0,
+"Recalcitrant seeds are sensitive to desiccation and often difficult to store long-term.","Seed Storage");
+
+add("Seed moisture बढ़ने से storage life सामान्यतः क्या होती है?",
+["घट सकती है","हमेशा बढ़ती है","कोई effect नहीं","Seed becomes fertilizer"],0,
+"Higher moisture generally accelerates deterioration and microbial growth.","Seed Storage");
+
+add("Agricultural produce की moisture content क्यों मापी जाती है?",
+["Safe storage और quality control के लिए","Only animal breeding","Only soil testing","Only crop colour"],0,
+"Moisture content is important for storage stability and quality.","Post Harvest");
+
+add("Winnowing में कौन-सा principle काम करता है?",
+["Difference in weight/density and air resistance","Only water pressure","Only heat","Only fermentation"],0,
+"Airflow separates lighter chaff from heavier grain.","Post Harvest");
+
+add("Threshing और winnowing में क्या अंतर है?",
+["Threshing detaches grain; winnowing separates lighter chaff","दोनों बिल्कुल same","Winnowing harvesting है","Threshing irrigation है"],0,
+"Threshing releases grain from plant; winnowing separates grain/chaff.","Post Harvest");
+
+add("Ginning किस crop से संबंधित है?",
+["Cotton","Wheat","Rice","Mustard"],0,
+"Ginning separates cotton lint and seed.","Post Harvest");
+
+add("Rice husk किसका outer covering है?",
+["Rice grain","Wheat grain","Cotton seed","Maize cob"],0,
+"Husk is the outer protective covering of paddy grain.","Post Harvest");
+
+add("Maize cob से kernels अलग करने की प्रक्रिया क्या कहलाती है?",
+["Shelling","Ginning","Winnowing only","Milling only"],0,
+"Shelling separates maize kernels from the cob.","Post Harvest");
+
+add("Pulses में dal milling का उद्देश्य क्या है?",
+["Seed coat हटाकर edible dal बनाना","Only irrigation","Only sowing","Only animal feed"],0,
+"Dal milling processes pulses to remove husk/seed coat and split grains.","Food Processing");
+
+add("Cold chain का पहला stage farm पर क्या हो सकता है?",
+["Rapid pre-cooling/appropriate handling","Only open sun drying","Only burning","Only ploughing"],0,
+"Pre-cooling can quickly remove field heat from perishables.","Post Harvest");
+
+add("Fruits और vegetables में field heat removal क्यों जरूरी है?",
+["Respiration/spoilage slow करने के लिए","Only seed germination","Only animal breeding","Only soil fertility"],0,
+"Removing field heat slows deterioration and extends shelf life.","Post Harvest");
+
+add("Controlled atmosphere storage में क्या control किया जाता है?",
+["Oxygen/CO₂ composition और temperature आदि","Only soil pH","Only animal weight","Only irrigation"],0,
+"Controlled atmosphere modifies gas composition along with temperature/humidity.","Post Harvest");
+
+add("Modified atmosphere packaging किससे संबंधित है?",
+["Package atmosphere को alter करना","Only crop sowing","Only animal vaccination","Only soil testing"],0,
+"MAP changes package gas composition to extend shelf life.","Food Processing");
+
+add("Food safety में HACCP किससे संबंधित है?",
+["Hazard analysis and critical control points","Animal breeding","Soil conservation","Irrigation"],0,
+"HACCP is a preventive food safety management system.","Food Safety");
+
+add("Agricultural products में traceability recall में क्यों useful है?",
+["Affected batch identify करने के लिए","Only yield increase","Only crop colour","Only animal breeding"],0,
+"Traceability can help identify affected lots during recalls.","Food Safety");
+
+add("Farm-to-fork approach किससे संबंधित है?",
+["Food safety across entire supply chain","Only farm irrigation","Only animal breeding","Only seed production"],0,
+"Farm-to-fork considers safety from production through consumption.","Food Safety");
+
+add("Haryana में agriculture-based exams में Animal Husbandry questions क्यों महत्वपूर्ण हैं?",
+["Rural economy और livestock sector की exam relevance के कारण","Only because of forests","Only because of banking","Only because of railways"],0,
+"HSSC syllabi have included agriculture and animal husbandry components in relevant exams.","HSSC Exam Focus");
+
+add("HSSC Agriculture & Animal Husbandry preparation में PYQs का सबसे बड़ा लाभ क्या है?",
+["Actual exam trend समझना","केवल entertainment","केवल typing practice","केवल graphics"],0,
+"PYQs help identify recurring concepts, wording patterns and topic weightage.","HSSC Exam Strategy");
+
+
+/* =========================================================
+   SAFETY CHECK — EXACT 162 QUESTIONS
+   ========================================================= */
+
+console.log("Total questions loaded:",Q.length);
+
+if(Q.length !== 162){
+ const w=document.getElementById("countWarning");
+ w.style.display="block";
+ w.innerHTML="⚠️ Question Bank Count: "+Q.length+
+ " — लक्ष्य 162 है। कृपया data count check करें।";
+}
+
+/* =========================================================
+   QUIZ ENGINE
+   ========================================================= */
+
+let filtered=[];
+let current=0;
+let answers=[];
+let skipped=[];
+let started=false;
+
+function buildFilter(){
+ const f=document.getElementById("filterSelect").value;
+
+ if(f==="ALL"){
+  filtered=Q.slice();
+ }else if(f==="PYQ"){
+  filtered=Q.filter(x=>x.type==="PYQ");
+ }else if(f==="EXTRA"){
+  filtered=Q.filter(x=>x.type!=="PYQ");
+ }else if(f==="MALE"){
+  filtered=Q.filter(x=>x.filter==="MALE");
+ }else if(f==="FEMALE"){
+  filtered=Q.filter(x=>x.filter==="FEMALE");
+ }else if(f==="AGRI"){
+  filtered=Q.filter(x=>x.filter==="AGRI");
+ }else{
+  filtered=Q.slice();
+ }
+
+ /* fallback */
+ if(!filtered.length) filtered=Q.slice();
+}
+
+function showScreen(id){
+ document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));
+ document.getElementById(id).classList.add("active");
+ window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function startQuiz(){
+ buildFilter();
+
+ current=0;
+ answers=new Array(filtered.length).fill(null);
+ skipped=new Array(filtered.length).fill(false);
+ started=true;
+
+ showScreen("quizScreen");
+ render();
+}
+
+function render(){
+ if(!filtered.length)return;
+
+ const q=filtered[current];
+
+ document.getElementById("qCounter").textContent=
+  (current+1)+"/"+filtered.length;
+
+ document.getElementById("answeredCount").textContent=
+  answers.filter(x=>x!==null).length;
+
+ document.getElementById("skippedCount").textContent=
+  skipped.filter(Boolean).length;
+
+ document.getElementById("progressBar").style.width=
+  (((current+1)/filtered.length)*100)+"%";
+
+ document.getElementById("question").textContent=q.q;
+
+ document.getElementById("topicBadge").textContent=q.topic;
+
+ const sb=document.getElementById("statusBadge");
+
+ if(q.type==="PYQ"){
+  sb.textContent="🔥 HSSC PYQ";
+  sb.className="badge";
+ }else if(q.type==="PYQ-BASED"){
+  sb.textContent="📌 PYQ-BASED";
+  sb.className="badge";
+ }else{
+  sb.textContent="📖 HSSC PATTERN EXTRA";
+  sb.className="badge extra";
+ }
+
+ /* PYQ DATE STRIP — ONLY REAL PYQ */
+ const strip=document.getElementById("pyqStrip");
+
+ if(q.type==="PYQ" && q.date){
+  strip.style.display="block";
+  strip.textContent=
+   "📌 यह प्रश्न HSSC "+q.date+" में पूछा गया था।";
+ }else{
+  strip.style.display="none";
+  strip.textContent="";
+ }
+
+ const options=document.getElementById("options");
+ options.innerHTML="";
+
+ q.o.forEach((op,i)=>{
+  const b=document.createElement("button");
+  b.className="option";
+  b.textContent=String.fromCharCode(65+i)+". "+op;
+
+  if(answers[current]!==null){
+   b.classList.add("disabled");
+
+   if(i===q.a)b.classList.add("correct");
+   if(i===answers[current] && i!==q.a)b.classList.add("wrong");
+  }else{
+   b.onclick=()=>selectAnswer(i);
+  }
+
+  options.appendChild(b);
+ });
+
+ const fb=document.getElementById("feedback");
+
+ if(answers[current]!==null){
+  fb.className="feedback show "+
+   (answers[current]===q.a?"ok":"bad");
+
+  fb.innerHTML=
+   (answers[current]===q.a
+    ?"✅ <b>सही उत्तर!</b>"
+    :"❌ <b>गलत उत्तर!</b>")+"<br>"+
+   "<b>सही उत्तर:</b> "+
+   q.o[q.a]+"<br><br>"+
+   "<b>Explanation:</b> "+q.e;
+ }else{
+  fb.className="feedback";
+  fb.innerHTML="";
+ }
+
+ document.getElementById("source").innerHTML=
+  "<b>Source:</b> "+q.source+
+  "<br><b>Status:</b> "+q.type+
+  "<br><b>Topic:</b> "+q.topic;
+
+ document.getElementById("prevBtn").disabled=(current===0);
+ document.getElementById("nextBtn").disabled=(current===filtered.length-1);
+
+ renderNavigator();
+}
+
+function selectAnswer(i){
+ if(answers[current]!==null)return;
+
+ answers[current]=i;
+ skipped[current]=false;
+ render();
+}
+
+function skipQuestion(){
+ if(answers[current]!==null)return;
+
+ skipped[current]=true;
+
+ if(current<filtered.length-1){
+  current++;
+  render();
+ }else{
+  render();
+ }
+}
+
+function previousQuestion(){
+ if(current>0){
+  current--;
+  render();
+ }
+}
+
+function nextQuestion(){
+ if(current<filtered.length-1){
+  current++;
+  render();
+ }
+}
+
+function renderNavigator(){
+ const nav=document.getElementById("navGrid");
+ nav.innerHTML="";
+
+ filtered.forEach((q,i)=>{
+  const b=document.createElement("button");
+  b.className="navnum";
+  b.textContent=i+1;
+
+  if(i===current)b.classList.add("current");
+  else if(answers[i]!==null)b.classList.add("answered");
+  else if(skipped[i])b.classList.add("skipped");
+
+  b.onclick=()=>{
+   current=i;
+   render();
+  };
+
+  nav.appendChild(b);
+ });
+}
+
+function finalSubmit(){
+ const attempted=answers.filter(x=>x!==null).length;
+
+ const confirmText=
+  "Quiz submit करें?\n\n"+
+  "Total: "+filtered.length+
+  "\nAttempted: "+attempted+
+  "\nSkipped: "+(filtered.length-attempted);
+
+ if(confirm(confirmText)){
+  showResult();
+ }
+}
+
+function showResult(){
+ let correct=0;
+
+ answers.forEach((a,i)=>{
+  if(a!==null && a===filtered[i].a)correct++;
+ });
+
+ const total=filtered.length;
+ const attempted=answers.filter(x=>x!==null).length;
+ const wrong=attempted-correct;
+ const skip=total-attempted;
+ const pct=Math.round((correct/total)*100);
+
+ document.getElementById("scoreText").textContent=pct+"%";
+
+ let msg="अच्छी शुरुआत! नियमित अभ्यास जारी रखें।";
+ if(pct>=90)msg="🏆 शानदार! आपकी तैयारी बहुत मजबूत है।";
+ else if(pct>=75)msg="🔥 बहुत अच्छा प्रदर्शन!";
+ else if(pct>=60)msg="👍 अच्छा प्रयास, थोड़ी और revision करें।";
+ else if(pct>=40)msg="📚 अच्छे score के लिए PYQs और concepts दोहराएँ।";
+ else msg="💪 निराश न हों—दोबारा quiz दें और गलत प्रश्न revise करें।";
+
+ document.getElementById("performance").textContent=msg;
+
+ document.getElementById("rTotal").textContent=total;
+ document.getElementById("rAttempted").textContent=attempted;
+ document.getElementById("rCorrect").textContent=correct;
+ document.getElementById("rWrong").textContent=wrong;
+ document.getElementById("rSkipped").textContent=skip;
+
+ const review=document.getElementById("reviewList");
+ review.innerHTML="";
+
+ filtered.forEach((q,i)=>{
+  const box=document.createElement("div");
+  box.className="reviewItem";
+
+  let user="Skipped";
+  let cls="";
+
+  if(answers[i]!==null){
+   user=q.o[answers[i]];
+   cls=answers[i]===q.a?"color:#08743c":"color:#b21c2b";
+  }
+
+  box.innerHTML=
+   "<div class='reviewQ'>Q"+(i+1)+". "+q.q+"</div>"+
+   "<div class='reviewAns' style='"+cls+"'><b>Your Answer:</b> "+user+"</div>"+
+   "<div class='reviewAns' style='color:#08743c'><b>Correct Answer:</b> "+q.o[q.a]+"</div>"+
+   "<div class='reviewAns'><b>Topic:</b> "+q.topic+
+   " • <b>Status:</b> "+q.type+"</div>"+
+   "<div class='reviewAns'><b>Explanation:</b> "+q.e+"</div>";
+
+  review.appendChild(box);
+ });
+
+ showScreen("resultScreen");
+}
+
+function restartQuiz(){
+ startQuiz();
+}
+
+/* initial console verification */
+console.log("HSSC Agriculture & Animal Husbandry Quiz");
+console.log("Question count:",Q.length);
+console.log("PYQ count:",Q.filter(x=>x.type==="PYQ").length);
+console.log("PYQ-based count:",Q.filter(x=>x.type==="PYQ-BASED").length);
+console.log("Extra count:",Q.filter(x=>x.type==="EXTRA").length);
+
+</script>
+
+</body>
+</html>
