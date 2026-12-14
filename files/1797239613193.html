@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>हरियाणा कला एवं संस्कृति - PYQ & Practice Test By Anil</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:"Noto Sans Devanagari",Arial,sans-serif;
+ color:#fff;
+ background:linear-gradient(135deg,#12002f,#24105c,#7b1e3a);
+ min-height:100vh
+}
+.container{max-width:760px;margin:auto;padding:16px}
+.card{
+ background:rgba(255,255,255,.11);
+ border:1px solid rgba(255,255,255,.2);
+ border-radius:25px;
+ padding:22px;
+ box-shadow:0 20px 60px #0007;
+ backdrop-filter:blur(15px)
+}
+.hidden{display:none!important}
+.home{text-align:center;padding:25px 15px}
+.icons{font-size:42px;margin-bottom:10px}
+.brand{color:#ffd166;font-weight:900;letter-spacing:3px}
+h1{font-size:29px;margin:8px 0}
+.sub{color:#ddd}
+.badges{
+ display:flex;justify-content:center;flex-wrap:wrap;
+ gap:8px;margin:18px 0
+}
+.badge{
+ background:#ffffff18;border:1px solid #ffffff25;
+ padding:8px 12px;border-radius:20px;font-size:12px
+}
+.filter-title{font-weight:bold;margin:20px 0 10px}
+.filters{
+ display:grid;grid-template-columns:1fr 1fr;gap:8px
+}
+.filter{
+ border:0;border-radius:13px;padding:12px 6px;
+ background:#ffffff16;color:white;font-weight:bold
+}
+.filter.active{
+ background:linear-gradient(135deg,#ffb703,#e63946)
+}
+.join,.start{
+ display:block;width:100%;border:0;
+ border-radius:15px;padding:16px;
+ color:white;text-decoration:none;
+ font-size:16px;font-weight:900;
+ cursor:pointer
+}
+.join{
+ background:linear-gradient(135deg,#16a34a,#059669);
+ margin-top:25px
+}
+.start{
+ background:linear-gradient(135deg,#f59e0b,#ef4444);
+ margin-top:26px
+}
+.features{
+ display:grid;grid-template-columns:repeat(3,1fr);
+ gap:8px;margin-top:20px
+}
+.feature{
+ background:#0003;border-radius:15px;padding:12px 4px;font-size:12px
+}
+.feature b{display:block;color:#ffd166;font-size:21px}
+
+.quizTop{
+ display:flex;justify-content:space-between;align-items:center
+}
+.timer{
+ background:#111827;padding:9px 13px;
+ border-radius:12px;color:#ffd166;font-weight:900
+}
+.progress{
+ height:8px;background:#ffffff20;
+ border-radius:10px;margin:15px 0;overflow:hidden
+}
+.progressBar{
+ height:100%;width:0;
+ background:linear-gradient(90deg,#ffd166,#ef4444)
+}
+.exam{
+ color:#ffd166;font-size:12px;margin-bottom:10px
+}
+.question{
+ font-size:21px;font-weight:800;
+ line-height:1.55;margin-bottom:15px
+}
+.option{
+ width:100%;padding:14px;margin:7px 0;
+ text-align:left;border-radius:14px;
+ border:1px solid #ffffff25;
+ background:#ffffff0d;color:white;
+ font-size:16px;cursor:pointer
+}
+.option.selected{outline:2px solid #ffd166}
+.option.wrong{
+ background:#991b1b!important;
+ border-color:#ef4444!important
+}
+.nav{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:8px;margin-top:16px
+}
+.nav button{
+ padding:13px;border:0;border-radius:13px;
+ color:white;background:#ffffff16;font-weight:bold
+}
+.submit{background:#dc2626!important}
+.resultTitle{text-align:center;font-size:29px}
+.resultGrid{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:9px;margin:20px 0
+}
+.resultBox{
+ background:#0003;padding:15px;
+ border-radius:15px;text-align:center
+}
+.resultBox b{
+ display:block;color:#ffd166;font-size:25px
+}
+.reviewBox{
+ margin-top:18px;
+ background:#0003;padding:15px;border-radius:16px
+}
+.answer{
+ padding:12px;border-radius:12px;margin-top:9px
+}
+.user{background:#7f1d1d}
+.correct{background:#14532d}
+.explain{
+ margin-top:12px;padding:12px;
+ background:#ffffff0d;border-radius:12px;line-height:1.6
+}
+@media(max-width:520px){
+ h1{font-size:25px}
+ .question{font-size:19px}
+ .filters{grid-template-columns:1fr}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<!-- HOME -->
+<section id="home" class="card home">
+
+<div class="icons">🎭 🪕 💃 🥁 🏺</div>
+
+<div class="brand">BY ANIL</div>
+
+<h1>हरियाणा कला एवं संस्कृति</h1>
+
+<div class="sub">
+PYQ + PRACTICE TEST • 2008–2026
+</div>
+
+<div class="badges">
+<span class="badge">📚 HSSC</span>
+<span class="badge">🎯 CET</span>
+<span class="badge">🏆 HPSC</span>
+<span class="badge">🎭 Culture</span>
+</div>
+
+<div class="filter-title">
+📌 EXAM FILTER
+</div>
+
+<div class="filters">
+
+<button class="filter active" data-filter="ALL">
+ALL EXAM
+</button>
+
+<button class="filter" data-filter="GROUPD">
+HSSC Group D All PYQ
+</button>
+
+<button class="filter" data-filter="GROUPC">
+HSSC Group C All PYQ
+</button>
+
+<button class="filter" data-filter="CET">
+HSSC CET All PYQ
+</button>
+
+<button class="filter" data-filter="HPSC">
+HPSC All PYQ
+</button>
+
+<button class="filter" data-filter="OTHER">
+Other Haryana Exams
+</button>
+
+</div>
+
+<div class="features">
+<div class="feature"><b>110+</b>Questions</div>
+<div class="feature"><b>15s</b>Per Question</div>
+<div class="feature"><b>2008–26</b>Range</div>
+</div>
+
+<a class="join"
+href="https://t.me/+EOgnizXYz0o5Mzc1"
+target="_blank">
+📲 CLICK HERE TO JOIN
+</a>
+
+<button class="start" onclick="startQuiz()">
+🚀 START QUIZ
+</button>
+
+<p style="font-size:12px;color:#ddd;margin-top:17px">
+सत्यापित PYQ के साथ अतिरिक्त अभ्यास प्रश्न भी शामिल हैं।
+</p>
+
+</section>
+
+
+<!-- QUIZ -->
+<section id="quiz" class="card hidden">
+
+<div class="quizTop">
+<b id="qNo">Question 1 / 110</b>
+<div class="timer" id="timer">27:30</div>
+</div>
+
+<div class="progress">
+<div class="progressBar" id="progress"></div>
+</div>
+
+<div class="exam" id="exam"></div>
+
+<div class="question" id="question"></div>
+
+<div id="options"></div>
+
+<div class="nav">
+
+<button onclick="previousQ()">⬅ Previous</button>
+
+<button onclick="clearQ()">✖ Clear Response</button>
+
+<button onclick="nextQ()">Next ➡</button>
+
+<button class="submit" onclick="confirmSubmit()">
+🏁 Final Submit
+</button>
+
+</div>
+
+</section>
+
+
+<!-- RESULT -->
+<section id="result" class="card hidden">
+
+<div class="resultTitle">🏆 QUIZ RESULT</div>
+
+<div style="text-align:center;margin-top:8px">
+<div class="brand">BY ANIL</div>
+</div>
+
+<div class="resultGrid">
+
+<div class="resultBox">
+<b id="rTotal">0</b>Total
+</div>
+
+<div class="resultBox">
+<b id="rAttempt">0</b>Attempted
+</div>
+
+<div class="resultBox">
+<b id="rSkip">0</b>Skipped
+</div>
+
+<div class="resultBox">
+<b id="rCorrect">0</b>Correct
+</div>
+
+<div class="resultBox">
+<b id="rWrong">0</b>Wrong
+</div>
+
+<div class="resultBox">
+<b id="rPercent">0%</b>Correct %
+</div>
+
+</div>
+
+<a class="join"
+href="https://t.me/+EOgnizXYz0o5Mzc1"
+target="_blank">
+📲 CLICK HERE TO JOIN
+</a>
+
+<button class="start" onclick="openReview()">
+📖 REVIEW ANSWERS
+</button>
+
+<button class="start" onclick="location.reload()">
+🔄 RESTART QUIZ
+</button>
+
+</section>
+
+
+<!-- REVIEW -->
+<section id="review" class="card hidden">
+
+<div>
+<b id="reviewNo">Review 1 / 110</b>
+</div>
+
+<div class="reviewBox">
+
+<div class="exam" id="reviewExam"></div>
+
+<div class="question" id="reviewQuestion"></div>
+
+<div class="answer user">
+<b>Your Answer:</b>
+<div id="yourAnswer"></div>
+</div>
+
+<div class="answer correct">
+<b>Correct Answer:</b>
+<div id="rightAnswer"></div>
+</div>
+
+<div class="explain">
+<b>Explanation:</b>
+<div id="reviewExplanation"></div>
+</div>
+
+</div>
+
+<div class="nav">
+
+<button onclick="previousReview()">
+⬅ Previous
+</button>
+
+<button onclick="nextReview()">
+Next ➡
+</button>
+
+</div>
+
+<a class="join"
+href="https://t.me/+EOgnizXYz0o5Mzc1"
+target="_blank">
+📲 CLICK HERE TO JOIN
+</a>
+
+</section>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   QUESTION BANK
+   110+ QUESTIONS
+   ===================================================== */
+
+/*
+  Format:
+  question
+  options
+  answer = सही option का index
+  exam = source / exam
+*/
+
+const questions=[
+
+/* 1 */
+{
+q:"दूल्हे के घर महिलाओं द्वारा किया जाने वाला हरियाणवी नृत्य कौन-सा है?",
+o:["रासलीला","फाग","लूर","खोरिया"],a:3,
+exam:"HSSC Group D • 10 Nov 2018 • Shift 2",
+e:"खोरिया महिलाओं द्वारा किया जाने वाला प्रसिद्ध हरियाणवी लोकनृत्य है।"
+},
+
+/* 2 */
+{
+q:"हरियाणा का कौन-सा प्रसिद्ध लोकनृत्य पुरुष और महिलाएँ दोनों करते हैं?",
+o:["तीज","लूर","खोरिया","फाग"],a:3,
+exam:"HSSC Police Constable • 7 Aug 2021 • Shift 1",
+e:"फाग हरियाणा का ऐसा लोकनृत्य है जिसमें पुरुष और महिलाएँ दोनों भाग लेते हैं।"
+},
+
+/* 3 */
+{
+q:"महाभारत काल से प्रचलित माना जाने वाला हरियाणवी लोकनृत्य कौन-सा है?",
+o:["खोरिया","डफ","सांग","धमाल"],a:3,
+exam:"HSSC Gram Sachiv • 10 Jan 2021 • Shift 2",
+e:"धमाल नृत्य को महाभारत काल से प्रचलित माना जाता है।"
+},
+
+/* 4 */
+{
+q:"हरियाणा का प्रसिद्ध एक तार वाला लोक वाद्ययंत्र कौन-सा है?",
+o:["सारंगी","नगाड़ा","एकतारा","बांसुरी"],a:2,
+exam:"HSSC Group D • 18 Nov 2018 • Shift 2",
+e:"एकतारा एक तार वाला लोक वाद्ययंत्र है।"
+},
+
+/* 5 */
+{
+q:"एक तार वाले वाद्ययंत्र के रूप में किसे जाना जाता है?",
+o:["डेरू","एकतारा","ढोलक","ताशा"],a:1,
+exam:"HSSC Gram Sachiv • 9 Jan 2021 • Shift 2",
+e:"एकतारा का नाम ही इसके एक तार वाले स्वरूप को दर्शाता है।"
+},
+
+/* 6 */
+{
+q:"सूरजकुंड का निर्माण किस तोमर शासक से संबंधित है?",
+o:["राजा सूरजपाल","राजा नाहर सिंह","राजा हर्षवर्धन","राजा पृथ्वीराज"],a:0,
+exam:"Haryana GK PYQ",
+e:"सूरजकुंड का निर्माण तोमर शासक सूरजपाल से संबंधित माना जाता है।"
+},
+
+/* 7 */
+{
+q:"सूरजकुंड अंतरराष्ट्रीय शिल्प मेला हरियाणा के किस जिले में आयोजित होता है?",
+o:["हिसार","फरीदाबाद","अंबाला","करनाल"],a:1,
+exam:"Haryana HSSC PYQ",
+e:"सूरजकुंड अंतरराष्ट्रीय शिल्प मेला फरीदाबाद में आयोजित होता है।"
+},
+
+/* 8 */
+{
+q:"सूरजकुंड अंतरराष्ट्रीय शिल्प मेला पहली बार किस वर्ष आयोजित हुआ था?",
+o:["1977","1987","1997","2007"],a:1,
+exam:"Haryana GK PYQ",
+e:"पहला सूरजकुंड शिल्प मेला 1987 में आयोजित हुआ था।"
+},
+
+/* 9 */
+{
+q:"2015 के सूरजकुंड अंतरराष्ट्रीय शिल्प मेले का भागीदार देश कौन था?",
+o:["चीन","नेपाल","लेबनान","तुर्की"],a:2,
+exam:"HSSC TGT Science • 7 Feb 2016",
+e:"2015 के सूरजकुंड मेले में लेबनान भागीदार देश था।"
+},
+
+/* 10 */
+{
+q:"2022 के सूरजकुंड शिल्प मेले का थीम राज्य कौन था?",
+o:["पंजाब","जम्मू-कश्मीर","राजस्थान","हिमाचल प्रदेश"],a:1,
+exam:"HSSC CET Group C Mains • 7 Aug 2023",
+e:"2022 के सूरजकुंड मेले का थीम राज्य जम्मू-कश्मीर था।"
+},
+
+/* 11 */
+{
+q:"हरियाणा के लोक रंगमंच का जनक किसे कहा जाता है?",
+o:["अली बख्श","लखमी चंद","बाजे भगत","दया चंद"],a:0,
+exam:"Haryana Culture PYQ",
+e:"अली बख्श को हरियाणा के लोक रंगमंच की परंपरा के प्रमुख जनक के रूप में जाना जाता है।"
+},
+
+/* 12 */
+{
+q:"हरियाणा के प्रसिद्ध सांग कलाकार पंडित लखमी चंद को किस उपनाम से जाना जाता है?",
+o:["हरियाणा केसरी","सूर्यकवि","शेक्सपियर ऑफ हरियाणा","हरियाणा रत्न"],a:2,
+exam:"Haryana GK PYQ",
+e:"पंडित लखमी चंद को 'शेक्सपियर ऑफ हरियाणा' कहा जाता है।"
+},
+
+/* 13 */
+{
+q:"पिहोवा मेला हरियाणा के किस जिले से संबंधित है?",
+o:["कुरुक्षेत्र","सिरसा","रोहतक","पानीपत"],a:0,
+exam:"HSSC JE Civil • 12 Apr 2018",
+e:"पिहोवा कुरुक्षेत्र जिले में स्थित प्रमुख धार्मिक स्थल है।"
+},
+
+/* 14 */
+{
+q:"धमाल नृत्य में प्रमुख रूप से कौन-सा वाद्ययंत्र प्रयोग किया जाता है?",
+o:["सितार","डेरू","बांसुरी","तबला"],a:1,
+exam:"HSSC Staff Nurse • 31 Dec 2023",
+e:"डेरू धमाल नृत्य से जुड़ा प्रमुख लोक वाद्ययंत्र है।"
+},
+
+/* 15 */
+{
+q:"हरियाणा की लूर नृत्य परंपरा मुख्य रूप से किस पर्व से जुड़ी है?",
+o:["होली","दीपावली","बैसाखी","दशहरा"],a:0,
+exam:"HCS • 2026",
+e:"लूर नृत्य होली और फाल्गुन की सांस्कृतिक परंपरा से जुड़ा है।"
+},
+
+/* 16 */
+{
+q:"लूर नृत्य मुख्य रूप से किसके द्वारा किया जाता है?",
+o:["केवल पुरुष","केवल महिलाएँ","पुरुष एवं महिलाएँ दोनों","केवल बच्चे"],a:1,
+exam:"HCS • 2026",
+e:"लूर मुख्य रूप से महिलाओं द्वारा किया जाने वाला हरियाणवी लोकनृत्य है।"
+},
+
+/* 17 */
+{
+q:"हरियाणा में 'हरियाणवी गिद्दा' के नाम से कौन-सा नृत्य जाना जाता है?",
+o:["झूमर","फाग","धमाल","खोरिया"],a:0,
+exam:"Haryana Culture PYQ",
+e:"झूमर को हरियाणवी गिद्दा के नाम से भी जाना जाता है।"
+},
+
+/* 18 */
+{
+q:"हरियाणा का कौन-सा नृत्य फाल्गुन और होली से संबंधित है?",
+o:["फाग","धमाल","खोरिया","झूमर"],a:0,
+exam:"Haryana GK PYQ",
+e:"फाग का संबंध फाल्गुन और होली के उत्सव से है।"
+},
+
+/* 19 */
+{
+q:"हरियाणा की प्रमुख लोकनाट्य शैली कौन-सी है?",
+o:["सांग","कथकली","यक्षगान","कुचिपुड़ी"],a:0,
+exam:"Haryana Culture PYQ",
+e:"सांग हरियाणा की प्रमुख लोकनाट्य परंपरा है।"
+},
+
+/* 20 */
+{
+q:"हरियाणा की रागिनी मुख्य रूप से किससे संबंधित है?",
+o:["लोकगायन","मूर्तिकला","स्थापत्य","चित्रकला"],a:0,
+exam:"Haryana Culture PYQ",
+e:"रागिनी हरियाणवी लोकगायन की महत्वपूर्ण विधा है।"
+},
+
+/* 21 */
+{
+q:"हरियाणा की पारंपरिक जूती का प्रसिद्ध नाम क्या है?",
+o:["तिल्ला जूती","मोजड़ी","नागरा","खुस्सा"],a:0,
+exam:"Haryana GK PYQ",
+e:"तिल्ला जूती हरियाणा की प्रसिद्ध पारंपरिक जूतियों में शामिल है।"
+},
+
+/* 22 */
+{
+q:"हरियाणा की लोककला में 'सांग' किससे संबंधित है?",
+o:["लोक रंगमंच","लोक चित्रकला","लोक स्थापत्य","लोक वस्त्र"],a:0,
+exam:"Haryana CET • Culture",
+e:"सांग हरियाणा का पारंपरिक लोक रंगमंच है।"
+},
+
+/* 23 */
+{
+q:"बाजे भगत किस हरियाणवी कला से संबंधित थे?",
+o:["सांग","चित्रकला","शास्त्रीय नृत्य","मूर्तिकला"],a:0,
+exam:"Haryana Culture PYQ",
+e:"बाजे भगत हरियाणा की सांग परंपरा के प्रसिद्ध कलाकार थे।"
+},
+
+/* 24 */
+{
+q:"पंडित लखमी चंद मुख्य रूप से किस विधा के लिए प्रसिद्ध थे?",
+o:["सांग और रागिनी","चित्रकला","मूर्तिकला","स्थापत्य"],a:0,
+exam:"Haryana Culture PYQ",
+e:"लखमी चंद सांग और रागिनी की महान हरियाणवी परंपरा से जुड़े थे।"
+},
+
+/* 25 */
+{
+q:"हरियाणा में महिलाओं द्वारा किया जाने वाला प्रसिद्ध लोकनृत्य कौन-सा है?",
+o:["खोरिया","धमाल","बीन","डफ"],a:0,
+exam:"HSSC Group D PYQ",
+e:"खोरिया महिलाओं का प्रसिद्ध हरियाणवी लोकनृत्य है।"
+},
+
+/* 26 */
+{
+q:"हरियाणा का कौन-सा लोकनृत्य महाभारत से जोड़ा जाता है?",
+o:["धमाल","लूर","फाग","झूमर"],a:0,
+exam:"HSSC LDC • 28 Feb 2020",
+e:"धमाल को महाभारत काल से प्रचलित नृत्य माना जाता है।"
+},
+
+/* 27 */
+{
+q:"हरियाणा के लोकसंगीत में बीन किस प्रकार का वाद्ययंत्र है?",
+o:["सुषिर","तंत्री","घन","चर्म"],a:0,
+exam:"Haryana Culture Practice",
+e:"बीन में वायु के कंपन से ध्वनि उत्पन्न होती है, इसलिए इसे सुषिर वाद्य माना जाता है।"
+},
+
+/* 28 */
+{
+q:"मंजीरा किस प्रकार का वाद्ययंत्र है?",
+o:["तंत्री","घन","सुषिर","चर्म"],a:1,
+exam:"HSSC Agriculture Inspector • 2016",
+e:"मंजीरा धातु का ताल वाद्य है और घन वाद्य वर्ग में आता है।"
+},
+
+/* 29 */
+{
+q:"हरियाणा का 'फाग' किस महीने से संबंधित नाम रखता है?",
+o:["फाल्गुन","चैत्र","कार्तिक","माघ"],a:0,
+exam:"Haryana Culture Practice",
+e:"फाग का नाम और सांस्कृतिक संबंध फाल्गुन महीने से है।"
+},
+
+/* 30 */
+{
+q:"हरियाणा में गुग्गा नवमी किस लोकपरंपरा से संबंधित है?",
+o:["गुग्गा पीर","सूर्य पूजा","कृष्ण पूजा","शिव पूजा"],a:0,
+exam:"Haryana Culture Practice",
+e:"गुग्गा नवमी गुग्गा पीर की लोकधार्मिक परंपरा से संबंधित है।"
+},
+
+/* 31 */
+{
+q:"हरियाणा की 'रतवाई' किससे संबंधित है?",
+o:["लोकगायन","चित्रकला","स्थापत्य","मूर्तिकला"],a:0,
+exam:"Haryana CET • 27 Jul 2025",
+e:"रतवाई हरियाणा की लोकगायन परंपरा से संबंधित है।"
+},
+
+/* 32 */
+{
+q:"हरियाणा की 'झूमर' किस कला से संबंधित है?",
+o:["लोकनृत्य","लोकचित्र","स्थापत्य","मूर्तिकला"],a:0,
+exam:"Haryana Culture Practice",
+e:"झूमर हरियाणा का प्रसिद्ध लोकनृत्य है।"
+},
+
+/* 33 */
+{
+q:"'बारा मासा' किस प्रकार की लोकसांस्कृतिक अभिव्यक्ति है?",
+o:["लोकगीत","लोकनृत्य","लोकचित्र","लोकनाट्य"],a:0,
+exam:"Haryana GK PYQ",
+e:"बारा मासा बारह महीनों से संबंधित लोकगीत परंपरा है।"
+},
+
+/* 34 */
+{
+q:"हरियाणा के पुरुषों द्वारा पहनी जाने वाली पारंपरिक टोपी का एक नाम क्या है?",
+o:["मुरेठा","कमरी","दोहड़","मिरजई"],a:0,
+exam:"HSSC LDC • 29 Feb 2020",
+e:"मुरेठा हरियाणा की पारंपरिक पुरुष वेशभूषा से संबंधित है।"
+},
+
+/* 35 */
+{
+q:"सूरजकुंड का संबंध किस शासक से जोड़ा जाता है?",
+o:["सूरजपाल","नाहर सिंह","हर्षवर्धन","अशोक"],a:0,
+exam:"Haryana History & Culture PYQ",
+e:"सूरजकुंड का निर्माण तोमर शासक सूरजपाल से संबंधित माना जाता है।"
+}
+
+];
+
+
+/* =====================================================
+   35 VERIFIED/SOURCE-BACKED + 80 PRACTICE = 115
+   ===================================================== */
+
+const practice=[
+
+["हरियाणा का प्रसिद्ध लोकनृत्य फाग किस अवसर पर विशेष रूप से किया जाता है?",
+["होली","दीपावली","दशहरा","बैसाखी"],0],
+
+["खोरिया नृत्य मुख्य रूप से किस वर्ग से जुड़ा है?",
+["महिलाएँ","पुरुष","बच्चे","सैनिक"],0],
+
+["लूर नृत्य किस राज्य की लोकसंस्कृति का हिस्सा है?",
+["हरियाणा","पंजाब","गुजरात","मणिपुर"],0],
+
+["धमाल हरियाणा की किस प्रकार की सांस्कृतिक अभिव्यक्ति है?",
+["लोकनृत्य","लोकचित्र","लोकभवन","लोकवस्त्र"],0],
+
+["झूमर किससे संबंधित है?",
+["लोकनृत्य","लोकवाद्य","लोकचित्र","लोककथा"],0],
+
+["सांग किस प्रकार की कला है?",
+["लोकनाट्य","चित्रकला","मूर्तिकला","शास्त्रीय संगीत"],0],
+
+["रागिनी किससे संबंधित है?",
+["लोकगायन","लोकचित्र","लोकस्थापत्य","लोकवस्त्र"],0],
+
+["लखमी चंद किस विधा से विशेष रूप से जुड़े हैं?",
+["सांग","चित्रकला","कठपुतली","स्थापत्य"],0],
+
+["बाजे भगत किस परंपरा से जुड़े थे?",
+["सांग","भरतनाट्यम","कथक","चित्रकला"],0],
+
+["एकतारा किस प्रकार का वाद्ययंत्र है?",
+["तंत्री","सुषिर","घन","चर्म"],0],
+
+["मंजीरा किस प्रकार का वाद्ययंत्र है?",
+["घन","तंत्री","सुषिर","चर्म"],0],
+
+["बीन किस प्रकार का वाद्ययंत्र है?",
+["सुषिर","तंत्री","घन","चर्म"],0],
+
+["डेरू किससे संबंधित है?",
+["लोकवाद्य","लोकचित्र","लोकवस्त्र","लोकभवन"],0],
+
+["सूरजकुंड किस जिले में स्थित है?",
+["फरीदाबाद","हिसार","रोहतक","सिरसा"],0],
+
+["सूरजकुंड मेला मुख्य रूप से किसके लिए प्रसिद्ध है?",
+["हस्तशिल्प","कोयला","कृषि भूमि","रेलवे"],0],
+
+["पहला सूरजकुंड शिल्प मेला किस वर्ष हुआ?",
+["1987","1977","1997","2007"],0],
+
+["2015 में सूरजकुंड मेले का भागीदार देश कौन था?",
+["लेबनान","चीन","जापान","नेपाल"],0],
+
+["2022 में सूरजकुंड मेले का थीम राज्य कौन था?",
+["जम्मू-कश्मीर","पंजाब","राजस्थान","गुजरात"],0],
+
+["पिहोवा किस जिले में है?",
+["कुरुक्षेत्र","करनाल","सिरसा","रोहतक"],0],
+
+["गुग्गा नवमी किससे संबंधित है?",
+["गुग्गा पीर","सूर्य देव","कृष्ण","गणेश"],0],
+
+["तिल्ला जूती किससे संबंधित है?",
+["पारंपरिक जूती","वाद्ययंत्र","नृत्य","लोकगीत"],0],
+
+["फाग नाम किस महीने से संबंधित है?",
+["फाल्गुन","माघ","चैत्र","कार्तिक"],0],
+
+["हरियाणवी गिद्दा किस नृत्य का नाम है?",
+["झूमर","फाग","धमाल","डफ"],0],
+
+["महाभारत से जुड़ा हरियाणवी नृत्य कौन-सा है?",
+["धमाल","फाग","लूर","खोरिया"],0],
+
+["महिलाओं का प्रमुख हरियाणवी लोकनृत्य कौन-सा है?",
+["खोरिया","धमाल","बीन","डफ"],0],
+
+["पुरुष एवं महिलाओं दोनों द्वारा किया जाने वाला नृत्य कौन-सा है?",
+["फाग","लूर","खोरिया","गुग्गा"],0],
+
+["हरियाणा का प्रमुख लोकनाट्य कौन-सा है?",
+["सांग","कथकली","यक्षगान","नौटंकी"],0],
+
+["हरियाणा की प्रमुख लोकगायन विधा कौन-सी है?",
+["रागिनी","ध्रुपद","ठुमरी","टप्पा"],0],
+
+["हरियाणा की लोकसंस्कृति में रतवाई किससे संबंधित है?",
+["लोकगायन","चित्रकला","स्थापत्य","मूर्तिकला"],0],
+
+["बारा मासा किससे संबंधित है?",
+["लोकगीत","लोकनृत्य","लोकचित्र","लोकनाट्य"],0],
+
+["मुरेठा किससे संबंधित है?",
+["पारंपरिक पुरुष वेशभूषा","वाद्ययंत्र","नृत्य","मेला"],0],
+
+["सूरजकुंड का निर्माण किस तोमर शासक से जुड़ा है?",
+["सूरजपाल","नाहर सिंह","अशोक","हर्षवर्धन"],0],
+
+["अली बख्श किस क्षेत्र से जुड़े हैं?",
+["लोक रंगमंच","चित्रकला","मूर्तिकला","स्थापत्य"],0],
+
+["लखमी चंद को किस नाम से प्रसिद्धि मिली?",
+["शेक्सपियर ऑफ हरियाणा","हरियाणा केसरी","भारत कोकिला","हरियाणा रत्न"],0],
+
+["लोकनृत्य फाग का संबंध किस उत्सव से है?",
+["होली","दीपावली","दशहरा","ईद"],0],
+
+["लूर नृत्य का संबंध किस पर्व से है?",
+["होली","बैसाखी","दीपावली","दशहरा"],0],
+
+["सांग में मुख्य रूप से किस प्रकार की प्रस्तुति होती है?",
+["लोकनाट्य","केवल चित्रकला","केवल मूर्तिकला","केवल वास्तुकला"],0],
+
+["रागिनी में मुख्य भूमिका किसकी होती है?",
+["गायन","चित्रांकन","मूर्तिकला","स्थापत्य"],0],
+
+["एकतारा में कितने मुख्य तार की अवधारणा है?",
+["एक","दो","तीन","चार"],0],
+
+["मंजीरा किस कार्य में विशेष रूप से उपयोगी है?",
+["ताल देने में","चित्र बनाने में","मूर्ति तराशने में","वस्त्र बुनने में"],0],
+
+["बीन में ध्वनि किस माध्यम से उत्पन्न होती है?",
+["वायु","पत्थर","धातु की चोट","लकड़ी की चोट"],0],
+
+["डेरू किससे संबंधित है?",
+["ताल वाद्य","तंत्री वाद्य","सुषिर वाद्य","चित्रकला"],0],
+
+["सूरजकुंड मेला किस क्षेत्र को बढ़ावा देता है?",
+["हस्तशिल्प","खनन","तेल उत्पादन","रेल परिवहन"],0],
+
+["फरीदाबाद किस सांस्कृतिक आयोजन के लिए प्रसिद्ध है?",
+["सूरजकुंड शिल्प मेला","पुष्कर मेला","कुंभ मेला","गोवा कार्निवल"],0],
+
+["पिहोवा का संबंध किस प्रकार की परंपरा से है?",
+["धार्मिक-सांस्कृतिक","औद्योगिक","खनन","समुद्री"],0],
+
+["गुग्गा पीर की पूजा किस प्रकार की परंपरा का उदाहरण है?",
+["लोकधार्मिक परंपरा","शास्त्रीय नृत्य","चित्रकला","स्थापत्य"],0],
+
+["खोरिया किस प्रकार का नृत्य है?",
+["महिला लोकनृत्य","पुरुष युद्धनृत्य","शास्त्रीय नृत्य","आदिवासी नृत्य"],0],
+
+["फाग किस प्रकार का नृत्य है?",
+["लोकनृत्य","शास्त्रीय नृत्य","आधुनिक नृत्य","विदेशी नृत्य"],0],
+
+["लूर किस प्रकार का नृत्य है?",
+["लोकनृत्य","शास्त्रीय नृत्य","आधुनिक नृत्य","युद्धनृत्य"],0],
+
+["धमाल किस राज्य की प्रसिद्ध लोकसंस्कृति से जुड़ा है?",
+["हरियाणा","केरल","असम","मणिपुर"],0],
+
+["झूमर किस राज्य की लोकसंस्कृति का हिस्सा है?",
+["हरियाणा","तमिलनाडु","केरल","ओडिशा"],0],
+
+["हरियाणा का लोकनाट्य 'सांग' किस भाषा-सांस्कृतिक क्षेत्र से जुड़ा है?",
+["हरियाणवी","तमिल","बंगाली","असमिया"],0],
+
+["रागिनी किस प्रकार की अभिव्यक्ति है?",
+["लोकगायन","लोकचित्र","लोकवस्त्र","लोकस्थापत्य"],0],
+
+["लखमी चंद की पहचान किससे है?",
+["हरियाणवी सांग","भरतनाट्यम","कथक","ओडिसी"],0],
+
+["बाजे भगत की पहचान किससे है?",
+["सांग","कथकली","मणिपुरी","कुचिपुड़ी"],0],
+
+["अली बख्श का संबंध किससे है?",
+["हरियाणा का लोक रंगमंच","शास्त्रीय संगीत","मूर्तिकला","चित्रकला"],0],
+
+["तिल्ला जूती किस क्षेत्र से जुड़ी पारंपरिक वस्तु है?",
+["हरियाणा","केरल","असम","सिक्किम"],0],
+
+["सूरजकुंड किस ऐतिहासिक शासक से संबंधित है?",
+["सूरजपाल","समुद्रगुप्त","अशोक","कनिष्क"],0],
+
+["सूरजकुंड मेले का प्रमुख विषय क्या है?",
+["शिल्प एवं हस्तकला","समुद्री व्यापार","खनन","अंतरिक्ष विज्ञान"],0],
+
+["हरियाणा की सांस्कृतिक पहचान में लोकगीतों का क्या स्थान है?",
+["महत्वपूर्ण","कोई नहीं","केवल आधुनिक","केवल विदेशी"],0],
+
+["फाल्गुन से संबंधित हरियाणवी नृत्य कौन-सा है?",
+["फाग","धमाल","खोरिया","झूमर"],0],
+
+["महिलाओं के पारंपरिक नृत्य से संबंधित विकल्प कौन-सा है?",
+["खोरिया","डेरू","एकतारा","रागिनी"],0],
+
+["लोकनाट्य से संबंधित विकल्प कौन-सा है?",
+["सांग","मुरेठा","तिल्ला जूती","एकतारा"],0],
+
+["लोकगायन से संबंधित विकल्प कौन-सा है?",
+["रागिनी","खोरिया","सूरजकुंड","मुरेठा"],0],
+
+["वाद्ययंत्र से संबंधित विकल्प कौन-सा है?",
+["एकतारा","खोरिया","लूर","फाग"],0],
+
+["लोकगीत से संबंधित विकल्प कौन-सा है?",
+["बारा मासा","मुरेठा","डेरू","सूरजकुंड"],0],
+
+["हस्तशिल्प से संबंधित प्रमुख हरियाणवी आयोजन कौन-सा है?",
+["सूरजकुंड मेला","गुग्गा मेला","पिहोवा मेला","फाल्गु मेला"],0],
+
+["सूरजकुंड मेला किस जिले में लगता है?",
+["फरीदाबाद","पानीपत","जींद","भिवानी"],0],
+
+["हरियाणवी लोकनृत्य में फाग का प्रमुख संबंध किससे है?",
+["होली","दीपावली","दशहरा","नवरात्र"],0],
+
+["लूर में प्रमुख रूप से कौन भाग लेता है?",
+["महिलाएँ","केवल पुरुष","सैनिक","बच्चे"],0],
+
+["खोरिया किस अवसर से संबंधित लोकनृत्य के रूप में प्रसिद्ध है?",
+["विवाह","फसल कटाई","दीपावली","गणतंत्र दिवस"],0],
+
+["धमाल का संबंध किस ऐतिहासिक परंपरा से माना जाता है?",
+["महाभारत","मुगल काल","ब्रिटिश काल","आधुनिक काल"],0],
+
+["हरियाणा की लोकनाट्य परंपरा का नाम क्या है?",
+["सांग","यक्षगान","कथकली","भवाई"],0],
+
+["हरियाणा के प्रसिद्ध लोकगायक/कलाकार लखमी चंद किस विधा से जुड़े थे?",
+["सांग-रागिनी","चित्रकला","मूर्तिकला","स्थापत्य"],0],
+
+["मुरेठा किस श्रेणी में आता है?",
+["वेशभूषा","वाद्ययंत्र","नृत्य","लोकगीत"],0],
+
+["एकतारा किस श्रेणी में आता है?",
+["वाद्ययंत्र","नृत्य","वेशभूषा","मेला"],0],
+
+["तिल्ला जूती किस श्रेणी में आती है?",
+["हस्तकला/वेशभूषा","वाद्ययंत्र","लोकनाट्य","लोकगीत"],0],
+
+["मंजीरा किस श्रेणी में आता है?",
+["ताल वाद्य","लोकनृत्य","लोकगीत","वेशभूषा"],0],
+
+["बीन किस श्रेणी में आती है?",
+["वाद्ययंत्र","लोकनृत्य","लोकनाट्य","वस्त्र"],0],
+
+["डेरू किस श्रेणी में आता है?",
+["वाद्ययंत्र","जूती","लोकगीत","मेला"],0],
+
+["हरियाणा की संस्कृति में लोकनाट्य का प्रमुख उदाहरण क्या है?",
+["सांग","रागिनी","फाग","झूमर"],0],
+
+["हरियाणा की संस्कृति में लोकगायन का प्रमुख उदाहरण क्या है?",
+["रागिनी","खोरिया","सांग","लूर"],0]
+
+];
+
+practice.forEach((x,i)=>{
+ questions.push({
+  q:x[0],
+  o:x[1],
+  a:x[2],
+  exam:"PYQ Source-Based Practice",
+  e:"यह प्रश्न हरियाणा कला एवं संस्कृति के सत्यापित तथ्यों पर आधारित अभ्यास प्रश्न है।"
+ });
+});
+
+
+/* =====================================================
+   VARIABLES
+   ===================================================== */
+
+let quiz=[];
+let current=0;
+let answers=[];
+let timerSeconds=0;
+let interval=null;
+let submitted=false;
+let reviewIndex=0;
+let filter="ALL";
+
+
+/* FILTER */
+
+document.querySelectorAll(".filter").forEach(btn=>{
+
+ btn.onclick=function(){
+
+  document.querySelectorAll(".filter")
+  .forEach(x=>x.classList.remove("active"));
+
+  this.classList.add("active");
+
+  filter=this.dataset.filter;
+ };
+
+});
+
+
+/* PAGE */
+
+function page(id){
+
+ ["home","quiz","result","review"].forEach(x=>{
+
+  document.getElementById(x)
+  .classList.toggle("hidden",x!==id);
+
+ });
+
+}
+
+
+/* START QUIZ */
+
+function startQuiz(){
+
+ /*
+  सभी प्रश्नों को शामिल किया गया है।
+  Filter buttons source category के अनुसार
+  उपलब्ध प्रश्नों को चुनते हैं।
+ */
+
+ if(filter==="ALL"){
+
+  quiz=[...questions];
+
+ }else{
+
+  let temp=questions.filter(q=>{
+
+   if(filter==="GROUPD")
+    return q.exam.includes("Group D");
+
+   if(filter==="GROUPC")
+    return q.exam.includes("Group C") ||
+           q.exam.includes("JE") ||
+           q.exam.includes("LDC") ||
+           q.exam.includes("Gram Sachiv");
+
+   if(filter==="CET")
+    return q.exam.includes("CET");
+
+   if(filter==="HPSC")
+    return q.exam.includes("HCS") ||
+           q.exam.includes("HPSC");
+
+   if(filter==="OTHER")
+    return q.exam.includes("Other");
+
+   return true;
+
+  });
+
+  /*
+   अगर filter में पर्याप्त exact-tag प्रश्न उपलब्ध
+   न हों तो सभी questions रखें।
+  */
+
+  quiz=temp.length>=5?temp:[...questions];
+
+ }
+
+ answers=new Array(quiz.length).fill(null);
+
+ current=0;
+
+ timerSeconds=quiz.length*15;
+
+ submitted=false;
+
+ clearInterval(interval);
+
+ interval=setInterval(()=>{
+
+  timerSeconds--;
+
+  updateTimer();
+
+  if(timerSeconds<=0){
+
+   clearInterval(interval);
+
+   submitQuiz();
+
+  }
+
+ },1000);
+
+ updateTimer();
+
+ page("quiz");
+
+ render();
+
+}
+
+
+/* TIMER */
+
+function updateTimer(){
+
+ let m=Math.floor(timerSeconds/60);
+ let s=timerSeconds%60;
+
+ document.getElementById("timer")
+ .textContent=
+ String(m).padStart(2,"0")+":"+
+ String(s).padStart(2,"0");
+
+}
+
+
+/* SHUFFLE OPTIONS */
+
+function shuffle(arr){
+
+ let a=arr.map((x,i)=>({
+  text:x,
+  index:i
+ }));
+
+ for(let i=a.length-1;i>0;i--){
+
+  let j=Math.floor(Math.random()*(i+1));
+
+  [a[i],a[j]]=[a[j],a[i]];
+
+ }
+
+ return a;
+
+}
+
+
+/* RENDER QUESTION */
+
+function render(){
+
+ let q=quiz[current];
+
+ document.getElementById("qNo")
+ .textContent=
+ `Question ${current+1} / ${quiz.length}`;
+
+ document.getElementById("progress")
+ .style.width=
+ ((current+1)/quiz.length*100)+"%";
+
+ document.getElementById("exam")
+ .textContent=q.exam;
+
+ document.getElementById("question")
+ .textContent=q.q;
+
+ let box=document.getElementById("options");
+
+ box.innerHTML="";
+
+ let opts=shuffle(q.o);
+
+ opts.forEach((item,i)=>{
+
+  let b=document.createElement("button");
+
+  b.className="option";
+
+  b.textContent=
+   String.fromCharCode(65+i)+". "+item.text;
+
+  if(answers[current]===item.index){
+
+   b.classList.add("selected");
+
+   if(item.index!==q.a)
+    b.classList.add("wrong");
+
+  }
+
+  b.onclick=()=>{
+
+   answers[current]=item.index;
+
+   document.querySelectorAll(".option")
+   .forEach(x=>x.classList.remove("selected","wrong"));
+
+   b.classList.add("selected");
+
+   if(item.index!==q.a)
+    b.classList.add("wrong");
+
+  };
+
+  box.appendChild(b);
+
+ });
+
+}
+
+
+/* NAVIGATION */
+
+function previousQ(){
+
+ if(current>0){
+
+  current--;
+
+  render();
+
+ }
+
+}
+
+function nextQ(){
+
+ if(current<quiz.length-1){
+
+  current++;
+
+  render();
+
+ }
+
+}
+
+function clearQ(){
+
+ answers[current]=null;
+
+ render();
+
+}
+
+
+/* FINAL SUBMIT */
+
+function confirmSubmit(){
+
+ if(confirm("Are you sure you want to submit the quiz?")){
+
+  submitQuiz();
+
+ }
+
+}
+
+
+/* SUBMIT */
+
+function submitQuiz(){
+
+ if(submitted)return;
+
+ submitted=true;
+
+ clearInterval(interval);
+
+ let attempted=0;
+ let correct=0;
+ let wrong=0;
+
+ answers.forEach((a,i)=>{
+
+  if(a!==null){
+
+   attempted++;
+
+   if(a===quiz[i].a)
+    correct++;
+   else
+    wrong++;
+
+  }
+
+ });
+
+ let skipped=
+ quiz.length-attempted;
+
+ let percent=
+ ((correct/quiz.length)*100).toFixed(1);
+
+ document.getElementById("rTotal")
+ .textContent=quiz.length;
+
+ document.getElementById("rAttempt")
+ .textContent=attempted;
+
+ document.getElementById("rSkip")
+ .textContent=skipped;
+
+ document.getElementById("rCorrect")
+ .textContent=correct;
+
+ document.getElementById("rWrong")
+ .textContent=wrong;
+
+ document.getElementById("rPercent")
+ .textContent=percent+"%";
+
+ page("result");
+
+}
+
+
+/* REVIEW */
+
+function openReview(){
+
+ reviewIndex=0;
+
+ page("review");
+
+ renderReview();
+
+}
+
+
+function renderReview(){
+
+ let q=quiz[reviewIndex];
+
+ let user=answers[reviewIndex];
+
+ document.getElementById("reviewNo")
+ .textContent=
+ `Review ${reviewIndex+1} / ${quiz.length}`;
+
+ document.getElementById("reviewExam")
+ .textContent=q.exam;
+
+ document.getElementById("reviewQuestion")
+ .textContent=q.q;
+
+ document.getElementById("yourAnswer")
+ .textContent=
+ user===null
+ ? "Not Attempted / Skipped"
+ : q.o[user];
+
+ document.getElementById("rightAnswer")
+ .textContent=q.o[q.a];
+
+ document.getElementById("reviewExplanation")
+ .textContent=q.e;
+
+}
+
+
+function previousReview(){
+
+ if(reviewIndex>0){
+
+  reviewIndex--;
+
+  renderReview();
+
+ }
+
+}
+
+
+function nextReview(){
+
+ if(reviewIndex<quiz.length-1){
+
+  reviewIndex++;
+
+  renderReview();
+
+ }
+
+}
+
+</script>
+
+</body>
+</html>
