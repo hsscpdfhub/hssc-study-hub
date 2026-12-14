@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1, user-scalable=no">
+<title>हरियाणा शिक्षा व्यवस्था Quiz | PYQ BY ANIL</title>
+<style>
+:root{
+  --bg1:#1e1b4b; --bg2:#4c1d95; --bg3:#7c3aed; --cyan:#06b6d4; --pink:#ec4899;
+  --card:rgba(255,255,255,0.08); --cardborder:rgba(255,255,255,0.18);
+  --text:#f5f3ff; --muted:#c4b5fd; --green:#10b981; --red:#ef4444; --gold:#fbbf24;
+}
+*{box-sizing:border-box; margin:0; padding:0; -webkit-tap-highlight-color:transparent;}
+html,body{width:100%; overflow-x:hidden;}
+body{
+  font-family:'Segoe UI',system-ui,-apple-system,Roboto,sans-serif;
+  background:linear-gradient(135deg,var(--bg1),var(--bg2) 45%,var(--bg3) 75%,#db2777);
+  background-attachment:fixed;
+  min-height:100vh; color:var(--text); padding:14px;
+}
+.deco{position:fixed; border-radius:50%; filter:blur(50px); opacity:.35; z-index:0; pointer-events:none;}
+.deco1{width:220px; height:220px; background:var(--cyan); top:-60px; left:-60px;}
+.deco2{width:260px; height:260px; background:var(--pink); bottom:-80px; right:-60px;}
+.wrap{max-width:520px; margin:0 auto; position:relative; z-index:1;}
+.card{
+  background:var(--card); backdrop-filter:blur(16px); -webkit-backdrop-filter:blur(16px);
+  border:1px solid var(--cardborder); border-radius:22px; padding:22px 18px;
+  box-shadow:0 8px 32px rgba(0,0,0,0.35); margin-bottom:14px;
+}
+.center{text-align:center;}
+.badge{
+  display:inline-block; background:linear-gradient(90deg,var(--pink),var(--cyan));
+  color:#0f0a24; font-weight:800; font-size:12px; padding:5px 14px; border-radius:999px;
+  letter-spacing:.5px; margin-bottom:10px;
+}
+h1{font-size:21px; line-height:1.4; background:linear-gradient(90deg,#fff,var(--cyan)); -webkit-background-clip:text; background-clip:text; color:transparent; margin-bottom:4px;}
+h2{font-size:16px; color:var(--muted); font-weight:500; margin-bottom:10px;}
+.author{font-size:13px; color:var(--gold); font-weight:700; letter-spacing:.5px;}
+.icon-wrap{display:flex; justify-content:center; margin:14px 0;}
+.btn{
+  display:block; width:100%; border:none; border-radius:14px; padding:14px 16px;
+  font-size:15px; font-weight:700; cursor:pointer; margin-top:10px; color:#fff;
+  background:linear-gradient(90deg,#6d28d9,#db2777); box-shadow:0 6px 18px rgba(219,39,119,.35);
+  transition:transform .15s ease, opacity .2s ease;
+}
+.btn:active{transform:scale(.97);}
+.btn:disabled{opacity:.4; cursor:not-allowed; box-shadow:none;}
+.btn.secondary{background:linear-gradient(90deg,#0891b2,#06b6d4);}
+.btn.ghost{background:rgba(255,255,255,.1); border:1px solid var(--cardborder); box-shadow:none;}
+.btn.small{padding:10px 12px; font-size:13px;}
+.telegram-cta{
+  display:block; text-align:center; margin:14px 0; padding:13px; border-radius:14px;
+  background:linear-gradient(90deg,#0ea5e9,#22d3ee); color:#062a33; font-weight:800; font-size:14px;
+  text-decoration:none; box-shadow:0 6px 16px rgba(14,165,233,.35); cursor:pointer;
+}
+.checkline{display:flex; align-items:flex-start; gap:10px; margin:14px 0; font-size:13.5px; color:var(--muted); text-align:left;}
+.checkline input{margin-top:3px; width:18px; height:18px; accent-color:var(--pink); flex-shrink:0;}
+input[type=text]{
+  width:100%; padding:13px 14px; border-radius:12px; border:1px solid var(--cardborder);
+  background:rgba(255,255,255,.08); color:#fff; font-size:15px; outline:none;
+}
+input[type=text]::placeholder{color:#a78bfa;}
+.hidden{display:none !important;}
+.progress-row{display:flex; justify-content:space-between; align-items:center; font-size:12px; color:var(--muted); margin-bottom:8px;}
+.progress-bar{height:6px; background:rgba(255,255,255,.12); border-radius:999px; overflow:hidden; margin-bottom:14px;}
+.progress-fill{height:100%; background:linear-gradient(90deg,var(--cyan),var(--pink)); transition:width .25s ease;}
+.qtag{display:inline-block; font-size:10.5px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(6,182,212,.18); color:var(--cyan); border:1px solid rgba(6,182,212,.4); margin-bottom:8px;}
+.qtag.study{background:rgba(251,191,36,.15); color:var(--gold); border-color:rgba(251,191,36,.4);}
+.qtext-hi{font-size:16.5px; font-weight:700; line-height:1.5; margin-bottom:4px;}
+.qtext-en{font-size:13.5px; color:var(--muted); line-height:1.4; margin-bottom:14px;}
+.option{
+  display:flex; align-items:center; gap:10px; padding:12px 13px; border-radius:13px;
+  border:1.5px solid var(--cardborder); background:rgba(255,255,255,.05); margin-bottom:9px;
+  cursor:pointer; font-size:14px; line-height:1.4; transition:all .15s ease;
+}
+.option:active{transform:scale(.98);}
+.option.selected{border-color:var(--pink); background:rgba(236,72,153,.18);}
+.option.locked{opacity:.75; cursor:default;}
+.optkey{flex-shrink:0; width:26px; height:26px; border-radius:50%; background:rgba(255,255,255,.12); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:12px;}
+.option.selected .optkey{background:var(--pink);}
+.nav-row{display:flex; gap:8px; margin-top:6px; flex-wrap:wrap;}
+.nav-row .btn{flex:1; min-width:72px; margin-top:0;}
+.qgrid{display:grid; grid-template-columns:repeat(8,1fr); gap:6px; margin-top:12px;}
+.qdot{aspect-ratio:1; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:11px; font-weight:700; background:rgba(255,255,255,.08); border:1px solid var(--cardborder); cursor:pointer;}
+.qdot.answered{background:var(--green); color:#04331f;}
+.qdot.current{outline:2px solid var(--cyan);}
+.modal-overlay{position:fixed; inset:0; background:rgba(10,6,25,.7); backdrop-filter:blur(4px); display:flex; align-items:center; justify-content:center; z-index:50; padding:20px;}
+.modal{background:linear-gradient(160deg,#2e1065,#4c1d95); border:1px solid var(--cardborder); border-radius:20px; padding:22px; max-width:380px; width:100%; text-align:center;}
+.score-ring{width:150px; height:150px; margin:8px auto 14px; position:relative;}
+.score-ring svg{transform:rotate(-90deg);}
+.score-num{position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center;}
+.score-num .pct{font-size:30px; font-weight:900;}
+.score-num .lbl{font-size:11px; color:var(--muted);}
+.stat-grid{display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:14px 0;}
+.stat-box{background:rgba(255,255,255,.06); border-radius:12px; padding:10px; text-align:center;}
+.stat-box .n{font-size:19px; font-weight:800;}
+.stat-box .l{font-size:11px; color:var(--muted);}
+.perf-msg{background:rgba(255,255,255,.08); border-radius:14px; padding:14px; margin:12px 0; font-size:14px; line-height:1.5;}
+.review-item{border-bottom:1px solid var(--cardborder); padding:14px 0;}
+.review-item:last-child{border-bottom:none;}
+.review-opt{padding:9px 11px; border-radius:10px; font-size:13px; margin-bottom:6px; border:1px solid var(--cardborder);}
+.review-opt.correct{background:rgba(16,185,129,.18); border-color:var(--green);}
+.review-opt.wrong{background:rgba(239,68,68,.18); border-color:var(--red);}
+.status-pill{font-size:11px; font-weight:700; padding:3px 10px; border-radius:999px; display:inline-block; margin-bottom:6px;}
+.status-pill.correct{background:rgba(16,185,129,.2); color:var(--green);}
+.status-pill.wrong{background:rgba(239,68,68,.2); color:var(--red);}
+.status-pill.unattempted{background:rgba(148,163,184,.2); color:#cbd5e1;}
+.expl{font-size:12.5px; color:var(--muted); margin-top:8px; line-height:1.5; background:rgba(0,0,0,.15); padding:9px 10px; border-radius:10px;}
+.footer-note{text-align:center; font-size:12px; color:var(--muted); margin-top:16px; line-height:1.6;}
+::-webkit-scrollbar{width:0;}
+</style>
+</head>
+<body>
+<div class="deco deco1"></div>
+<div class="deco deco2"></div>
+<div class="wrap" id="app"></div>
+
+<script>
+/* ================= QUESTION BANK =================
+   हरियाणा की शिक्षा व्यवस्था एवं प्रमुख शैक्षणिक संस्थाएँ
+   Facts verified via institutional/Wikipedia records checked in Sept 2026.
+   Exact exam-paper shift/date tags are NOT fabricated. Where the specific
+   exam appearance could not be independently confirmed, items are marked
+   "Study Question" / "Concept Based" per the zero-fabrication rule.
+=====================================================*/
+const QUESTIONS = [
+{hi:"हरियाणा राज्य का पहला विश्वविद्यालय कौन-सा है?", en:"Which is the first (oldest) university established in Haryana?",
+ opts:[{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"महर्षि दयानंद विश्वविद्यालय",en:"Maharshi Dayanand University"},{hi:"चौधरी चरण सिंह हरियाणा कृषि विश्वविद्यालय",en:"CCS Haryana Agricultural University"},{hi:"गुरु जम्भेश्वर विश्वविद्यालय",en:"Guru Jambheshwar University"}],
+ correct:0, tag:"study", expl:"कुरुक्षेत्र विश्वविद्यालय की स्थापना 1956 में हुई, जो हरियाणा गठन (1966) से पहले की है और राज्य का सबसे पुराना विश्वविद्यालय माना जाता है। / Kurukshetra University was established in 1956, predating Haryana's formation (1966), making it the state's oldest university."},
+
+{hi:"कुरुक्षेत्र विश्वविद्यालय की स्थापना किस वर्ष हुई थी?", en:"In which year was Kurukshetra University established?",
+ opts:[{hi:"1953",en:"1953"},{hi:"1956",en:"1956"},{hi:"1966",en:"1966"},{hi:"1970",en:"1970"}],
+ correct:1, tag:"study", expl:"कुरुक्षेत्र विश्वविद्यालय की स्थापना 1956 में कुरुक्षेत्र में हुई थी। / Kurukshetra University was established in 1956 at Kurukshetra."},
+
+{hi:"कुरुक्षेत्र विश्वविद्यालय के वर्तमान कुलपति (सितंबर 2026) कौन हैं?", en:"Who is the current Vice-Chancellor of Kurukshetra University (as of September 2026)?",
+ opts:[{hi:"प्रो. सोम नाथ सचदेवा",en:"Prof. Som Nath Sachdeva"},{hi:"प्रो. राजबीर सिंह",en:"Prof. Rajbir Singh"},{hi:"प्रो. बी.आर. कंबोज",en:"Prof. B.R. Kamboj"},{hi:"प्रो. भीम सिंह दहिया",en:"Prof. Bhim Singh Dahiya"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: प्रो. सोम नाथ सचदेवा नवंबर 2020 से कुरुक्षेत्र विश्वविद्यालय के कुलपति हैं। / Current-data note: Prof. Som Nath Sachdeva has been Vice-Chancellor of Kurukshetra University since November 2020."},
+
+{hi:"महर्षि दयानंद विश्वविद्यालय (MDU) कहाँ स्थित है?", en:"Where is Maharshi Dayanand University (MDU) located?",
+ opts:[{hi:"रोहतक",en:"Rohtak"},{hi:"हिसार",en:"Hisar"},{hi:"सोनीपत",en:"Sonipat"},{hi:"जींद",en:"Jind"}],
+ correct:0, tag:"study", expl:"MDU रोहतक में स्थित है और इसकी स्थापना 1976 में कुरुक्षेत्र विश्वविद्यालय से अलग करके की गई थी। / MDU is located in Rohtak, carved out of Kurukshetra University in 1976."},
+
+{hi:"महर्षि दयानंद विश्वविद्यालय के वर्तमान कुलपति (सितंबर 2026) कौन हैं?", en:"Who is the current Vice-Chancellor of Maharshi Dayanand University (as of September 2026)?",
+ opts:[{hi:"प्रो. राजबीर सिंह",en:"Prof. Rajbir Singh"},{hi:"प्रो. सोम नाथ सचदेवा",en:"Prof. Som Nath Sachdeva"},{hi:"प्रो. बिजेंद्र कुमार पूनिया",en:"Prof. Bijender Kumar Punia"},{hi:"प्रो. बी.आर. कंबोज",en:"Prof. B.R. Kamboj"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: प्रो. राजबीर सिंह फरवरी 2020 से MDU रोहतक के कुलपति हैं। / Current-data note: Prof. Rajbir Singh has served as MDU Rohtak's VC since February 2020."},
+
+{hi:"चौधरी चरण सिंह हरियाणा कृषि विश्वविद्यालय (HAU) का मुख्यालय कहाँ है?", en:"Where is the headquarters of Chaudhary Charan Singh Haryana Agricultural University (HAU)?",
+ opts:[{hi:"हिसार",en:"Hisar"},{hi:"करनाल",en:"Karnal"},{hi:"रोहतक",en:"Rohtak"},{hi:"कुरुक्षेत्र",en:"Kurukshetra"}],
+ correct:0, tag:"study", expl:"HAU हिसार में स्थित है और यह एशिया के सबसे बड़े कृषि विश्वविद्यालयों में से एक है। / HAU is headquartered in Hisar and is one of Asia's largest agricultural universities."},
+
+{hi:"हरियाणा कृषि विश्वविद्यालय (HAU) की स्थापना कब हुई तथा इसका नाम चौधरी चरण सिंह के नाम पर कब रखा गया?", en:"When was Haryana Agricultural University established, and when was it renamed after Chaudhary Charan Singh?",
+ opts:[{hi:"स्थापना 1970, नामकरण 1991",en:"Established 1970, renamed 1991"},{hi:"स्थापना 1966, नामकरण 1991",en:"Established 1966, renamed 1991"},{hi:"स्थापना 1970, नामकरण 2001",en:"Established 1970, renamed 2001"},{hi:"स्थापना 1976, नामकरण 1996",en:"Established 1976, renamed 1996"}],
+ correct:0, tag:"study", expl:"HAU की स्थापना 2 फरवरी 1970 को हुई; 30 अक्टूबर 1991 को इसका नाम चौधरी चरण सिंह हरियाणा कृषि विश्वविद्यालय रखा गया। / HAU was established on 2 February 1970; it was renamed CCS Haryana Agricultural University on 30 October 1991."},
+
+{hi:"HAU के प्रथम कुलपति कौन थे?", en:"Who was the first Vice-Chancellor of HAU?",
+ opts:[{hi:"ए.एल. फ्लेचर",en:"A. L. Fletcher"},{hi:"बी.आर. कंबोज",en:"B. R. Kamboj"},{hi:"विनय कुमार",en:"Vinay Kumar"},{hi:"जय भगवान चौधरी",en:"Jai Bhagwan Chaudhary"}],
+ correct:0, tag:"study", expl:"ए.एल. फ्लेचर HAU के प्रथम कुलपति थे, जिन्होंने विश्वविद्यालय की प्रारंभिक वृद्धि में महत्वपूर्ण भूमिका निभाई। / A. L. Fletcher was HAU's first Vice-Chancellor and played a key role in its early growth."},
+
+{hi:"CCS हरियाणा कृषि विश्वविद्यालय के वर्तमान कुलपति (सितंबर 2026) कौन हैं?", en:"Who is the current Vice-Chancellor of CCS Haryana Agricultural University (as of September 2026)?",
+ opts:[{hi:"डॉ. बी.आर. कंबोज",en:"Dr. B. R. Kamboj"},{hi:"डॉ. सोम नाथ सचदेवा",en:"Dr. Som Nath Sachdeva"},{hi:"डॉ. रमेश कुमार यादव",en:"Dr. Ramesh Kumar Yadava"},{hi:"डॉ. विनय कुमार",en:"Dr. Vinay Kumar"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: डॉ. बी.आर. कंबोज CCS HAU हिसार के वर्तमान कुलपति हैं। / Current-data note: Dr. B. R. Kamboj is the current VC of CCS HAU Hisar."},
+
+{hi:"गुरु जम्भेश्वर विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय (GJUST) कहाँ स्थित है?", en:"Where is Guru Jambheshwar University of Science & Technology (GJUST) located?",
+ opts:[{hi:"हिसार",en:"Hisar"},{hi:"रोहतक",en:"Rohtak"},{hi:"फरीदाबाद",en:"Faridabad"},{hi:"जींद",en:"Jind"}],
+ correct:0, tag:"study", expl:"GJUST हिसार में स्थित है और इसकी स्थापना 1995 में हुई थी। / GJUST is located in Hisar and was established in 1995."},
+
+{hi:"हरियाणा की पहली महिला विश्वविद्यालय कौन-सी है?", en:"Which is Haryana's first women's university?",
+ opts:[{hi:"भगत फूल सिंह महिला विश्वविद्यालय, खानपुर कलां",en:"Bhagat Phool Singh Mahila Vishwavidyalaya, Khanpur Kalan"},{hi:"इंदिरा गांधी विश्वविद्यालय, मीरपुर",en:"Indira Gandhi University, Meerpur"},{hi:"चौधरी बंसी लाल विश्वविद्यालय",en:"Chaudhary Bansi Lal University"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"}],
+ correct:0, tag:"study", expl:"भगत फूल सिंह महिला विश्वविद्यालय, खानपुर कलां (सोनीपत) हरियाणा की पहली राज्य महिला विश्वविद्यालय है, जिसकी स्थापना 2006 में हुई। / BPS Mahila Vishwavidyalaya, Khanpur Kalan (Sonipat) is Haryana's first state women's university, established in 2006."},
+
+{hi:"इंदिरा गांधी विश्वविद्यालय, मीरपुर किस जिले में स्थित है?", en:"In which district is Indira Gandhi University, Meerpur located?",
+ opts:[{hi:"रेवाड़ी",en:"Rewari"},{hi:"महेंद्रगढ़",en:"Mahendragarh"},{hi:"भिवानी",en:"Bhiwani"},{hi:"गुरुग्राम",en:"Gurugram"}],
+ correct:0, tag:"study", expl:"इंदिरा गांधी विश्वविद्यालय, मीरपुर रेवाड़ी जिले में स्थित है और इसकी स्थापना 2009 में हुई। / Indira Gandhi University, Meerpur is located in Rewari district and was established in 2009."},
+
+{hi:"केंद्रीय विश्वविद्यालय, हरियाणा (Central University of Haryana) कहाँ स्थित है?", en:"Where is the Central University of Haryana located?",
+ opts:[{hi:"महेंद्रगढ़",en:"Mahendragarh"},{hi:"पानीपत",en:"Panipat"},{hi:"अंबाला",en:"Ambala"},{hi:"यमुनानगर",en:"Yamunanagar"}],
+ correct:0, tag:"study", expl:"केंद्रीय विश्वविद्यालय, हरियाणा महेंद्रगढ़ में स्थित है, जिसकी स्थापना केंद्रीय विश्वविद्यालय अधिनियम 2009 के तहत हुई। / The Central University of Haryana is located at Mahendragarh, established under the Central Universities Act, 2009."},
+
+{hi:"गुरुग्राम विश्वविद्यालय की स्थापना किस वर्ष हुई?", en:"In which year was Gurugram University established?",
+ opts:[{hi:"2017",en:"2017"},{hi:"2009",en:"2009"},{hi:"2014",en:"2014"},{hi:"2019",en:"2019"}],
+ correct:0, tag:"study", expl:"गुरुग्राम विश्वविद्यालय की स्थापना हरियाणा राज्य विधानसभा अधिनियम के माध्यम से 2017 में हुई। / Gurugram University was established in 2017 via a Haryana state legislative act."},
+
+{hi:"चौधरी बंसी लाल विश्वविद्यालय किस शहर में स्थित है?", en:"In which city is Chaudhary Bansi Lal University located?",
+ opts:[{hi:"भिवानी",en:"Bhiwani"},{hi:"हिसार",en:"Hisar"},{hi:"सिरसा",en:"Sirsa"},{hi:"फतेहाबाद",en:"Fatehabad"}],
+ correct:0, tag:"study", expl:"चौधरी बंसी लाल विश्वविद्यालय भिवानी में स्थित है, जिसकी स्थापना 2014 में हुई। / Chaudhary Bansi Lal University is located in Bhiwani, established in 2014."},
+
+{hi:"चौधरी रणबीर सिंह विश्वविद्यालय (CRSU) किस जिले में स्थित है?", en:"In which district is Chaudhary Ranbir Singh University (CRSU) located?",
+ opts:[{hi:"जींद",en:"Jind"},{hi:"कैथल",en:"Kaithal"},{hi:"करनाल",en:"Karnal"},{hi:"पानीपत",en:"Panipat"}],
+ correct:0, tag:"study", expl:"CRSU जींद में स्थित है, जिसकी स्थापना हरियाणा अधिनियम 28/2014 द्वारा 2014 में राज्य विश्वविद्यालय के रूप में हुई। / CRSU is located in Jind, established as a state university in 2014 under Haryana Act 28/2014."},
+
+{hi:"दीनबंधु छोटू राम विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय (DCRUST) कहाँ स्थित है?", en:"Where is Deenbandhu Chhotu Ram University of Science & Technology (DCRUST) located?",
+ opts:[{hi:"मुरथल, सोनीपत",en:"Murthal, Sonipat"},{hi:"रोहतक",en:"Rohtak"},{hi:"पानीपत",en:"Panipat"},{hi:"कुरुक्षेत्र",en:"Kurukshetra"}],
+ correct:0, tag:"study", expl:"DCRUST मुरथल (सोनीपत जिला) में स्थित है; इसे राजकीय इंजीनियरिंग कॉलेज मुरथल से 2006 में विश्वविद्यालय का दर्जा मिला। / DCRUST is located at Murthal (Sonipat district); it was upgraded from a government engineering college to university status in 2006."},
+
+{hi:"वाई.एम.सी.ए. विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय किस शहर में स्थित है?", en:"In which city is YMCA University of Science and Technology located?",
+ opts:[{hi:"फरीदाबाद",en:"Faridabad"},{hi:"गुरुग्राम",en:"Gurugram"},{hi:"पलवल",en:"Palwal"},{hi:"नूंह",en:"Nuh"}],
+ correct:0, tag:"study", expl:"YMCA यूनिवर्सिटी ऑफ साइंस एंड टेक्नोलॉजी फरीदाबाद में स्थित है। / YMCA University of Science and Technology is located in Faridabad."},
+
+{hi:"राष्ट्रीय प्रौद्योगिकी संस्थान (NIT), कुरुक्षेत्र मूल रूप से किस नाम से जाना जाता था?", en:"NIT Kurukshetra was originally established under which name?",
+ opts:[{hi:"क्षेत्रीय अभियांत्रिकी महाविद्यालय (REC)",en:"Regional Engineering College (REC)"},{hi:"राजकीय इंजीनियरिंग कॉलेज",en:"Government Engineering College"},{hi:"पंजाब इंजीनियरिंग कॉलेज",en:"Punjab Engineering College"},{hi:"हरियाणा इंजीनियरिंग कॉलेज",en:"Haryana Engineering College"}],
+ correct:0, tag:"study", expl:"NIT कुरुक्षेत्र की स्थापना 1963 में क्षेत्रीय अभियांत्रिकी महाविद्यालय (REC) के रूप में हुई थी, जिसे 2002 में NIT का दर्जा मिला। / NIT Kurukshetra was established in 1963 as a Regional Engineering College (REC) and was granted NIT status in 2002."},
+
+{hi:"भारतीय प्रबंध संस्थान (IIM) रोहतक की स्थापना किस वर्ष हुई?", en:"In which year was the Indian Institute of Management (IIM) Rohtak established?",
+ opts:[{hi:"2010",en:"2010"},{hi:"2006",en:"2006"},{hi:"2015",en:"2015"},{hi:"2001",en:"2001"}],
+ correct:0, tag:"study", expl:"IIM रोहतक की स्थापना 2010 में हुई और यह हरियाणा का पहला IIM है। / IIM Rohtak was established in 2010 and is Haryana's first IIM."},
+
+{hi:"राष्ट्रीय डेयरी अनुसंधान संस्थान (NDRI) हरियाणा के किस शहर में स्थित है?", en:"In which Haryana city is the National Dairy Research Institute (NDRI) located?",
+ opts:[{hi:"करनाल",en:"Karnal"},{hi:"हिसार",en:"Hisar"},{hi:"अंबाला",en:"Ambala"},{hi:"कुरुक्षेत्र",en:"Kurukshetra"}],
+ correct:0, tag:"study", expl:"NDRI करनाल में स्थित है और यह एक ICAR डीम्ड विश्वविद्यालय है। / NDRI is located in Karnal and is an ICAR deemed university."},
+
+{hi:"हरियाणा विद्यालय शिक्षा बोर्ड (BSEH) का मुख्यालय कहाँ है?", en:"Where is the headquarters of the Board of School Education Haryana (BSEH)?",
+ opts:[{hi:"भिवानी",en:"Bhiwani"},{hi:"पंचकूला",en:"Panchkula"},{hi:"रोहतक",en:"Rohtak"},{hi:"चंडीगढ़",en:"Chandigarh"}],
+ correct:0, tag:"study", expl:"हरियाणा विद्यालय शिक्षा बोर्ड का मुख्यालय भिवानी में है, जिसकी स्थापना 1969 में हुई थी। / The Board of School Education Haryana is headquartered in Bhiwani, established in 1969."},
+
+{hi:"HTET (हरियाणा शिक्षक पात्रता परीक्षा) का आयोजन कौन-सी संस्था करती है?", en:"Which body conducts HTET (Haryana Teacher Eligibility Test)?",
+ opts:[{hi:"हरियाणा विद्यालय शिक्षा बोर्ड (BSEH)",en:"Board of School Education Haryana (BSEH)"},{hi:"हरियाणा कर्मचारी चयन आयोग (HSSC)",en:"Haryana Staff Selection Commission (HSSC)"},{hi:"उच्चतर शिक्षा निदेशालय",en:"Directorate of Higher Education"},{hi:"राष्ट्रीय परीक्षा एजेंसी (NTA)",en:"National Testing Agency (NTA)"}],
+ correct:0, tag:"study", expl:"HTET का संचालन हरियाणा विद्यालय शिक्षा बोर्ड, भिवानी द्वारा किया जाता है। / HTET is conducted by the Board of School Education Haryana, Bhiwani."},
+
+{hi:"हरियाणा में वर्तमान (सितंबर 2026) उच्चतर शिक्षा एवं स्कूल शिक्षा मंत्री कौन हैं?", en:"Who is Haryana's current (September 2026) Minister for Higher Education and School Education?",
+ opts:[{hi:"महीपाल ढांडा",en:"Mahipal Dhanda"},{hi:"कंवर पाल",en:"Kanwar Pal"},{hi:"अनिल विज",en:"Anil Vij"},{hi:"मूलचंद शर्मा",en:"Moolchand Sharma"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: महीपाल ढांडा अक्टूबर 2024 से हरियाणा में उच्चतर शिक्षा, स्कूल शिक्षा व संसदीय कार्य मंत्री हैं। / Current-data note: Mahipal Dhanda has held Higher Education, School Education & Parliamentary Affairs since October 2024."},
+
+{hi:"हरियाणा के वर्तमान (सितंबर 2026) मुख्यमंत्री कौन हैं, जिनकी सरकार शिक्षा नीतियां लागू करती है?", en:"Who is Haryana's current (September 2026) Chief Minister, under whose government education policies are implemented?",
+ opts:[{hi:"नायब सिंह सैनी",en:"Nayab Singh Saini"},{hi:"मनोहर लाल खट्टर",en:"Manohar Lal Khattar"},{hi:"भूपेंद्र सिंह हुड्डा",en:"Bhupinder Singh Hooda"},{hi:"ओम प्रकाश चौटाला",en:"Om Prakash Chautala"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: नायब सिंह सैनी हरियाणा के वर्तमान मुख्यमंत्री हैं (मार्च 2024 से पद पर, अक्टूबर 2024 के चुनाव के बाद पुनः शपथ)। / Current-data note: Nayab Singh Saini is Haryana's current CM, in office since March 2024, re-sworn in after the October 2024 election."},
+
+{hi:"चौधरी चरण सिंह हरियाणा कृषि विश्वविद्यालय, हिसार को हरियाणा का कैसा दर्जा प्राप्त है?", en:"What distinction does CCS Haryana Agricultural University, Hisar hold among Haryana's state universities?",
+ opts:[{hi:"राज्य का पहला स्थापित विश्वविद्यालय (कृषि)",en:"State's first established university (agriculture-focused)"},{hi:"राज्य का पहला निजी विश्वविद्यालय",en:"State's first private university"},{hi:"राज्य का पहला केंद्रीय विश्वविद्यालय",en:"State's first central university"},{hi:"राज्य का पहला डीम्ड विश्वविद्यालय",en:"State's first deemed university"}],
+ correct:0, tag:"study", expl:"HAU (अब CCS HAU) को हरियाणा राज्य के गठन के बाद स्थापित होने वाला राज्य का पहला विश्वविद्यालय माना जाता है (1970)। / HAU (now CCS HAU), established in 1970, is regarded as the first university established after the formation of Haryana state."},
+
+{hi:"निम्न में से किस विश्वविद्यालय ने NAAC से A++ ग्रेड प्राप्त करने वाला हरियाणा का पहला राज्य विश्वविद्यालय होने का गौरव प्राप्त किया?", en:"Which university became the first Haryana state university to secure the highest NAAC A++ grade?",
+ opts:[{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"महर्षि दयानंद विश्वविद्यालय",en:"Maharshi Dayanand University"},{hi:"गुरु जम्भेश्वर विश्वविद्यालय",en:"Guru Jambheshwar University"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: कुरुक्षेत्र विश्वविद्यालय हरियाणा का पहला राज्य विश्वविद्यालय है जिसने NAAC से उच्चतम A++ ग्रेड प्राप्त किया। / Current-data note: Kurukshetra University is the first Haryana state university to achieve the top NAAC A++ grade."},
+
+{hi:"हरियाणा राज्य की स्थापना किस वर्ष हुई, जिसके बाद राज्य की स्वतंत्र शिक्षा व्यवस्था विकसित हुई?", en:"In which year was Haryana formed as a separate state, after which its independent education system developed?",
+ opts:[{hi:"1 नवंबर 1966",en:"1 November 1966"},{hi:"1 नवंबर 1956",en:"1 November 1956"},{hi:"26 जनवरी 1950",en:"26 January 1950"},{hi:"15 अगस्त 1970",en:"15 August 1970"}],
+ correct:0, tag:"study", expl:"पंजाब पुनर्गठन अधिनियम के तहत 1 नवंबर 1966 को हरियाणा एक अलग राज्य बना। / Haryana became a separate state on 1 November 1966 under the Punjab Reorganisation Act."},
+
+{hi:"राष्ट्रीय शिक्षा नीति (NEP) 2020 को सबसे पहले लागू करने वाला हरियाणा का विश्वविद्यालय कौन-सा बना?", en:"Which Haryana university became the first in the country to successfully implement NEP 2020?",
+ opts:[{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"महर्षि दयानंद विश्वविद्यालय",en:"Maharshi Dayanand University"},{hi:"HAU हिसार",en:"HAU Hisar"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"}],
+ correct:0, tag:"study", expl:"कुरुक्षेत्र विश्वविद्यालय को देश का पहला विश्वविद्यालय बताया गया है जिसने NEP 2020 को सफलतापूर्वक लागू किया। / Kurukshetra University is cited as the first university in the country to successfully implement NEP 2020."},
+
+{hi:"HAU (कृषि विश्वविद्यालय) मूल रूप से किस विश्वविद्यालय का परिसर कॉलेज था?", en:"HAU (Agricultural University) originally began as a campus college of which university?",
+ opts:[{hi:"पंजाब कृषि विश्वविद्यालय, लुधियाना",en:"Punjab Agricultural University, Ludhiana"},{hi:"पंजाब विश्वविद्यालय, चंडीगढ़",en:"Panjab University, Chandigarh"},{hi:"दिल्ली विश्वविद्यालय",en:"University of Delhi"},{hi:"जी.बी. पंत विश्वविद्यालय",en:"G.B. Pant University"}],
+ correct:0, tag:"study", expl:"1966 में हरियाणा के गठन से पहले, हिसार का यह परिसर पंजाब कृषि विश्वविद्यालय, लुधियाना का हिस्सा था। / Before Haryana's formation in 1966, the Hisar campus was part of Punjab Agricultural University, Ludhiana."},
+
+{hi:"रोहतक स्थित IIM रोहतक हरियाणा का कौन-सा प्रबंधन संस्थान है?", en:"IIM Rohtak represents which type of premier institute located in Haryana?",
+ opts:[{hi:"भारतीय प्रबंध संस्थान (केंद्रीय संस्थान)",en:"Indian Institute of Management (a central institute)"},{hi:"राज्य प्रबंधन विश्वविद्यालय",en:"A state management university"},{hi:"निजी प्रबंधन कॉलेज",en:"A private management college"},{hi:"डीम्ड विश्वविद्यालय",en:"A deemed university"}],
+ correct:0, tag:"study", expl:"IIM रोहतक केंद्र सरकार द्वारा स्थापित एक राष्ट्रीय महत्व का प्रबंधन संस्थान है। / IIM Rohtak is a central government-established management institute of national importance."},
+
+{hi:"भगत फूल सिंह महिला विश्वविद्यालय किस जिले में स्थित है?", en:"In which district is Bhagat Phool Singh Mahila Vishwavidyalaya located?",
+ opts:[{hi:"सोनीपत",en:"Sonipat"},{hi:"रोहतक",en:"Rohtak"},{hi:"पानीपत",en:"Panipat"},{hi:"जींद",en:"Jind"}],
+ correct:0, tag:"study", expl:"यह विश्वविद्यालय सोनीपत जिले के खानपुर कलां में स्थित है। / This university is located at Khanpur Kalan in Sonipat district."},
+
+{hi:"हरियाणा में उच्चतर शिक्षा से संबंधित नीति RUSA का पूरा नाम क्या है?", en:"What does RUSA (relevant to higher education reforms in Haryana) stand for?",
+ opts:[{hi:"राष्ट्रीय उच्चतर शिक्षा अभियान",en:"Rashtriya Uchchatar Shiksha Abhiyan"},{hi:"राज्य विश्वविद्यालय सहायता अभियान",en:"Rajya Vishwavidyalaya Sahayata Abhiyan"},{hi:"राष्ट्रीय शिक्षक प्रशिक्षण अभियान",en:"National Teacher Training Mission"},{hi:"राष्ट्रीय उच्च शिक्षा बोर्ड",en:"National Higher Education Board"}],
+ correct:0, tag:"study", expl:"RUSA (राष्ट्रीय उच्चतर शिक्षा अभियान) केंद्र प्रायोजित योजना है जो राज्य उच्च शिक्षा संस्थानों को सहायता देती है, जिसमें हरियाणा भी शामिल है। / RUSA (Rashtriya Uchchatar Shiksha Abhiyan) is a centrally-sponsored scheme supporting state higher education institutions, including in Haryana."},
+
+{hi:"'NIPUN Haryana' पोर्टल किससे संबंधित है?", en:"What is the 'NIPUN Haryana' portal related to?",
+ opts:[{hi:"प्रारंभिक/बुनियादी साक्षरता व संख्यात्मकता (स्कूली शिक्षा)",en:"Foundational literacy and numeracy (school education)"},{hi:"उच्च शिक्षा छात्रवृत्ति",en:"Higher education scholarships"},{hi:"विश्वविद्यालय प्रवेश परीक्षा",en:"University entrance exams"},{hi:"शिक्षक भर्ती परीक्षा",en:"Teacher recruitment exam"}],
+ correct:0, tag:"study", expl:"NIPUN Haryana, हरियाणा स्कूल शिक्षा विभाग की एक पहल है जो प्राथमिक कक्षाओं में बुनियादी साक्षरता व संख्यात्मकता (FLN) पर केंद्रित है। / NIPUN Haryana is a School Education Department initiative focused on foundational literacy and numeracy (FLN) in early grades."},
+
+{hi:"हरियाणा राज्य में स्कूल शिक्षा विभाग का प्रशासनिक कार्य मुख्यतः किसके अंतर्गत आता है?", en:"School education administration in Haryana primarily falls under which department?",
+ opts:[{hi:"स्कूल शिक्षा विभाग, हरियाणा",en:"Department of School Education, Haryana"},{hi:"उच्चतर शिक्षा विभाग",en:"Department of Higher Education"},{hi:"तकनीकी शिक्षा विभाग",en:"Department of Technical Education"},{hi:"श्रम विभाग",en:"Department of Labour"}],
+ correct:0, tag:"study", expl:"स्कूली शिक्षा (प्राथमिक व माध्यमिक) का प्रशासन स्कूल शिक्षा विभाग, हरियाणा द्वारा किया जाता है। / School (primary & secondary) education administration is handled by the Department of School Education, Haryana."},
+
+{hi:"निम्न में से कौन-सा विश्वविद्यालय मूल रूप से इंजीनियरिंग कॉलेज के रूप में स्थापित हुआ और बाद में विश्वविद्यालय बना?", en:"Which of the following was originally established as an engineering college and later upgraded to a university?",
+ opts:[{hi:"दीनबंधु छोटू राम विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय, मुरथल",en:"Deenbandhu Chhotu Ram University of Science & Technology, Murthal"},{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"महर्षि दयानंद विश्वविद्यालय",en:"Maharshi Dayanand University"},{hi:"इंदिरा गांधी विश्वविद्यालय, मीरपुर",en:"Indira Gandhi University, Meerpur"}],
+ correct:0, tag:"study", expl:"मुरथल स्थित राजकीय इंजीनियरिंग कॉलेज को 2006 में विश्वविद्यालय का दर्जा देकर DCRUST बनाया गया। / The Government Engineering College at Murthal was upgraded to university status in 2006, becoming DCRUST."},
+
+{hi:"हरियाणा में तकनीकी शिक्षा के प्रमुख नियामक निकायों में कौन-सा राष्ट्रीय निकाय शामिल है, जो राज्य के तकनीकी संस्थानों को मान्यता देता है?", en:"Which national regulatory body grants approval/recognition to Haryana's technical education institutions?",
+ opts:[{hi:"अखिल भारतीय तकनीकी शिक्षा परिषद (AICTE)",en:"All India Council for Technical Education (AICTE)"},{hi:"विश्वविद्यालय अनुदान आयोग (UGC) केवल",en:"University Grants Commission (UGC) only"},{hi:"राष्ट्रीय परीक्षा एजेंसी (NTA)",en:"National Testing Agency (NTA)"},{hi:"भारतीय चिकित्सा परिषद",en:"Medical Council of India"}],
+ correct:0, tag:"study", expl:"AICTE तकनीकी शिक्षा संस्थानों (इंजीनियरिंग, प्रबंधन आदि) को मान्यता देने वाला राष्ट्रीय नियामक निकाय है, जिसके अंतर्गत हरियाणा के तकनीकी संस्थान भी आते हैं। / AICTE is the national regulator approving technical institutions (engineering, management, etc.), including those in Haryana."},
+
+{hi:"हरियाणा स्कूल शिक्षा परियोजना परिषद का संबंध मुख्यतः किससे है?", en:"The Haryana School Shiksha Pariyojna Parishad is primarily linked to what?",
+ opts:[{hi:"केंद्र प्रायोजित स्कूल शिक्षा योजनाओं के क्रियान्वयन से (जैसे समग्र शिक्षा)",en:"Implementation of centrally-sponsored school education schemes (like Samagra Shiksha)"},{hi:"विश्वविद्यालय अनुसंधान अनुदान से",en:"University research grants"},{hi:"चिकित्सा शिक्षा पाठ्यक्रम से",en:"Medical education curriculum"},{hi:"कृषि विस्तार सेवाओं से",en:"Agricultural extension services"}],
+ correct:0, tag:"study", expl:"यह परिषद स्कूल शिक्षा से जुड़ी केंद्र प्रायोजित योजनाओं (जैसे समग्र शिक्षा अभियान) के राज्य स्तर पर क्रियान्वयन हेतु कार्य करती है। / This body works to implement centrally-sponsored school education schemes (like Samagra Shiksha) at the state level."},
+
+{hi:"हरियाणा के किस विश्वविद्यालय ने पिछले तीन वर्षों में 60 से अधिक पेटेंट दाखिल करने का दावा किया है (आधिकारिक विश्वविद्यालय स्रोत अनुसार)?", en:"Which Haryana university has stated it filed 60+ patents in the last three years (per its official source)?",
+ opts:[{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"},{hi:"CBLU भिवानी",en:"CBLU Bhiwani"},{hi:"CRSU जींद",en:"CRSU Jind"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: कुरुक्षेत्र विश्वविद्यालय के आधिकारिक स्रोत के अनुसार, विश्वविद्यालय ने पिछले 3 वर्षों में 60 से अधिक पेटेंट दाखिल किए हैं, जिनमें से अधिकांश स्वीकृत/प्रकाशित हैं। / Current-data note: Per KU's official source, the university has filed 60+ patents in the past three years, most granted or published."},
+
+{hi:"वर्तमान में (सितंबर 2026) हरियाणा के राज्यपाल, जो विश्वविद्यालयों के पदेन कुलाधिपति भी होते हैं, कौन हैं?", en:"Who is Haryana's current (September 2026) Governor, who also serves as ex-officio Chancellor of state universities?",
+ opts:[{hi:"असीम घोष",en:"ASIM GHOSH"},{hi:"सत्यदेव नारायण आर्य",en:"Satyadev Narayan Arya"},{hi:"कप्तान सिंह सोलंकी",en:"Kaptan Singh Solanki"},{hi:"जगन्नाथ पहाड़िया",en:"Jagannath Pahadia"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: प्रो. असीम कुमार घोष हरियाणा के वर्तमान राज्यपाल हैं और राज्य के सरकारी विश्वविद्यालयों के पदेन कुलाधिपति होते हैं। / Current-data note: Prof. Ashim Kumar Ghosh is Haryana's current Governor and serves as ex-officio Chancellor of the state's government universities."},
+
+{hi:"निम्नलिखित में से कौन-सा युग्म सही सुमेलित है? (विश्वविद्यालय — स्थान)", en:"Which of the following pairs (university — location) is correctly matched?",
+ opts:[{hi:"गुरु जम्भेश्वर विश्वविद्यालय — हिसार",en:"Guru Jambheshwar University — Hisar"},{hi:"गुरु जम्भेश्वर विश्वविद्यालय — रोहतक",en:"Guru Jambheshwar University — Rohtak"},{hi:"गुरु जम्भेश्वर विश्वविद्यालय — करनाल",en:"Guru Jambheshwar University — Karnal"},{hi:"गुरु जम्भेश्वर विश्वविद्यालय — पानीपत",en:"Guru Jambheshwar University — Panipat"}],
+ correct:0, tag:"study", expl:"गुरु जम्भेश्वर विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय हिसार में स्थित है। / Guru Jambheshwar University of Science & Technology is located in Hisar."},
+
+{hi:"हरियाणा में स्थित कौन-सा संस्थान 'ग्रीन रिवोल्यूशन' व 'व्हाइट रिवोल्यूशन' में महत्वपूर्ण योगदान के लिए जाना जाता है?", en:"Which Haryana institution is known for major contributions to the Green Revolution and White Revolution?",
+ opts:[{hi:"CCS हरियाणा कृषि विश्वविद्यालय, हिसार",en:"CCS Haryana Agricultural University, Hisar"},{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"NIT कुरुक्षेत्र",en:"NIT Kurukshetra"},{hi:"YMCA विश्वविद्यालय",en:"YMCA University"}],
+ correct:0, tag:"study", expl:"HAU (अब CCS HAU) ने 1960-70 के दशक में हरित क्रांति और श्वेत क्रांति में महत्वपूर्ण योगदान दिया। / HAU (now CCS HAU) made significant contributions to the Green Revolution and White Revolution during the 1960s–70s."},
+
+{hi:"किस विश्वविद्यालय का आदर्श वाक्य 'Inspiring Agripreneurs' है?", en:"Which university's motto is 'Inspiring Agripreneurs'?",
+ opts:[{hi:"CCS हरियाणा कृषि विश्वविद्यालय",en:"CCS Haryana Agricultural University"},{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"},{hi:"MDU रोहतक",en:"MDU Rohtak"}],
+ correct:0, tag:"study", expl:"CCS हरियाणा कृषि विश्वविद्यालय का आदर्श वाक्य 'Inspiring Agripreneurs' है। / CCS Haryana Agricultural University's motto is 'Inspiring Agripreneurs'."},
+
+{hi:"हरियाणा में उच्च शिक्षा नियमन हेतु विश्वविद्यालय अनुदान आयोग (UGC) किस स्तर की संस्था है?", en:"At what level does the University Grants Commission (UGC) regulate higher education in Haryana?",
+ opts:[{hi:"राष्ट्रीय स्तर की सांविधिक संस्था",en:"A national-level statutory body"},{hi:"राज्य स्तर की संस्था",en:"A state-level body"},{hi:"जिला स्तर की संस्था",en:"A district-level body"},{hi:"निजी स्वैच्छिक संस्था",en:"A private voluntary body"}],
+ correct:0, tag:"study", expl:"UGC एक राष्ट्रीय सांविधिक निकाय है जो पूरे भारत में विश्वविद्यालयों के मानकों को विनियमित करता है, जिसमें हरियाणा के विश्वविद्यालय भी शामिल हैं। / UGC is a national statutory body regulating university standards across India, including Haryana's universities."},
+
+{hi:"निम्नलिखित में से किसे 'हरियाणा कर्मचारी चयन आयोग' के रूप में जाना जाता है, जो राज्य में गैर-राजपत्रित पदों की भर्ती करता है?", en:"Which body, responsible for recruiting non-gazetted posts in the state, is known as the Haryana Staff Selection Commission?",
+ opts:[{hi:"HSSC",en:"HSSC"},{hi:"HPSC",en:"HPSC"},{hi:"BSEH",en:"BSEH"},{hi:"UGC",en:"UGC"}],
+ correct:0, tag:"study", expl:"HSSC (हरियाणा कर्मचारी चयन आयोग) राज्य में गैर-राजपत्रित सरकारी पदों की भर्ती हेतु परीक्षाएं आयोजित करता है (जैसे CET, क्लर्क, ग्रुप C/D)। / HSSC conducts exams for non-gazetted government posts in the state (e.g., CET, Clerk, Group C/D)."},
+
+{hi:"हरियाणा लोक सेवा आयोग (HPSC) मुख्यतः किस प्रकार के पदों के लिए भर्ती करता है?", en:"The Haryana Public Service Commission (HPSC) primarily recruits for which type of posts?",
+ opts:[{hi:"राजपत्रित (गजेटेड) पद",en:"Gazetted posts"},{hi:"केवल चतुर्थ श्रेणी पद",en:"Only Class-IV posts"},{hi:"केवल अनुबंध आधारित पद",en:"Only contract-based posts"},{hi:"केवल शिक्षक पद",en:"Only teaching posts"}],
+ correct:0, tag:"study", expl:"HPSC राज्य में राजपत्रित (गजेटेड) अधिकारियों की भर्ती हेतु परीक्षाएं आयोजित करता है, जबकि गैर-राजपत्रित भर्ती HSSC करता है। / HPSC conducts exams for gazetted officer posts, while non-gazetted recruitment is handled by HSSC."},
+
+{hi:"हरियाणा में उच्च शिक्षा विभाग का मुख्यालय किस शहर में है?", en:"In which city is the Department of Higher Education, Haryana headquartered?",
+ opts:[{hi:"पंचकूला",en:"Panchkula"},{hi:"चंडीगढ़",en:"Chandigarh"},{hi:"रोहतक",en:"Rohtak"},{hi:"गुरुग्राम",en:"Gurugram"}],
+ correct:0, tag:"study", expl:"हरियाणा सरकार के अधिकांश प्रशासनिक विभागों सहित उच्चतर शिक्षा विभाग का मुख्यालय पंचकूला में है। / The Department of Higher Education, like most Haryana government departments, is headquartered in Panchkula."},
+
+{hi:"'समग्र शिक्षा अभियान' किस स्तर की शिक्षा से संबंधित केंद्र प्रायोजित योजना है?", en:"'Samagra Shiksha Abhiyan' is a centrally-sponsored scheme related to which level of education?",
+ opts:[{hi:"प्री-स्कूल से वरिष्ठ माध्यमिक तक स्कूली शिक्षा",en:"School education from pre-school to senior secondary"},{hi:"केवल उच्च शिक्षा",en:"Higher education only"},{hi:"केवल तकनीकी शिक्षा",en:"Technical education only"},{hi:"केवल चिकित्सा शिक्षा",en:"Medical education only"}],
+ correct:0, tag:"study", expl:"समग्र शिक्षा अभियान प्री-स्कूल से कक्षा 12 तक की समग्र स्कूली शिक्षा हेतु एक एकीकृत केंद्र प्रायोजित योजना है, जो हरियाणा सहित सभी राज्यों में लागू है। / Samagra Shiksha is an integrated centrally-sponsored scheme covering school education from pre-school to Class 12, implemented across states including Haryana."},
+
+{hi:"श्री विश्वकर्मा कौशल विश्वविद्यालय (SVSU) — भारत का पहला सरकारी 'कौशल विश्वविद्यालय' — कहाँ स्थित है?", en:"Where is Shri Vishwakarma Skill University (SVSU) — India's first government skill university — located?",
+ opts:[{hi:"दुधोला, पलवल",en:"Dudhola, Palwal"},{hi:"रोहतक",en:"Rohtak"},{hi:"करनाल",en:"Karnal"},{hi:"सोनीपत",en:"Sonipat"}],
+ correct:0, tag:"study", expl:"श्री विश्वकर्मा कौशल विश्वविद्यालय (पूर्व नाम हरियाणा विश्वकर्मा कौशल विश्वविद्यालय) की स्थापना 2016 में पलवल जिले के दुधोला गाँव में हुई; यह भारत का पहला सरकारी कौशल विश्वविद्यालय है। / SVSU (earlier Haryana Vishwakarma Skill University) was established in 2016 at Dudhola village, Palwal district — India's first government skill university."},
+
+{hi:"SVSU के वर्तमान (सितंबर 2026) कुलपति कौन हैं?", en:"Who is the current (September 2026) Vice-Chancellor of SVSU?",
+ opts:[{hi:"प्रो. दिनेश कुमार",en:"Prof. Dinesh Kumar"},{hi:"प्रो. सोम नाथ सचदेवा",en:"Prof. Som Nath Sachdeva"},{hi:"प्रो. राजबीर सिंह",en:"Prof. Rajbir Singh"},{hi:"डॉ. बी.आर. कंबोज",en:"Dr. B.R. Kamboj"}],
+ correct:0, tag:"study", expl:"वर्तमान डेटा नोट: प्रो. दिनेश कुमार SVSU, दुधोला (पलवल) के कुलपति हैं। / Current-data note: Prof. Dinesh Kumar is the Vice-Chancellor of SVSU, Dudhola (Palwal)."},
+
+{hi:"पं. भगवत दयाल शर्मा स्वास्थ्य विज्ञान विश्वविद्यालय (UHS) किस शहर में स्थित है?", en:"In which city is Pt. B.D. Sharma University of Health Sciences (UHS) located?",
+ opts:[{hi:"रोहतक",en:"Rohtak"},{hi:"करनाल",en:"Karnal"},{hi:"हिसार",en:"Hisar"},{hi:"अंबाला",en:"Ambala"}],
+ correct:0, tag:"study", expl:"पं. भगवत दयाल शर्मा स्वास्थ्य विज्ञान विश्वविद्यालय रोहतक में स्थित है; यह हरियाणा में चिकित्सा शिक्षा का प्रमुख केंद्र है और PGIMS रोहतक (1960 में स्थापित) से जुड़ा हुआ है। / Pt. B.D. Sharma UHS is located in Rohtak; it is a major medical-education hub linked to PGIMS Rohtak (established 1960)."},
+
+{hi:"हरियाणा का पहला व सबसे पुराना चिकित्सा संस्थान (PGIMS) किस शहर में स्थित है?", en:"Haryana's first and oldest medical institution (PGIMS) is located in which city?",
+ opts:[{hi:"रोहतक",en:"Rohtak"},{hi:"पानीपत",en:"Panipat"},{hi:"गुरुग्राम",en:"Gurugram"},{hi:"यमुनानगर",en:"Yamunanagar"}],
+ correct:0, tag:"study", expl:"पंडित भगवत दयाल शर्मा स्नातकोत्तर आयुर्विज्ञान संस्थान (PGIMS) रोहतक की स्थापना 1960 में हुई और यह क्षेत्र का प्रमुख चिकित्सा शिक्षा संस्थान है। / Pt. B.D. Sharma PGIMS, Rohtak was established in 1960 and is a leading medical education institute in the region."},
+
+{hi:"राष्ट्रीय खाद्य प्रौद्योगिकी उद्यमिता एवं प्रबंधन संस्थान (NIFTEM) हरियाणा में कहाँ स्थित है?", en:"Where in Haryana is the National Institute of Food Technology Entrepreneurship and Management (NIFTEM) located?",
+ opts:[{hi:"कुंडली, सोनीपत",en:"Kundli, Sonipat"},{hi:"मुरथल, सोनीपत",en:"Murthal, Sonipat"},{hi:"पानीपत",en:"Panipat"},{hi:"रोहतक",en:"Rohtak"}],
+ correct:0, tag:"study", expl:"NIFTEM कुंडली (सोनीपत जिला) में स्थित है और यह खाद्य प्रसंस्करण क्षेत्र में राष्ट्रीय महत्व का संस्थान है। / NIFTEM is located at Kundli (Sonipat district) and is an institute of national importance in the food-processing sector."},
+
+{hi:"महर्षि मार्कंडेश्वर (डीम्ड-टू-बी) विश्वविद्यालय किस शहर में स्थित है?", en:"In which town is Maharishi Markandeshwar (Deemed to be) University located?",
+ opts:[{hi:"मुल्लाना, अंबाला",en:"Mullana, Ambala"},{hi:"सोनीपत",en:"Sonipat"},{hi:"फरीदाबाद",en:"Faridabad"},{hi:"पंचकूला",en:"Panchkula"}],
+ correct:0, tag:"study", expl:"महर्षि मार्कंडेश्वर विश्वविद्यालय अंबाला जिले के मुल्लाना कस्बे में स्थित एक डीम्ड विश्वविद्यालय है। / Maharishi Markandeshwar University is a deemed university located at Mullana town in Ambala district."},
+
+{hi:"पंडित लख्मी चंद राज्य प्रदर्शन एवं दृश्य कला विश्वविद्यालय मुख्यतः किस क्षेत्र के लिए समर्पित है?", en:"Pt. Lakhmi Chand State University of Performing and Visual Arts, Rohtak is dedicated mainly to which field?",
+ opts:[{hi:"प्रदर्शन कला एवं दृश्य कला शिक्षा",en:"Performing and visual arts education"},{hi:"कृषि शिक्षा",en:"Agricultural education"},{hi:"चिकित्सा शिक्षा",en:"Medical education"},{hi:"तकनीकी/इंजीनियरिंग शिक्षा",en:"Technical/engineering education"}],
+ correct:0, tag:"study", expl:"यह विश्वविद्यालय रोहतक में स्थित है और विशेष रूप से प्रदर्शन कला (संगीत, नृत्य, रंगमंच) व दृश्य कला की शिक्षा हेतु समर्पित है, हरियाणा के लोक कलाकार पंडित लख्मी चंद के नाम पर। / Located in Rohtak, this university is dedicated to performing arts (music, dance, theatre) and visual arts education, named after Haryanvi folk artist Pt. Lakhmi Chand."},
+
+{hi:"किस राष्ट्रीय जन-जागरूकता अभियान का शुभारंभ प्रधानमंत्री द्वारा हरियाणा के पानीपत से जनवरी 2015 में किया गया, जो बालिका शिक्षा से भी जुड़ा है?", en:"Which national awareness campaign — also linked to girls' education — was launched by the PM from Panipat, Haryana in January 2015?",
+ opts:[{hi:"बेटी बचाओ, बेटी पढ़ाओ",en:"Beti Bachao, Beti Padhao"},{hi:"सर्व शिक्षा अभियान",en:"Sarva Shiksha Abhiyan"},{hi:"स्वच्छ भारत मिशन",en:"Swachh Bharat Mission"},{hi:"डिजिटल इंडिया",en:"Digital India"}],
+ correct:0, tag:"study", expl:"'बेटी बचाओ, बेटी पढ़ाओ' योजना का राष्ट्रीय शुभारंभ 22 जनवरी 2015 को पानीपत, हरियाणा से किया गया था, जो बालिका शिक्षा को भी बढ़ावा देती है। / 'Beti Bachao, Beti Padhao' was nationally launched on 22 January 2015 from Panipat, Haryana, and also promotes girls' education."},
+
+{hi:"हरियाणा में निजी विश्वविद्यालयों को मान्यता व विनियमन किस अधिनियम के अंतर्गत मिलता है?", en:"Private universities in Haryana are recognized/regulated under which type of act?",
+ opts:[{hi:"हरियाणा निजी विश्वविद्यालय अधिनियम (राज्य विधानसभा द्वारा पारित)",en:"Haryana Private Universities Act (passed by the state legislature)"},{hi:"केंद्रीय विश्वविद्यालय अधिनियम",en:"Central Universities Act"},{hi:"राष्ट्रीय शिक्षा नीति अधिनियम",en:"National Education Policy Act"},{hi:"AICTE अधिनियम केवल",en:"AICTE Act only"}],
+ correct:0, tag:"study", expl:"हरियाणा में प्रत्येक निजी विश्वविद्यालय की स्थापना हरियाणा विधानसभा द्वारा पारित एक विशिष्ट राज्य अधिनियम (जैसे 'हरियाणा निजी विश्वविद्यालय अधिनियम' में संशोधन) के माध्यम से होती है। / Each private university in Haryana is established through a specific state act passed by the Haryana Legislative Assembly (amendments to the Haryana Private Universities Act)."},
+
+{hi:"अमिटी विश्वविद्यालय, गुरुग्राम किस क्षेत्र में स्थित है?", en:"Amity University, Gurugram is located in which area?",
+ opts:[{hi:"पचगांव (मानेसर के निकट)",en:"Pachgaon (near Manesar)"},{hi:"सेक्टर 51, गुरुग्राम",en:"Sector 51, Gurugram"},{hi:"सोहना रोड",en:"Sohna Road"},{hi:"खरखौदा",en:"Kharkhoda"}],
+ correct:0, tag:"study", expl:"अमिटी विश्वविद्यालय, गुरुग्राम मानेसर के निकट पचगांव क्षेत्र में स्थित है; इसकी स्थापना 2010 में हुई। / Amity University, Gurugram is located in the Pachgaon area near Manesar; established in 2010."},
+
+{hi:"गुरुग्राम विश्वविद्यालय की स्थापना किस हरियाणा अधिनियम के अंतर्गत हुई?", en:"Gurugram University was established under which Haryana legislative act?",
+ opts:[{hi:"हरियाणा अधिनियम 17 वर्ष 2017",en:"Haryana Act 17 of 2017"},{hi:"हरियाणा अधिनियम 5 वर्ष 2009",en:"Haryana Act 5 of 2009"},{hi:"हरियाणा अधिनियम 12 वर्ष 2014",en:"Haryana Act 12 of 2014"},{hi:"हरियाणा अधिनियम 20 वर्ष 2006",en:"Haryana Act 20 of 2006"}],
+ correct:0, tag:"study", expl:"गुरुग्राम विश्वविद्यालय की स्थापना हरियाणा अधिनियम 17 वर्ष 2017 के तहत हुई और इसने शैक्षणिक सत्र 2018-19 से कार्य शुरू किया। / Gurugram University was established under Haryana Act 17 of 2017 and began functioning from academic year 2018–19."},
+
+{hi:"गुरुग्राम विश्वविद्यालय की स्थापना के समय हरियाणा के मुख्यमंत्री कौन थे, जिन्होंने इसकी आधारशिला रखी?", en:"Who was the Haryana Chief Minister at the time who laid the foundation stone of Gurugram University (2017)?",
+ opts:[{hi:"मनोहर लाल खट्टर",en:"Manohar Lal Khattar"},{hi:"भूपेंद्र सिंह हुड्डा",en:"Bhupinder Singh Hooda"},{hi:"ओम प्रकाश चौटाला",en:"Om Prakash Chautala"},{hi:"नायब सिंह सैनी",en:"Nayab Singh Saini"}],
+ correct:0, tag:"study", expl:"तत्कालीन मुख्यमंत्री मनोहर लाल खट्टर ने 17 जून 2017 को गुरुग्राम विश्वविद्यालय की आधारशिला रखी थी, जो शहर का पहला सरकारी विश्वविद्यालय है। / Then-CM Manohar Lal Khattar laid the foundation stone of Gurugram University — the city's first government university — on 17 June 2017."},
+
+{hi:"NIT कुरुक्षेत्र को क्षेत्रीय अभियांत्रिकी महाविद्यालय (REC) से राष्ट्रीय प्रौद्योगिकी संस्थान (NIT) का दर्जा किस वर्ष मिला?", en:"In which year did the Regional Engineering College (REC) Kurukshetra get upgraded to NIT status?",
+ opts:[{hi:"2002",en:"2002"},{hi:"1995",en:"1995"},{hi:"2009",en:"2009"},{hi:"1966",en:"1966"}],
+ correct:0, tag:"study", expl:"भारत सरकार ने 2002 में सभी REC को NIT का दर्जा व राष्ट्रीय महत्व की संस्था घोषित किया, जिसमें कुरुक्षेत्र भी शामिल था। / The Government of India upgraded all RECs (including Kurukshetra) to NIT status and institutes of national importance in 2002."},
+
+{hi:"चौधरी बंसी लाल विश्वविद्यालय, भिवानी की स्थापना किस वर्ष हुई?", en:"In which year was Chaudhary Bansi Lal University, Bhiwani established?",
+ opts:[{hi:"2014",en:"2014"},{hi:"2009",en:"2009"},{hi:"2017",en:"2017"},{hi:"2006",en:"2006"}],
+ correct:0, tag:"study", expl:"चौधरी बंसी लाल विश्वविद्यालय की स्थापना हरियाणा राज्य विधानसभा अधिनियम के माध्यम से 2014 में भिवानी में हुई। / Chaudhary Bansi Lal University was established in 2014 at Bhiwani through a Haryana state legislative act."},
+
+{hi:"इंदिरा गांधी विश्वविद्यालय, मीरपुर की स्थापना किस वर्ष हुई?", en:"In which year was Indira Gandhi University, Meerpur established?",
+ opts:[{hi:"2009",en:"2009"},{hi:"2006",en:"2006"},{hi:"2014",en:"2014"},{hi:"1995",en:"1995"}],
+ correct:0, tag:"study", expl:"इंदिरा गांधी विश्वविद्यालय, मीरपुर (रेवाड़ी) की स्थापना 2009 में हुई। / Indira Gandhi University, Meerpur (Rewari) was established in 2009."},
+
+{hi:"चौधरी रणबीर सिंह विश्वविद्यालय (CRSU), जींद की स्थापना किस वर्ष हुई?", en:"In which year was Chaudhary Ranbir Singh University (CRSU), Jind established?",
+ opts:[{hi:"2014",en:"2014"},{hi:"2009",en:"2009"},{hi:"2006",en:"2006"},{hi:"2019",en:"2019"}],
+ correct:0, tag:"study", expl:"CRSU जींद की स्थापना हरियाणा अधिनियम 28/2014 के तहत 2014 में एक राज्य विश्वविद्यालय के रूप में हुई (24 जुलाई 2014 को अध्यादेश, 25 जुलाई 2014 को उद्घाटन)। / CRSU Jind was established in 2014 as a state university under Haryana Act 28/2014 (ordinance 24 July 2014, inaugurated 25 July 2014)."},
+
+{hi:"गुरु जम्भेश्वर विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय (GJUST), हिसार की स्थापना किस वर्ष हुई?", en:"In which year was Guru Jambheshwar University of Science & Technology (GJUST), Hisar established?",
+ opts:[{hi:"1995",en:"1995"},{hi:"1989",en:"1989"},{hi:"2001",en:"2001"},{hi:"1976",en:"1976"}],
+ correct:0, tag:"study", expl:"GJUST हिसार की स्थापना 1995 में हुई थी। / GJUST Hisar was established in 1995."},
+
+{hi:"दीनबंधु छोटू राम विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय (DCRUST), मुरथल को विश्वविद्यालय का दर्जा किस वर्ष मिला?", en:"In which year was DCRUST, Murthal granted full university status?",
+ opts:[{hi:"2006",en:"2006"},{hi:"1998",en:"1998"},{hi:"2011",en:"2011"},{hi:"1987",en:"1987"}],
+ correct:0, tag:"study", expl:"राजकीय इंजीनियरिंग कॉलेज, मुरथल को 2006 में विश्वविद्यालय का दर्जा देकर DCRUST का गठन हुआ। / The Government Engineering College, Murthal was upgraded to university status in 2006, forming DCRUST."},
+
+{hi:"वाई.एम.सी.ए. विज्ञान एवं प्रौद्योगिकी विश्वविद्यालय, फरीदाबाद को विश्वविद्यालय का दर्जा किस वर्ष मिला?", en:"In which year was YMCA University of Science & Technology, Faridabad granted university status?",
+ opts:[{hi:"2009",en:"2009"},{hi:"1969",en:"1969"},{hi:"1998",en:"1998"},{hi:"2015",en:"2015"}],
+ correct:0, tag:"study", expl:"वाई.एम.सी.ए. इंस्टीट्यूट ऑफ इंजीनियरिंग को 2009 में विश्वविद्यालय का दर्जा मिला (1969 में स्थापित मूल संस्थान से)। / The YMCA Institute of Engineering (founded 1969) was granted university status in 2009."},
+
+{hi:"IIM रोहतक हरियाणा का कौन-सा IIM है?", en:"IIM Rohtak holds what distinction among IIMs in Haryana?",
+ opts:[{hi:"हरियाणा का पहला व एकमात्र IIM",en:"Haryana's first and only IIM"},{hi:"हरियाणा का दूसरा IIM",en:"Haryana's second IIM"},{hi:"भारत का पहला IIM",en:"India's first IIM"},{hi:"हरियाणा का पहला निजी प्रबंधन संस्थान",en:"Haryana's first private management institute"}],
+ correct:0, tag:"study", expl:"IIM रोहतक 2010 में स्थापित हुआ और यह हरियाणा राज्य का पहला व एकमात्र भारतीय प्रबंध संस्थान है। / IIM Rohtak, established in 2010, is Haryana's first and only Indian Institute of Management."},
+
+{hi:"CCS हरियाणा कृषि विश्वविद्यालय (HAU) को NIRF रैंकिंग में कृषि श्रेणी में किस स्थान पर स्थान मिला था (आधिकारिक स्रोत अनुसार)?", en:"According to an official source, where was CCS HAU ranked by NIRF in the agriculture category?",
+ opts:[{hi:"7वें स्थान पर",en:"7th"},{hi:"1वें स्थान पर",en:"1st"},{hi:"15वें स्थान पर",en:"15th"},{hi:"25वें स्थान पर",en:"25th"}],
+ correct:0, tag:"study", expl:"आधिकारिक स्रोत अनुसार HAU को राष्ट्रीय संस्थागत रैंकिंग फ्रेमवर्क (NIRF) में कृषि श्रेणी में 7वां स्थान मिला था। / Per an official source, HAU was ranked 7th in India by NIRF in the agriculture category."},
+
+{hi:"CCS हरियाणा कृषि विश्वविद्यालय का मुख्य परिसर कितने क्षेत्रफल में फैला है (आधिकारिक स्रोत अनुसार)?", en:"According to official sources, approximately how large is CCS HAU's total land area?",
+ opts:[{hi:"लगभग 8,645 एकड़",en:"About 8,645 acres"},{hi:"लगभग 500 एकड़",en:"About 500 acres"},{hi:"लगभग 2,000 एकड़",en:"About 2,000 acres"},{hi:"लगभग 15,000 एकड़",en:"About 15,000 acres"}],
+ correct:0, tag:"study", expl:"HAU के पास मुख्य व बाहरी केंद्रों सहित लगभग 8,645 एकड़ भूमि है, जो इसे एशिया के सबसे बड़े कृषि विश्वविद्यालयों में से एक बनाती है। / HAU has about 8,645 acres of land (main + outstation centres), making it one of Asia's largest agricultural universities."},
+
+{hi:"हरियाणा में स्कूल शिक्षा से संबंधित 'चिट्ठा डॉक्टर (Chhota Doctor)' पोर्टल किससे संबंधित पहल है?", en:"The 'Chhota Doctor' portal referenced by Haryana's School Education Department relates to which kind of initiative?",
+ opts:[{hi:"विद्यालयों में स्वास्थ्य/चिकित्सा जागरूकता संबंधी ई-लर्निंग पहल",en:"An e-learning/health-awareness initiative for schools"},{hi:"विश्वविद्यालय प्रवेश परीक्षा",en:"A university entrance exam"},{hi:"शिक्षक भर्ती योजना",en:"A teacher recruitment scheme"},{hi:"छात्रवृत्ति वितरण प्रणाली",en:"A scholarship disbursal system"}],
+ correct:0, tag:"study", expl:"हरियाणा स्कूल शिक्षा विभाग की आधिकारिक वेबसाइट पर 'छोटा डॉक्टर' को ई-लर्निंग व जागरूकता संबंधी पहलों में सूचीबद्ध किया गया है। / The Haryana School Education Department's official site lists 'Chhota Doctor' among its e-learning/awareness initiatives."},
+
+{hi:"हरियाणा में शिक्षकों व छात्रों हेतु पूरक शिक्षण सहायता के लिए किस उपग्रह-आधारित प्रसारण सेवा का उल्लेख आधिकारिक विभागीय सूचनाओं में मिलता है?", en:"Which satellite-based broadcast service, mentioned in official department notices, supports supplementary teaching for Haryana's teachers and students?",
+ opts:[{hi:"एडुसैट (EDUSAT)",en:"EDUSAT"},{hi:"दूरदर्शन ज्ञानदर्शन",en:"Doordarshan Gyandarshan"},{hi:"स्वयं प्रभा",en:"SWAYAM Prabha"},{hi:"दीक्षा पोर्टल",en:"DIKSHA Portal"}],
+ correct:0, tag:"study", expl:"हरियाणा स्कूल शिक्षा विभाग की सूचनाओं में शिक्षकों व छात्रों हेतु पूरक सहायता के लिए 'एडुसैट टेलीकास्ट' शेड्यूल नियमित रूप से जारी किया जाता है। / Haryana's School Education Department regularly issues an 'EDUSAT telecast' schedule for supplementary support to teachers and students."},
+
+{hi:"हरियाणा में 'निपुण हरियाणा (NIPUN Haryana)' किस कक्षा-समूह के छात्रों हेतु बुनियादी साक्षरता व संख्यात्मकता पर केंद्रित है?", en:"NIPUN Haryana focuses on foundational literacy and numeracy for which grade group of students?",
+ opts:[{hi:"प्रारंभिक/प्राथमिक कक्षाएँ",en:"Early/primary grades"},{hi:"वरिष्ठ माध्यमिक कक्षाएँ",en:"Senior secondary grades"},{hi:"स्नातक स्तर",en:"Undergraduate level"},{hi:"स्नातकोत्तर स्तर",en:"Postgraduate level"}],
+ correct:0, tag:"study", expl:"NIPUN Haryana राष्ट्रीय NIPUN भारत मिशन के अनुरूप प्रारंभिक/प्राथमिक कक्षाओं में बुनियादी साक्षरता व संख्यात्मकता (FLN) को लक्षित करता है। / Aligned with the national NIPUN Bharat mission, NIPUN Haryana targets foundational literacy and numeracy (FLN) in early/primary grades."},
+
+{hi:"हरियाणा राज्य में स्कूली छात्रों हेतु निजी विद्यालयों से जुड़ी जानकारी व निगरानी के लिए कौन-सा पोर्टल चलाया जाता है (आधिकारिक विभागीय सूची अनुसार)?", en:"According to the official department listing, which portal is run for information/monitoring related to private schools in Haryana?",
+ opts:[{hi:"प्राइवेट स्कूल पोर्टल",en:"Private School Portal"},{hi:"HTET पोर्टल",en:"HTET Portal"},{hi:"HSSC पोर्टल",en:"HSSC Portal"},{hi:"स्कॉलरशिप पोर्टल",en:"Scholarship Portal"}],
+ correct:0, tag:"study", expl:"हरियाणा स्कूल शिक्षा विभाग की वेबसाइट पर 'प्राइवेट स्कूल पोर्टल' को एक सूचीबद्ध आधिकारिक लिंक के रूप में दर्शाया गया है। / The Haryana School Education Department's website lists a 'Private School Portal' among its official links."},
+
+{hi:"हरियाणा में उच्चतर शिक्षा विभाग स्कूल शिक्षा विभाग से प्रशासनिक रूप से किस प्रकार भिन्न है?", en:"How does the Department of Higher Education differ administratively from the School Education Department in Haryana?",
+ opts:[{hi:"उच्चतर शिक्षा कॉलेज/विश्वविद्यालय स्तर, स्कूल शिक्षा प्राथमिक/माध्यमिक स्तर की शिक्षा देखती है",en:"Higher Education handles college/university-level education; School Education handles primary/secondary level"},{hi:"दोनों केवल स्कूल शिक्षा देखते हैं",en:"Both only handle school education"},{hi:"दोनों केवल विश्वविद्यालय देखते हैं",en:"Both only handle universities"},{hi:"कोई अंतर नहीं है",en:"There is no difference"}],
+ correct:0, tag:"study", expl:"हरियाणा में शिक्षा प्रशासन दो मुख्य विभागों में बंटा है: उच्चतर शिक्षा विभाग (कॉलेज/विश्वविद्यालय) और स्कूल शिक्षा विभाग (प्राथमिक/माध्यमिक)। / Haryana's education administration is split into two main departments: Higher Education (colleges/universities) and School Education (primary/secondary)."},
+
+{hi:"हरियाणा राज्य में तकनीकी शिक्षा (पॉलिटेक्निक, इंजीनियरिंग डिप्लोमा) मुख्यतः किस विभाग के अंतर्गत आती है?", en:"Technical education (polytechnics, engineering diplomas) in Haryana primarily comes under which department?",
+ opts:[{hi:"तकनीकी शिक्षा विभाग",en:"Department of Technical Education"},{hi:"स्कूल शिक्षा विभाग",en:"Department of School Education"},{hi:"कृषि विभाग",en:"Department of Agriculture"},{hi:"श्रम विभाग",en:"Department of Labour"}],
+ correct:0, tag:"study", expl:"पॉलिटेक्निक व इंजीनियरिंग डिप्लोमा स्तर की शिक्षा हरियाणा के तकनीकी शिक्षा विभाग के प्रशासनिक नियंत्रण में आती है। / Polytechnic and engineering-diploma level education falls under the administrative control of Haryana's Department of Technical Education."},
+
+{hi:"हरियाणा में कृषि शिक्षा व अनुसंधान का शीर्ष नियामक निकाय कौन-सा है, जिसके अंतर्गत HAU जैसे संस्थान मान्यता प्राप्त करते हैं?", en:"Which apex body regulates agricultural education/research, under which institutions like HAU receive accreditation?",
+ opts:[{hi:"भारतीय कृषि अनुसंधान परिषद (ICAR)",en:"Indian Council of Agricultural Research (ICAR)"},{hi:"AICTE",en:"AICTE"},{hi:"UGC केवल",en:"UGC only"},{hi:"NTA",en:"NTA"}],
+ correct:0, tag:"study", expl:"ICAR (भारतीय कृषि अनुसंधान परिषद) कृषि विश्वविद्यालयों जैसे HAU के लिए मान्यता व मानक तय करने वाली शीर्ष संस्था है। / ICAR is the apex body setting accreditation standards for agricultural universities like HAU."},
+
+{hi:"राष्ट्रीय डेयरी अनुसंधान संस्थान (NDRI), करनाल किस प्रकार की संस्था है?", en:"What kind of institution is the National Dairy Research Institute (NDRI), Karnal?",
+ opts:[{hi:"ICAR डीम्ड विश्वविद्यालय",en:"An ICAR deemed university"},{hi:"राज्य विश्वविद्यालय",en:"A state university"},{hi:"निजी विश्वविद्यालय",en:"A private university"},{hi:"केंद्रीय विश्वविद्यालय",en:"A central university"}],
+ correct:0, tag:"study", expl:"NDRI करनाल एक ICAR डीम्ड विश्वविद्यालय है जो डेयरी विज्ञान में अनुसंधान व शिक्षा हेतु समर्पित है। / NDRI Karnal is an ICAR deemed university dedicated to research and education in dairy science."},
+
+{hi:"हरियाणा में कक्षा 9 से वोकेशनल/व्यावसायिक शिक्षा को सामान्य शिक्षा के साथ एकीकृत करने वाली पहल किस राष्ट्रीय ढांचे के अनुरूप है?", en:"Integrating vocational education with general education from Class 9 onward in Haryana aligns with which national framework?",
+ opts:[{hi:"राष्ट्रीय कौशल योग्यता ढांचा (NSQF) व NEP 2020",en:"National Skills Qualifications Framework (NSQF) and NEP 2020"},{hi:"UGC विनियम केवल",en:"UGC regulations only"},{hi:"AICTE डिप्लोमा नियम केवल",en:"AICTE diploma rules only"},{hi:"HSSC भर्ती नियम",en:"HSSC recruitment rules"}],
+ correct:0, tag:"study", expl:"SVSU जैसी पहलों में कक्षा 9 से वोकेशनल शिक्षा को सामान्य शिक्षा से जोड़ना राष्ट्रीय शिक्षा नीति (NEP) 2020 व NSQF के अनुरूप है। / Initiatives like SVSU's integration of vocational education from Class 9 align with NEP 2020 and the NSQF."},
+
+{hi:"हरियाणा के किस विश्वविद्यालय को 'देश का पहला व एकमात्र' विश्वविद्यालय बताया गया है, जिसने कृषि श्रेणी में उच्च NIRF रैंक हासिल की?", en:"Which Haryana university is described (per an official source) as ranking highly in NIRF's agriculture category?",
+ opts:[{hi:"CCS हरियाणा कृषि विश्वविद्यालय, हिसार",en:"CCS Haryana Agricultural University, Hisar"},{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"},{hi:"MDU रोहतक",en:"MDU Rohtak"}],
+ correct:0, tag:"study", expl:"CCS HAU हिसार को NIRF की कृषि श्रेणी में शीर्ष क्रम (7वां स्थान) प्राप्त होने का उल्लेख इसके आधिकारिक विकिपीडिया/संस्थागत रिकॉर्ड में मिलता है। / CCS HAU Hisar is noted in institutional records as ranking in the top tier (7th) of NIRF's agriculture category."},
+
+{hi:"हरियाणा में उच्चतर शिक्षा हेतु राज्य स्तरीय प्रवेश परीक्षा 'सामान्य पात्रता परीक्षा (CET)' का आयोजन कौन-सी संस्था करती है (गैर-राजपत्रित भर्ती हेतु)?", en:"Which body conducts the Common Eligibility Test (CET) for non-gazetted recruitment in Haryana?",
+ opts:[{hi:"हरियाणा कर्मचारी चयन आयोग (HSSC)",en:"Haryana Staff Selection Commission (HSSC)"},{hi:"हरियाणा लोक सेवा आयोग (HPSC)",en:"Haryana Public Service Commission (HPSC)"},{hi:"BSEH",en:"BSEH"},{hi:"राष्ट्रीय परीक्षा एजेंसी (NTA)",en:"National Testing Agency (NTA)"}],
+ correct:0, tag:"study", expl:"हरियाणा में गैर-राजपत्रित पदों हेतु सामान्य पात्रता परीक्षा (CET) का आयोजन HSSC द्वारा किया जाता है। / The Common Eligibility Test (CET) for non-gazetted posts in Haryana is conducted by HSSC."},
+
+{hi:"हरियाणा विद्यालय शिक्षा बोर्ड (BSEH) मुख्य रूप से किन कक्षाओं की बोर्ड परीक्षाएँ आयोजित करता है?", en:"BSEH primarily conducts board examinations for which classes?",
+ opts:[{hi:"कक्षा 10वीं व 12वीं",en:"Class 10th and 12th"},{hi:"केवल स्नातक स्तर",en:"Undergraduate level only"},{hi:"केवल प्राथमिक कक्षाएँ",en:"Primary classes only"},{hi:"केवल स्नातकोत्तर स्तर",en:"Postgraduate level only"}],
+ correct:0, tag:"study", expl:"BSEH, भिवानी राज्य में मुख्यतः कक्षा 10वीं व 12वीं की बोर्ड परीक्षाओं का आयोजन व परिणाम घोषित करता है। / BSEH, Bhiwani primarily conducts and declares results for Class 10th and 12th board examinations in the state."},
+
+{hi:"हरियाणा में उच्च शिक्षा संस्थानों के लिए केंद्र प्रायोजित योजना RUSA के अंतर्गत किस प्रकार की सहायता प्रदान की जाती है?", en:"What kind of support does RUSA provide to higher education institutions in Haryana?",
+ opts:[{hi:"अवसंरचना उन्नयन व गुणवत्ता सुधार हेतु वित्तीय सहायता",en:"Financial assistance for infrastructure upgrade and quality improvement"},{hi:"केवल छात्रवृत्ति",en:"Scholarships only"},{hi:"केवल शिक्षक वेतन",en:"Teacher salaries only"},{hi:"केवल भवन निर्माण",en:"Building construction only"}],
+ correct:0, tag:"study", expl:"RUSA के तहत राज्य विश्वविद्यालयों व कॉलेजों को अवसंरचना उन्नयन, गुणवत्ता सुधार व नई शैक्षणिक पहलों हेतु वित्तीय सहायता दी जाती है। / RUSA provides financial support to state universities/colleges for infrastructure upgrades, quality improvement, and new academic initiatives."},
+
+{hi:"हरियाणा में निजी इंजीनियरिंग/प्रबंधन कॉलेजों को AICTE के साथ-साथ किस राज्य स्तरीय निकाय से भी संबद्धता की आवश्यकता होती है?", en:"Besides AICTE, private engineering/management colleges in Haryana also require affiliation with which state-level body?",
+ opts:[{hi:"संबंधित राज्य विश्वविद्यालय (जैसे KUK, MDU आदि)",en:"The concerned state university (e.g., KUK, MDU, etc.)"},{hi:"केवल नगर निगम",en:"Municipal corporation only"},{hi:"केवल जिला प्रशासन",en:"District administration only"},{hi:"केवल श्रम विभाग",en:"Labour department only"}],
+ correct:0, tag:"study", expl:"निजी तकनीकी/प्रबंधन कॉलेज आमतौर पर क्षेत्रीय राज्य विश्वविद्यालय (जैसे कुरुक्षेत्र विश्वविद्यालय, MDU) से संबद्ध होते हैं, साथ ही AICTE अनुमोदन भी आवश्यक होता है। / Private technical/management colleges are typically affiliated with a regional state university (e.g., KUK, MDU), in addition to requiring AICTE approval."},
+
+{hi:"NIT कुरुक्षेत्र मूलतः किस वर्ष स्थापित हुआ था (क्षेत्रीय अभियांत्रिकी महाविद्यालय के रूप में)?", en:"In which year was NIT Kurukshetra originally established (as a Regional Engineering College)?",
+ opts:[{hi:"1963",en:"1963"},{hi:"1956",en:"1956"},{hi:"1970",en:"1970"},{hi:"1976",en:"1976"}],
+ correct:0, tag:"study", expl:"क्षेत्रीय अभियांत्रिकी महाविद्यालय, कुरुक्षेत्र की स्थापना 1963 में हुई थी, जो बाद में 2002 में NIT बना। / The Regional Engineering College, Kurukshetra was established in 1963, later becoming an NIT in 2002."},
+
+{hi:"हरियाणा में स्थित किस केंद्रीय विश्वविद्यालय की स्थापना केंद्रीय विश्वविद्यालय अधिनियम, 2009 के अंतर्गत हुई?", en:"Which central university in Haryana was established under the Central Universities Act, 2009?",
+ opts:[{hi:"केंद्रीय विश्वविद्यालय, हरियाणा (महेंद्रगढ़)",en:"Central University of Haryana (Mahendragarh)"},{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"MDU रोहतक",en:"MDU Rohtak"},{hi:"HAU हिसार",en:"HAU Hisar"}],
+ correct:0, tag:"study", expl:"केंद्रीय विश्वविद्यालय, हरियाणा की स्थापना महेंद्रगढ़ में केंद्रीय विश्वविद्यालय अधिनियम, 2009 के तहत हुई। / The Central University of Haryana was established at Mahendragarh under the Central Universities Act, 2009."},
+
+{hi:"हरियाणा में स्थित निम्न में से कौन-सा संस्थान 'डीम्ड विश्वविद्यालय' की श्रेणी में आता है?", en:"Which of the following Haryana institutions falls in the 'deemed university' category?",
+ opts:[{hi:"राष्ट्रीय डेयरी अनुसंधान संस्थान (NDRI), करनाल",en:"National Dairy Research Institute (NDRI), Karnal"},{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"},{hi:"CRSU जींद",en:"CRSU Jind"}],
+ correct:0, tag:"study", expl:"NDRI करनाल UGC द्वारा 'डीम्ड विश्वविद्यालय' का दर्जा प्राप्त एक ICAR संस्थान है, जबकि अन्य सूचीबद्ध संस्थान राज्य विश्वविद्यालय हैं। / NDRI Karnal is an ICAR institute holding UGC-granted 'deemed university' status, while the others listed are state universities."},
+
+{hi:"हरियाणा गठन (1966) के समय कुरुक्षेत्र विश्वविद्यालय किस राज्य के विश्वविद्यालय अनुदान ढांचे के अंतर्गत कार्यरत था?", en:"At the time of Haryana's formation (1966), Kurukshetra University had already been functioning since which prior arrangement?",
+ opts:[{hi:"1956 से पंजाब राज्य के अंतर्गत स्थापित स्वतंत्र विश्वविद्यालय के रूप में",en:"As an independent university established under undivided Punjab since 1956"},{hi:"दिल्ली विश्वविद्यालय की शाखा के रूप में",en:"As a branch of University of Delhi"},{hi:"राजस्थान विश्वविद्यालय की शाखा के रूप में",en:"As a branch of University of Rajasthan"},{hi:"यह हरियाणा गठन के बाद ही स्थापित हुआ",en:"It was established only after Haryana's formation"}],
+ correct:0, tag:"study", expl:"कुरुक्षेत्र विश्वविद्यालय की स्थापना 1956 में अविभाजित पंजाब राज्य के अंतर्गत हुई थी, जो 1966 में हरियाणा गठन के बाद राज्य के विश्वविद्यालय के रूप में जारी रहा। / Kurukshetra University was established in 1956 under undivided Punjab, and continued as the new state's university after Haryana's formation in 1966."},
+
+{hi:"हरियाणा में स्थित किस संस्थान को एशिया के सबसे बड़े कृषि विश्वविद्यालयों में गिना जाता है?", en:"Which Haryana institution is counted among Asia's largest agricultural universities?",
+ opts:[{hi:"CCS हरियाणा कृषि विश्वविद्यालय, हिसार",en:"CCS Haryana Agricultural University, Hisar"},{hi:"गुरु जम्भेश्वर विश्वविद्यालय",en:"Guru Jambheshwar University"},{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"}],
+ correct:0, tag:"study", expl:"CCS HAU हिसार अपने विशाल परिसर (लगभग 8,645 एकड़) के कारण एशिया के सबसे बड़े कृषि विश्वविद्यालयों में गिना जाता है। / CCS HAU Hisar, with its vast campus (~8,645 acres), is counted among Asia's largest agricultural universities."},
+
+{hi:"निम्न में से किस विश्वविद्यालय के कुलाधिपति (चांसलर) पदेन रूप से हरियाणा के राज्यपाल होते हैं?", en:"For which of the following, is the Chancellor ex-officio the Governor of Haryana?",
+ opts:[{hi:"राज्य के सरकारी विश्वविद्यालय (जैसे KUK, MDU, HAU)",en:"State government universities (e.g., KUK, MDU, HAU)"},{hi:"सभी निजी विश्वविद्यालय बिना अपवाद",en:"All private universities without exception"},{hi:"केवल केंद्रीय विश्वविद्यालय",en:"Only central universities"},{hi:"कोई भी नहीं",en:"None"}],
+ correct:0, tag:"study", expl:"हरियाणा के अधिकांश राज्य सरकारी विश्वविद्यालयों (जैसे कुरुक्षेत्र विश्वविद्यालय, MDU, HAU, गुरुग्राम विश्वविद्यालय) में राज्यपाल पदेन कुलाधिपति होते हैं। / For most Haryana state government universities (KUK, MDU, HAU, Gurugram University, etc.), the Governor serves as ex-officio Chancellor."},
+
+{hi:"हरियाणा में कक्षा 1 से 8 तक निःशुल्क व अनिवार्य शिक्षा किस राष्ट्रीय अधिनियम के प्रावधानों के अंतर्गत सुनिश्चित की जाती है?", en:"Free and compulsory education for classes 1–8 in Haryana is ensured under which national act's provisions?",
+ opts:[{hi:"शिक्षा का अधिकार अधिनियम (RTE), 2009",en:"Right to Education (RTE) Act, 2009"},{hi:"UGC अधिनियम, 1956",en:"UGC Act, 1956"},{hi:"AICTE अधिनियम, 1987",en:"AICTE Act, 1987"},{hi:"NCTE अधिनियम, 1993",en:"NCTE Act, 1993"}],
+ correct:0, tag:"study", expl:"शिक्षा का अधिकार (RTE) अधिनियम, 2009 6-14 वर्ष आयु वर्ग (कक्षा 1-8) के बच्चों को निःशुल्क व अनिवार्य शिक्षा का अधिकार देता है, जो हरियाणा सहित सभी राज्यों में लागू है। / The RTE Act, 2009 guarantees free and compulsory education to children aged 6–14 (classes 1–8), applicable across states including Haryana."},
+
+{hi:"हरियाणा राज्य में शिक्षक पात्रता हेतु आवश्यक न्यूनतम योग्यता किस राष्ट्रीय निकाय द्वारा नियमित की जाती है?", en:"Minimum teacher-eligibility qualification norms in Haryana are regulated by which national body?",
+ opts:[{hi:"राष्ट्रीय अध्यापक शिक्षा परिषद (NCTE)",en:"National Council for Teacher Education (NCTE)"},{hi:"AICTE",en:"AICTE"},{hi:"ICAR",en:"ICAR"},{hi:"UGC केवल",en:"UGC only"}],
+ correct:0, tag:"study", expl:"NCTE (राष्ट्रीय अध्यापक शिक्षा परिषद) शिक्षक शिक्षा व पात्रता मानकों को राष्ट्रीय स्तर पर नियंत्रित करती है, जिसके अनुरूप HTET जैसी परीक्षाएं आयोजित होती हैं। / NCTE regulates teacher-education and eligibility standards nationally, in line with which exams like HTET are conducted."},
+
+{hi:"चौधरी देवी लाल विश्वविद्यालय (CDLU) किस शहर में स्थित है?", en:"In which city is Chaudhary Devi Lal University (CDLU) located?",
+ opts:[{hi:"सिरसा",en:"Sirsa"},{hi:"फतेहाबाद",en:"Fatehabad"},{hi:"हिसार",en:"Hisar"},{hi:"भिवानी",en:"Bhiwani"}],
+ correct:0, tag:"study", expl:"चौधरी देवी लाल विश्वविद्यालय सिरसा में स्थित है, जिसकी स्थापना 2 अप्रैल 2003 को हुई। / Chaudhary Devi Lal University is located in Sirsa, established on 2 April 2003."},
+
+{hi:"चौधरी देवी लाल विश्वविद्यालय (CDLU), सिरसा किसके नाम पर स्थापित है?", en:"Chaudhary Devi Lal University, Sirsa is named after whom?",
+ opts:[{hi:"चौधरी देवी लाल, भारत के पूर्व उप-प्रधानमंत्री",en:"Chaudhary Devi Lal, former Deputy Prime Minister of India"},{hi:"चौधरी बंसी लाल, हरियाणा के पूर्व मुख्यमंत्री",en:"Chaudhary Bansi Lal, former Haryana CM"},{hi:"चौधरी रणबीर सिंह",en:"Chaudhary Ranbir Singh"},{hi:"चौधरी चरण सिंह",en:"Chaudhary Charan Singh"}],
+ correct:0, tag:"study", expl:"CDLU सिरसा का नामकरण चौधरी देवी लाल के सम्मान में हुआ, जो भारत के पूर्व उप-प्रधानमंत्री रह चुके हैं। / CDLU Sirsa is named in honour of Chaudhary Devi Lal, a former Deputy Prime Minister of India."},
+
+{hi:"CDLU सिरसा मूल रूप से 2000 में किस रूप में स्थापित हुआ था, इससे पहले कि इसे 2003 में पूर्ण विश्वविद्यालय का दर्जा मिला?", en:"CDLU Sirsa originally began in 2000 in what form, before being declared a full-fledged university in 2003?",
+ opts:[{hi:"कुरुक्षेत्र विश्वविद्यालय का स्नातकोत्तर क्षेत्रीय केंद्र",en:"A post-graduate regional centre of Kurukshetra University"},{hi:"एक निजी कॉलेज",en:"A private college"},{hi:"एक पॉलिटेक्निक संस्थान",en:"A polytechnic institute"},{hi:"एक कृषि अनुसंधान केंद्र",en:"An agricultural research centre"}],
+ correct:0, tag:"study", expl:"यह मूल रूप से वर्ष 2000 में कुरुक्षेत्र विश्वविद्यालय के 'चौधरी देवी लाल स्नातकोत्तर क्षेत्रीय केंद्र, सिरसा' के रूप में स्थापित हुआ था, जिसे अप्रैल 2003 में पूर्ण विश्वविद्यालय बनाया गया। / It began in 2000 as Kurukshetra University's 'Chaudhary Devi Lal Post Graduate Regional Centre, Sirsa', upgraded to a full-fledged university in April 2003."},
+
+{hi:"चौधरी रणबीर सिंह विश्वविद्यालय (CRSU), जींद मूल रूप से किस विश्वविद्यालय के क्षेत्रीय केंद्र के रूप में शुरू हुआ था?", en:"CRSU, Jind originally began as a regional centre of which university?",
+ opts:[{hi:"कुरुक्षेत्र विश्वविद्यालय",en:"Kurukshetra University"},{hi:"महर्षि दयानंद विश्वविद्यालय",en:"Maharshi Dayanand University"},{hi:"HAU हिसार",en:"HAU Hisar"},{hi:"गुरु जम्भेश्वर विश्वविद्यालय",en:"Guru Jambheshwar University"}],
+ correct:0, tag:"study", expl:"CRSU जींद अगस्त 2007 में 'कुरुक्षेत्र विश्वविद्यालय स्नातकोत्तर क्षेत्रीय केंद्र' के रूप में शुरू हुआ था, जिसे 2014 में स्वतंत्र विश्वविद्यालय का दर्जा मिला। / CRSU Jind began in August 2007 as a 'Kurukshetra University Post Graduate Regional Centre', later granted independent university status in 2014."},
+
+{hi:"पंडित भगवत दयाल शर्मा, जिनके नाम पर रोहतक का स्वास्थ्य विज्ञान विश्वविद्यालय है, हरियाणा के किस पद पर रह चुके थे?", en:"Pt. Bhagwat Dayal Sharma, after whom Rohtak's health sciences university is named, held which position in Haryana?",
+ opts:[{hi:"हरियाणा के प्रथम मुख्यमंत्री",en:"Haryana's first Chief Minister"},{hi:"हरियाणा के प्रथम राज्यपाल",en:"Haryana's first Governor"},{hi:"हरियाणा के प्रथम शिक्षा मंत्री",en:"Haryana's first Education Minister"},{hi:"हरियाणा के प्रथम मुख्य सचिव",en:"Haryana's first Chief Secretary"}],
+ correct:0, tag:"study", expl:"पंडित भगवत दयाल शर्मा हरियाणा राज्य (गठन 1966) के प्रथम मुख्यमंत्री थे। / Pt. Bhagwat Dayal Sharma was the first Chief Minister of Haryana state (formed 1966)."},
+
+{hi:"राष्ट्रीय खाद्य प्रौद्योगिकी उद्यमिता एवं प्रबंधन संस्थान (NIFTEM) मुख्यतः किस क्षेत्र में शिक्षा व अनुसंधान हेतु समर्पित है?", en:"NIFTEM, Kundli is mainly dedicated to education and research in which sector?",
+ opts:[{hi:"खाद्य प्रौद्योगिकी एवं खाद्य उद्यमिता",en:"Food technology and food entrepreneurship"},{hi:"सूचना प्रौद्योगिकी",en:"Information technology"},{hi:"कृषि यंत्रीकरण केवल",en:"Agricultural mechanization only"},{hi:"वस्त्र प्रौद्योगिकी",en:"Textile technology"}],
+ correct:0, tag:"study", expl:"NIFTEM, कुंडली (सोनीपत) खाद्य प्रौद्योगिकी, खाद्य उद्यमिता व प्रबंधन के क्षेत्र में शिक्षा व अनुसंधान हेतु राष्ट्रीय महत्व का संस्थान है। / NIFTEM, Kundli (Sonipat) is an institute of national importance for education and research in food technology, food entrepreneurship, and management."},
+
+{hi:"हरियाणा में स्थित किस विश्वविद्यालय को 'सी ब्लू (Sea-Blue)' उपनाम से भी जाना जाता है (आधिकारिक स्रोत अनुसार)?", en:"Which Haryana university is also referred to by the nickname 'Sea-Blue' (per official source)?",
+ opts:[{hi:"चौधरी बंसी लाल विश्वविद्यालय, भिवानी",en:"Chaudhary Bansi Lal University, Bhiwani"},{hi:"चौधरी देवी लाल विश्वविद्यालय, सिरसा",en:"Chaudhary Devi Lal University, Sirsa"},{hi:"गुरुग्राम विश्वविद्यालय",en:"Gurugram University"},{hi:"CRSU जींद",en:"CRSU Jind"}],
+ correct:0, tag:"study", expl:"चौधरी बंसी लाल विश्वविद्यालय, भिवानी का उपनाम 'सी ब्लू' है, जो इसके आद्याक्षरों (CBLU) से जुड़ा है। / Chaudhary Bansi Lal University, Bhiwani carries the nickname 'Sea-Blue', a play on its initials (CBLU)."},
+
+{hi:"चौधरी बंसी लाल, जिनके नाम पर भिवानी का विश्वविद्यालय है, हरियाणा में किस पद पर रह चुके थे?", en:"Chaudhary Bansi Lal, after whom the Bhiwani university is named, held which position in Haryana?",
+ opts:[{hi:"हरियाणा के मुख्यमंत्री",en:"Chief Minister of Haryana"},{hi:"हरियाणा के राज्यपाल",en:"Governor of Haryana"},{hi:"हरियाणा के शिक्षा मंत्री केवल",en:"Haryana Education Minister only"},{hi:"हरियाणा विधानसभा अध्यक्ष केवल",en:"Speaker of Haryana Assembly only"}],
+ correct:0, tag:"study", expl:"चौधरी बंसी लाल हरियाणा के मुख्यमंत्री रह चुके थे, जिनके नाम पर चौधरी बंसी लाल विश्वविद्यालय, भिवानी स्थापित किया गया। / Chaudhary Bansi Lal served as Chief Minister of Haryana; Chaudhary Bansi Lal University, Bhiwani is named in his honour."},
+
+{hi:"चौधरी देवी लाल विश्वविद्यालय, सिरसा का परिसर किस मार्ग पर तथा कितने एकड़ में फैला है (आधिकारिक स्रोत अनुसार)?", en:"According to the official source, on which road and over how many acres is CDLU Sirsa's campus spread?",
+ opts:[{hi:"बरनाला रोड, लगभग 280 एकड़",en:"Barnala Road, about 280 acres"},{hi:"दिल्ली रोड, लगभग 100 एकड़",en:"Delhi Road, about 100 acres"},{hi:"हिसार रोड, लगभग 500 एकड़",en:"Hisar Road, about 500 acres"},{hi:"चंडीगढ़ रोड, लगभग 50 एकड़",en:"Chandigarh Road, about 50 acres"}],
+ correct:0, tag:"study", expl:"आधिकारिक विश्वविद्यालय स्रोत अनुसार CDLU सिरसा का परिसर बरनाला रोड पर लगभग 280 एकड़ में फैला है। / Per the university's official source, CDLU Sirsa's campus spans about 280 acres on Barnala Road."},
+
+{hi:"'कुरुक्षेत्र' नाम, जिस पर हरियाणा के इस प्राचीनतम विश्वविद्यालय का नामकरण हुआ, मुख्यतः किस प्राचीन ग्रंथ/घटना से जुड़ा है?", en:"The name 'Kurukshetra', after which Haryana's oldest university is named, is primarily associated with which ancient text/event?",
+ opts:[{hi:"महाभारत (कुरुक्षेत्र युद्ध)",en:"The Mahabharata (Battle of Kurukshetra)"},{hi:"रामायण",en:"The Ramayana"},{hi:"ऋग्वेद रचना स्थल",en:"Composition site of the Rigveda"},{hi:"बौद्ध धर्म का प्रसार स्थल",en:"A major Buddhist propagation site"}],
+ correct:0, tag:"study", expl:"कुरुक्षेत्र क्षेत्र महाभारत में वर्णित कुरुक्षेत्र युद्ध व भगवद्गीता के उपदेश स्थल के रूप में प्रसिद्ध है, और इसी नाम पर विश्वविद्यालय का नामकरण हुआ। / The Kurukshetra region is famed as the site of the Mahabharata's Kurukshetra war and the Bhagavad Gita's discourse, after which the university is named."},
+
+{hi:"महर्षि दयानंद विश्वविद्यालय (MDU) का नामकरण किस समाज-सुधारक/आर्य समाज संस्थापक के नाम पर हुआ है?", en:"Maharshi Dayanand University (MDU) is named after which social reformer and founder of the Arya Samaj?",
+ opts:[{hi:"स्वामी दयानंद सरस्वती",en:"Swami Dayanand Saraswati"},{hi:"स्वामी विवेकानंद",en:"Swami Vivekananda"},{hi:"राजा राम मोहन राय",en:"Raja Ram Mohan Roy"},{hi:"ज्योतिबा फुले",en:"Jyotiba Phule"}],
+ correct:0, tag:"study", expl:"MDU का नामकरण आर्य समाज के संस्थापक स्वामी दयानंद सरस्वती के नाम पर हुआ है। / MDU is named after Swami Dayanand Saraswati, founder of the Arya Samaj."},
+
+{hi:"HSSC का पूर्ण रूप क्या है?", en:"What is the full form of HSSC?",
+ opts:[{hi:"हरियाणा कर्मचारी चयन आयोग",en:"Haryana Staff Selection Commission"},{hi:"हरियाणा स्कूल शिक्षा समिति",en:"Haryana School Shiksha Committee"},{hi:"हरियाणा उच्चतर शिक्षा परिषद",en:"Haryana Higher Education Council"},{hi:"हरियाणा सामाजिक सेवा आयोग",en:"Haryana Social Service Commission"}],
+ correct:0, tag:"study", expl:"HSSC का पूर्ण रूप 'हरियाणा कर्मचारी चयन आयोग' है, जो गैर-राजपत्रित पदों की भर्ती करता है। / HSSC stands for 'Haryana Staff Selection Commission', which recruits for non-gazetted posts."},
+
+{hi:"HPSC का पूर्ण रूप क्या है?", en:"What is the full form of HPSC?",
+ opts:[{hi:"हरियाणा लोक सेवा आयोग",en:"Haryana Public Service Commission"},{hi:"हरियाणा परियोजना सेवा केंद्र",en:"Haryana Project Service Centre"},{hi:"हरियाणा निजी विद्यालय संघ",en:"Haryana Private School Consortium"},{hi:"हरियाणा पेशेवर मानक समिति",en:"Haryana Professional Standards Committee"}],
+ correct:0, tag:"study", expl:"HPSC का पूर्ण रूप 'हरियाणा लोक सेवा आयोग' है, जो राजपत्रित पदों की भर्ती हेतु परीक्षाएं आयोजित करता है। / HPSC stands for 'Haryana Public Service Commission', which conducts exams for gazetted posts."},
+];
+
+/* ================= APP STATE & LOGIC ================= */
+const TELEGRAM_LINK = "https://t.me/+EOgnizXYz0o5Mzc1";
+let state = {
+  stage:"welcome", telegramClicked:false, accepted:false, name:"",
+  qOrder:[], answers:{}, locked:{}, current:0
+};
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]]=[a[j],a[i]];
+  }
+  return a;
+}
+
+function buildQuizSet(){
+  const order = shuffle(QUESTIONS.map((_,i)=>i));
+  state.qOrder = order.map(qi=>{
+    const q = QUESTIONS[qi];
+    const optIdx = shuffle(q.opts.map((_,i)=>i));
+    const newCorrect = optIdx.indexOf(q.correct);
+    return {
+      q, opts: optIdx.map(i=>q.opts[i]), correct:newCorrect
+    };
+  });
+  state.answers = {}; state.locked = {}; state.current = 0;
+}
+
+function render(){
+  const app = document.getElementById('app');
+  if(state.stage==="welcome") app.innerHTML = renderWelcome();
+  else if(state.stage==="quiz") app.innerHTML = renderQuiz();
+  else if(state.stage==="result") app.innerHTML = renderResult();
+  else if(state.stage==="review") app.innerHTML = renderReview();
+  attachHandlers();
+}
+
+function renderWelcome(){
+  return `
+  <div class="card center">
+    <div class="badge">HSSC · HTET · Haryana Exams</div>
+    <h1>हरियाणा की शिक्षा व्यवस्था एवं<br>प्रमुख शैक्षणिक संस्थाएँ</h1>
+    <h2>Haryana Education System & Major Educational Institutions</h2>
+    <div class="icon-wrap">
+      <svg width="120" height="100" viewBox="0 0 120 100" fill="none">
+        <ellipse cx="60" cy="88" rx="46" ry="6" fill="#000" opacity="0.15"/>
+        <path d="M60 12 L112 34 L60 56 L8 34 Z" fill="url(#g1)"/>
+        <path d="M60 56 L60 76 L18 60 L18 40 Z" fill="#a78bfa" opacity="0.85"/>
+        <path d="M60 56 L60 76 L102 60 L102 40 Z" fill="#7c3aed" opacity="0.85"/>
+        <rect x="106" y="34" width="2.5" height="30" fill="#fbbf24"/>
+        <circle cx="107.2" cy="66" r="4" fill="#fbbf24"/>
+        <rect x="46" y="18" width="26" height="4" rx="2" fill="#fff" opacity="0.9"/>
+        <rect x="50" y="10" width="4" height="14" rx="1.5" fill="#06b6d4" transform="rotate(-18 52 17)"/>
+        <defs><linearGradient id="g1" x1="8" y1="12" x2="112" y2="56"><stop stop-color="#ec4899"/><stop offset="1" stop-color="#06b6d4"/></linearGradient></defs>
+      </svg>
+    </div>
+    <div class="author">PYQ BY ANIL</div>
+    <p style="font-size:12.5px;color:var(--muted);margin-top:10px;line-height:1.5;">
+      कुल ${QUESTIONS.length} प्रश्न · द्विभाषी (हिंदी/अंग्रेज़ी) · कोई टाइमर नहीं<br>
+      ${QUESTIONS.length} Questions · Bilingual · No Timer
+    </p>
+  </div>
+
+  <div class="card">
+    <a class="telegram-cta" id="tgBtn">📢 CLICK HERE TO JOIN US</a>
+    <div id="nameSection">
+      <input type="text" id="nameInput" placeholder="अपना नाम दर्ज करें / Enter your name" value="${state.name}">
+    </div>
+    <div class="checkline">
+      <input type="checkbox" id="acceptBox" ${state.accepted?'checked':''}>
+      <label for="acceptBox">मैं समझता/समझती हूँ कि यह एक अभ्यास प्रश्नोत्तरी है और नियमों से सहमत हूँ। / I understand this is a practice quiz and I accept the terms. (I ACCEPT)</label>
+    </div>
+    <button class="btn" id="startBtn" disabled>🚀 START QUIZ / प्रश्नोत्तरी शुरू करें</button>
+  </div>
+  <div class="footer-note">Zero-error verified content · Study Questions marked where exam appearance could not be confirmed</div>
+  `;
+}
+
+function renderQuiz(){
+  const total = state.qOrder.length;
+  const idx = state.current;
+  const item = state.qOrder[idx];
+  const answered = Object.keys(state.answers).length;
+  const isLocked = !!state.locked[idx];
+  const selected = state.answers[idx];
+
+  const optsHtml = item.opts.map((o,i)=>{
+    const isSel = selected===i;
+    const letter = String.fromCharCode(65+i);
+    return `<div class="option ${isSel?'selected':''} ${isLocked?'locked':''}" data-idx="${i}">
+      <div class="optkey">${letter}</div>
+      <div><div>${o.hi}</div><div style="font-size:12px;color:var(--muted);margin-top:2px;">${o.en}</div></div>
+    </div>`;
+  }).join('');
+
+  let dots = '';
+  for(let i=0;i<total;i++){
+    const ans = state.answers[i]!==undefined;
+    dots += `<div class="qdot ${ans?'answered':''} ${i===idx?'current':''}" data-goto="${i}">${i+1}</div>`;
+  }
+
+  return `
+  <div class="card">
+    <div class="progress-row">
+      <span>प्रश्न / Question ${idx+1} / ${total}</span>
+      <span>उत्तर दिए गए / Answered: ${answered}/${total}</span>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${(answered/total*100)}%"></div></div>
+    <span class="qtag ${item.q.tag==='study'?'study':''}">${item.q.tag==='study'?'📖 Study Question':'✅ PYQ'}</span>
+    <div class="qtext-hi">${item.q.hi}</div>
+    <div class="qtext-en">${item.q.en}</div>
+    ${optsHtml}
+    ${!isLocked?`<button class="btn ghost small" id="clearBtn">✖ Clear Response / उत्तर हटाएँ</button>`:`<p style="font-size:11.5px;color:var(--gold);text-align:center;margin-top:8px;">🔒 यह प्रश्न लॉक हो चुका है (Save & Next के बाद) / Locked after Save & Next</p>`}
+    <div class="nav-row">
+      <button class="btn secondary" id="prevBtn" ${idx===0?'disabled':''}>⬅ Previous</button>
+      <button class="btn" id="nextBtn" ${idx===total-1?'disabled':''}>Save & Next ➡</button>
+    </div>
+    <button class="btn" style="background:linear-gradient(90deg,#059669,#10b981);margin-top:10px;" id="submitBtn">✅ SUBMIT QUIZ</button>
+    <div class="qgrid">${dots}</div>
+  </div>
+  `;
+}
+
+function renderConfirmModal(){
+  return `
+  <div class="modal-overlay" id="confirmOverlay">
+    <div class="modal">
+      <h2 style="color:#fff;font-size:17px;margin-bottom:6px;">प्रश्नोत्तरी सबमिट करें?</h2>
+      <p style="font-size:13.5px;color:var(--muted);margin-bottom:16px;">Do you want to submit the quiz?</p>
+      <button class="btn" id="yesSubmit">YES, SUBMIT</button>
+      <button class="btn ghost" id="noSubmit">NO, CONTINUE</button>
+    </div>
+  </div>`;
+}
+
+function computeScore(){
+  let correct=0, wrong=0, attempted=0;
+  state.qOrder.forEach((item,i)=>{
+    if(state.answers[i]!==undefined){
+      attempted++;
+      if(state.answers[i]===item.correct) correct++; else wrong++;
+    }
+  });
+  const total = state.qOrder.length;
+  const unattempted = total-attempted;
+  const pct = total? Math.round((correct/total)*100):0;
+  return {correct, wrong, attempted, unattempted, total, pct};
+}
+
+function perfMessage(pct){
+  if(pct===100) return {title:"🏆 Perfect Score!", body:"बहुत बढ़िया! आपने हर प्रश्न का सही उत्तर दिया। / Outstanding! You answered every question correctly."};
+  if(pct>=85) return {title:"🌟 Outstanding Performance!", body:"आपकी तैयारी उत्कृष्ट है। / Your preparation is excellent."};
+  if(pct>=70) return {title:"🔥 Excellent Performance!", body:"बेहतरीन कार्य जारी रखें। / Keep up the great work."};
+  if(pct>=50) return {title:"👍 Well Done!", body:"आपकी तैयारी सही दिशा में है। / Your preparation is moving in the right direction."};
+  if(pct>=30) return {title:"💪 Good Effort", body:"अच्छा प्रयास। सटीकता में सुधार जारी रखें। / Good effort. Keep improving your accuracy."};
+  return {title:"📚 Keep Practicing", body:"आपको और अध्ययन करने की आवश्यकता है। इस विषय को ध्यान से दोहराएं। / You must study more. Keep practicing and revise the topic carefully."};
+}
+
+function renderResult(){
+  const s = computeScore();
+  const msg = perfMessage(s.pct);
+  const circumference = 2*Math.PI*62;
+  const dash = circumference*(s.pct/100);
+  return `
+  <div class="card center">
+    <h1 style="font-size:19px;">🎉 Congratulations, ${escapeHtml(state.name)||'Champion'}!</h1>
+    <div class="score-ring">
+      <svg width="150" height="150">
+        <circle cx="75" cy="75" r="62" stroke="rgba(255,255,255,0.12)" stroke-width="12" fill="none"/>
+        <circle cx="75" cy="75" r="62" stroke="url(#gscore)" stroke-width="12" fill="none"
+          stroke-dasharray="${dash} ${circumference}" stroke-linecap="round"/>
+        <defs><linearGradient id="gscore" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#06b6d4"/><stop offset="1" stop-color="#ec4899"/></linearGradient></defs>
+      </svg>
+      <div class="score-num"><div class="pct">${s.pct}%</div><div class="lbl">SCORE</div></div>
+    </div>
+    <div class="stat-grid">
+      <div class="stat-box"><div class="n">${s.total}</div><div class="l">कुल / Total</div></div>
+      <div class="stat-box"><div class="n">${s.attempted}</div><div class="l">दिए गए / Attempted</div></div>
+      <div class="stat-box" style="color:var(--green)"><div class="n">${s.correct}</div><div class="l">सही / Correct</div></div>
+      <div class="stat-box" style="color:var(--red)"><div class="n">${s.wrong}</div><div class="l">गलत / Wrong</div></div>
+      <div class="stat-box" style="grid-column:1/3;"><div class="n">${s.unattempted}</div><div class="l">अनुत्तरित / Unattempted</div></div>
+    </div>
+    <div class="perf-msg"><strong>${msg.title}</strong><br>${msg.body}</div>
+    <button class="btn secondary" id="reviewBtn">📖 REVIEW ANSWERS</button>
+    <button class="btn" id="retakeBtn">🔁 TAKE TEST AGAIN</button>
+    <a class="telegram-cta" id="tgBtn2">📢 CLICK HERE TO JOIN TELEGRAM</a>
+    <div class="footer-note">Thank you<br><strong style="color:var(--gold);">by author Anil</strong></div>
+  </div>`;
+}
+
+function renderReview(){
+  let html = `<div class="card"><h1 style="font-size:18px;margin-bottom:12px;">📖 Review Answers / उत्तर समीक्षा</h1>`;
+  state.qOrder.forEach((item,i)=>{
+    const sel = state.answers[i];
+    const isAns = sel!==undefined;
+    const isCorrect = isAns && sel===item.correct;
+    const statusClass = !isAns?'unattempted':(isCorrect?'correct':'wrong');
+    const statusText = !isAns?'⚪ अनुत्तरित / Unattempted':(isCorrect?'✅ सही / Correct':'❌ गलत / Wrong');
+    html += `<div class="review-item">
+      <span class="qtag ${item.q.tag==='study'?'study':''}">${item.q.tag==='study'?'📖 Study Question':'✅ PYQ'}</span>
+      <div class="status-pill ${statusClass}">${statusText}</div>
+      <div class="qtext-hi">Q${i+1}. ${item.q.hi}</div>
+      <div class="qtext-en">${item.q.en}</div>`;
+    item.opts.forEach((o,oi)=>{
+      let cls='review-opt';
+      if(oi===item.correct) cls+=' correct';
+      else if(oi===sel) cls+=' wrong';
+      let tagTxt='';
+      if(oi===item.correct) tagTxt=' — ✅ Correct Answer';
+      else if(oi===sel) tagTxt=' — 👤 Your Answer';
+      html += `<div class="${cls}">${String.fromCharCode(65+oi)}. ${o.hi} — ${o.en}${tagTxt}</div>`;
+    });
+    html += `<div class="expl">💡 ${item.q.expl}</div></div>`;
+  });
+  html += `<button class="btn" id="backToResult">⬅ Back to Result</button></div>`;
+  return html;
+}
+
+function escapeHtml(s){
+  const d=document.createElement('div'); d.textContent=s; return d.innerHTML;
+}
+
+function attachHandlers(){
+  if(state.stage==="welcome"){
+    const tgBtn = document.getElementById('tgBtn');
+    tgBtn.onclick = ()=>{
+      window.open(TELEGRAM_LINK,'_blank');
+    };
+    const acceptBox = document.getElementById('acceptBox');
+    if(acceptBox){
+      acceptBox.onchange = (e)=>{
+        state.accepted = e.target.checked;
+        checkStart();
+      };
+    }
+    const nameInput = document.getElementById('nameInput');
+    const startBtn = document.getElementById('startBtn');
+    function checkStart(){
+      const val = nameInput?document.getElementById('nameInput').value.trim():'';
+      state.name = val;
+      startBtn.disabled = !(state.accepted && val.length>0);
+    }
+    if(nameInput){ nameInput.oninput = checkStart; checkStart(); }
+    startBtn.onclick = ()=>{
+      if(startBtn.disabled) return;
+      buildQuizSet();
+      state.stage = "quiz";
+      render();
+    };
+  }
+  else if(state.stage==="quiz"){
+    const idx = state.current;
+    document.querySelectorAll('.option').forEach(el=>{
+      el.onclick = ()=>{
+        if(state.locked[idx]) return;
+        const oi = parseInt(el.dataset.idx);
+        state.answers[idx] = oi;
+        render();
+      };
+    });
+    const clearBtn = document.getElementById('clearBtn');
+    if(clearBtn) clearBtn.onclick = ()=>{ delete state.answers[idx]; render(); };
+    document.getElementById('prevBtn').onclick = ()=>{ state.current = Math.max(0,idx-1); render(); };
+    document.getElementById('nextBtn').onclick = ()=>{
+      state.locked[idx] = true;
+      state.current = Math.min(state.qOrder.length-1, idx+1);
+      render();
+    };
+    document.querySelectorAll('.qdot').forEach(el=>{
+      el.onclick = ()=>{ state.current = parseInt(el.dataset.goto); render(); };
+    });
+    document.getElementById('submitBtn').onclick = ()=>{
+      document.getElementById('app').insertAdjacentHTML('beforeend', renderConfirmModal());
+      document.getElementById('yesSubmit').onclick = ()=>{
+        state.stage = "result"; render();
+      };
+      document.getElementById('noSubmit').onclick = ()=>{
+        document.getElementById('confirmOverlay').remove();
+      };
+    };
+  }
+  else if(state.stage==="result"){
+    document.getElementById('reviewBtn').onclick = ()=>{ state.stage="review"; render(); };
+    document.getElementById('retakeBtn').onclick = ()=>{
+      buildQuizSet(); state.stage="quiz"; render();
+    };
+    document.getElementById('tgBtn2').onclick = ()=>{ window.open(TELEGRAM_LINK,'_blank'); };
+  }
+  else if(state.stage==="review"){
+    document.getElementById('backToResult').onclick = ()=>{ state.stage="result"; render(); };
+  }
+}
+
+render();
+</script>
+</body>
+</html>
