@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>India GK History Quiz | BY ANIL</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{
+font-family:Arial,"Noto Sans Devanagari",sans-serif;
+background:linear-gradient(135deg,#07111f,#172554,#3b176d);
+color:#fff;min-height:100vh
+}
+.wrap{width:min(100%,720px);margin:auto;padding:12px}
+.glass{
+background:rgba(255,255,255,.09);
+border:1px solid rgba(255,255,255,.17);
+backdrop-filter:blur(16px);
+border-radius:24px;
+box-shadow:0 15px 45px rgba(0,0,0,.35)
+}
+.hero{text-align:center;padding:28px 18px;margin-bottom:14px}
+.brand{font-size:14px;letter-spacing:4px;font-weight:900}
+.icon{font-size:55px;margin:12px}
+h1{font-size:30px;margin:8px 0}
+h2{font-size:18px;color:#ffd166}
+.hero p{margin-top:12px;line-height:1.6;color:#d8e3ff}
+.cta{
+display:inline-block;margin-top:18px;padding:13px 22px;
+border-radius:30px;background:linear-gradient(90deg,#ff7b00,#ffd166);
+color:#111;text-decoration:none;font-weight:900
+}
+.note{
+margin-top:15px;padding:11px;border-radius:14px;
+background:rgba(0,0,0,.22);font-size:12px;line-height:1.6
+}
+.selector{padding:18px;margin-bottom:14px}
+.title{font-weight:900;margin-bottom:12px}
+.filters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.filter{
+border:1px solid rgba(255,255,255,.2);
+background:rgba(255,255,255,.07);
+color:#fff;border-radius:14px;padding:12px 5px;
+font-weight:900;cursor:pointer;font-size:12px
+}
+.filter.active{
+background:linear-gradient(90deg,#ff7b00,#ffd166);
+color:#111
+}
+.start{
+width:100%;margin-top:15px;border:0;border-radius:17px;
+padding:16px;font-size:18px;font-weight:900;cursor:pointer;
+background:linear-gradient(90deg,#00c6ff,#0072ff);
+color:#fff;box-shadow:0 8px 25px rgba(0,114,255,.3)
+}
+.quiz{display:none}
+.top{padding:13px 16px;margin-bottom:12px}
+.row{display:flex;justify-content:space-between;font-size:13px;font-weight:900}
+.progress{height:8px;background:rgba(255,255,255,.12);border-radius:20px;margin-top:9px;overflow:hidden}
+.progress span{
+display:block;height:100%;width:0;
+background:linear-gradient(90deg,#ff7b00,#ffd166)
+}
+.card{padding:19px}
+.badge{
+display:inline-block;padding:7px 11px;border-radius:20px;
+background:rgba(255,193,7,.14);color:#ffd166;
+font-size:11px;font-weight:900;margin-bottom:12px
+}
+.qno{color:#9db8ff;font-size:13px;font-weight:900}
+.qhi{font-size:19px;font-weight:900;line-height:1.5;margin-top:7px}
+.qen{font-size:13px;color:#cbd7f4;line-height:1.5;margin-top:6px}
+.options{display:grid;gap:10px;margin-top:19px}
+.option{
+width:100%;text-align:left;border:1px solid rgba(255,255,255,.17);
+background:rgba(255,255,255,.065);color:#fff;border-radius:15px;
+padding:14px;cursor:pointer;font-size:14px;line-height:1.45
+}
+.option.selected{border-color:#ffd166;background:rgba(255,193,7,.16)}
+.nav{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:17px}
+.btn{
+border:0;border-radius:14px;padding:14px;font-weight:900;
+cursor:pointer;font-size:14px
+}
+.prev{background:rgba(255,255,255,.1);color:#fff}
+.next{background:#3157d5;color:#fff}
+.submit{
+grid-column:1/-1;
+background:linear-gradient(90deg,#ff4d4d,#ff9800,#ffd166);
+color:#111;font-size:17px
+}
+.result{display:none;padding:20px}
+.result h2{text-align:center;font-size:27px;margin-bottom:15px}
+.score{text-align:center;padding:20px;border-radius:20px;background:rgba(255,255,255,.08)}
+.big{font-size:40px;font-weight:900;color:#ffd166;margin:5px}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin:15px 0}
+.stat{text-align:center;padding:14px;border-radius:15px;background:rgba(255,255,255,.07)}
+.stat b{display:block;font-size:21px;margin-bottom:4px}
+.review{display:none;margin-top:14px}
+.reviewItem{padding:15px;margin-bottom:10px;border-radius:16px;background:rgba(255,255,255,.07)}
+.correct{border-left:4px solid #43e97b}
+.wrong{border-left:4px solid #ff5252}
+.skip{border-left:4px solid #ffd166}
+.reviewQ{font-weight:900;line-height:1.5}
+.reviewA{font-size:13px;line-height:1.6;margin-top:8px}
+.green{color:#61f59a}.red{color:#ff8585}.yellow{color:#ffd166}
+.retest{
+width:100%;margin-top:10px;border:0;border-radius:15px;
+padding:15px;background:linear-gradient(90deg,#4facfe,#00f2fe);
+font-weight:900;cursor:pointer
+}
+.bottom{text-align:center;padding:24px 10px;font-size:12px;color:#b9c7e8}
+@media(max-width:480px){
+h1{font-size:26px}.qhi{font-size:18px}
+.wrap{padding:8px}.card{padding:16px}
+}
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+<section class="hero glass" id="home">
+<div class="brand">BY ANIL</div>
+<div class="icon">🏛️📜⚔️</div>
+<h1>INDIA GK</h1>
+<h2>Static GK • भारत का इतिहास</h2>
+<p>Ancient History • Medieval History • Modern History<br>HSSC & SSC Exam Oriented Quiz</p>
+
+<a class="cta" href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank">
+Click Here to Join Us
+</a>
+
+<div class="note">
+<b>PYQ</b> = उपलब्ध/सत्यापित स्रोत के आधार पर परीक्षा प्रश्न।<br>
+<b>For Practice</b> = परीक्षा-शैली अभ्यास प्रश्न; इसे PYQ नहीं माना गया है।
+</div>
+</section>
+
+<section class="selector glass">
+<div class="title">🎯 परीक्षा चुनें / Select Exam</div>
+
+<div class="filters">
+<button class="filter active" onclick="choose('SSC',this)">SSC</button>
+<button class="filter" onclick="choose('HSSC',this)">HSSC</button>
+<button class="filter" onclick="choose('ALL',this)">All Exam</button>
+</div>
+
+<button class="start" onclick="startQuiz()">🚀 START QUIZ</button>
+</section>
+
+<section class="quiz" id="quiz">
+
+<div class="top glass">
+<div class="row">
+<span id="counter"></span>
+<span id="answered"></span>
+</div>
+<div class="progress"><span id="bar"></span></div>
+</div>
+
+<div class="card glass">
+<div class="badge" id="badge"></div>
+<div class="qno" id="qno"></div>
+<div class="qhi" id="qhi"></div>
+<div class="qen" id="qen"></div>
+
+<div class="options" id="options"></div>
+
+<div class="nav">
+<button class="btn prev" onclick="prevQ()" id="prev">← Previous</button>
+<button class="btn next" onclick="nextQ()" id="next">Next →</button>
+<button class="btn submit" onclick="submitQuiz()" id="submit">
+✅ SUBMIT TEST
+</button>
+</div>
+</div>
+</section>
+
+<section class="result glass" id="result">
+<h2>🎉 Quiz Result</h2>
+
+<div class="score">
+<div>आपका Score</div>
+<div class="big" id="marks">0</div>
+<div id="percent">0%</div>
+<div id="pass"></div>
+</div>
+
+<div class="stats">
+<div class="stat"><b id="total">0</b>Total</div>
+<div class="stat"><b id="attempted">0</b>Attempted</div>
+<div class="stat"><b id="correct">0</b>Correct</div>
+<div class="stat"><b id="wrong">0</b>Wrong</div>
+<div class="stat"><b id="skipped">0</b>Skipped</div>
+<div class="stat"><b>+1 / −0.25</b>Marking</div>
+</div>
+
+<button class="btn next" style="width:100%" onclick="reviewAnswers()">
+📋 Review Answers
+</button>
+
+<button class="retest" onclick="retest()">🔄 RETEST</button>
+
+<div class="review" id="review"></div>
+
+<div style="text-align:center">
+<a class="cta" href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank">
+Click Here to Join Us
+</a>
+</div>
+</section>
+
+<div class="bottom">
+<b>BY ANIL</b><br>
+India GK • Static GK • History Quiz<br>
+HSSC & SSC Exam Preparation
+</div>
+
+</div>
+
+<script>
+
+const TG="https://t.me/+EOgnizXYz0o5Mzc1";
+
+/* =====================================================
+   160 QUESTIONS
+===================================================== */
+
+const questions=[
+
+/* ===== ANCIENT HISTORY ===== */
+
+["मोहनजोदड़ो का महान स्नानागार किस सभ्यता से संबंधित है?","The Great Bath of Mohenjo-daro belongs to which civilization?",["सिंधु घाटी सभ्यता","वैदिक सभ्यता","मौर्य सभ्यता","गुप्त सभ्यता"],0,"SSC","PYQ • SSC History compilation"],
+["हड़प्पा सभ्यता की प्रसिद्ध कांस्य नर्तकी कहाँ मिली?","Where was the famous bronze Dancing Girl found?",["मोहनजोदड़ो","हड़प्पा","लोथल","धोलावीरा"],0],
+["सिंधु सभ्यता की लिपि की स्थिति क्या है?","What is the status of the Indus script?",["अपठित","पूरी तरह पढ़ी गई","केवल संस्कृत में पढ़ी गई","केवल पाली में पढ़ी गई"],0],
+["लोथल किसके लिए प्रसिद्ध है?","Lothal is famous for what?",["डॉकयार्ड","स्तूप","गुफा","लौह स्तंभ"],0],
+["धोलावीरा किस राज्य में है?","Dholavira is located in which state?",["गुजरात","हरियाणा","राजस्थान","पंजाब"],0],
+["कालीबंगा किस प्रमाण के लिए प्रसिद्ध है?","Kalibangan is famous for which evidence?",["जुते हुए खेत","डॉकयार्ड","लौह स्तंभ","सिक्के"],0],
+["राखीगढ़ी किस राज्य में स्थित है?","Rakhigarhi is located in which state?",["हरियाणा","गुजरात","बिहार","उत्तर प्रदेश"],0],
+["मोहनजोदड़ो वर्तमान में किस देश में है?","Mohenjo-daro is located in which country?",["पाकिस्तान","भारत","ईरान","अफगानिस्तान"],0],
+["चन्हूदड़ो किस उद्योग के लिए प्रसिद्ध था?","Chanhudaro was famous for which industry?",["मनका निर्माण","जहाज निर्माण","कागज","लोहा"],0],
+["ऋग्वेद को क्या माना जाता है?","What is the Rigveda regarded as?",["सबसे प्राचीन वेद","सबसे नवीन वेद","पहला पुराण","पहला उपनिषद"],0],
+["सभा और समिति किस काल की संस्थाएँ थीं?","Sabha and Samiti belonged to which period?",["वैदिक काल","मौर्य काल","गुप्त काल","मुगल काल"],0],
+["उपनिषद मुख्यतः किससे संबंधित हैं?","The Upanishads mainly deal with what?",["दार्शनिक चिंतन","युद्ध","व्यापार","नगर योजना"],0],
+["जैन धर्म के 24वें तीर्थंकर कौन थे?","Who was the 24th Tirthankara?",["महावीर","पार्श्वनाथ","ऋषभदेव","नेमिनाथ"],0],
+["जैन धर्म के 23वें तीर्थंकर कौन थे?","Who was the 23rd Tirthankara?",["पार्श्वनाथ","महावीर","ऋषभदेव","अजितनाथ"],0],
+["गौतम बुद्ध का जन्म कहाँ हुआ?","Where was Gautama Buddha born?",["लुंबिनी","बोधगया","सारनाथ","कुशीनगर"],0],
+["बुद्ध को ज्ञान कहाँ प्राप्त हुआ?","Where did Buddha attain enlightenment?",["बोधगया","लुंबिनी","सारनाथ","कुशीनगर"],0],
+["बुद्ध ने पहला उपदेश कहाँ दिया?","Where did Buddha deliver his first sermon?",["सारनाथ","बोधगया","लुंबिनी","राजगीर"],0],
+["बुद्ध का महापरिनिर्वाण कहाँ हुआ?","Where did Buddha attain Mahaparinirvana?",["कुशीनगर","सारनाथ","लुंबिनी","पाटलिपुत्र"],0],
+["प्रथम बौद्ध संगीति कहाँ हुई?","Where was the First Buddhist Council held?",["राजगृह","वैशाली","पाटलिपुत्र","कश्मीर"],0],
+["द्वितीय बौद्ध संगीति कहाँ हुई?","Where was the Second Buddhist Council held?",["वैशाली","राजगृह","कश्मीर","पाटलिपुत्र"],0],
+["तृतीय बौद्ध संगीति कहाँ हुई?","Where was the Third Buddhist Council held?",["पाटलिपुत्र","राजगृह","वैशाली","कश्मीर"],0,"SSC","PYQ • SSC History compilation"],
+["चतुर्थ बौद्ध संगीति किस शासक से जुड़ी है?","The Fourth Buddhist Council is associated with which ruler?",["कनिष्क","अशोक","बिम्बिसार","समुद्रगुप्त"],0],
+["त्रिपिटक की प्रमुख भाषा कौन-सी थी?","Which language is associated with the Tripitaka?",["पाली","फारसी","अरबी","तमिल"],0],
+["मगध की प्रारंभिक राजधानी क्या थी?","What was the early capital of Magadha?",["राजगृह","पाटलिपुत्र","उज्जैन","तक्षशिला"],0],
+["मगध का प्रसिद्ध हर्यक शासक कौन था?","Who was a famous Haryanka ruler?",["बिम्बिसार","कनिष्क","अशोक","समुद्रगुप्त"],0],
+["अजातशत्रु किस राज्य का शासक था?","Ajatashatru ruled which kingdom?",["मगध","कोशल","अवंति","वत्स"],0],
+["मौर्य साम्राज्य का संस्थापक कौन था?","Who founded the Mauryan Empire?",["चंद्रगुप्त मौर्य","अशोक","बिंदुसार","समुद्रगुप्त"],0,"SSC","PYQ • SSC History compilation"],
+["अर्थशास्त्र के लेखक कौन माने जाते हैं?","Who is regarded as the author of Arthashastra?",["कौटिल्य","कालिदास","बाणभट्ट","मेगस्थनीज"],0],
+["मेगस्थनीज की पुस्तक का नाम क्या था?","What was Megasthenes' famous work?",["इंडिका","अर्थशास्त्र","राजतरंगिणी","हर्षचरित"],0],
+["कलिंग युद्ध कब हुआ?","When did the Kalinga War take place?",["261 ईसा पूर्व","326 ईसा पूर्व","185 ईसा पूर्व","78 ईस्वी"],0,"SSC","PYQ • SSC History compilation"],
+["कलिंग युद्ध के बाद अशोक ने किस पर बल दिया?","What did Ashoka emphasize after the Kalinga War?",["धम्म","दिग्विजय","साम्राज्य विस्तार","समुद्री व्यापार"],0],
+["अशोक के किस अभिलेख में कलिंग युद्ध का वर्णन है?","Which edict describes the Kalinga War?",["तेरहवाँ प्रमुख शिलालेख","पहला शिलालेख","सातवाँ स्तंभ लेख","दूसरा शिलालेख"],0],
+["सारनाथ का सिंह शीर्ष किस शासक से जुड़ा है?","The Lion Capital of Sarnath is associated with whom?",["अशोक","चंद्रगुप्त मौर्य","समुद्रगुप्त","कनिष्क"],0],
+["भारत का राष्ट्रीय प्रतीक किससे लिया गया है?","India's National Emblem is adapted from what?",["सारनाथ सिंह शीर्ष","कुतुब मीनार","सांची स्तूप","अजंता"],0],
+["ब्राह्मी लिपि को पढ़ने में किसका योगदान था?","Who contributed significantly to deciphering Brahmi?",["जेम्स प्रिंसेप","अलेक्जेंडर कनिंघम","मैक्समूलर","जॉन मार्शल"],0],
+["गुप्त वंश का प्रारंभिक संस्थापक कौन था?","Who is regarded as the early founder of the Gupta dynasty?",["श्रीगुप्त","चंद्रगुप्त प्रथम","समुद्रगुप्त","स्कंदगुप्त"],0],
+["समुद्रगुप्त की उपलब्धियाँ किस अभिलेख में हैं?","Which inscription records Samudragupta's achievements?",["प्रयाग प्रशस्ति","जूनागढ़ लेख","ऐहोल लेख","हाथीगुंफा लेख"],0],
+["गुप्त काल को किस नाम से जाना जाता है?","The Gupta period is often called what?",["स्वर्ण युग","अंधकार युग","औपनिवेशिक युग","सल्तनत युग"],0,"SSC","PYQ • SSC History compilation"],
+["चंद्रगुप्त द्वितीय की उपाधि क्या थी?","What was the title of Chandragupta II?",["विक्रमादित्य","प्रियदर्शी","आलमगीर","सुल्तान"],0],
+["फाह्यान किस शासक के समय भारत आया?","Fa-Hien visited India during whose reign?",["चंद्रगुप्त द्वितीय","अशोक","हर्ष","कनिष्क"],0],
+["आर्यभट की प्रसिद्ध रचना कौन-सी है?","What is Aryabhata's famous work?",["आर्यभटीय","अर्थशास्त्र","बृहत्संहिता","लीलावती"],0],
+["नालंदा के विकास का संबंध किस गुप्त शासक से है?","Nalanda's development is traditionally associated with which Gupta ruler?",["कुमारगुप्त प्रथम","समुद्रगुप्त","स्कंदगुप्त","चंद्रगुप्त प्रथम"],0],
+["अजंता की गुफाएँ मुख्यतः किस धर्म से जुड़ी हैं?","Ajanta caves are mainly associated with which religion?",["बौद्ध धर्म","जैन धर्म","सिख धर्म","इस्लाम"],0],
+["एलोरा का कैलाश मंदिर किस वंश से जुड़ा है?","Kailasa Temple at Ellora is associated with which dynasty?",["राष्ट्रकूट","गुप्त","मौर्य","चोल"],0],
+["संगम साहित्य किस भाषा में है?","Sangam literature was composed mainly in which language?",["तमिल","संस्कृत","पाली","प्राकृत"],0],
+["चरक किस क्षेत्र से जुड़े थे?","Charaka was associated with which field?",["चिकित्सा","खगोल विज्ञान","वास्तुकला","राजनीति"],0],
+["सुश्रुत किस क्षेत्र के लिए प्रसिद्ध हैं?","Sushruta is famous for which field?",["शल्य चिकित्सा","व्याकरण","खगोल विज्ञान","राजनीति"],0],
+["पाणिनि की रचना कौन-सी है?","Which work was written by Panini?",["अष्टाध्यायी","महाभाष्य","हर्षचरित","इंडिका"],0],
+["कालिदास की प्रसिद्ध रचना कौन-सी है?","Which is a famous work of Kalidasa?",["अभिज्ञानशाकुंतलम्","बाबरनामा","राजतरंगिणी","किताब-उल-हिंद"],0],
+["बृहदेश्वर मंदिर किस चोल शासक ने बनवाया?","Which Chola ruler built Brihadeeswara Temple?",["राजराज चोल प्रथम","राजेंद्र चोल","करिकाल","कुलोत्तुंग"],0],
+["हर्षवर्धन की राजधानी क्या थी?","What was Harshavardhana's capital?",["कन्नौज","पाटलिपुत्र","उज्जैन","दिल्ली"],0],
+["हर्षचरित के लेखक कौन थे?","Who wrote Harshacharita?",["बाणभट्ट","कालिदास","मेगस्थनीज","अमीर खुसरो"],0],
+["ह्वेनसांग किस शासक के समय भारत आया?","Hiuen Tsang visited India during whose reign?",["हर्षवर्धन","अशोक","अकबर","चंद्रगुप्त मौर्य"],0],
+["सांची स्तूप का प्रारंभिक निर्माण किससे जुड़ा है?","The original Sanchi Stupa is associated with whom?",["अशोक","कनिष्क","हर्ष","अकबर"],0],
+
+/* ===== MEDIEVAL HISTORY ===== */
+
+["दिल्ली सल्तनत का संस्थापक कौन था?","Who founded the Delhi Sultanate?",["कुतुबुद्दीन ऐबक","इल्तुतमिश","बलबन","अलाउद्दीन खिलजी"],0],
+["कुतुब मीनार का निर्माण किसने शुरू कराया?","Who started construction of Qutub Minar?",["कुतुबुद्दीन ऐबक","इल्तुतमिश","अलाउद्दीन खिलजी","फिरोजशाह"],0],
+["कुतुब मीनार किसने पूरी कराई?","Who completed Qutub Minar?",["इल्तुतमिश","ऐबक","बलबन","रजिया"],0],
+["इल्तुतमिश ने कौन-सी मुद्रा चलाई?","Which currency did Iltutmish introduce?",["टंका","रुपया","दीनार","मोहुर"],0],
+["दिल्ली सल्तनत की पहली महिला शासक कौन थी?","Who was the first woman ruler of Delhi Sultanate?",["रजिया सुल्तान","नूरजहाँ","जहाँआरा","मुमताज"],0],
+["बलबन की नीति किस नाम से प्रसिद्ध है?","Balban's policy was known as what?",["रक्त और लौह","सुलह-ए-कुल","दीन-ए-इलाही","धर्म नीति"],0],
+["अलाउद्दीन खिलजी की बाजार नीति का उद्देश्य क्या था?","What was the purpose of Alauddin Khalji's market policy?",["वस्तुओं की कीमत नियंत्रित रखना","कर समाप्त करना","व्यापार बंद करना","सैन्य सेवा समाप्त करना"],0,"SSC","PYQ • SSC History compilation"],
+["मुहम्मद बिन तुगलक ने राजधानी कहाँ स्थानांतरित की?","Where did Muhammad bin Tughlaq shift the capital?",["दौलताबाद","आगरा","लाहौर","कन्नौज"],0],
+["मुहम्मद बिन तुगलक की सांकेतिक मुद्रा किस धातु की थी?","The token currency was mainly made of which metals?",["तांबा/पीतल","सोना","चाँदी","लोहा"],0],
+["फिरोजशाह तुगलक किस कार्य के लिए प्रसिद्ध था?","Firoz Shah Tughlaq was known for what?",["नहर निर्माण","रेलवे","समुद्री विजय","मुद्रण"],0],
+["इब्न बतूता किसके समय भारत आया?","Ibn Battuta visited India during whose reign?",["मुहम्मद बिन तुगलक","अलाउद्दीन खिलजी","बलबन","फिरोजशाह"],0],
+["तैमूर ने भारत पर आक्रमण कब किया?","When did Timur invade India?",["1398","1298","1498","1526"],0],
+["लोदी वंश किस मूल का था?","The Lodi dynasty was of which origin?",["अफगान","तुर्क","मंगोल","राजपूत"],0],
+["प्रथम पानीपत का युद्ध कब हुआ?","When was the First Battle of Panipat fought?",["1526","1556","1761","1576"],0,"SSC","PYQ • SSC History compilation"],
+["प्रथम पानीपत में बाबर ने किसे हराया?","Whom did Babur defeat at Panipat?",["इब्राहिम लोदी","राणा सांगा","शेरशाह","हुमायूँ"],0],
+["बाबर की आत्मकथा कौन-सी है?","What is Babur's autobiography?",["बाबरनामा","अकबरनामा","तुजुक-ए-जहाँगीरी","आइन-ए-अकबरी"],0],
+["चौसा के युद्ध में हुमायूँ को किसने हराया?","Who defeated Humayun at Chausa?",["शेरशाह सूरी","बाबर","अकबर","बहादुर शाह"],0],
+["कन्नौज के युद्ध में हुमायूँ को किसने हराया?","Who defeated Humayun at Kannauj?",["शेरशाह सूरी","बाबर","अकबर","इब्राहिम लोदी"],0],
+["शेरशाह ने किस प्रसिद्ध सड़क का विकास किया?","Which famous road did Sher Shah develop?",["ग्रैंड ट्रंक रोड","रेड रोड","दक्कन रोड","मुगल रोड"],0],
+["शेरशाह की प्रसिद्ध चाँदी की मुद्रा क्या थी?","What was Sher Shah's famous silver coin?",["रुपया","टंका","दीनार","जिटल"],0],
+["द्वितीय पानीपत में अकबर ने किसे हराया?","Whom did Akbar's forces defeat at Second Panipat?",["हेमू","इब्राहिम लोदी","राणा प्रताप","शेरशाह"],0],
+["अकबर का प्रारंभिक संरक्षक कौन था?","Who was Akbar's early regent?",["बैरम खाँ","टोडरमल","मानसिंह","अबुल फजल"],0],
+["मनसबदारी व्यवस्था किससे संबंधित थी?","The Mansabdari system was related to what?",["प्रशासन एवं सैन्य पद","केवल धर्म","व्यापार","कृषि"],0],
+["दीन-ए-इलाही किसने शुरू किया?","Who introduced Din-i-Ilahi?",["अकबर","जहाँगीर","शाहजहाँ","औरंगजेब"],0],
+["इबादतखाना कहाँ था?","Where was the Ibadat Khana located?",["फतेहपुर सीकरी","आगरा","दिल्ली","लाहौर"],0],
+["आइन-ए-अकबरी के लेखक कौन थे?","Who wrote Ain-i-Akbari?",["अबुल फजल","बदायूँनी","फैजी","अमीर खुसरो"],0],
+["तुजुक-ए-जहाँगीरी किसकी आत्मकथा है?","Tuzuk-i-Jahangiri is the autobiography of whom?",["जहाँगीर","अकबर","शाहजहाँ","बाबर"],0],
+["नूरजहाँ किस मुगल शासक के समय प्रभावशाली थीं?","Nur Jahan was influential during whose reign?",["जहाँगीर","अकबर","शाहजहाँ","औरंगजेब"],0],
+["ताजमहल किसने बनवाया?","Who commissioned the Taj Mahal?",["शाहजहाँ","अकबर","जहाँगीर","औरंगजेब"],0,"SSC","PYQ • SSC History compilation"],
+["मयूर सिंहासन किससे संबंधित था?","The Peacock Throne is associated with whom?",["शाहजहाँ","अकबर","जहाँगीर","औरंगजेब"],0],
+["मुगल साम्राज्य का सर्वाधिक विस्तार किसके समय हुआ?","The Mughal Empire reached its greatest extent under whom?",["औरंगजेब","अकबर","शाहजहाँ","जहाँगीर"],0,"SSC","PYQ • SSC History compilation"],
+["औरंगजेब ने जजिया पुनः कब लगाया?","When did Aurangzeb reimpose Jizya?",["1679","1658","1707","1666"],0],
+["शिवाजी का राज्याभिषेक कब हुआ?","When was Shivaji crowned?",["1674","1659","1680","1707"],0],
+["शिवाजी की मंत्रिपरिषद क्या कहलाती थी?","What was Shivaji's council called?",["अष्टप्रधान","नवरत्न","दशमंडल","दीवान"],0],
+["मराठा शासन में चौथ क्या थी?","What was Chauth under the Marathas?",["एक प्रकार का कर","सैन्य पद","मुद्रा","धार्मिक अनुष्ठान"],0],
+["विजयनगर साम्राज्य की स्थापना किसने की?","Who founded the Vijayanagara Empire?",["हरिहर और बुक्का","कृष्णदेवराय","अलाउद्दीन खिलजी","शेरशाह"],0],
+["कृष्णदेवराय किस वंश से संबंधित थे?","Krishnadevaraya belonged to which dynasty?",["तुलुव वंश","संगम वंश","सालुव वंश","अरविदु वंश"],0],
+["तालिकोटा का युद्ध कब हुआ?","When was the Battle of Talikota fought?",["1565","1526","1556","1600"],0],
+["बहमनी राज्य का संस्थापक कौन था?","Who founded the Bahmani kingdom?",["अलाउद्दीन हसन बहमन शाह","मुहम्मद बिन तुगलक","अहमद निजाम शाह","इब्राहिम आदिल शाह"],0],
+["मोइनुद्दीन चिश्ती किस सिलसिले से थे?","Moinuddin Chishti belonged to which Sufi order?",["चिश्ती","सुहरावर्दी","नक्शबंदी","कादरी"],0],
+["निजामुद्दीन औलिया किस सिलसिले से थे?","Nizamuddin Auliya belonged to which Sufi order?",["चिश्ती","कादरी","नक्शबंदी","सुहरावर्दी"],0],
+["कबीर किस आंदोलन से जुड़े थे?","Kabir was associated with which movement?",["भक्ति आंदोलन","स्वदेशी","खिलाफत","सविनय अवज्ञा"],0],
+["सिख धर्म के संस्थापक कौन थे?","Who founded Sikhism?",["गुरु नानक","गुरु अर्जन","गुरु गोबिंद सिंह","गुरु तेग बहादुर"],0],
+["आदि ग्रंथ का संकलन किसने कराया?","Who compiled the Adi Granth?",["गुरु अर्जन देव","गुरु नानक","गुरु गोबिंद सिंह","गुरु रामदास"],0],
+["खालसा पंथ की स्थापना किसने की?","Who founded the Khalsa Panth?",["गुरु गोबिंद सिंह","गुरु अर्जन","गुरु नानक","गुरु तेग बहादुर"],0],
+["खालसा पंथ की स्थापना कब हुई?","When was the Khalsa Panth founded?",["1699","1605","1707","1675"],0],
+["रामचरितमानस के लेखक कौन हैं?","Who wrote Ramcharitmanas?",["तुलसीदास","सूरदास","कबीर","चैतन्य"],0],
+["अल-बिरूनी की पुस्तक कौन-सी है?","What is Al-Biruni's famous work?",["किताब-उल-हिंद","बाबरनामा","इंडिका","अकबरनामा"],0],
+["गोल गुम्बज कहाँ है?","Where is Gol Gumbaz located?",["बीजापुर","आगरा","दिल्ली","ग्वालियर"],0],
+["चारमीनार किसने बनवाया?","Who built the Charminar?",["मुहम्मद कुली कुतुब शाह","अकबर","शाहजहाँ","औरंगजेब"],0],
+
+/* ===== MODERN HISTORY ===== */
+
+["वास्को-डि-गामा भारत में कहाँ पहुँचा?","Where did Vasco da Gama land in India?",["कालीकट","सूरत","गोवा","मुंबई"],0],
+["वास्को-डि-गामा भारत कब पहुँचा?","When did Vasco da Gama reach India?",["1498","1492","1505","1510"],0],
+["ईस्ट इंडिया कंपनी की स्थापना कब हुई?","When was the East India Company established?",["1600","1599","1707","1757"],0],
+["प्लासी का युद्ध कब हुआ?","When was the Battle of Plassey fought?",["1757","1764","1773","1857"],0,"SSC","PYQ • SSC History compilation"],
+["बक्सर का युद्ध कब हुआ?","When was the Battle of Buxar fought?",["1764","1757","1772","1857"],0],
+["कंपनी को बंगाल की दीवानी कब मिली?","When did the Company obtain Diwani of Bengal?",["1765","1757","1773","1784"],0,"SSC","PYQ • SSC History compilation"],
+["बंगाल में द्वैध शासन किसने शुरू किया?","Who introduced Dual Government in Bengal?",["रॉबर्ट क्लाइव","वॉरेन हेस्टिंग्स","कॉर्नवालिस","डलहौजी"],0],
+["बंगाल का पहला गवर्नर-जनरल कौन था?","Who was the first Governor-General of Bengal?",["वॉरेन हेस्टिंग्स","रॉबर्ट क्लाइव","कॉर्नवालिस","वेलेजली"],0,"SSC","PYQ • SSC History compilation"],
+["रेगुलेटिंग एक्ट कब पारित हुआ?","When was the Regulating Act passed?",["1773","1784","1793","1858"],0],
+["पिट्स इंडिया एक्ट कब आया?","When was Pitt's India Act passed?",["1784","1773","1793","1813"],0],
+["स्थायी बंदोबस्त किसने लागू किया?","Who introduced Permanent Settlement?",["लॉर्ड कॉर्नवालिस","लॉर्ड वेलेजली","लॉर्ड डलहौजी","लॉर्ड रिपन"],0],
+["सहायक संधि किससे संबंधित है?","Subsidiary Alliance is associated with whom?",["लॉर्ड वेलेजली","लॉर्ड डलहौजी","कॉर्नवालिस","कैनिंग"],0],
+["हड़प नीति किसने अपनाई?","Who introduced the Doctrine of Lapse?",["लॉर्ड डलहौजी","लॉर्ड वेलेजली","लॉर्ड कैनिंग","लॉर्ड रिपन"],0,"SSC","PYQ • SSC History compilation"],
+["भारत की पहली यात्री रेल कब चली?","When did India's first passenger railway run?",["1853","1857","1861","1848"],0],
+["भारत की पहली रेल किन स्थानों के बीच चली?","India's first railway ran between which places?",["बंबई और ठाणे","दिल्ली और आगरा","कलकत्ता और पटना","चेन्नई और बेंगलुरु"],0],
+["1857 के विद्रोह का तात्कालिक कारण क्या था?","What was the immediate cause of the Revolt of 1857?",["चर्बी वाले कारतूस","स्थायी बंदोबस्त","सहायक संधि","नमक कर"],0],
+["1857 का विद्रोह सबसे पहले कहाँ शुरू हुआ?","Where did the Revolt of 1857 first break out?",["मेरठ","दिल्ली","कानपुर","लखनऊ"],0],
+["1857 में दिल्ली में किसे नेता घोषित किया गया?","Who was declared leader at Delhi in 1857?",["बहादुर शाह जफर","नाना साहेब","कुंवर सिंह","तात्या टोपे"],0],
+["1857 में कानपुर का नेतृत्व किसने किया?","Who led the revolt at Kanpur?",["नाना साहेब","कुंवर सिंह","बहादुर शाह","बेगम हजरत महल"],0],
+["1857 में लखनऊ का नेतृत्व किसने किया?","Who led the revolt at Lucknow?",["बेगम हजरत महल","रानी लक्ष्मीबाई","नाना साहेब","तात्या टोपे"],0],
+["1857 में झाँसी का नेतृत्व किसने किया?","Who led the revolt at Jhansi?",["रानी लक्ष्मीबाई","बेगम हजरत महल","नाना साहेब","कुंवर सिंह"],0],
+["1857 में बिहार का प्रमुख नेता कौन था?","Who was a major leader in Bihar in 1857?",["कुंवर सिंह","नाना साहेब","तात्या टोपे","खान बहादुर खान"],0],
+["बल्लभगढ़ के अंतिम शासक कौन थे?","Who was the last ruler of Ballabhgarh?",["नाहर सिंह","राव तुलाराम","बख्त खान","तात्या टोपे"],0,"HSSC","PYQ • HSSC CET Group-C • 26 July 2025 • Shift 1"],
+["भारत शासन अधिनियम 1858 का प्रमुख परिणाम क्या था?","What was the major result of Government of India Act 1858?",["शासन क्राउन के अधीन आया","कंपनी को अधिक अधिकार मिले","भारत स्वतंत्र हुआ","कंपनी शासन बढ़ा"],0,"SSC","PYQ • SSC History compilation"],
+["भारतीय राष्ट्रीय कांग्रेस की स्थापना कब हुई?","When was the INC founded?",["1885","1886","1905","1919"],0,"SSC","PYQ • SSC History compilation"],
+["कांग्रेस के प्रथम अध्यक्ष कौन थे?","Who was the first INC president?",["डब्ल्यू. सी. बनर्जी","दादाभाई नौरोजी","ए. ओ. ह्यूम","गोखले"],0],
+["बंगाल विभाजन कब हुआ?","When was Bengal partitioned?",["1905","1906","1907","1911"],0],
+["स्वदेशी आंदोलन किस घटना के विरोध में शुरू हुआ?","Swadeshi Movement began against which event?",["बंगाल विभाजन","रॉलेट एक्ट","साइमन कमीशन","नमक कानून"],0],
+["मुस्लिम लीग की स्थापना कब हुई?","When was the Muslim League founded?",["1906","1905","1907","1916"],0],
+["मुस्लिम लीग की स्थापना कहाँ हुई?","Where was the Muslim League founded?",["ढाका","लखनऊ","लाहौर","कराची"],0],
+["कांग्रेस का सूरत विभाजन कब हुआ?","When did the Surat Split occur?",["1907","1905","1911","1916"],0],
+["मॉर्ले-मिंटो सुधार किस अधिनियम से जुड़े हैं?","Morley-Minto reforms are associated with which Act?",["1909 का भारतीय परिषद अधिनियम","1919 का अधिनियम","1935 का अधिनियम","1773 का अधिनियम"],0],
+["होमरूल आंदोलन से कौन जुड़े थे?","Who were associated with the Home Rule Movement?",["तिलक और एनी बेसेंट","गांधी और नेहरू","पटेल और बोस","गोखले और नौरोजी"],0],
+["लखनऊ समझौता कब हुआ?","When was the Lucknow Pact signed?",["1916","1907","1919","1920"],0],
+["चंपारण सत्याग्रह कब हुआ?","When did Champaran Satyagraha occur?",["1917","1918","1919","1920"],0],
+["खेड़ा सत्याग्रह कब हुआ?","When did Kheda Satyagraha occur?",["1918","1917","1919","1922"],0],
+["रॉलेट एक्ट कब पारित हुआ?","When was the Rowlatt Act passed?",["1919","1918","1920","1930"],0],
+["जलियांवाला बाग हत्याकांड कब हुआ?","When did the Jallianwala Bagh massacre occur?",["13 अप्रैल 1919","15 अगस्त 1919","26 जनवरी 1920","8 अगस्त 1942"],0],
+["जलियांवाला बाग में गोली चलाने का आदेश किसने दिया?","Who ordered the firing at Jallianwala Bagh?",["जनरल डायर","लॉर्ड इरविन","लॉर्ड कर्जन","जनरल निकोलसन"],0],
+["असहयोग आंदोलन कब शुरू हुआ?","When was the Non-Cooperation Movement launched?",["1920","1919","1922","1930"],0,"SSC","PYQ • SSC History compilation"],
+["चौरी-चौरा की घटना कब हुई?","When did the Chauri Chaura incident occur?",["1922","1920","1921","1930"],0],
+["चौरी-चौरा के बाद कौन-सा आंदोलन वापस लिया गया?","Which movement was withdrawn after Chauri Chaura?",["असहयोग आंदोलन","सविनय अवज्ञा","भारत छोड़ो","स्वदेशी"],0],
+["स्वराज पार्टी की स्थापना किसने की?","Who founded the Swaraj Party?",["सी. आर. दास और मोतीलाल नेहरू","गांधी और पटेल","नेहरू और बोस","तिलक और बेसेंट"],0],
+["साइमन कमीशन भारत कब आया?","When did the Simon Commission arrive in India?",["1928","1927","1929","1930"],0],
+["नेहरू रिपोर्ट कब आई?","When was the Nehru Report presented?",["1928","1927","1929","1930"],0],
+["पूर्ण स्वराज्य का प्रस्ताव किस अधिवेशन में पारित हुआ?","At which session was Purna Swaraj adopted?",["लाहौर अधिवेशन 1929","सूरत अधिवेशन","लखनऊ अधिवेशन","कराची अधिवेशन"],0,"SSC","PYQ • SSC History compilation"],
+["लाहौर कांग्रेस 1929 के अध्यक्ष कौन थे?","Who presided over Lahore Congress 1929?",["जवाहरलाल नेहरू","महात्मा गांधी","सरदार पटेल","सुभाष बोस"],0],
+["दांडी मार्च किस आंदोलन से संबंधित था?","Dandi March was associated with which movement?",["सविनय अवज्ञा आंदोलन","असहयोग आंदोलन","भारत छोड़ो आंदोलन","स्वदेशी आंदोलन"],0,"SSC","PYQ • SSC History compilation"],
+["दांडी मार्च कब शुरू हुआ?","When did the Dandi March begin?",["1930","1929","1931","1932"],0],
+["गांधी-इरविन समझौता कब हुआ?","When was the Gandhi-Irwin Pact signed?",["1931","1930","1932","1942"],0],
+["पूना पैक्ट कब हुआ?","When was the Poona Pact signed?",["1932","1931","1935","1942"],0],
+["भारत शासन अधिनियम 1935 की प्रमुख विशेषता क्या थी?","What was a major feature of Government of India Act 1935?",["प्रांतीय स्वायत्तता","पूर्ण स्वतंत्रता","भारत विभाजन","राष्ट्रपति शासन"],0,"SSC","PYQ • SSC History compilation"],
+["क्रिप्स मिशन भारत कब आया?","When did the Cripps Mission come to India?",["1942","1940","1945","1946"],0],
+["भारत छोड़ो आंदोलन कब शुरू हुआ?","When was the Quit India Movement launched?",["1942","1940","1941","1946"],0,"SSC","PYQ • SSC History compilation"],
+["भारत छोड़ो प्रस्ताव कब पारित हुआ?","When was the Quit India resolution passed?",["8 अगस्त 1942","15 अगस्त 1942","9 अगस्त 1942","26 जनवरी 1942"],0],
+["'करो या मरो' का नारा किसने दिया?","Who gave the slogan 'Do or Die'?",["महात्मा गांधी","नेहरू","पटेल","सुभाष बोस"],0],
+["आजाद हिंद सरकार की घोषणा कब हुई?","When was the Provisional Government of Free India proclaimed?",["21 अक्टूबर 1943","8 अगस्त 1942","26 जनवरी 1943","15 अगस्त 1944"],0,"SSC","PYQ • SSC History compilation"],
+["आजाद हिंद सरकार की घोषणा कहाँ हुई?","Where was the Provisional Government of Free India proclaimed?",["सिंगापुर","दिल्ली","बर्लिन","टोक्यो"],0],
+["कैबिनेट मिशन भारत कब आया?","When did the Cabinet Mission come to India?",["1946","1945","1942","1947"],0],
+["माउंटबेटन योजना कब घोषित हुई?","When was the Mountbatten Plan announced?",["3 जून 1947","15 अगस्त 1947","16 अगस्त 1946","26 जनवरी 1947"],0],
+["भारतीय स्वतंत्रता अधिनियम कब पारित हुआ?","When was the Indian Independence Act passed?",["1947","1946","1948","1950"],0],
+["संविधान सभा की पहली बैठक कब हुई?","When did the Constituent Assembly first meet?",["9 दिसंबर 1946","26 नवंबर 1949","15 अगस्त 1947","26 जनवरी 1950"],0],
+["भारतीय संविधान कब अपनाया गया?","When was the Constitution of India adopted?",["26 नवंबर 1949","15 अगस्त 1947","26 जनवरी 1950","9 दिसंबर 1946"],0],
+["भारत गणराज्य कब बना?","When did India become a republic?",["26 जनवरी 1950","15 अगस्त 1947","26 नवंबर 1949","9 दिसंबर 1946"],0],
+["संविधान की प्रारूप समिति के अध्यक्ष कौन थे?","Who chaired the Drafting Committee?",["डॉ. बी. आर. आंबेडकर","राजेंद्र प्रसाद","नेहरू","सरदार पटेल"],0],
+["उद्देश्य प्रस्ताव किसने प्रस्तुत किया?","Who moved the Objectives Resolution?",["जवाहरलाल नेहरू","आंबेडकर","राजेंद्र प्रसाद","सरदार पटेल"],0],
+["पहले व्यक्तिगत सत्याग्रही कौन थे?","Who was the first Individual Satyagrahi?",["विनोबा भावे","नेहरू","पटेल","राजेंद्र प्रसाद"],0],
+["महात्मा गांधी भारत कब लौटे?","When did Mahatma Gandhi return to India?",["1915","1914","1916","1920"],0],
+["हिंद स्वराज किसने लिखा?","Who wrote Hind Swaraj?",["महात्मा गांधी","जवाहरलाल नेहरू","तिलक","सुभाष बोस"],0],
+["केसरी समाचारपत्र किसने शुरू किया?","Who started the newspaper Kesari?",["बाल गंगाधर तिलक","महात्मा गांधी","गोखले","लाला लाजपत राय"],0],
+["अल-हिलाल किसने प्रकाशित किया?","Who published Al-Hilal?",["मौलाना अबुल कलाम आजाद","गांधी","तिलक","सुभाष बोस"],0],
+["गदर पार्टी की स्थापना कब हुई?","When was the Ghadar Party founded?",["1913","1905","1915","1920"],0],
+["काकोरी कांड कब हुआ?","When did the Kakori incident occur?",["1925","1927","1928","1930"],0],
+["भगत सिंह और चंद्रशेखर आजाद किस संगठन से जुड़े थे?","Bhagat Singh and Chandrashekhar Azad were associated with which organization?",["HSRA","INC","Muslim League","Home Rule League"],0],
+["सांडर्स की हत्या कब हुई?","When was Saunders assassinated?",["1928","1925","1929","1931"],0],
+["केंद्रीय विधानसभा में बम की घटना कब हुई?","When did the Central Assembly bombing occur?",["1929","1928","1930","1931"],0],
+["भगत सिंह, राजगुरु और सुखदेव को कब फाँसी दी गई?","When were Bhagat Singh, Rajguru and Sukhdev executed?",["23 मार्च 1931","15 अगस्त 1930","26 जनवरी 1931","8 अप्रैल 1931"],0],
+["बारडोली सत्याग्रह के नेता कौन थे?","Who led the Bardoli Satyagraha?",["सरदार वल्लभभाई पटेल","महात्मा गांधी","नेहरू","सुभाष बोस"],0],
+["बारडोली सत्याग्रह कब हुआ?","When did Bardoli Satyagraha occur?",["1928","1927","1930","1932"],0],
+["ब्रह्म समाज की स्थापना किसने की?","Who founded Brahmo Samaj?",["राजा राममोहन राय","दयानंद सरस्वती","विवेकानंद","ज्योतिबा फुले"],0],
+["ब्रह्म समाज की स्थापना कब हुई?","When was Brahmo Samaj founded?",["1828","1875","1897","1885"],0],
+["आर्य समाज की स्थापना किसने की?","Who founded Arya Samaj?",["स्वामी दयानंद सरस्वती","राजा राममोहन राय","विवेकानंद","फुले"],0],
+["आर्य समाज की स्थापना कब हुई?","When was Arya Samaj founded?",["1875","1828","1897","1885"],0],
+["रामकृष्ण मिशन की स्थापना किसने की?","Who founded Ramakrishna Mission?",["स्वामी विवेकानंद","रामकृष्ण परमहंस","दयानंद सरस्वती","राजा राममोहन राय"],0],
+["सत्यशोधक समाज की स्थापना किसने की?","Who founded Satyashodhak Samaj?",["ज्योतिबा फुले","राजा राममोहन राय","दयानंद सरस्वती","विवेकानंद"],0],
+["सती प्रथा का उन्मूलन कब हुआ?","When was Sati abolished?",["1829","1856","1885","1905"],0],
+["विधवा पुनर्विवाह अधिनियम कब पारित हुआ?","When was the Widow Remarriage Act passed?",["1856","1829","1885","1905"],0],
+["वुड्स डिस्पैच कब आया?","When was Wood's Despatch issued?",["1854","1856","1882","1904"],0],
+["हंटर आयोग 1882 किस क्षेत्र से संबंधित था?","Hunter Commission 1882 was related to which field?",["शिक्षा","पुलिस","सेना","रेलवे"],0],
+["इल्बर्ट बिल विवाद कब हुआ?","When did the Ilbert Bill controversy occur?",["1883","1885","1905","1919"],0],
+["वर्नाक्युलर प्रेस एक्ट कब पारित हुआ?","When was the Vernacular Press Act passed?",["1878","1858","1885","1905"],0],
+["फॉरवर्ड ब्लॉक की स्थापना किसने की?","Who founded the Forward Bloc?",["सुभाष चंद्र बोस","नेहरू","पटेल","गांधी"],0],
+["फॉरवर्ड ब्लॉक की स्थापना कब हुई?","When was the Forward Bloc founded?",["1939","1937","1940","1942"],0],
+["'इंकलाब जिंदाबाद' को लोकप्रिय बनाने में किसका योगदान था?","Who popularized 'Inquilab Zindabad'?",["भगत सिंह","गांधी","नेहरू","पटेल"],0],
+["'स्वराज मेरा जन्मसिद्ध अधिकार है' किसने कहा?","Who said 'Swaraj is my birthright'?",["बाल गंगाधर तिलक","गांधी","गोखले","लाला लाजपत राय"],0],
+["'वंदे मातरम्' के रचयिता कौन हैं?","Who wrote Vande Mataram?",["बंकिमचंद्र चट्टोपाध्याय","रवींद्रनाथ टैगोर","सरोजिनी नायडू","अरविंद घोष"],0],
+["'जन गण मन' के रचयिता कौन हैं?","Who composed Jana Gana Mana?",["रवींद्रनाथ टैगोर","बंकिमचंद्र","इकबाल","भारतेंदु"],0],
+["'डिस्कवरी ऑफ इंडिया' किसने लिखी?","Who wrote The Discovery of India?",["जवाहरलाल नेहरू","महात्मा गांधी","सरदार पटेल","सुभाष बोस"],0],
+["'इंडिया विंस फ्रीडम' के लेखक कौन थे?","Who wrote India Wins Freedom?",["मौलाना अबुल कलाम आजाद","नेहरू","गांधी","पटेल"],0],
+["दादाभाई नौरोजी किस सिद्धांत से जुड़े हैं?","Dadabhai Naoroji is associated with which theory?",["धन निकासी सिद्धांत","द्वैध शासन","हड़प नीति","सहायक संधि"],0],
+["कांग्रेस की पहली महिला अध्यक्ष कौन थीं?","Who was the first woman president of INC?",["एनी बेसेंट","सरोजिनी नायडू","सुचेता कृपलानी","अरुणा आसफ अली"],0],
+["कांग्रेस की पहली भारतीय महिला अध्यक्ष कौन थीं?","Who was the first Indian woman president of INC?",["सरोजिनी नायडू","एनी बेसेंट","सुचेता कृपलानी","विजयलक्ष्मी पंडित"],0],
+["रवींद्रनाथ टैगोर को नोबेल पुरस्कार किस कृति के लिए मिला?","For which work did Tagore receive the Nobel Prize?",["गीतांजलि","गोरा","घरे-बाइरे","मानसी"],0],
+["रवींद्रनाथ टैगोर को नोबेल पुरस्कार कब मिला?","When did Tagore receive the Nobel Prize?",["1913","1911","1915","1920"],0]
+
+];
+
+/* =====================================================
+   IMPORTANT: KEEP EXACTLY 160 QUESTIONS
+===================================================== */
+
+console.log("Total questions:",questions.length);
+
+
+/* =====================================================
+   DUPLICATE CHECK
+===================================================== */
+
+function norm(s){
+return String(s).toLowerCase()
+.replace(/[०-९]/g,d=>"0123456789"["०१२३४५६७८९".indexOf(d)])
+.replace(/[\s\W_]+/g,"");
+}
+
+(function(){
+const seen=new Map(),dups=[];
+questions.forEach((q,i)=>{
+const key=norm(q[0])+"|"+norm(q[1]);
+if(seen.has(key))dups.push([seen.get(key)+1,i+1]);
+else seen.set(key,i);
+});
+if(dups.length)console.warn("Duplicate questions:",dups);
+})();
+
+
+/* =====================================================
+   QUIZ STATE
+===================================================== */
+
+let filter="SSC";
+let pool=[];
+let current=0;
+let answers=[];
+let submitted=false;
+
+
+/* =====================================================
+   FILTER
+===================================================== */
+
+function choose(type,btn){
+
+filter=type;
+
+document.querySelectorAll(".filter")
+.forEach(x=>x.classList.remove("active"));
+
+btn.classList.add("active");
+}
+
+
+/* =====================================================
+   SHUFFLE
+===================================================== */
+
+function shuffle(a){
+let x=[...a];
+
+for(let i=x.length-1;i>0;i--){
+let j=Math.floor(Math.random()*(i+1));
+[x[i],x[j]]=[x[j],x[i]];
+}
+
+return x;
+}
+
+
+/* =====================================================
+   START QUIZ
+===================================================== */
+
+function startQuiz(){
+
+if(filter==="SSC")
+pool=questions.filter(q=>q[4]==="SSC");
+
+else if(filter==="HSSC")
+pool=questions.filter(q=>q[4]==="HSSC");
+
+else
+pool=[...questions];
+
+/*
+  यदि SSC/HSSC में केवल सत्यापित/tagged PYQ हैं,
+  तो वही दिखेंगे। Practice को गलत तरीके से PYQ नहीं बनाया गया।
+*/
+
+pool=shuffle(pool).map(q=>{
+
+let opts=q[2].map((text,i)=>({
+text:text,
+correct:i===q[3]
+}));
+
+opts=shuffle(opts);
+
+return {
+hi:q[0],
+en:q[1],
+options:opts,
+type:q[4]||"Practice",
+exam:q[5]||"For Practice"
+};
+
+});
+
+if(!pool.length){
+alert("इस filter में अभी कोई tagged question उपलब्ध नहीं है। कृपया All Exam चुनें।");
+return;
+}
+
+current=0;
+answers=new Array(pool.length).fill(null);
+submitted=false;
+
+document.getElementById("home").style.display="none";
+document.querySelector(".selector").style.display="none";
+document.getElementById("result").style.display="none";
+document.getElementById("quiz").style.display="block";
+
+render();
+window.scrollTo(0,0);
+}
+
+
+/* =====================================================
+   RENDER
+===================================================== */
+
+function render(){
+
+let q=pool[current];
+
+document.getElementById("counter").textContent=
+`Question ${current+1} / ${pool.length}`;
+
+document.getElementById("answered").textContent=
+`Answered: ${answers.filter(x=>x!==null).length}`;
+
+document.getElementById("qno").textContent=
+`प्रश्न ${current+1}`;
+
+document.getElementById("qhi").textContent=q.hi;
+document.getElementById("qen").textContent=q.en;
+
+document.getElementById("badge").textContent=
+q.exam||"For Practice";
+
+let box=document.getElementById("options");
+box.innerHTML="";
+
+q.options.forEach((o,i)=>{
+
+let b=document.createElement("button");
+b.className="option";
+
+if(answers[current]===i)
+b.classList.add("selected");
+
+b.textContent=
+String.fromCharCode(65+i)+". "+o.text;
+
+b.onclick=()=>select(i);
+
+box.appendChild(b);
+});
+
+document.getElementById("bar").style.width=
+((current+1)/pool.length*100)+"%";
+
+document.getElementById("prev").disabled=
+current===0;
+
+document.getElementById("next").style.display=
+current===pool.length-1?"none":"block";
+
+let submit=document.getElementById("submit");
+
+submit.style.display="block";
+
+if(current===pool.length-1)
+submit.textContent="🚀 SUBMIT TEST & SEE RESULT";
+else
+submit.textContent="✅ SUBMIT TEST";
+}
+
+
+/* =====================================================
+   SELECT — NO ANSWER REVEAL
+===================================================== */
+
+function select(i){
+
+if(submitted)return;
+
+answers[current]=i;
+render();
+}
+
+
+/* =====================================================
+   NEXT / PREVIOUS
+===================================================== */
+
+function nextQ(){
+
+if(current<pool.length-1){
+current++;
+render();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+}
+
+function prevQ(){
+
+if(current>0){
+current--;
+render();
+window.scrollTo({top:0,behavior:"smooth"});
+}
+}
+
+
+/* =====================================================
+   SUBMIT
+===================================================== */
+
+function submitQuiz(){
+
+if(submitted)return;
+
+let skipped=
+answers.filter(x=>x===null).length;
+
+let msg=skipped
+?`आपके ${skipped} प्रश्न skipped हैं। क्या आप Test Submit करना चाहते हैं?`
+:"क्या आप Test Submit करना चाहते हैं?";
+
+if(!confirm(msg))return;
+
+submitted=true;
+
+let correct=0,wrong=0;
+
+pool.forEach((q,i)=>{
+
+if(answers[i]===null)return;
+
+if(q.options[answers[i]].correct)
+correct++;
+else
+wrong++;
+});
+
+let attempted=correct+wrong;
+let marks=correct-(wrong*.25);
+let percentage=Math.max(0,(marks/pool.length)*100);
+
+document.getElementById("total").textContent=pool.length;
+document.getElementById("attempted").textContent=attempted;
+document.getElementById("correct").textContent=correct;
+document.getElementById("wrong").textContent=wrong;
+document.getElementById("skipped").textContent=skipped;
+
+document.getElementById("marks").textContent=
+marks.toFixed(2);
+
+document.getElementById("percent").textContent=
+percentage.toFixed(2)+"%";
+
+document.getElementById("pass").innerHTML=
+percentage>=40
+?"🟢 <b>PASS</b> — Congratulations!"
+:"🔴 <b>FAIL</b> — Keep Practising!";
+
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+
+/* =====================================================
+   REVIEW
+===================================================== */
+
+function reviewAnswers(){
+
+if(!submitted)return;
+
+let box=document.getElementById("review");
+
+if(box.style.display==="block"){
+box.style.display="none";
+return;
+}
+
+box.innerHTML="";
+
+pool.forEach((q,i)=>{
+
+let selected=answers[i];
+let correct=q.options.findIndex(o=>o.correct);
+
+let div=document.createElement("div");
+
+if(selected===null)
+div.className="reviewItem skip";
+else if(selected===correct)
+div.className="reviewItem correct";
+else
+div.className="reviewItem wrong";
+
+let status=
+selected===null
+?`<div class="reviewA yellow">⏭️ Skipped</div>`
+:selected===correct
+?`<div class="reviewA green">✅ Correct</div>`
+:`<div class="reviewA red">❌ Wrong</div>`;
+
+let your=
+selected===null
+?"कोई उत्तर नहीं चुना"
+:q.options[selected].text;
+
+let right=q.options[correct].text;
+
+div.innerHTML=`
+<div class="reviewQ">Q${i+1}. ${q.hi}</div>
+<div class="qen">${q.en}</div>
+${status}
+<div class="reviewA"><b>आपका उत्तर:</b> ${your}</div>
+<div class="reviewA green"><b>सही उत्तर:</b> ${right}</div>
+<div class="reviewA" style="color:#aebce0">${q.exam}</div>
+`;
+
+box.appendChild(div);
+});
+
+box.style.display="block";
+}
+
+
+/* =====================================================
+   RETEST
+===================================================== */
+
+function retest(){
+
+document.getElementById("result").style.display="none";
+document.getElementById("review").style.display="none";
+
+document.getElementById("home").style.display="block";
+document.querySelector(".selector").style.display="block";
+
+window.scrollTo({top:0,behavior:"smooth"});
+}
+
+</script>
+</body>
+</html>
