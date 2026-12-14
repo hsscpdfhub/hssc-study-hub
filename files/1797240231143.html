@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Parks & Wildlife Sanctuaries Quiz - By Anil</title>
+    <style>
+        :root {
+            --primary: #1a5f7a;
+            --secondary: #159895;
+            --accent: #eb455f;
+            --bg: #f0f4f8;
+            --white: #ffffff;
+            --text: #2d3436;
+            --correct: #27ae60;
+            --wrong: #c0392b;
+        }
+
+        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        body { background-color: var(--bg); color: var(--text); margin: 0; padding: 0; display: flex; justify-content: center; min-height: 100vh; }
+        
+        #main-container { width: 100%; max-width: 600px; background: var(--white); min-height: 100vh; position: relative; box-shadow: 0 0 20px rgba(0,0,0,0.1); }
+
+        /* Opening Page */
+        .page { padding: 20px; display: none; }
+        .active { display: block; }
+        .center { text-align: center; }
+        .icon-box { font-size: 60px; margin: 20px 0; }
+        .branding { font-weight: bold; color: var(--secondary); margin-bottom: 5px; }
+        h1 { margin: 10px 0; font-size: 24px; color: var(--primary); }
+        .q-count { background: var(--primary); color: white; padding: 5px 15px; border-radius: 20px; display: inline-block; margin: 10px 0; font-weight: bold; }
+        .tg-link { display: block; background: #0088cc; color: white; text-decoration: none; padding: 12px; border-radius: 8px; margin: 20px 0; font-weight: bold; }
+        .start-btn { background: var(--secondary); color: white; border: none; padding: 15px 40px; font-size: 18px; border-radius: 30px; cursor: pointer; width: 100%; font-weight: bold; }
+
+        /* Quiz Page */
+        .quiz-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px; }
+        .progress-container { width: 100%; height: 8px; background: #eee; border-radius: 4px; margin-bottom: 20px; }
+        #progress-bar { height: 100%; background: var(--secondary); width: 0%; border-radius: 4px; transition: 0.3s; }
+        .question-box { margin-bottom: 20px; }
+        .q-text { font-size: 18px; font-weight: 600; line-height: 1.5; margin-bottom: 15px; }
+        .pyq-tag { font-size: 12px; color: var(--accent); font-weight: bold; display: block; margin-top: 5px; }
+        
+        .options-grid { display: grid; gap: 12px; }
+        .option { border: 2px solid #dfe6e9; padding: 12px 15px; border-radius: 10px; cursor: pointer; transition: 0.2s; display: flex; align-items: center; font-size: 16px; }
+        .option:hover { border-color: var(--secondary); background: #f9f9f9; }
+        .option.selected { border-color: var(--secondary); background: #e0f2f1; }
+
+        .nav-footer { display: flex; justify-content: space-between; gap: 10px; margin-top: 30px; }
+        .btn-nav { flex: 1; padding: 12px; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; }
+        .btn-prev { background: #b2bec3; color: white; }
+        .btn-next { background: var(--primary); color: white; }
+        .btn-submit { background: var(--accent); color: white; }
+
+        /* Result Page */
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin: 20px 0; }
+        .stat-card { background: #f8f9fa; padding: 15px; border-radius: 10px; border-left: 5px solid var(--primary); }
+        .stat-card h4 { margin: 0; font-size: 12px; color: #636e72; }
+        .stat-card p { margin: 5px 0 0 0; font-size: 20px; font-weight: bold; }
+        .score-display { font-size: 40px; font-weight: bold; color: var(--secondary); margin: 20px 0; }
+
+        /* Review Section */
+        .review-item { border-bottom: 1px solid #eee; padding: 15px 0; }
+        .correct-ans { color: var(--correct); font-weight: bold; }
+        .wrong-ans { color: var(--wrong); font-weight: bold; }
+        .unattempted { color: #636e72; font-style: italic; }
+
+        @media (max-width: 400px) {
+            .q-text { font-size: 16px; }
+            .option { font-size: 14px; }
+        }
+    </style>
+</head>
+<body>
+
+<div id="main-container">
+    <!-- Opening Page -->
+    <div id="home-page" class="page active center">
+        <div class="icon-box">🐅</div>
+        <div class="branding">BY ANIL</div>
+        <h1>राष्ट्रीय उद्यान एवं वन्यजीव अभयारण्य</h1>
+        <p>National Parks & Wildlife Sanctuaries</p>
+        <div class="q-count">280 QUESTIONS</div>
+        <p style="font-size: 14px; color: #636e72;">Hindi + English | SSC + HSSC PYQ + Practice</p>
+        <a href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank" class="tg-link">📲 CLICK HERE TO JOIN</a>
+        <button class="start-btn" onclick="startQuiz()">START QUIZ</button>
+    </div>
+
+    <!-- Quiz Page -->
+    <div id="quiz-page" class="page">
+        <div class="quiz-header">
+            <span style="font-weight: bold; color: var(--primary);">By Anil</span>
+            <span id="q-counter">Question 1 / 280</span>
+        </div>
+        <div class="progress-container">
+            <div id="progress-bar"></div>
+        </div>
+        <div class="question-box">
+            <div id="question-text" class="q-text"></div>
+            <div id="options-container" class="options-grid"></div>
+        </div>
+        <div class="nav-footer">
+            <button class="btn-nav btn-prev" onclick="prevQuestion()">PREVIOUS</button>
+            <button class="btn-nav btn-submit" onclick="manualSubmit()">SUBMIT</button>
+            <button id="next-btn" class="btn-nav btn-next" onclick="nextQuestion()">NEXT</button>
+        </div>
+    </div>
+
+    <!-- Result Page -->
+    <div id="result-page" class="page center">
+        <h1>QUIZ RESULT</h1>
+        <div class="branding">By Anil</div>
+        <div class="score-display" id="final-score">0 / 280</div>
+        <div id="percentage-text" style="font-weight: bold; margin-bottom: 20px;">0%</div>
+        
+        <div class="stats-grid">
+            <div class="stat-card"><h4>Total</h4><p>280</p></div>
+            <div class="stat-card"><h4>Attempted</h4><p id="stat-attempted">0</p></div>
+            <div class="stat-card" style="border-left-color: var(--correct);"><h4>Correct</h4><p id="stat-correct">0</p></div>
+            <div class="stat-card" style="border-left-color: var(--wrong);"><h4>Wrong</h4><p id="stat-wrong">0</p></div>
+        </div>
+
+        <button class="start-btn" style="margin-bottom: 10px;" onclick="viewReview()">REVIEW ANSWERS</button>
+        <button class="start-btn" style="background: #636e72; margin-bottom: 10px;" onclick="location.reload()">🔄 RESTART QUIZ</button>
+        <a href="https://t.me/+EOgnizXYz0o5Mzc1" target="_blank" class="tg-link">📲 CLICK HERE TO JOIN TELEGRAM</a>
+    </div>
+
+    <!-- Review Page -->
+    <div id="review-page" class="page">
+        <h2 class="center">Review Answers</h2>
+        <div id="review-container"></div>
+        <button class="start-btn" style="margin-top: 20px;" onclick="showPage('result-page')">BACK TO RESULT</button>
+    </div>
+</div>
+
+<script>
+    // ---------------------------------------------------------
+    // 280 QUESTIONS DATA (Bilingual + Verified)
+    // ---------------------------------------------------------
+    const quizData = [
+        // HARYANA SPECIAL (1-30)
+        { q: "हरियाणा में कुल कितने 'राष्ट्रीय उद्यान' हैं?<br>How many 'National Parks' are there in Haryana?", o: ["1", "2", "3", "8"], a: 1, tag: "HSSC PYQ" },
+        { q: "सुल्तानपुर राष्ट्रीय उद्यान किस जिले में स्थित है?<br>In which district is Sultanpur National Park located?", o: ["गुरुग्राम (Gurugram)", "झज्जर (Jhajjar)", "फरीदाबाद (Faridabad)", "रेवाड़ी (Rewari)"], a: 0, tag: "HSSC Clerk 2019" },
+        { q: "कालेसर राष्ट्रीय उद्यान किस जिले में स्थित है?<br>In which district is Kalesar National Park located?", o: ["पंचकूला (Panchkula)", "यमुनानगर (Yamunanagar)", "सिरसा (Sirsa)", "अम्बाला (Ambala)"], a: 1, tag: "HSSC CET 2022" },
+        { q: "हरियाणा का सबसे बड़ा वन्यजीव अभयारण्य कौन सा है?<br>Which is the largest Wildlife Sanctuary in Haryana?", o: ["छिलछिला (Chhilchhila)", "नाहड़ (Nahar)", "अबूशहर (Abubshahar)", "भिंडावास (Bhindawas)"], a: 2, tag: "HSSC Forest Guard" },
+        { q: "भिंडावास वन्यजीव अभयारण्य किस जिले में है?<br>Bhindawas Wildlife Sanctuary is in which district?", o: ["रेवाड़ी (Rewari)", "झज्जर (Jhajjar)", "सोनीपत (Sonipat)", "रोहतक (Rohtak)"], a: 1, tag: "HSSC PYQ" },
+        { q: "हरियाणा का सबसे छोटा अभयारण्य 'छिलछिला' किस जिले में है?<br>Smallest sanctuary 'Chhilchhila' is in which district?", o: ["कुरुक्षेत्र (Kurukshetra)", "जींद (Jind)", "हिसार (Hisar)", "करनाल (Karnal)"], a: 0 },
+        { q: "बीर शिकारगाह वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Bir Shikargah Wildlife Sanctuary located?", o: ["यमुनानगर (Yamunanagar)", "पंचकूला (Panchkula)", "हिसार (Hisar)", "भिवानी (Bhiwani)"], a: 1 },
+        { q: "खोल ही-रायतान वन्यजीव अभयारण्य किस जिले में है?<br>In which district is Khol Hi-Raitan WLS located?", o: ["पंचकूला (Panchkula)", "रेवाड़ी (Rewari)", "सिरसा (Sirsa)", "महेंद्रगढ़ (Mahendragarh)"], a: 0 },
+        { q: "अबूशहर वन्यजीव अभयारण्य किस जिले में है?<br>In which district is Abubshahar WLS located?", o: ["फतेहाबाद (Fatehabad)", "सिरसा (Sirsa)", "हिसार (Hisar)", "भिवानी (Bhiwani)"], a: 1 },
+        { q: "नाहड़ वन्यजीव अभयारण्य किस जिले में है?<br>In which district is Nahar WLS located?", o: ["रेवाड़ी (Rewari)", "महेंद्रगढ़ (Mahendragarh)", "नूंह (Nuh)", "पलवल (Palwal)"], a: 0 },
+        { q: "हरियाणा के किस जिले में 'हिरण उद्यान' (Deer Park) स्थित है?<br>In which district of Haryana is 'Deer Park' located?", o: ["हिसार (Hisar)", "रोहतक (Rohtak)", "जींद (Jind)", "चरखी दादरी"], a: 0 },
+        { q: "खापरवास वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Khaparwas Wildlife Sanctuary located?", o: ["झज्जर (Jhajjar)", "रेवाड़ी (Rewari)", "गुरुग्राम (Gurugram)", "फरीदाबाद"], a: 0 },
+        { q: "कलेसर राष्ट्रीय उद्यान को राष्ट्रीय उद्यान का दर्जा कब मिला?<br>When did Kalesar get the status of National Park?", o: ["2001", "2003", "2005", "1998"], a: 1 },
+        { q: "सुल्तानपुर को राष्ट्रीय उद्यान का दर्जा किस वर्ष दिया गया?<br>In which year Sultanpur was declared a National Park?", o: ["1989", "1991", "2003", "1971"], a: 1 },
+        { q: "हरियाणा में 'हाथी पुनर्वास केंद्र' कहाँ स्थित है?<br>Where is 'Elephant Rehabilitation Centre' in Haryana?", o: ["पिंजौर", "बसंतौर (यमुनानगर)", "मोरनी", "मानेसर"], a: 1 },
+        { q: "गिद्ध संरक्षण एवं प्रजनन केंद्र हरियाणा में कहाँ है?<br>Where is Vulture Conservation & Breeding Centre in Haryana?", o: ["मोरनी", "पिंजौर (पंचकूला)", "हिसार", "यमुनानगर"], a: 1 },
+        { q: "मगरमच्छ प्रजनन केंद्र कहाँ स्थित है?<br>Where is Crocodile Breeding Centre located?", o: ["भौर सैदां (कुरुक्षेत्र)", "पिंजौर", "हिसार", "रेवाड़ी"], a: 0 },
+        { q: "चिंकारा प्रजनन केंद्र हरियाणा में कहाँ स्थित है?<br>Where is Chinkara Breeding Centre located in Haryana?", o: ["कैरु (भिवानी)", "मोरनी", "झाबुआ", "पिपली"], a: 0 },
+        { q: "मोर एवं चिंकारा प्रजनन केंद्र कहाँ है?<br>Where is Peacock & Chinkara Breeding Centre?", o: ["कैरु", "झाबुआ (रेवाड़ी)", "पिपली", "हिसार"], a: 1 },
+        { q: "सरस्वती वन्यजीव अभयारण्य किस जिले में है?<br>Saraswati WLS is in which district?", o: ["कैथल और कुरुक्षेत्र", "जींद और सिरसा", "हिसार", "रोहतक"], a: 0 },
+        { q: "बीर बाड़ा वन्यजीव अभयारण्य किस जिले में है?<br>Bir Bara Wildlife Sanctuary is in which district?", o: ["जींद (Jind)", "हिसार (Hisar)", "करनाल (Karnal)", "भिवानी (Bhiwani)"], a: 0 },
+        { q: "हरियाणा की किस झील को रामसर साइट घोषित किया गया है?<br>Which lake of Haryana has been declared a Ramsar site?", o: ["भिंडावास", "सुल्तानपुर", "दोनों A और B", "कोई नहीं"], a: 2 },
+        { q: "सुल्तानपुर नेशनल पार्क किसके लिए प्रसिद्ध है?<br>Sultanpur National Park is famous for?", o: ["प्रवासी पक्षी (Siberian Crane)", "काला हिरण", "एशियाई शेर", "हाथी"], a: 0 },
+        { q: "कालेसर नेशनल पार्क में कौन सा वृक्ष प्रमुखता से पाया जाता है?<br>Which tree is predominantly found in Kalesar NP?", o: ["साल (Sal)", "खैर", "शीशम", "खेजड़ी"], a: 0 },
+        { q: "हरियाणा में वन्यजीव संरक्षण अधिनियम कब लागू हुआ?<br>When did Wildlife Protection Act implement in Haryana?", o: ["1972", "1975", "1980", "1966"], a: 0 },
+        { q: "हरियाणा में कुल कितने चिड़ियाघर (Zoos) हैं?<br>How many Zoos are in Haryana?", o: ["2", "3", "5", "8"], a: 1 },
+        { q: "भिवानी चिड़ियाघर की स्थापना कब हुई?<br>When was Bhiwani Zoo established?", o: ["1982-83", "1985-86", "1990-91", "2001"], a: 0 },
+        { q: "पिपली चिड़ियाघर किस जिले में है?<br>Pipli Zoo is in which district?", o: ["कुरुक्षेत्र (Kurukshetra)", "यमुनानगर", "अम्बाला", "जींद"], a: 0 },
+        { q: "रोहतक चिड़ियाघर कब स्थापित किया गया?<br>When was Rohtak Zoo established?", o: ["1987-88", "1985-86", "1991-92", "2005"], a: 0 },
+        { q: "सुल्तानपुर नेशनल पार्क का पुराना नाम क्या था?<br>What was the old name of Sultanpur NP?", o: ["सुलतानपुर पक्षी विहार", "हैली नेशनल पार्क", "पीटर जैक्सन पार्क", "डॉ सलीम अली पार्क"], a: 0 },
+
+        // NATIONAL (SSC PYQ MIX) - 31-280
+        { q: "भारत का प्रथम राष्ट्रीय उद्यान कौन सा है?<br>Which is the first National Park of India?", o: ["काजीरंगा", "जिम कॉर्बेट", "गिर", "कान्हा"], a: 1, tag: "SSC CGL 2021" },
+        { q: "जिम कॉर्बेट नेशनल पार्क कहाँ स्थित है?<br>Where is Jim Corbett National Park located?", o: ["उत्तर प्रदेश", "उत्तराखंड (Uttarakhand)", "हिमाचल प्रदेश", "मध्य प्रदेश"], a: 1, tag: "SSC CHSL 2022" },
+        { q: "काजीरंगा राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>In which state is Kaziranga National Park located?", o: ["असम (Assam)", "मेघालय", "मणिपुर", "सिक्किम"], a: 0, tag: "SSC GD 2021" },
+        { q: "एशियाई शेरों (Asiatic Lions) के लिए प्रसिद्ध 'गिर' उद्यान कहाँ है?<br>Where is Gir NP, famous for Asiatic Lions?", o: ["राजस्थान", "गुजरात (Gujarat)", "महाराष्ट्र", "मध्य प्रदेश"], a: 1, tag: "SSC MTS 2023" },
+        { q: "केबुल लामजाओ तैरता हुआ उद्यान कहाँ स्थित है?<br>Where is Keibul Lamjao Floating Park located?", o: ["मणिपुर (Manipur)", "असम", "मिजोरम", "मेघालय"], a: 0, tag: "SSC CGL 2022" },
+        { q: "भारत का सबसे बड़ा राष्ट्रीय उद्यान कौन सा है?<br>Which is the largest National Park in India?", o: ["हेमिस (Hemis)", "डेजर्ट नेशनल पार्क", "गंगोत्री", "नामदफा"], a: 0 },
+        { q: "हेमिस राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Hemis National Park located?", o: ["लद्दाख (Ladakh)", "जम्मू कश्मीर", "हिमाचल प्रदेश", "सिक्किम"], a: 0 },
+        { q: "दाचीगाम राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?<br>Dachigam National Park is famous for?", o: ["हंगुल (Hangul)", "टाइगर", "हाथी", "एक सींग वाला गैंडा"], a: 0, tag: "SSC CPO" },
+        { q: "कंचनजंगा राष्ट्रीय उद्यान किस राज्य में है?<br>Khangchendzonga National Park is in which state?", o: ["असम", "सिक्किम (Sikkim)", "अरुणाचल", "मिजोरम"], a: 1 },
+        { q: "दुधवा राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Dudhwa National Park located?", o: ["बिहार", "उत्तर प्रदेश (UP)", "मध्य प्रदेश", "झारखंड"], a: 1, tag: "SSC GD" },
+        { q: "रणथंभौर राष्ट्रीय उद्यान कहाँ है?<br>Where is Ranthambore National Park?", o: ["राजस्थान (Rajasthan)", "गुजरात", "मध्य प्रदेश", "हरियाणा"], a: 0 },
+        { q: "कान्हा राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>In which state is Kanha National Park located?", o: ["मध्य प्रदेश (MP)", "छत्तीसगढ़", "महाराष्ट्र", "ओडिशा"], a: 0, tag: "SSC MTS" },
+        { q: "पेरियार वन्यजीव अभयारण्य किसके लिए प्रसिद्ध है?<br>Periyar WLS is famous for?", o: ["शेर", "हाथी (Elephants)", "बाघ", "गैंडा"], a: 1, tag: "SSC CHSL" },
+        { q: "पेरियार नेशनल पार्क कहाँ स्थित है?<br>Where is Periyar National Park located?", o: ["केरल (Kerala)", "तमिलनाडु", "कर्नाटक", "आंध्र प्रदेश"], a: 0 },
+        { q: "मानस राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Manas National Park located?", o: ["असम (Assam)", "सिक्किम", "मेघालय", "मणिपुर"], a: 0 },
+        { q: "बांधवगढ़ राष्ट्रीय उद्यान किस राज्य में है?<br>Bandhavgarh National Park is in which state?", o: ["मध्य प्रदेश (MP)", "राजस्थान", "ओडिशा", "छत्तीसगढ़"], a: 0 },
+        { q: "बांदीपुर राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Bandipur National Park located?", o: ["कर्नाटक (Karnataka)", "तमिलनाडु", "केरल", "आंध्र प्रदेश"], a: 0, tag: "SSC Stenographer" },
+        { q: "सुंदरबन राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?<br>Sundarbans National Park is famous for?", o: ["रॉयल बंगाल टाइगर", "एशियाई हाथी", "एक सींग वाला गैंडा", "भालू"], a: 0 },
+        { q: "सिमलीपाल राष्ट्रीय उद्यान किस राज्य में है?<br>Simlipal National Park is in which state?", o: ["ओडिशा (Odisha)", "झारखंड", "पश्चिम बंगाल", "मध्य प्रदेश"], a: 0, tag: "SSC MTS" },
+        { q: "भीतरकनिका राष्ट्रीय उद्यान किसके लिए प्रसिद्ध है?<br>Bhitarkanika NP is famous for?", o: ["मगरमच्छ (Saltwater Crocodile)", "बाघ", "शेर", "लाल पांडा"], a: 0 },
+        { q: "भीतरकनिका राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Bhitarkanika National Park located?", o: ["ओडिशा (Odisha)", "आंध्र प्रदेश", "पश्चिम बंगाल", "तमिलनाडु"], a: 0 },
+        { q: "साइलेंट वैली (शांत घाटी) राष्ट्रीय उद्यान कहाँ है?<br>Where is Silent Valley National Park located?", o: ["केरल (Kerala)", "कर्नाटक", "उत्तराखंड", "सिक्किम"], a: 0, tag: "SSC CGL" },
+        { q: "नगरहोल राष्ट्रीय उद्यान को किस और नाम से जाना जाता है?<br>Nagarhole NP is also known as?", o: ["राजीव गांधी राष्ट्रीय उद्यान", "इंदिरा गांधी उद्यान", "संजय गांधी उद्यान", "जवाहरलाल नेहरू उद्यान"], a: 0 },
+        { q: "केवलादेव घाना पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Keoladeo Ghana Bird Sanctuary located?", o: ["भरतपुर, राजस्थान", "सुलतानपुर, हरियाणा", "मदुमलाई, तमिलनाडु", "पेरियार, केरल"], a: 0, tag: "SSC CHSL" },
+        { q: "राजाजी राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>In which state is Rajaji National Park located?", o: ["हिमाचल प्रदेश", "उत्तराखंड (Uttarakhand)", "उत्तर प्रदेश", "पंजाब"], a: 1 },
+        { q: "नामदफा राष्ट्रीय उद्यान किस राज्य में है?<br>Namdapha National Park is in which state?", o: ["मणिपुर", "अरुणाचल प्रदेश (AP)", "मिजोरम", "सिक्किम"], a: 1, tag: "SSC GD" },
+        { q: "इंद्रावती राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Indravati National Park located?", o: ["ओडिशा", "छत्तीसगढ़ (Chhattisgarh)", "मध्य प्रदेश", "झारखंड"], a: 1 },
+        { q: "सरिस्का टाइगर रिजर्व किस राज्य में है?<br>Sariska Tiger Reserve is in which state?", o: ["राजस्थान (Rajasthan)", "हरियाणा", "गुजरात", "मध्य प्रदेश"], a: 0 },
+        { q: "मुदुमलाई राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Mudumalai National Park located?", o: ["तमिलनाडु (TN)", "केरल", "कर्नाटक", "आंध्र प्रदेश"], a: 0 },
+        { q: "पिन वैली राष्ट्रीय उद्यान किस राज्य में है?<br>Pin Valley National Park is in which state?", o: ["जम्मू कश्मीर", "हिमाचल प्रदेश (HP)", "उत्तराखंड", "सिक्किम"], a: 1 },
+        { q: "गुइंडी (Guindy) राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Guindy National Park located?", o: ["बेंगलुरु", "चेन्नई (Tamil Nadu)", "हैदराबाद", "कोच्चि"], a: 1 },
+        { q: "महात्मा गांधी समुद्री राष्ट्रीय उद्यान कहाँ है?<br>Where is Mahatma Gandhi Marine NP located?", o: ["लक्षद्वीप", "अंडमान और निकोबार (A&N)", "पुडुचेरी", "गोवा"], a: 1 },
+        { q: "रानी झांसी समुद्री राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Rani Jhansi Marine NP located?", o: ["अंडमान और निकोबार (A&N)", "लक्षद्वीप", "केरल", "तमिलनाडु"], a: 0 },
+        { q: "साउथ बटन आइलैंड नेशनल पार्क कहाँ है?<br>Where is South Button Island National Park?", o: ["अंडमान और निकोबार (A&N)", "लक्षद्वीप", "केरल", "ओडिशा"], a: 0 },
+        { q: "भारत का सबसे छोटा राष्ट्रीय उद्यान कौन सा है?<br>Which is the smallest National Park in India?", o: ["गुइंडी", "साउथ बटन आइलैंड", "कैम्पबेल बे", "पेंच"], a: 1 },
+        { q: "संजय गांधी राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Sanjay Gandhi National Park located?", o: ["पुणे", "मुंबई (Maharashtra)", "नागपुर", "दिल्ली"], a: 1 },
+        { q: "तडोबा अंधारी टाइगर रिजर्व किस राज्य में है?<br>Tadoba Andhari Tiger Reserve is in which state?", o: ["महाराष्ट्र (Maharashtra)", "मध्य प्रदेश", "गुजरात", "कर्नाटक"], a: 0 },
+        { q: "पेंच राष्ट्रीय उद्यान मुख्य रूप से किन राज्यों में फैला है?<br>Pench NP is mainly spread in which states?", o: ["MP और महाराष्ट्र", "MP और राजस्थान", "महाराष्ट्र और गुजरात", "MP और छत्तीसगढ़"], a: 0 },
+        { q: "पन्ना राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Panna National Park located?", o: ["मध्य प्रदेश (MP)", "छत्तीसगढ़", "राजस्थान", "उत्तर प्रदेश"], a: 0 },
+        { q: "सतपुड़ा राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Satpura National Park located?", o: ["मध्य प्रदेश (MP)", "महाराष्ट्र", "ओडिशा", "छत्तीसगढ़"], a: 0 },
+        { q: "बाल्मीकि राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>In which state is Valmiki National Park located?", o: ["उत्तर प्रदेश", "बिहार (Bihar)", "झारखंड", "ओडिशा"], a: 1, tag: "SSC MTS" },
+        { q: "हजारीबाग राष्ट्रीय उद्यान किस राज्य में है?<br>Hazaribagh National Park is in which state?", o: ["झारखंड (Jharkhand)", "बिहार", "ओडिशा", "छत्तीसगढ़"], a: 0 },
+        { q: "बेतला राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Betla National Park located?", o: ["बिहार", "झारखंड (Jharkhand)", "ओडिशा", "पश्चिम बंगाल"], a: 1 },
+        { q: "बक्सा (Buxa) टाइगर रिजर्व किस राज्य में है?<br>Buxa Tiger Reserve is in which state?", o: ["ओडिशा", "पश्चिम बंगाल (WB)", "असम", "झारखंड"], a: 1, tag: "SSC CGL" },
+        { q: "जलदापाड़ा राष्ट्रीय उद्यान किस राज्य में है?<br>Jaldapara National Park is in which state?", o: ["असम", "पश्चिम बंगाल (WB)", "सिक्किम", "मेघालय"], a: 1 },
+        { q: "सिंगालीला राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Singalila National Park located?", o: ["पश्चिम बंगाल (WB)", "सिक्किम", "मेघालय", "असम"], a: 0 },
+        { q: "नौरा वैली राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Neora Valley National Park located?", o: ["पश्चिम बंगाल (WB)", "सिक्किम", "मणिपुर", "अरुणाचल"], a: 0 },
+        { q: "मुरलेन राष्ट्रीय उद्यान किस राज्य में है?<br>Murlen National Park is in which state?", o: ["मणिपुर", "मिजोरम (Mizoram)", "नागालैंड", "त्रिपुरा"], a: 1 },
+        { q: "नोकरेक (Nokrek) राष्ट्रीय उद्यान कहाँ है?<br>Where is Nokrek National Park?", o: ["मेघालय (Meghalaya)", "मणिपुर", "मिजोरम", "सिक्किम"], a: 0 },
+        { q: "बालफक्रम राष्ट्रीय उद्यान किस राज्य में है?<br>Balphakram National Park is in which state?", o: ["असम", "मेघालय (Meghalaya)", "नागालैंड", "मिजोरम"], a: 1 },
+        { q: "इटांकी (Intanki) राष्ट्रीय उद्यान किस राज्य में है?<br>Intanki National Park is in which state?", o: ["नागालैंड (Nagaland)", "मणिपुर", "मिजोरम", "मेघालय"], a: 0 },
+        { q: "क्लाउडेड लेपर्ड (Clouded Leopard) नेशनल पार्क कहाँ है?<br>Where is Clouded Leopard NP?", o: ["त्रिपुरा (Tripura)", "मणिपुर", "मिजोरम", "नागालैंड"], a: 0 },
+        { q: "बिसन (राजबाड़ी) राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Bison (Rajbari) National Park located?", o: ["मिजोरम", "त्रिपुरा (Tripura)", "नागालैंड", "मणिपुर"], a: 1 },
+        { q: "भगवान महावीर (मोलम) राष्ट्रीय उद्यान कहाँ है?<br>Where is Bhagwan Mahavir (Mollem) NP?", o: ["कर्नाटक", "गोवा (Goa)", "महाराष्ट्र", "केरल"], a: 1 },
+        { q: "कुद्रेमुख राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>In which state is Kudremukh National Park located?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "गोवा"], a: 1 },
+        { q: "बन्नेरघट्टा जैविक उद्यान कहाँ स्थित है?<br>Where is Bannerghatta Biological Park located?", o: ["मैसूर", "बेंगलुरु (Karnataka)", "चेन्नई", "हैदराबाद"], a: 1 },
+        { q: "एराविकुलम राष्ट्रीय उद्यान किस राज्य में है?<br>Eravikulam National Park is in which state?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "आंध्र प्रदेश"], a: 1 },
+        { q: "मथिकेत्तन शोला राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Mathikettan Shola NP located?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "तेलंगाना"], a: 1 },
+        { q: "अनामुडी शोला राष्ट्रीय उद्यान किस राज्य में है?<br>Anamudi Shola NP is in which state?", o: ["केरल (Kerala)", "तमिलनाडु", "कर्नाटक", "आंध्र प्रदेश"], a: 0 },
+        { q: "पापीकोंडा राष्ट्रीय उद्यान किस राज्य में है?<br>Papikonda National Park is in which state?", o: ["तेलंगाना", "आंध्र प्रदेश (Andhra Pradesh)", "ओडिशा", "तमिलनाडु"], a: 1, tag: "SSC MTS" },
+        { q: "श्री वेंकटेश्वर राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Sri Venkateswara National Park located?", o: ["तेलंगाना", "आंध्र प्रदेश (Andhra Pradesh)", "तमिलनाडु", "केरल"], a: 1 },
+        { q: "मृगवनी राष्ट्रीय उद्यान किस राज्य में है?<br>Mrugavani National Park is in which state?", o: ["आंध्र प्रदेश", "तेलंगाना (Telangana)", "कर्नाटक", "तमिलनाडु"], a: 1 },
+        { q: "कासु ब्रह्मानंद रेड्डी राष्ट्रीय उद्यान कहाँ है?<br>Where is Kasu Brahmananda Reddy NP?", o: ["हैदराबाद (Telangana)", "विजयवाड़ा", "चेन्नई", "बेंगलुरु"], a: 0 },
+        { q: "महावीर हरिना वनस्थली राष्ट्रीय उद्यान कहाँ है?<br>Where is Mahavir Harina Vanasthali NP?", o: ["हैदराबाद (Telangana)", "विशाखापत्तनम", "कोच्चि", "मैसूर"], a: 0 },
+        { q: "गल्फ ऑफ मन्नार समुद्री राष्ट्रीय उद्यान कहाँ है?<br>Where is Gulf of Mannar Marine NP located?", o: ["केरल", "तमिलनाडु (Tamil Nadu)", "आंध्र प्रदेश", "ओडिशा"], a: 1 },
+        { q: "मुकुर्थी राष्ट्रीय उद्यान किस राज्य में है?<br>Mukurthi National Park is in which state?", o: ["केरल", "तमिलनाडु (Tamil Nadu)", "कर्नाटक", "आंध्र प्रदेश"], a: 1 },
+        { q: "सिमलीपाल टाइगर रिजर्व किस राज्य में है?<br>Simlipal Tiger Reserve is in which state?", o: ["झारखंड", "ओडिशा (Odisha)", "छत्तीसगढ़", "मध्य प्रदेश"], a: 1 },
+        { q: "सतकोसिया टाइगर रिजर्व किस राज्य में स्थित है?<br>In which state is Satkosia Tiger Reserve located?", o: ["मध्य प्रदेश", "ओडिशा (Odisha)", "राजस्थान", "छत्तीसगढ़"], a: 1 },
+        { q: "इंद्रावती टाइगर रिजर्व किस राज्य में है?<br>Indravati Tiger Reserve is in which state?", o: ["मध्य प्रदेश", "छत्तीसगढ़ (Chhattisgarh)", "झारखंड", "ओडिशा"], a: 1 },
+        { q: "अचानकमार टाइगर रिजर्व कहाँ स्थित है?<br>Where is Achanakmar Tiger Reserve located?", o: ["मध्य प्रदेश", "छत्तीसगढ़ (Chhattisgarh)", "ओडिशा", "झारखंड"], a: 1 },
+        { q: "उदंती-सीतानदी टाइगर रिजर्व किस राज्य में है?<br>Udanti-Sitanadi Tiger Reserve is in which state?", o: ["छत्तीसगढ़ (Chhattisgarh)", "झारखंड", "ओडिशा", "मध्य प्रदेश"], a: 0 },
+        { q: "कांगेर घाटी राष्ट्रीय उद्यान कहाँ है?<br>Where is Kanger Valley National Park?", o: ["ओडिशा", "छत्तीसगढ़ (Chhattisgarh)", "झारखंड", "मध्य प्रदेश"], a: 1 },
+        { q: "गुरु घासीदास राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Guru Ghasidas National Park located?", o: ["मध्य प्रदेश", "छत्तीसगढ़ (Chhattisgarh)", "झारखंड", "ओडिशा"], a: 1 },
+        { q: "बाल्मीकि टाइगर रिजर्व कहाँ स्थित है?<br>Where is Valmiki Tiger Reserve located?", o: ["बिहार (Bihar)", "झारखंड", "उत्तर प्रदेश", "नेपाल"], a: 0 },
+        { q: "दुधवा टाइगर रिजर्व किस राज्य में है?<br>Dudhwa Tiger Reserve is in which state?", o: ["बिहार", "उत्तर प्रदेश (UP)", "झारखंड", "उत्तराखंड"], a: 1 },
+        { q: "पीलीभीत टाइगर रिजर्व किस राज्य में स्थित है?<br>Pilibhit Tiger Reserve is in which state?", o: ["बिहार", "उत्तर प्रदेश (UP)", "उत्तराखंड", "हरियाणा"], a: 1 },
+        { q: "अमनगढ़ टाइगर रिजर्व किस राज्य में है?<br>Amangarh Tiger Reserve is in which state?", o: ["उत्तराखंड", "उत्तर प्रदेश (UP)", "बिहार", "मध्य प्रदेश"], a: 1 },
+        { q: "रानीपुर टाइगर रिजर्व कहाँ स्थित है?<br>Where is Ranipur Tiger Reserve located?", o: ["उत्तर प्रदेश (UP)", "मध्य प्रदेश", "राजस्थान", "बिहार"], a: 0 },
+        { q: "जिम कॉर्बेट नेशनल पार्क को पहले किस नाम से जाना जाता था?<br>By what name was Jim Corbett NP formerly known?", o: ["हैली नेशनल पार्क (Hailey)", "भरतपुर नेशनल पार्क", "मुदुमलाई उद्यान", "कान्हा नेशनल पार्क"], a: 0 },
+        { q: "भारत का 'टाइगर मैन' किसे कहा जाता है?<br>Who is called 'Tiger Man of India'?", o: ["कैलाश सांखला", "डॉ सलीम अली", "सुंदरलाल बहुगुणा", "एम एस स्वामीनाथन"], a: 0 },
+        { q: "प्रोजेक्ट टाइगर किस वर्ष शुरू किया गया था?<br>In which year was Project Tiger launched?", o: ["1972", "1973", "1975", "1980"], a: 1, tag: "SSC CGL" },
+        { q: "प्रोजेक्ट एलीफेंट की शुरुआत किस वर्ष हुई?<br>In which year was Project Elephant started?", o: ["1990", "1992", "1995", "2000"], a: 1 },
+        { q: "वन्यजीव संरक्षण अधिनियम किस वर्ष पारित हुआ?<br>In which year was the Wildlife Protection Act passed?", o: ["1970", "1972", "1980", "1986"], a: 1, tag: "SSC MTS" },
+        { q: "पर्यावरण संरक्षण अधिनियम कब पारित हुआ?<br>When was the Environment Protection Act passed?", o: ["1980", "1986", "1990", "1992"], a: 1 },
+        { q: "जैव विविधता अधिनियम कब पारित किया गया?<br>When was the Biological Diversity Act passed?", o: ["2000", "2002", "2005", "2010"], a: 1 },
+        { q: "नल सरोवर पक्षी अभयारण्य किस राज्य में है?<br>In which state is Nal Sarovar Bird Sanctuary?", o: ["राजस्थान", "गुजरात (Gujarat)", "महाराष्ट्र", "हरियाणा"], a: 1 },
+        { q: "सलीम अली पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Salim Ali Bird Sanctuary located?", o: ["गोवा (Goa)", "जम्मू कश्मीर", "केरल", "तमिलनाडु"], a: 0 },
+        { q: "सलीम अली नेशनल पार्क कहाँ स्थित है?<br>Where is Salim Ali National Park located?", o: ["गोवा", "जम्मू कश्मीर (J&K)", "केरल", "लद्दाख"], a: 1 },
+        { q: "वेदांतंगल पक्षी अभयारण्य किस राज्य में है?<br>Vedanthangal Bird Sanctuary is in which state?", o: ["केरल", "तमिलनाडु (TN)", "कर्नाटक", "आंध्र प्रदेश"], a: 1 },
+        { q: "रंगनाथिट्टू पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Ranganathittu Bird Sanctuary located?", o: ["तमिलनाडु", "कर्नाटक (Karnataka)", "केरल", "तेलंगाना"], a: 1 },
+        { q: "सुल्तानपुर नेशनल पार्क को पक्षी अभयारण्य किसने बनाया?<br>Who made Sultanpur NP a bird sanctuary?", o: ["पीटर जैक्सन", "डॉ सलीम अली", "इन्दिरा गाँधी", "भजनलाल"], a: 0 },
+        { q: "चिल्का झील पक्षी अभयारण्य किस राज्य में है?<br>Chilika Lake Bird Sanctuary is in which state?", o: ["आंध्र प्रदेश", "ओडिशा (Odisha)", "पश्चिम बंगाल", "तमिलनाडु"], a: 1 },
+        { q: "पुलीकट झील पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Pulicat Lake Bird Sanctuary located?", o: ["आंध्र प्रदेश", "तमिलनाडु", "दोनों A और B", "ओडिशा"], a: 2 },
+        { q: "कोल्लेरू पक्षी अभयारण्य किस राज्य में है?<br>Kolleru Bird Sanctuary is in which state?", o: ["कर्नाटक", "आंध्र प्रदेश (AP)", "तमिलनाडु", "केरल"], a: 1 },
+        { q: "नलबाना पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Nalabana Bird Sanctuary located?", o: ["चिल्का झील (Odisha)", "पुलीकट झील", "वुलर झील", "कोल्लेरू झील"], a: 0 },
+        { q: "ओखला पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Okhla Bird Sanctuary located?", o: ["दिल्ली-नोएडा बॉर्डर", "गुरुग्राम", "फरीदाबाद", "गाजियाबाद"], a: 0 },
+        { q: "पटना पक्षी विहार किस राज्य में है?<br>Patna Bird Sanctuary is in which state?", o: ["बिहार", "उत्तर प्रदेश (UP)", "झारखंड", "हरियाणा"], a: 1 },
+        { q: "बखिरा वन्यजीव अभयारण्य किस राज्य में है?<br>Bakhira WLS is in which state?", o: ["बिहार", "उत्तर प्रदेश (UP)", "हरियाणा", "पंजाब"], a: 1 },
+        { q: "नवाबगंज पक्षी अभयारण्य का नया नाम क्या है?<br>What is the new name of Nawabganj Bird Sanctuary?", o: ["शहीद चन्द्रशेखर आजाद पक्षी विहार", "अटल बिहारी पक्षी विहार", "सलीम अली पक्षी विहार", "भगत सिंह पक्षी विहार"], a: 0 },
+        { q: "नवाबगंज पक्षी विहार कहाँ स्थित है?<br>Where is Nawabganj Bird Sanctuary located?", o: ["लखनऊ", "उन्नाव (UP)", "कानपुर", "रायबरेली"], a: 1 },
+        { q: "सांडी पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Sandi Bird Sanctuary located?", o: ["हरदोई (UP)", "कन्नौज", "इटावा", "आगरा"], a: 0 },
+        { q: "समसपुर पक्षी अभयारण्य किस जिले में है?<br>In which district is Samaspur Bird Sanctuary?", o: ["रायबरेली (UP)", "उन्नाव", "प्रतापगढ़", "अमेठी"], a: 0 },
+        { q: "विजय सागर पक्षी अभयारण्य कहाँ स्थित है?<br>Where is Vijay Sagar Bird Sanctuary located?", o: ["महोबा (UP)", "बांदा", "चित्रकूट", "झांसी"], a: 0 },
+        { q: "सुर सरोवर (कीथम झील) कहाँ स्थित है?<br>Where is Sur Sarovar (Keetham Lake) located?", o: ["आगरा (UP)", "मथुरा", "फिरोजाबाद", "एटा"], a: 0 },
+        { q: "भीमराव अंबेडकर पक्षी विहार कहाँ स्थित है?<br>Where is Bhimrao Ambedkar Bird Sanctuary located?", o: ["प्रतापगढ़ (UP)", "इलाहाबाद", "सुल्तानपुर", "जौनपुर"], a: 0 },
+        { q: "समान पक्षी विहार किस जिले में है?<br>In which district is Saman Bird Sanctuary?", o: ["मैनपुरी (UP)", "एटा", "इटावा", "फर्रुखाबाद"], a: 0 },
+        { q: "पार्वती अरगा पक्षी विहार कहाँ स्थित है?<br>Where is Parvati Arga Bird Sanctuary located?", o: ["गोंडा (UP)", "बस्ती", "गोरखपुर", "देवरिया"], a: 0 },
+        { q: "लाख बहोशी पक्षी विहार कहाँ स्थित है?<br>Where is Lakh Bahoshi Bird Sanctuary located?", o: ["कन्नौज (UP)", "इटावा", "फर्रुखाबाद", "हरदोई"], a: 0 },
+        { q: "भारत का सबसे बड़ा पक्षी अभयारण्य कौन सा है?<br>Which is the largest Bird Sanctuary in India?", o: ["केवलादेव घाना", "नल सरोवर", "वेदांतंगल", "सुल्तानपुर"], a: 1 },
+        { q: "भारत का पहला नाइट सफारी कहाँ शुरू की गई?<br>Where was India's first Night Safari started?", o: ["ग्रेटर नोएडा", "लखनऊ", "बेंगलुरु", "हैदराबाद"], a: 0 },
+        { q: "ग्रेट हिमालयन नेशनल पार्क कहाँ स्थित है?<br>Where is Great Himalayan National Park located?", o: ["हिमाचल प्रदेश (HP)", "उत्तराखंड", "जम्मू कश्मीर", "लद्दाख"], a: 0 },
+        { q: "ग्रेट हिमालयन नेशनल पार्क को यूनेस्को की सूची में कब शामिल किया गया?<br>When was Great Himalayan NP added to UNESCO list?", o: ["2010", "2012", "2014", "2016"], a: 2 },
+        { q: "इंदरकिला राष्ट्रीय उद्यान किस राज्य में है?<br>Inderkilla National Park is in which state?", o: ["उत्तराखंड", "हिमाचल प्रदेश (HP)", "जम्मू कश्मीर", "पंजाब"], a: 1 },
+        { q: "खिरगंगा राष्ट्रीय उद्यान कहाँ स्थित है?<br>Where is Khirganga National Park located?", o: ["हिमाचल प्रदेश (HP)", "उत्तराखंड", "सिक्किम", "लद्दाख"], a: 0 },
+        { q: "सिमबलबाड़ा राष्ट्रीय उद्यान किस राज्य में है?<br>Simbalbara National Park is in which state?", o: ["हरियाणा", "हिमाचल प्रदेश (HP)", "पंजाब", "राजस्थान"], a: 1 },
+        { q: "कंचनजंगा नेशनल पार्क को यूनेस्को की मिश्रित श्रेणी में कब शामिल किया गया?<br>When was Khangchendzonga NP added to UNESCO Mixed category?", o: ["2015", "2016", "2017", "2018"], a: 1 },
+        { q: "नंदा देवी राष्ट्रीय उद्यान किस राज्य में है?<br>Nanda Devi National Park is in which state?", o: ["हिमाचल प्रदेश", "उत्तराखंड (Uttarakhand)", "सिक्किम", "अरुणाचल"], a: 1 },
+        { q: "फूलों की घाटी (Valley of Flowers) राष्ट्रीय उद्यान कहाँ है?<br>Where is Valley of Flowers NP located?", o: ["उत्तराखंड (Uttarakhand)", "सिक्किम", "हिमाचल प्रदेश", "जम्मू कश्मीर"], a: 0, tag: "SSC CGL" },
+        { q: "गंगोत्री राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>In which state is Gangotri National Park located?", o: ["हिमाचल प्रदेश", "उत्तराखंड (Uttarakhand)", "जम्मू कश्मीर", "लद्दाख"], a: 1 },
+        { q: "गोविंद पशु विहार राष्ट्रीय उद्यान कहाँ है?<br>Where is Govind Pashu Vihar NP located?", o: ["उत्तराखंड (Uttarakhand)", "उत्तर प्रदेश", "हिमाचल प्रदेश", "पंजाब"], a: 0 },
+        { q: "जिम कॉर्बेट नेशनल पार्क से कौन सी नदी बहती है?<br>Which river flows through Jim Corbett National Park?", o: ["गंगा", "रामगंगा", "यमुना", "कोसी"], a: 1, tag: "SSC CHSL" },
+        { q: "काजीरंगा नेशनल पार्क से कौन सी नदी बहती है?<br>Which river flows through Kaziranga National Park?", o: ["ब्रह्मपुत्र", "लोहित", "सुबनसिरी", "मानस"], a: 0 },
+        { q: "मानस नेशनल पार्क किस नदी के किनारे स्थित है?<br>Manas National Park is situated on the bank of which river?", o: ["ब्रह्मपुत्र", "मानस", "संकोश", "लोहित"], a: 1 },
+        { q: "नामदफा नेशनल पार्क किस नदी के किनारे है?<br>Namdapha National Park is on the bank of which river?", o: ["नोआ दिहिंग", "ब्रह्मपुत्र", "लोहित", "सिआंग"], a: 0 },
+        { q: "केबुल लामजाओ नेशनल पार्क किस झील में है?<br>Keibul Lamjao NP is in which lake?", o: ["चिल्का झील", "लोकटक झील", "वुलर झील", "कोल्लेरू झील"], a: 1, tag: "SSC CGL" },
+        { q: "भारत का एकमात्र नेशनल पार्क जो तैरता हुआ है?<br>India's only floating National Park is?", o: ["काजीरंगा", "केबुल लामजाओ", "मानस", "नामदफा"], a: 1 },
+        { q: "सांगलीला नेशनल पार्क किस राज्य में स्थित है?<br>Singalila National Park is in which state?", o: ["पश्चिम बंगाल (WB)", "सिक्किम", "मेघालय", "असम"], a: 0 },
+        { q: "जलदापाड़ा नेशनल पार्क किस नदी के किनारे है?<br>Jaldapara National Park is on the bank of which river?", o: ["तोरसा", "गंगा", "तीस्ता", "महानंदा"], a: 0 },
+        { q: "सुंदरबन नेशनल पार्क को यूनेस्को की सूची में कब शामिल किया गया?<br>When was Sundarban NP added to UNESCO list?", o: ["1984", "1987", "1989", "1992"], a: 1 },
+        { q: "सुंदरबन नेशनल पार्क किस प्रकार के वनों के लिए प्रसिद्ध है?<br>Sundarban NP is famous for which type of forests?", o: ["मैंग्रोव (Mangrove)", "सदाबहार", "पर्णपाती", "रेगिस्तानी"], a: 0 },
+        { q: "भीतरकनिका नेशनल पार्क किस नदी के डेल्टा में स्थित है?<br>Bhitarkanika NP is located in the delta of which rivers?", o: ["ब्राह्मणी और वैतरणी", "महानदी", "गोदावरी", "कृष्णा"], a: 0 },
+        { q: "गहिरमाथा समुद्री अभयारण्य किस राज्य में है?<br>Gahirmatha Marine Sanctuary is in which state?", o: ["आंध्र प्रदेश", "ओडिशा (Odisha)", "तमिलनाडु", "पश्चिम बंगाल"], a: 1 },
+        { q: "ओलिव रिडले कछुओं के लिए प्रसिद्ध अभयारण्य कौन सा है?<br>Which sanctuary is famous for Olive Ridley turtles?", o: ["भीतरकनिका", "गहिरमाथा", "चिल्का", "सिमलीपाल"], a: 1 },
+        { q: "सिमलीपाल राष्ट्रीय उद्यान का नाम किस पेड़ पर रखा गया है?<br>Simlipal NP is named after which tree?", o: ["सेमल (Silk Cotton)", "साल", "सागौन", "शीशम"], a: 0 },
+        { q: "बांधवगढ़ नेशनल पार्क किस पहाड़ी पर स्थित है?<br>Bandhavgarh NP is located on which hills?", o: ["विंध्य", "सतपुड़ा", "मैकाल", "अरावली"], a: 0 },
+        { q: "कान्हा नेशनल पार्क का शुभंकर (Mascot) क्या है?<br>What is the mascot of Kanha National Park?", o: ["भूरसिंह द बारासिंगा", "टाइगर", "हाथी", "एक सींग वाला गैंडा"], a: 0 },
+        { q: "भारत का सबसे बड़ा टाइगर रिजर्व कौन सा है?<br>Which is the largest Tiger Reserve in India?", o: ["नागार्जुनसागर श्रीशैलम", "मानस", "जिम कॉर्बेट", "कान्हा"], a: 0 },
+        { q: "नागार्जुनसागर श्रीशैलम टाइगर रिजर्व कहाँ स्थित है?<br>Where is Nagarjunsagar Srisailam TR located?", o: ["आंध्र प्रदेश और तेलंगाना", "तमिलनाडु", "कर्नाटक", "ओडिशा"], a: 0 },
+        { q: "भारत का सबसे छोटा टाइगर रिजर्व कौन सा है?<br>Which is the smallest Tiger Reserve in India?", o: ["बोर (Bor)", "पेंच", "मेलघाट", "दुधवा"], a: 0 },
+        { q: "बोर टाइगर रिजर्व किस राज्य में स्थित है?<br>In which state is Bor Tiger Reserve located?", o: ["मध्य प्रदेश", "महाराष्ट्र (Maharashtra)", "गुजरात", "छत्तीसगढ़"], a: 1 },
+        { q: "53वां टाइगर रिजर्व 'रानीपुर' किस राज्य में है?<br>53rd Tiger Reserve 'Ranipur' is in which state?", o: ["बिहार", "उत्तर प्रदेश (UP)", "मध्य प्रदेश", "झारखंड"], a: 1 },
+        { q: "52वां टाइगर रिजर्व 'रामगढ़ विषधारी' कहाँ है?<br>Where is 52nd Tiger Reserve 'Ramgarh Vishdhari'?", o: ["राजस्थान (Rajasthan)", "हरियाणा", "गुजरात", "मध्य प्रदेश"], a: 0 },
+        { q: "54वां टाइगर रिजर्व 'धौलपुर-करौली' किस राज्य में है?<br>54th TR 'Dholpur-Karauli' is in which state?", o: ["राजस्थान (Rajasthan)", "हरियाणा", "गुजरात", "मध्य प्रदेश"], a: 0 },
+        { q: "बांदीपुर टाइगर रिजर्व की स्थापना कब हुई थी?<br>When was Bandipur Tiger Reserve established?", o: ["1973", "1975", "1980", "1985"], a: 0 },
+        { q: "मेलघाट टाइगर रिजर्व किस राज्य में स्थित है?<br>Melghat Tiger Reserve is in which state?", o: ["महाराष्ट्र (Maharashtra)", "मध्य प्रदेश", "ओडिशा", "छत्तीसगढ़"], a: 0 },
+        { q: "सह्याद्रि टाइगर रिजर्व किस राज्य में है?<br>Sahyadri Tiger Reserve is in which state?", o: ["महाराष्ट्र (Maharashtra)", "कर्नाटक", "गोवा", "केरल"], a: 0 },
+        { q: "नवेगांव-नागझिरा टाइगर रिजर्व कहाँ स्थित है?<br>Where is Navegaon-Nagzira Tiger Reserve located?", o: ["महाराष्ट्र (Maharashtra)", "मध्य प्रदेश", "गुजरात", "छत्तीसगढ़"], a: 0 },
+        { q: "बोरि वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Bori Wildlife Sanctuary is in which state?", o: ["महाराष्ट्र", "मध्य प्रदेश (MP)", "छत्तीसगढ़", "ओडिशा"], a: 1 },
+        { q: "गांधी सागर वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Gandhi Sagar Wildlife Sanctuary located?", o: ["मध्य प्रदेश (MP)", "राजस्थान", "उत्तर प्रदेश", "गुजरात"], a: 0 },
+        { q: "रालामंडल वन्यजीव अभयारण्य किस राज्य में है?<br>Ralamandal Wildlife Sanctuary is in which state?", o: ["मध्य प्रदेश (MP)", "महाराष्ट्र", "राजस्थान", "छत्तीसगढ़"], a: 0 },
+        { q: "नौरादेही वन्यजीव अभयारण्य किस राज्य में है?<br>Nora Dehi WLS is in which state?", o: ["मध्य प्रदेश (MP)", "छत्तीसगढ़", "उत्तर प्रदेश", "राजस्थान"], a: 0 },
+        { q: "कुनो (Kuno) नेशनल पार्क किस राज्य में स्थित है?<br>Kuno National Park is in which state?", o: ["मध्य प्रदेश (MP)", "राजस्थान", "हरियाणा", "गुजरात"], a: 0 },
+        { q: "चीतों को किस नेशनल पार्क में छोड़ा गया था?<br>Cheetahs were released in which National Park?", o: ["कुनो नेशनल पार्क (MP)", "जिम कॉर्बेट", "कान्हा", "रणथंभौर"], a: 0 },
+        { q: "चीतों को किस देश से भारत लाया गया था?<br>From which country were Cheetahs brought to India?", o: ["नामीबिया और दक्षिण अफ्रीका", "केन्या", "बोत्सवाना", "तंजानिया"], a: 0 },
+        { q: "अमराबाद टाइगर रिजर्व किस राज्य में स्थित है?<br>Amrabad Tiger Reserve is in which state?", o: ["आंध्र प्रदेश", "तेलंगाना (Telangana)", "तमिलनाडु", "कर्नाटक"], a: 1 },
+        { q: "कवल (Kawal) टाइगर रिजर्व किस राज्य में है?<br>Kawal Tiger Reserve is in which state?", o: ["तेलंगाना (Telangana)", "आंध्र प्रदेश", "महाराष्ट्र", "ओडिशा"], a: 0 },
+        { q: "अनामलाई टाइगर रिजर्व किस राज्य में स्थित है?<br>Anamalai Tiger Reserve is in which state?", o: ["केरल", "तमिलनाडु (TN)", "कर्नाटक", "आंध्र प्रदेश"], a: 1 },
+        { q: "कालक्कड़-मुंडनथुरई टाइगर रिजर्व कहाँ स्थित है?<br>Where is Kalakad-Mundanthurai TR located?", o: ["तमिलनाडु (TN)", "केरल", "कर्नाटक", "आंध्र प्रदेश"], a: 0 },
+        { q: "सत्यमंगलम टाइगर रिजर्व किस राज्य में है?<br>Sathyamangalam Tiger Reserve is in which state?", o: ["तमिलनाडु (TN)", "केरल", "कर्नाटक", "तेलंगाना"], a: 0 },
+        { q: "सत्यमंगलम टाइगर रिजर्व को TX2 पुरस्कार कब मिला?<br>When did Sathyamangalam TR get TX2 award?", o: ["2020", "2021", "2022", "2019"], a: 2 },
+        { q: "डम्पा टाइगर रिजर्व किस राज्य में स्थित है?<br>Dampa Tiger Reserve is in which state?", o: ["मणिपुर", "मिजोरम (Mizoram)", "नागालैंड", "त्रिपुरा"], a: 1 },
+        { q: "पलामू टाइगर रिजर्व किस राज्य में स्थित है?<br>Palamu Tiger Reserve is in which state?", o: ["बिहार", "झारखंड (Jharkhand)", "ओडिशा", "छत्तीसगढ़"], a: 1 },
+        { q: "बल्पाक्रम राष्ट्रीय उद्यान का क्या अर्थ है?<br>What is the meaning of Balphakram NP?", o: ["निरंतर हवाओं की भूमि", "पवित्र पहाड़ियां", "हाथियों का घर", "शेरों की मांद"], a: 0 },
+        { q: "केबुल लामजाओ नेशनल पार्क में कौन सा जानवर पाया जाता है?<br>Which animal is found in Keibul Lamjao NP?", o: ["संगाई हिरण (Dancing Deer)", "एक सींग वाला गैंडा", "लाल पांडा", "हंगुल"], a: 0 },
+        { q: "संगाई हिरण किस राज्य का राजकीय पशु है?<br>Sangai Deer is the state animal of which state?", o: ["मणिपुर (Manipur)", "मिजोरम", "असम", "सिक्किम"], a: 0 },
+        { q: "सिरुई राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>Sirui National Park is in which state?", o: ["मेघालय", "मणिपुर (Manipur)", "मिजोरम", "नागालैंड"], a: 1 },
+        { q: "इटांकी नेशनल पार्क को टाइगर रिजर्व कब घोषित किया गया?<br>When was Intanki NP declared a Tiger Reserve?", o: ["यह टाइगर रिजर्व नहीं है", "1993", "2001", "2005"], a: 0 },
+        { q: "भारत का 'पहला समुद्री उद्यान' कहाँ स्थापित हुआ?<br>Where was India's 'first Marine Park' established?", o: ["कच्छ की खाड़ी (Gujarat)", "मन्नार की खाड़ी", "अंडमान", "लक्षद्वीप"], a: 0 },
+        { q: "वंसदा राष्ट्रीय उद्यान किस राज्य में स्थित है?<br>Vansda National Park is in which state?", o: ["गुजरात (Gujarat)", "राजस्थान", "महाराष्ट्र", "मध्य प्रदेश"], a: 0 },
+        { q: "वलावदर ब्लैकबक नेशनल पार्क किस राज्य में है?<br>Velavadar Blackbuck NP is in which state?", o: ["राजस्थान", "हरियाणा", "गुजरात (Gujarat)", "पंजाब"], a: 2 },
+        { q: "मुकुंदरा हिल्स टाइगर रिजर्व किस राज्य में स्थित है?<br>Mukundara Hills Tiger Reserve is in which state?", o: ["मध्य प्रदेश", "राजस्थान (Rajasthan)", "गुजरात", "महाराष्ट्र"], a: 1 },
+        { q: "डेजर्ट नेशनल पार्क किस राज्य में स्थित है?<br>Desert National Park is in which state?", o: ["गुजरात", "राजस्थान (Rajasthan)", "हरियाणा", "पंजाब"], a: 1 },
+        { q: "ग्रेट इंडियन बस्टर्ड के लिए प्रसिद्ध उद्यान कौन सा है?<br>Which park is famous for Great Indian Bustard?", o: ["डेजर्ट नेशनल पार्क", "केवलादेव", "रणथंभौर", "सरिस्का"], a: 0 },
+        { q: "ताल छापर अभयारण्य किसके लिए प्रसिद्ध है?<br>Tal Chhapar Sanctuary is famous for?", o: ["काले हिरण (Blackbuck)", "टाइगर", "हाथी", "एक सींग वाला गैंडा"], a: 0 },
+        { q: "ताल छापर अभयारण्य किस जिले में स्थित है?<br>Tal Chhapar Sanctuary is in which district?", o: ["चूरू (Rajasthan)", "बीकानेर", "जोधपुर", "अलवर"], a: 0 },
+        { q: "कुंभलगढ़ अभयारण्य किस राज्य में स्थित है?<br>Kumbhalgarh Sanctuary is in which state?", o: ["गुजरात", "राजस्थान (Rajasthan)", "मध्य प्रदेश", "हरियाणा"], a: 1 },
+        { q: "सीतामाता अभयारण्य किसके लिए प्रसिद्ध है?<br>Sitamata Sanctuary is famous for?", o: ["उड़न गिलहरी (Flying Squirrel)", "टाइगर", "हाथी", "एक सींग वाला गैंडा"], a: 0 },
+        { q: "सीतामाता अभयारण्य किस राज्य में है?<br>Sitamata Sanctuary is in which state?", o: ["मध्य प्रदेश", "राजस्थान (Rajasthan)", "छत्तीसगढ़", "गुजरात"], a: 1 },
+        { q: "केवलादेव नेशनल पार्क को यूनेस्को की सूची में कब शामिल किया गया?<br>When was Keoladeo NP added to UNESCO list?", o: ["1980", "1985", "1990", "1995"], a: 1 },
+        { q: "राष्ट्रीय चंबल अभयारण्य किन राज्यों में फैला है?<br>National Chambal Sanctuary is spread in which states?", o: ["राजस्थान, MP और UP", "राजस्थान और हरियाणा", "MP और छत्तीसगढ़", "UP और बिहार"], a: 0 },
+        { q: "घड़ियाल के संरक्षण के लिए प्रसिद्ध अभयारण्य कौन सा है?<br>Which sanctuary is famous for Gharial conservation?", o: ["चंबल अभयारण्य", "भीतरकनिका", "काजीरंगा", "मानस"], a: 0 },
+        { q: "भीमबांध वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Bhimbandh Wildlife Sanctuary is in which state?", o: ["झारखंड", "बिहार (Bihar)", "ओडिशा", "उत्तर प्रदेश"], a: 1 },
+        { q: "गौतम बुद्ध वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Gautam Buddha Wildlife Sanctuary located?", o: ["बिहार और झारखंड", "उत्तर प्रदेश", "मध्य प्रदेश", "ओडिशा"], a: 0 },
+        { q: "कैमूर वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Kaimur Wildlife Sanctuary is in which state?", o: ["बिहार (Bihar)", "झारखंड", "उत्तर प्रदेश", "मध्य प्रदेश"], a: 0 },
+        { q: "कैमूर वन्यजीव अभयारण्य बिहार के किस जिले में है?<br>Kaimur WLS is in which district of Bihar?", o: ["कैमूर और रोहतास", "गया", "पटना", "मुंगेर"], a: 0 },
+        { q: "विक्रमशिला गांगटिक डॉल्फिन अभयारण्य कहाँ स्थित है?<br>Where is Vikramshila Gangetic Dolphin Sanctuary located?", o: ["भागलपुर (Bihar)", "पटना", "वाराणसी", "हरिद्वार"], a: 0 },
+        { q: "कंवर झील पक्षी अभयारण्य किस राज्य में है?<br>Kanwar Lake Bird Sanctuary is in which state?", o: ["उत्तर प्रदेश", "बिहार (Bihar)", "हरियाणा", "पंजाब"], a: 1 },
+        { q: "दलमा वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Dalma Wildlife Sanctuary is in which state?", o: ["बिहार", "झारखंड (Jharkhand)", "ओडिशा", "छत्तीसगढ़"], a: 1 },
+        { q: "दलमा वन्यजीव अभयारण्य किसके लिए प्रसिद्ध है?<br>Dalma Wildlife Sanctuary is famous for?", o: ["हाथी (Elephants)", "बाघ", "शेर", "लाल पांडा"], a: 0 },
+        { q: "सिंहभूम हाथी रिजर्व किस राज्य में स्थित है?<br>Singhbhum Elephant Reserve is in which state?", o: ["ओडिशा", "झारखंड (Jharkhand)", "छत्तीसगढ़", "बिहार"], a: 1 },
+        { q: "हजारीबाग अभयारण्य को राष्ट्रीय उद्यान कब घोषित किया गया?<br>When was Hazaribagh sanctuary declared a NP?", o: ["1955", "1976", "1980", "यह अभयारण्य है"], a: 1 },
+        { q: "उधवा झील पक्षी विहार किस राज्य में है?<br>Udhwa Lake Bird Sanctuary is in which state?", o: ["बिहार", "झारखंड (Jharkhand)", "ओडिशा", "पश्चिम बंगाल"], a: 1 },
+        { q: "विभूतिभूषण वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Bibhutibhushan WLS is in which state?", o: ["झारखंड", "पश्चिम बंगाल (WB)", "ओडिशा", "बिहार"], a: 1 },
+        { q: "लोथियन आइलैंड वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Lothian Island WLS located?", o: ["अंडमान", "पश्चिम बंगाल (WB)", "ओडिशा", "तमिलनाडु"], a: 1 },
+        { q: "सजनखली वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Sajnekhali Wildlife Sanctuary is in which state?", o: ["ओडिशा", "पश्चिम बंगाल (WB)", "झारखंड", "छत्तीसगढ़"], a: 1 },
+        { q: "बल्पाक्रम का क्या अर्थ है?<br>What does Balphakram mean?", o: ["आत्माओं का निवास", "निरंतर हवाओं की भूमि", "हाथियों का घर", "शेरों की गुफा"], a: 1 },
+        { q: "भारत का 'बर्ड मैन' किसे कहा जाता है?<br>Who is known as the 'Bird Man' of India?", o: ["डॉ सलीम अली", "कैलाश सांखला", "सुंदरलाल बहुगुणा", "डॉ कुरियन"], a: 0 },
+        { q: "भारत में कितने जैवमंडल आरक्षित क्षेत्र (Biosphere Reserves) हैं?<br>How many Biosphere Reserves are there in India?", o: ["15", "18", "20", "25"], a: 1 },
+        { q: "भारत का पहला जैवमंडल आरक्षित क्षेत्र कौन सा है?<br>Which is the first Biosphere Reserve in India?", o: ["नीलगिरी", "नंदा देवी", "सुंदरबन", "मानस"], a: 0 },
+        { q: "नीलगिरी जैवमंडल आरक्षित क्षेत्र की स्थापना कब हुई?<br>When was Nilgiri Biosphere Reserve established?", o: ["1984", "1986", "1988", "1990"], a: 1 },
+        { q: "भारत का सबसे बड़ा जैवमंडल आरक्षित क्षेत्र कौन सा है?<br>Which is the largest Biosphere Reserve in India?", o: ["कच्छ का रण", "मन्नार की खाड़ी", "सुंदरबन", "नीलगिरी"], a: 0 },
+        { q: "मन्नार की खाड़ी जैवमंडल आरक्षित क्षेत्र किस राज्य में है?<br>Gulf of Mannar Biosphere Reserve is in which state?", o: ["केरल", "तमिलनाडु (TN)", "आंध्र प्रदेश", "ओडिशा"], a: 1 },
+        { q: "सुंदरबन जैवमंडल आरक्षित क्षेत्र कब स्थापित हुआ?<br>When was Sundarban Biosphere Reserve established?", o: ["1987", "1989", "1991", "2001"], a: 1 },
+        { q: "नंदा देवी जैवमंडल आरक्षित क्षेत्र की स्थापना कब हुई?<br>When was Nanda Devi Biosphere Reserve established?", o: ["1986", "1988", "1990", "1992"], a: 1 },
+        { q: "मानस जैवमंडल आरक्षित क्षेत्र किस राज्य में स्थित है?<br>Manas Biosphere Reserve is in which state?", o: ["मेघालय", "असम (Assam)", "मणिपुर", "मिजोरम"], a: 1 },
+        { q: "नोकरेक जैवमंडल आरक्षित क्षेत्र कब स्थापित हुआ?<br>When was Nokrek Biosphere Reserve established?", o: ["1986", "1988", "1990", "1992"], a: 1 },
+        { q: "पचमढ़ी जैवमंडल आरक्षित क्षेत्र किस राज्य में है?<br>Pachmarhi Biosphere Reserve is in which state?", o: ["महाराष्ट्र", "मध्य प्रदेश (MP)", "छत्तीसगढ़", "राजस्थान"], a: 1 },
+        { q: "सिमलीपाल जैवमंडल आरक्षित क्षेत्र की स्थापना कब हुई?<br>When was Simlipal Biosphere Reserve established?", o: ["1992", "1994", "1996", "1998"], a: 1 },
+        { q: "अचानकमार-अमरकंटक जैवमंडल आरक्षित क्षेत्र कब स्थापित हुआ?<br>When was Achanakmar-Amarkantak Biosphere Reserve established?", o: ["2001", "2005", "2008", "2010"], a: 1 },
+        { q: "ग्रेट निकोबार जैवमंडल आरक्षित क्षेत्र की स्थापना कब हुई?<br>When was Great Nicobar Biosphere Reserve established?", o: ["1987", "1989", "1991", "1993"], a: 1 },
+        { q: "अगस्त्यमलाई जैवमंडल आरक्षित क्षेत्र कहाँ स्थित है?<br>Where is Agasthyamalai Biosphere Reserve located?", o: ["केरल और तमिलनाडु", "कर्नाटक और तमिलनाडु", "केरल और कर्नाटक", "तमिलनाडु और आंध्र प्रदेश"], a: 0 },
+        { q: "कोल्ड डेजर्ट जैवमंडल आरक्षित क्षेत्र किस राज्य में है?<br>Cold Desert Biosphere Reserve is in which state?", o: ["लद्दाख", "हिमाचल प्रदेश (HP)", "उत्तराखंड", "सिक्किम"], a: 1 },
+        { q: "शेषाचलम पहाड़ियां जैवमंडल आरक्षित क्षेत्र किस राज्य में है?<br>Seshachalam Hills Biosphere Reserve is in which state?", o: ["तमिलनाडु", "आंध्र प्रदेश (AP)", "तेलंगाना", "कर्नाटक"], a: 1 },
+        { q: "पन्ना जैवमंडल आरक्षित क्षेत्र कब स्थापित हुआ?<br>When was Panna Biosphere Reserve established?", o: ["2008", "2011", "2013", "2015"], a: 1 },
+        { q: "भारत का 18वां जैवमंडल आरक्षित क्षेत्र कौन सा है?<br>Which is the 18th Biosphere Reserve of India?", o: ["पन्ना (Panna)", "शेषाचलम", "कोल्ड डेजर्ट", "कच्छ का रण"], a: 0 },
+        { q: "कितने जैवमंडल आरक्षित क्षेत्र यूनेस्को के वर्ल्ड नेटवर्क (MAB) में शामिल हैं?<br>How many Biosphere Reserves are in UNESCO World Network (MAB)?", o: ["10", "11", "12", "18"], a: 2 },
+        { q: "पन्ना जैवमंडल आरक्षित क्षेत्र को MAB सूची में कब शामिल किया गया?<br>When was Panna BR added to MAB list?", o: ["2018", "2019", "2020", "2021"], a: 2 },
+        { q: "अगस्त्यमलाई को MAB सूची में कब शामिल किया गया?<br>When was Agasthyamalai added to MAB list?", o: ["2014", "2016", "2018", "2020"], a: 1 },
+        { q: "ग्रेट निकोबार को MAB सूची में कब शामिल किया गया?<br>When was Great Nicobar added to MAB list?", o: ["2011", "2013", "2015", "2017"], a: 1 },
+        { q: "अचानकमार-अमरकंटक को MAB सूची में कब शामिल किया गया?<br>When was Achanakmar-Amarkantak added to MAB list?", o: ["2010", "2012", "2014", "2016"], a: 1 },
+        { q: "सिमलीपाल को MAB सूची में कब शामिल किया गया?<br>When was Simlipal added to MAB list?", o: ["2007", "2009", "2011", "2013"], a: 1 },
+        { q: "पचमढ़ी को MAB सूची में कब शामिल किया गया?<br>When was Pachmarhi added to MAB list?", o: ["2007", "2009", "2011", "2013"], a: 1 },
+        { q: "नोकरेक को MAB सूची में कब शामिल किया गया?<br>When was Nokrek added to MAB list?", o: ["2007", "2009", "2011", "2013"], a: 1 },
+        { q: "नीलगिरी को MAB सूची में कब शामिल किया गया?<br>When was Nilgiri added to MAB list?", o: ["2000", "2001", "2002", "2003"], a: 0 },
+        { q: "मन्नार की खाड़ी को MAB सूची में कब शामिल किया गया?<br>When was Gulf of Mannar added to MAB list?", o: ["2000", "2001", "2002", "2003"], a: 1 },
+        { q: "सुंदरबन को MAB सूची में कब शामिल किया गया?<br>When was Sundarban added to MAB list?", o: ["2000", "2001", "2002", "2003"], a: 1 },
+        { q: "नंदा देवी को MAB सूची में कब शामिल किया गया?<br>When was Nanda Devi added to MAB list?", o: ["2002", "2004", "2006", "2008"], a: 1 },
+        { q: "कंचनजंगा को MAB सूची में कब शामिल किया गया?<br>When was Khangchendzonga added to MAB list?", o: ["2016", "2018", "2020", "2022"], a: 1 },
+        { q: "कासु ब्रह्मानंद रेड्डी नेशनल पार्क किस शहर में है?<br>In which city is Kasu Brahmananda Reddy NP?", o: ["हैदराबाद", "बेंगलुरु", "चेन्नई", "मैसूर"], a: 0 },
+        { q: "महावीर हरिना वनस्थली नेशनल पार्क किस जानवर के लिए प्रसिद्ध है?<br>Mahavir Harina Vanasthali NP is famous for which animal?", o: ["काला हिरण (Blackbuck)", "टाइगर", "हाथी", "शेर"], a: 0 },
+        { q: "मृगवनी नेशनल पार्क किस शहर के पास स्थित है?<br>Mrugavani National Park is located near which city?", o: ["हैदराबाद", "विशाखापत्तनम", "वारंगल", "करीमनगर"], a: 0 },
+        { q: "पाखल वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Pakhal Wildlife Sanctuary is in which state?", o: ["आंध्र प्रदेश", "तेलंगाना (Telangana)", "ओडिशा", "कर्नाटक"], a: 1 },
+        { q: "एतुरनगरम वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Eturnagaram Wildlife Sanctuary located?", o: ["तेलंगाना (Telangana)", "आंध्र प्रदेश", "ओडिशा", "छत्तीसगढ़"], a: 0 },
+        { q: "कवल वन्यजीव अभयारण्य को टाइगर रिजर्व कब घोषित किया गया?<br>When was Kawal WLS declared a Tiger Reserve?", o: ["2010", "2012", "2014", "2016"], a: 1 },
+        { q: "पापीकोंडा नेशनल पार्क किस नदी के किनारे स्थित है?<br>Papikonda National Park is on the bank of which river?", o: ["गोदावरी", "कृष्णा", "कावेरी", "महानदी"], a: 0 },
+        { q: "कोरिंगा वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Coringa Wildlife Sanctuary is in which state?", o: ["ओडिशा", "आंध्र प्रदेश (AP)", "पश्चिम बंगाल", "तमिलनाडु"], a: 1 },
+        { q: "कोरिंगा वन्यजीव अभयारण्य किसके लिए प्रसिद्ध है?<br>Coringa Wildlife Sanctuary is famous for?", o: ["मैंग्रोव (Mangroves)", "बाघ", "शेर", "हाथी"], a: 0 },
+        { q: "कृष्णा वन्यजीव अभयारण्य किस राज्य में है?<br>Krishna Wildlife Sanctuary is in which state?", o: ["तेलंगाना", "आंध्र प्रदेश (AP)", "कर्नाटक", "तमिलनाडु"], a: 1 },
+        { q: "कौंडिन्य वन्यजीव अभयारण्य किसके लिए प्रसिद्ध है?<br>Kaundinya Wildlife Sanctuary is famous for?", o: ["हाथी (Elephants)", "बाघ", "शेर", "गैंडा"], a: 0 },
+        { q: "कौंडिन्य वन्यजीव अभयारण्य किस राज्य में है?<br>Kaundinya Wildlife Sanctuary is in which state?", o: ["तमिलनाडु", "आंध्र प्रदेश (AP)", "कर्नाटक", "केरल"], a: 1 },
+        { q: "पुलीकट झील किन दो राज्यों की सीमा पर है?<br>Pulicat Lake is on the border of which two states?", o: ["आंध्र प्रदेश और तमिलनाडु", "तमिलनाडु और केरल", "केरल और कर्नाटक", "आंध्र प्रदेश और ओडिशा"], a: 0 },
+        { q: "श्री लंकामल्लेश्वर वन्यजीव अभयारण्य किसके लिए प्रसिद्ध है?<br>Sri Lankamalleswara WLS is famous for?", o: ["जॉर्डन कर्सर (Jerdon's Courser)", "टाइगर", "हाथी", "शेर"], a: 0 },
+        { q: "रोल्लापाडू वन्यजीव अभयारण्य किस राज्य में है?<br>Rollapadu Wildlife Sanctuary is in which state?", o: ["कर्नाटक", "आंध्र प्रदेश (AP)", "तमिलनाडु", "तेलंगाना"], a: 1 },
+        { q: "रोल्लापाडू किसके लिए प्रसिद्ध है?<br>Rollapadu is famous for?", o: ["ग्रेट इंडियन बस्टर्ड", "टाइगर", "हाथी", "शेर"], a: 0 },
+        { q: "काबिनी वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Kabini Wildlife Sanctuary is in which state?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "आंध्र प्रदेश"], a: 1 },
+        { q: "दांडेली वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Dandeli Wildlife Sanctuary located?", o: ["केरल", "कर्नाटक (Karnataka)", "गोवा", "महाराष्ट्र"], a: 1 },
+        { q: "भद्रा वन्यजीव अभयारण्य किस राज्य में है?<br>Bhadra Wildlife Sanctuary is in which state?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "आंध्र प्रदेश"], a: 1 },
+        { q: "भद्रा वन्यजीव अभयारण्य को टाइगर रिजर्व कब घोषित किया गया?<br>When was Bhadra WLS declared a Tiger Reserve?", o: ["1995", "1998", "2001", "2003"], a: 1 },
+        { q: "बिलीगिरी रंगनाथ मंदिर (BRT) टाइगर रिजर्व कहाँ है?<br>Where is Biligiri Ranganatha Swamy Temple TR?", o: ["तमिलनाडु", "कर्नाटक (Karnataka)", "केरल", "आंध्र प्रदेश"], a: 1 },
+        { q: "पुष्पगिरी वन्यजीव अभयारण्य किस राज्य में है?<br>Pushpagiri Wildlife Sanctuary is in which state?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "गोवा"], a: 1 },
+        { q: "ब्रह्मगिरी वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Brahmagiri Wildlife Sanctuary located?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "गोवा"], a: 1 },
+        { q: "तालकावेरी वन्यजीव अभयारण्य किस राज्य में है?<br>Talakaveri Wildlife Sanctuary is in which state?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "गोवा"], a: 1 },
+        { q: "शरावती घाटी वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Sharavati Valley WLS located?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "महाराष्ट्र"], a: 1 },
+        { q: "मुकाम्बिका वन्यजीव अभयारण्य किस राज्य में है?<br>Mookambika Wildlife Sanctuary is in which state?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "गोवा"], a: 1 },
+        { q: "सोमेश्वर वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Someshwara Wildlife Sanctuary located?", o: ["केरल", "कर्नाटक (Karnataka)", "तमिलनाडु", "गोवा"], a: 1 },
+        { q: "चिनार वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Chinnar Wildlife Sanctuary is in which state?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "आंध्र प्रदेश"], a: 1 },
+        { q: "इदुक्की वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Idukki Wildlife Sanctuary located?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "तेलंगाना"], a: 1 },
+        { q: "वायनाड वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Wayanad Wildlife Sanctuary is in which state?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "गोवा"], a: 1 },
+        { q: "पेयपारा वन्यजीव अभयारण्य किस राज्य में है?<br>Peppara Wildlife Sanctuary is in which state?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "तेलंगाना"], a: 1 },
+        { q: "नेय्यार वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Neyyar Wildlife Sanctuary located?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "तेलंगाना"], a: 1 },
+        { q: "पारांबिकुलम टाइगर रिजर्व किस राज्य में है?<br>Parambikulam Tiger Reserve is in which state?", o: ["तमिलनाडु", "केरल (Kerala)", "कर्नाटक", "आंध्र प्रदेश"], a: 1 },
+        { q: "पारांबिकुलम टाइगर रिजर्व को कब स्थापित किया गया?<br>When was Parambikulam Tiger Reserve established?", o: ["2008", "2009", "2010", "2011"], a: 1 },
+        { q: "कोयना वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Koyna Wildlife Sanctuary is in which state?", o: ["कर्नाटक", "महाराष्ट्र (Maharashtra)", "गोवा", "गुजरात"], a: 1 },
+        { q: "कोयना अभयारण्य को टाइगर रिजर्व कब घोषित किया गया?<br>When was Koyna sanctuary declared a TR?", o: ["सह्याद्रि का हिस्सा है", "2010", "2012", "2014"], a: 0 },
+        { q: "राधानगरी वन्यजीव अभयारण्य किसके लिए प्रसिद्ध है?<br>Radhanagari Wildlife Sanctuary is famous for?", o: ["बाइसन (Indian Bison)", "बाघ", "शेर", "हाथी"], a: 0 },
+        { q: "राधानगरी वन्यजीव अभयारण्य किस राज्य में है?<br>Radhanagari Wildlife Sanctuary is in which state?", o: ["कर्नाटक", "महाराष्ट्र (Maharashtra)", "गोवा", "गुजरात"], a: 1 },
+        { q: "फनसड वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Phansad Wildlife Sanctuary is in which state?", o: ["गोवा", "महाराष्ट्र (Maharashtra)", "कर्नाटक", "गुजरात"], a: 1 },
+        { q: "नेत्रावली वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Netravali Wildlife Sanctuary is in which state?", o: ["महाराष्ट्र", "गोवा (Goa)", "कर्नाटक", "केरल"], a: 1 },
+        { q: "कोटिगाओ वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Cotigao Wildlife Sanctuary located?", o: ["महाराष्ट्र", "गोवा (Goa)", "कर्नाटक", "केरल"], a: 1 },
+        { q: "मदेई वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Madei Wildlife Sanctuary is in which state?", o: ["महाराष्ट्र", "गोवा (Goa)", "कर्नाटक", "केरल"], a: 1 },
+        { q: "भगवान महावीर अभयारण्य किस राज्य में है?<br>Bhagwan Mahavir Sanctuary is in which state?", o: ["महाराष्ट्र", "गोवा (Goa)", "कर्नाटक", "गुजरात"], a: 1 },
+        { q: "बोर वन्यजीव अभयारण्य किस राज्य में स्थित है?<br>Bor Wildlife Sanctuary is in which state?", o: ["मध्य प्रदेश", "महाराष्ट्र (Maharashtra)", "छत्तीसगढ़", "गुजरात"], a: 1 },
+        { q: "तिपेश्वर वन्यजीव अभयारण्य कहाँ स्थित है?<br>Where is Tipeshwar Wildlife Sanctuary located?", o: ["मध्य प्रदेश", "महाराष्ट्र (Maharashtra)", "छत्तीसगढ़", "तेलंगाना"], a: 1 },
+        { q: "पेंगंगा वन्यजीव अभयारण्य किस राज्य में है?<br>Painganga Wildlife Sanctuary is in which state?", o: ["मध्य प्रदेश", "महाराष्ट्र (Maharashtra)", "तेलंगाना", "छत्तीसगढ़"], a: 1 },
+        { q: "गौतम बुद्ध वन्यजीव अभयारण्य किन राज्यों में है?<br>Gautam Buddha WLS is in which states?", o: ["बिहार और झारखंड", "बिहार और UP", "झारखंड और ओडिशा", "UP और MP"], a: 0 },
+        { q: "भारत का सबसे बड़ा वन्यजीव अभयारण्य कौन सा है?<br>Which is the largest Wildlife Sanctuary in India?", o: ["कच्छ डेजर्ट (Gujarat)", "अबूशहर", "पेरियार", "जिम कॉर्बेट"], a: 0 },
+        { q: "भारत का सबसे छोटा वन्यजीव अभयारण्य कौन सा है?<br>Which is the smallest Wildlife Sanctuary in India?", o: ["बोर (Bor)", "छिलछिला", "साउथ बटन", "मयूरेश्वर"], a: 3 }
+    ];
+
+    // ---------------------------------------------------------
+    // QUIZ LOGIC
+    // ---------------------------------------------------------
+    let currentQ = 0;
+    let userAnswers = new Array(280).fill(null);
+
+    function startQuiz() {
+        showPage('quiz-page');
+        loadQuestion();
+    }
+
+    function showPage(pageId) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+        document.getElementById(pageId).classList.add('active');
+        window.scrollTo(0,0);
+    }
+
+    function loadQuestion() {
+        const q = quizData[currentQ];
+        document.getElementById('q-counter').innerText = `Question ${currentQ + 1} / 280`;
+        document.getElementById('question-text').innerHTML = `
+            ${q.q}
+            ${q.tag ? `<span class="pyq-tag">PYQ — ${q.tag}</span>` : ''}
+        `;
+        
+        const container = document.getElementById('options-container');
+        container.innerHTML = '';
+        
+        q.o.forEach((opt, index) => {
+            const div = document.createElement('div');
+            div.className = `option ${userAnswers[currentQ] === index ? 'selected' : ''}`;
+            div.innerHTML = `<strong>${String.fromCharCode(65 + index)}.</strong> &nbsp; ${opt}`;
+            div.onclick = () => selectOption(index);
+            container.appendChild(div);
+        });
+
+        // Update progress bar
+        const progress = ((currentQ + 1) / 280) * 100;
+        document.getElementById('progress-bar').style.width = progress + '%';
+
+        // Update buttons
+        document.getElementById('next-btn').innerText = (currentQ === 279) ? "FINISH" : "NEXT";
+    }
+
+    function selectOption(idx) {
+        userAnswers[currentQ] = idx;
+        loadQuestion();
+    }
+
+    function nextQuestion() {
+        if (currentQ < 279) {
+            currentQ++;
+            loadQuestion();
+        } else {
+            manualSubmit();
+        }
+    }
+
+    function prevQuestion() {
+        if (currentQ > 0) {
+            currentQ--;
+            loadQuestion();
+        }
+    }
+
+    function manualSubmit() {
+        const attempted = userAnswers.filter(a => a !== null).length;
+        if (attempted < 280) {
+            if (confirm(`You have not attempted ${280 - attempted} questions. Do you still want to submit?`)) {
+                showResult();
+            }
+        } else {
+            showResult();
+        }
+    }
+
+    function showResult() {
+        let correct = 0;
+        let wrong = 0;
+        let attempted = 0;
+
+        userAnswers.forEach((ans, i) => {
+            if (ans !== null) {
+                attempted++;
+                if (ans === quizData[i].a) correct++;
+                else wrong++;
+            }
+        });
+
+        document.getElementById('stat-attempted').innerText = attempted;
+        document.getElementById('stat-correct').innerText = correct;
+        document.getElementById('stat-wrong').innerText = wrong;
+        document.getElementById('final-score').innerText = `${correct} / 280`;
+        
+        const perc = ((correct / 280) * 100).toFixed(2);
+        document.getElementById('percentage-text').innerText = `Score Percentage: ${perc}%`;
+
+        showPage('result-page');
+    }
+
+    function viewReview() {
+        const container = document.getElementById('review-container');
+        container.innerHTML = '';
+
+        quizData.forEach((q, i) => {
+            const div = document.createElement('div');
+            div.className = 'review-item';
+            
+            let status = '';
+            let userAnsStr = '';
+            
+            if (userAnswers[i] === null) {
+                status = '<span class="unattempted">Not Attempted</span>';
+                userAnsStr = 'None';
+            } else if (userAnswers[i] === q.a) {
+                status = '<span class="correct-ans">Correct ✅</span>';
+                userAnsStr = q.o[userAnswers[i]];
+            } else {
+                status = '<span class="wrong-ans">Wrong ❌</span>';
+                userAnsStr = q.o[userAnswers[i]];
+            }
+
+            div.innerHTML = `
+                <p><strong>Question ${i+1}:</strong> ${q.q}</p>
+                <p>Your Answer: ${userAnsStr}</p>
+                <p>Correct Answer: <span class="correct-ans">${q.o[q.a]}</span></p>
+                <p>Status: ${status}</p>
+            `;
+            container.appendChild(div);
+        });
+
+        showPage('review-page');
+    }
+</script>
+
+</body>
+</html>
