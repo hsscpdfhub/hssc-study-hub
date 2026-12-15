@@ -35,6 +35,7 @@ a{text-decoration:none;color:inherit}.w{width:min(720px,100% - 32px);margin:auto
 .it small{color:var(--mu);font-size:12px;margin-left:6px}
 .rd{margin-left:auto;white-space:nowrap;padding:12px 16px;min-height:44px;display:flex;align-items:center;border-radius:14px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--mar2),var(--mar))}
 .nw{display:inline-block;padding:2px 9px;margin-right:6px;border-radius:99px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sf),var(--mar))}.row{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.fv{border:0;background:none;font-size:22px;line-height:1;padding:10px;margin:-6px -6px -6px auto;cursor:pointer}.it>div:nth-child(2){flex:1;min-width:0}.fb{display:block;width:100%;text-align:center;margin:0 0 14px;padding:14px;border-radius:18px;border:2px solid var(--ln);background:var(--cd);color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}.fb.on{border-color:var(--gd)}
+.ov{display:none;position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.5);align-items:flex-end}.ov.on{display:flex}.sheet{width:100%;background:var(--cd);color:var(--ink);border-radius:26px 26px 0 0;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}.sheet h3{margin:0 0 14px;font-size:18px}.sb{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:54px;margin-bottom:10px;border:0;border-radius:16px;font-family:inherit;font-weight:700;font-size:15px;color:#fff;cursor:pointer}.wa{background:#168a4a}.tl{background:linear-gradient(135deg,#2aa7f0,#0e4f96)}.cp{background:linear-gradient(135deg,var(--mar2),var(--mar))}.nat{background:#4b5563}.lk{width:100%;padding:12px;border:2px solid var(--ln);border-radius:14px;font:inherit;font-size:13px;background:var(--bg2);color:var(--ink);margin-bottom:10px}.cl{background:none;color:var(--mu);border:0;width:100%;padding:12px;font:inherit;cursor:pointer}
 .em{text-align:center;padding:32px 16px;border:1.5px dashed var(--ln);border-radius:22px;color:var(--mu);line-height:1.7}
 .ft{text-align:center;color:var(--mu);font-size:13px;margin:26px 0 0;line-height:1.8}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(transparent,var(--bg2) 35%)}
@@ -55,6 +56,12 @@ a{text-decoration:none;color:inherit}.w{width:min(720px,100% - 32px);margin:auto
 <div id="g"><div class="em">लोड हो रहा है…</div></div>
 <p class="ft">© 2026 HSSC Study Hub · By Anil<br>सर्वाधिकार सुरक्षित</p>
 </div>
+<div class="ov" id="ov"><div class="sheet"><h3>🔗 साइट शेयर करें</h3>
+<a class="sb wa" id="wa" target="_blank" rel="noopener">WhatsApp पर भेजें</a>
+<a class="sb tl" id="tl" target="_blank" rel="noopener">Telegram पर भेजें</a>
+<input class="lk" id="lk" readonly><button class="sb cp" id="cp">📋 लिंक कॉपी करें</button>
+<button class="sb nat" id="nt2" style="display:none">📤 और ऐप्स में भेजें</button>
+<button class="cl" id="cl">बंद करें</button></div></div>
 <div class="bar"><a class="t1" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">✈️ Telegram से जुड़ें</a><button class="t2" id="sh">🔗 शेयर करें</button></div>
 <script>
 let all=[],cat="all",favOnly=false,favs=new Set();const $=s=>document.querySelector(s);
@@ -69,7 +76,11 @@ document.querySelectorAll(".md").forEach(b=>b.onclick=()=>{cat=cat==b.dataset.c?
 $("#q").oninput=render;
 $("#fb").onclick=()=>{favOnly=!favOnly;render()};
 $("#g").onclick=e=>{const b=e.target.closest(".fv");if(!b)return;const id=b.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);saveFav();render()};
-$("#sh").onclick=()=>{const d={title:"HSSC Study Hub",text:"HSSC/SSC की PDF और क्विज़ मुफ़्त पढ़ें",url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("लिंक कॉपी हो गया"))};
+const SU=()=>location.origin+location.pathname,ST="HSSC/SSC की PDF और क्विज़ मुफ़्त पढ़ें - HSSC Study Hub, By Anil";
+$("#sh").onclick=()=>{const u=SU();$("#lk").value=u;$("#wa").href="https://wa.me/?text="+encodeURIComponent(ST+"\n"+u);$("#tl").href="https://t.me/share/url?url="+encodeURIComponent(u)+"&text="+encodeURIComponent(ST);$("#nt2").style.display=navigator.share?"flex":"none";$("#ov").classList.add("on")};
+$("#cl").onclick=()=>$("#ov").classList.remove("on");$("#ov").onclick=e=>{if(e.target.id=="ov")$("#ov").classList.remove("on")};
+$("#nt2").onclick=()=>navigator.share({title:"HSSC Study Hub",text:ST,url:SU()}).catch(()=>{});
+$("#cp").onclick=async()=>{const u=SU(),b=$("#cp");try{await navigator.clipboard.writeText(u)}catch(e){$("#lk").focus();$("#lk").select();try{document.execCommand("copy")}catch(x){}}b.textContent="✅ कॉपी हो गया";setTimeout(()=>b.textContent="📋 लिंक कॉपी करें",2000)};
 function th(m){document.documentElement.dataset.theme=m;$("#mn").textContent=m=="dark"?"☀️":"🌙"}
 try{th(localStorage.getItem("th")||"light")}catch(e){th("light")}
 $("#mn").onclick=()=>{const m=document.documentElement.dataset.theme=="dark"?"light":"dark";th(m);try{localStorage.setItem("th",m)}catch(e){}};
