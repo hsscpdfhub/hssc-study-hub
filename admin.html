@@ -17,14 +17,17 @@ button{margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:
 <label>GitHub Token</label><input id="t" type="password" placeholder="github_pat_...">
 <button onclick="save()">सेव करें</button></div>
 <div class="card"><h3>2) नई फ़ाइल अपलोड</h3>
-<label>शीर्षक (जो वेबसाइट पर दिखेगा)</label><input id="ti" placeholder="जैसे: हरियाणा GK 5000 प्रश्न बैंक">
-<label>फ़ाइल (PDF या HTML)</label><input id="f" type="file" accept=".pdf,.html,.htm">
+<label>शीर्षक (एक फ़ाइल हो तो ज़रूरी; कई हों तो फ़ाइल के नाम से बनेगा)</label><input id="ti" placeholder="जैसे: हरियाणा GK 5000 प्रश्न बैंक">
+<label>फ़ाइल (PDF या HTML)</label><input id="f" type="file" accept=".pdf,.html,.htm" multiple><small>एक साथ कई फ़ाइलें चुन सकते हैं।</small>
 <button id="up" onclick="upload()">⬆️ अपलोड करें</button><div id="m"></div></div>
 <div class="card"><h3>2b) बहुत बड़ी फ़ाइल? लिंक जोड़ें</h3><small>फ़ाइल Google Drive आदि पर डालकर "Anyone with the link" शेयर करें, फिर उसका लिंक यहाँ डालें।</small>
 <label>शीर्षक</label><input id="lt" placeholder="फ़ाइल का नाम">
 <label>लिंक (https://...)</label><input id="lu" placeholder="https://drive.google.com/...">
 <label>प्रकार (pdf या html लिखें)</label><input id="ly" value="pdf">
 <button onclick="addLink()">➕ लिंक जोड़ें</button><div id="m2"></div></div>
+<div class="card"><h3>📢 सभी के लिए संदेश</h3><small>यह संदेश साइट के होम पेज पर सबको दिखेगा। खाली करके "हटाएँ" दबाने पर गायब हो जाएगा।</small>
+<label>संदेश</label><input id="nm" placeholder="जैसे: नई PDF आ गई है, Telegram जुड़ें!">
+<button onclick="setNotice(true)">📢 लगाएँ</button> <button class="d" style="padding:13px 18px;font-size:15px" onclick="setNotice(false)">हटाएँ</button><div id="m3"></div></div>
 <div class="card"><h3>3) अपलोड की गई फ़ाइलें</h3><div id="l"><small>कनेक्शन सेव करके "रीफ़्रेश" दबाएँ</small></div><button onclick="load()">🔄 रीफ़्रेश</button></div>
 </div><script>
 const $=s=>document.getElementById(s),L=localStorage;
@@ -38,22 +41,24 @@ const enc=o=>btoa(String.fromCharCode(...new TextEncoder().encode(JSON.stringify
 async function getLib(){const r=await fetch(api("library.json")+"?t="+Date.now(),{headers:H()});if(!r.ok)throw new Error("library.json नहीं मिली - यूज़रनेम/रेपो/टोकन जाँचें");
 const j=await r.json();const txt=new TextDecoder().decode(Uint8Array.from(atob(j.content.replace(/\n/g,"")),c=>c.charCodeAt(0)));return{data:JSON.parse(txt),sha:j.sha}}
 async function putLib(data,sha,m){const r=await fetch(api("library.json"),{method:"PUT",headers:H(),body:JSON.stringify({message:m,content:enc(data),sha})});if(!r.ok)throw new Error("लिस्ट अपडेट नहीं हुई")}
-async function upload(){const f=$("f").files[0],ti=$("ti").value.trim();
-if(!ti||!f)return msg("शीर्षक और फ़ाइल दोनों चुनें","er");
-const ext=f.name.split(".").pop().toLowerCase();if(!["pdf","html","htm"].includes(ext))return msg("सिर्फ़ PDF या HTML","er");
-if(f.size>50*1024*1024)return msg("फ़ाइल 50MB से बड़ी है - नीचे वाला 'लिंक जोड़ें' इस्तेमाल करें","er");
-$("up").disabled=true;msg("अपलोड हो रहा है… रुकें","");
-try{const name=Date.now()+"."+(ext=="pdf"?"pdf":"html");
+async function upload(){const fs=[...$("f").files],one=fs.length==1,ti=$("ti").value.trim();
+if(!fs.length)return msg("फ़ाइल चुनें","er");if(one&&!ti)return msg("शीर्षक लिखें","er");
+for(const f of fs){const e=f.name.split(".").pop().toLowerCase();if(!["pdf","html","htm"].includes(e))return msg("सिर्फ़ PDF या HTML: "+f.name,"er");if(f.size>50*1024*1024)return msg(f.name+" 50MB से बड़ी है - 'लिंक जोड़ें' इस्तेमाल करें","er")}
+$("up").disabled=true;const done=[];let fail="";
+try{for(let i=0;i<fs.length;i++){const f=fs[i],ext=f.name.split(".").pop().toLowerCase(),type=ext=="pdf"?"pdf":"html",name=Date.now()+"_"+i+"."+type;
+msg("अपलोड हो रहा है "+(i+1)+"/"+fs.length+" ... रुकें","");
 const r=await fetch(api("files/"+name),{method:"PUT",headers:H(),body:JSON.stringify({message:"add "+name,content:b64(await f.arrayBuffer())})});
-if(!r.ok)throw new Error("फ़ाइल अपलोड फेल - टोकन की अनुमति (Contents: Read & write) जाँचें");
-const {data,sha}=await getLib();data.items.push({id:name,title:ti,type:ext=="pdf"?"pdf":"html",url:"files/"+name,date:new Date().toLocaleDateString("en-IN")});
-await putLib(data,sha,"add entry");
-msg("✅ अपलोड हो गया! 1-2 मिनट में वेबसाइट पर दिखेगा।","ok");$("ti").value="";$("f").value="";load()}
-catch(e){msg("❌ "+e.message,"er")}$("up").disabled=false}
+if(!r.ok){fail=f.name;break}
+done.push({id:name,title:one?ti:f.name.replace(/\.[^.]+$/,"").replace(/_/g," "),type,url:"files/"+name,date:new Date().toLocaleDateString("en-IN")})}
+if(done.length){const {data,sha}=await getLib();data.items.push(...done);await putLib(data,sha,"add entries")}
+msg(fail?"⚠️ "+done.length+" अपलोड हुईं, '"+fail+"' फेल - टोकन/नेट जाँचें":"✅ "+done.length+" फ़ाइल अपलोड हो गई! 1-2 मिनट में वेबसाइट पर दिखेगी।",fail?"er":"ok");
+if(!fail){$("ti").value="";$("f").value=""}load()}catch(e){msg("❌ "+e.message,"er")}$("up").disabled=false}
 async function load(){try{const {data}=await getLib();$("l").innerHTML=data.items.length?data.items.slice().reverse().map(i=>`<div class="r"><span>${i.type=="pdf"?"📄":"🧩"} ${i.title.replace(/</g,"&lt;")}</span><button class="d" onclick="del('${i.id}')">हटाएँ</button></div>`).join(""):"<small>अभी कुछ नहीं</small>"}catch(e){$("l").innerHTML='<small class="er">'+e.message+'</small>'}}
 async function addLink(){const t=$("lt").value.trim(),u=$("lu").value.trim(),y=$("ly").value.trim().toLowerCase()=="html"?"html":"pdf";
 if(!t||!/^https:\/\//.test(u)){$("m2").textContent="शीर्षक और https वाला लिंक डालें";return}
 try{const {data,sha}=await getLib();data.items.push({id:"link"+Date.now(),title:t,type:y,url:u,date:new Date().toLocaleDateString("en-IN")});await putLib(data,sha,"add link");$("m2").textContent="✅ जुड़ गया! 1-2 मिनट में दिखेगा।";$("lt").value="";$("lu").value="";load()}catch(e){$("m2").textContent="❌ "+e.message}}
+async function setNotice(on){const t=$("nm").value.trim();if(on&&!t){$("m3").textContent="पहले संदेश लिखें";return}
+try{const {data,sha}=await getLib();if(on)data.notice=t;else delete data.notice;await putLib(data,sha,"notice");$("m3").textContent=on?"✅ संदेश लग गया! 1-2 मिनट में दिखेगा।":"✅ संदेश हट गया।";if(!on)$("nm").value=""}catch(e){$("m3").textContent="❌ "+e.message}}
 async function del(id){if(!confirm("पक्का हटाना है?"))return;try{const {data,sha}=await getLib();data.items=data.items.filter(i=>i.id!=id);await putLib(data,sha,"remove entry");
 if(id.startsWith("link")){load();return}const g=await fetch(api("files/"+id),{headers:H()});if(g.ok){const j=await g.json();await fetch(api("files/"+id),{method:"DELETE",headers:H(),body:JSON.stringify({message:"remove "+id,sha:j.sha})})}load()}catch(e){alert(e.message)}}
 </script></body></html>

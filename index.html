@@ -34,6 +34,7 @@ a{text-decoration:none;color:inherit}.w{width:min(720px,100% - 32px);margin:auto
 .it h4{margin:0 0 5px;font-size:15px;line-height:1.4}.tg{display:inline-block;padding:2px 10px;border-radius:99px;background:var(--chip);border:1px solid var(--ln);font-size:12px;font-weight:700;color:var(--mar)}[data-theme=dark] .tg{color:#f0b3a8}
 .it small{color:var(--mu);font-size:12px;margin-left:6px}
 .rd{margin-left:auto;white-space:nowrap;padding:12px 16px;min-height:44px;display:flex;align-items:center;border-radius:14px;font-weight:700;font-size:14px;color:#fff;background:linear-gradient(135deg,var(--mar2),var(--mar))}
+.nw{display:inline-block;padding:2px 9px;margin-right:6px;border-radius:99px;font-size:12px;font-weight:800;color:#fff;background:linear-gradient(135deg,var(--sf),var(--mar))}.row{display:flex;align-items:center;flex-wrap:wrap;gap:2px}.fv{border:0;background:none;font-size:22px;line-height:1;padding:10px;margin:-6px -6px -6px auto;cursor:pointer}.it>div:nth-child(2){flex:1;min-width:0}.fb{display:block;width:100%;text-align:center;margin:0 0 14px;padding:14px;border-radius:18px;border:2px solid var(--ln);background:var(--cd);color:var(--ink);font-family:inherit;font-weight:700;font-size:15px;cursor:pointer}.fb.on{border-color:var(--gd)}
 .em{text-align:center;padding:32px 16px;border:1.5px dashed var(--ln);border-radius:22px;color:var(--mu);line-height:1.7}
 .ft{text-align:center;color:var(--mu);font-size:13px;margin:26px 0 0;line-height:1.8}
 .bar{position:fixed;left:0;right:0;bottom:0;padding:10px 12px calc(10px + env(safe-area-inset-bottom));display:flex;gap:10px;background:linear-gradient(transparent,var(--bg2) 35%)}
@@ -50,18 +51,24 @@ a{text-decoration:none;color:inherit}.w{width:min(720px,100% - 32px);margin:auto
 <button class="md" data-c="html"><div class="e">⏱️</div><b>HTML क्विज़</b><span>खोलो, उत्तर चुनो और तुरंत व्याख्या के साथ जाँचो।</span></button>
 <div class="sh" id="lib">लाइब्रेरी<small id="cnt"></small></div>
 <input class="q" id="q" type="search" placeholder="🔍 खोजें... (जैसे: हरियाणा, करंट अफेयर्स)">
+<button class="fb" id="fb"></button>
 <div id="g"><div class="em">लोड हो रहा है…</div></div>
 <p class="ft">© 2026 HSSC Study Hub · By Anil<br>सर्वाधिकार सुरक्षित</p>
 </div>
 <div class="bar"><a class="t1" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">✈️ Telegram से जुड़ें</a><button class="t2" id="sh">🔗 शेयर करें</button></div>
 <script>
-let all=[],cat="all";const $=s=>document.querySelector(s);
+let all=[],cat="all",favOnly=false,favs=new Set();const $=s=>document.querySelector(s);
+try{favs=new Set(JSON.parse(localStorage.getItem("fav")||"[]"))}catch(e){}
+const isNew=i=>{const m=String(i.id).match(/\d{13}/);return m&&Date.now()-(+m[0])<7*864e5};
+const saveFav=()=>{try{localStorage.setItem("fav",JSON.stringify([...favs]))}catch(e){}};
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function render(){const t=$("#q").value.trim().toLowerCase();
-const l=all.filter(i=>(cat=="all"||i.type==cat)&&i.title.toLowerCase().includes(t));$("#cnt").textContent=l.length+" फ़ाइलें";
-$("#g").innerHTML=l.length?l.map(i=>`<div class="it"><div class="fi">${i.type=="html"?"⏱️":"📖"}</div><div><h4>${esc(i.title)}</h4><span class="tg">${i.type=="html"?"क्विज़":"PDF"}</span><small>${esc(i.date||"")}</small></div><a class="rd" href="${encodeURI(i.url)}" target="_blank" rel="noopener">${i.type=="html"?"खोलें":"पढ़ें"} →</a></div>`).join(""):'<div class="em">अभी कुछ नहीं मिला।<br>जल्द ही नई सामग्री आएगी 📚</div>'}
+const l=all.filter(i=>(cat=="all"||i.type==cat)&&i.title.toLowerCase().includes(t)&&(!favOnly||favs.has(i.id)));$("#fb").textContent=favOnly?"✅ सिर्फ़ पसंदीदा दिख रही हैं (सब देखने के लिए दबाएँ)":"⭐ मेरी पसंदीदा ("+favs.size+")";$("#fb").classList.toggle("on",favOnly);$("#cnt").textContent=l.length+" फ़ाइलें";
+$("#g").innerHTML=l.length?l.map(i=>`<div class="it"><div class="fi">${i.type=="html"?"⏱️":"📖"}</div><div><h4>${esc(i.title)}</h4><div class="row">${isNew(i)?'<span class="nw">🆕 नई</span>':""}<span class="tg">${i.type=="html"?"क्विज़":"PDF"}</span><small>${esc(i.date||"")}</small><button class="fv" data-id="${esc(i.id)}" aria-label="पसंदीदा">${favs.has(i.id)?"⭐":"☆"}</button></div></div><a class="rd" href="${encodeURI(i.url)}" target="_blank" rel="noopener">${i.type=="html"?"खोलें":"पढ़ें"} →</a></div>`).join(""):(favOnly?'<div class="em">अभी कोई पसंदीदा नहीं।<br>किसी फ़ाइल पर ☆ दबाएँ ⭐</div>':'<div class="em">अभी कुछ नहीं मिला।<br>जल्द ही नई सामग्री आएगी 📚</div>')}
 document.querySelectorAll(".md").forEach(b=>b.onclick=()=>{cat=cat==b.dataset.c?"all":b.dataset.c;document.querySelectorAll(".md").forEach(x=>x.classList.toggle("on",x.dataset.c==cat));render();$("#lib").scrollIntoView({behavior:"smooth"})});
 $("#q").oninput=render;
+$("#fb").onclick=()=>{favOnly=!favOnly;render()};
+$("#g").onclick=e=>{const b=e.target.closest(".fv");if(!b)return;const id=b.dataset.id;favs.has(id)?favs.delete(id):favs.add(id);saveFav();render()};
 $("#sh").onclick=()=>{const d={title:"HSSC Study Hub",text:"HSSC/SSC की PDF और क्विज़ मुफ़्त पढ़ें",url:location.href};if(navigator.share)navigator.share(d).catch(()=>{});else if(navigator.clipboard)navigator.clipboard.writeText(location.href).then(()=>alert("लिंक कॉपी हो गया"))};
 function th(m){document.documentElement.dataset.theme=m;$("#mn").textContent=m=="dark"?"☀️":"🌙"}
 try{th(localStorage.getItem("th")||"light")}catch(e){th("light")}
