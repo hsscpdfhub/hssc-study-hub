@@ -1,0 +1,2063 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#3157d5">
+<title>भारत का भूगोल — Quiz By Anil</title>
+
+<style>
+*{
+  box-sizing:border-box;
+  margin:0;
+  padding:0;
+}
+body{
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  background:linear-gradient(135deg,#eef3ff,#f9f5ff);
+  color:#172554;
+  min-height:100vh;
+}
+button,input{
+  font:inherit;
+}
+.app{
+  max-width:760px;
+  margin:auto;
+  min-height:100vh;
+  padding:14px;
+}
+.screen{
+  display:none;
+}
+.screen.active{
+  display:block;
+}
+.card{
+  background:rgba(255,255,255,.96);
+  border-radius:25px;
+  box-shadow:0 12px 35px rgba(45,55,120,.13);
+  padding:22px;
+  margin:10px 0;
+}
+.hero{
+  text-align:center;
+  padding:25px 18px 22px;
+  background:linear-gradient(135deg,#3157d5,#7347d8);
+  color:white;
+  border-radius:28px;
+  box-shadow:0 18px 40px rgba(49,87,213,.28);
+}
+.hero h1{
+  font-size:29px;
+  line-height:1.25;
+  margin:12px 0 7px;
+}
+.hero p{
+  opacity:.95;
+  font-size:16px;
+}
+.by{
+  display:inline-block;
+  background:rgba(255,255,255,.18);
+  border:1px solid rgba(255,255,255,.35);
+  padding:7px 15px;
+  border-radius:50px;
+  font-weight:bold;
+}
+.geo-icon{
+  width:115px;
+  height:115px;
+  margin:auto;
+  display:block;
+}
+.join{
+  display:block;
+  text-decoration:none;
+  color:white;
+  background:linear-gradient(135deg,#ff6b35,#ff3d68);
+  padding:14px 18px;
+  border-radius:16px;
+  font-weight:bold;
+  margin:18px auto 12px;
+  max-width:330px;
+  box-shadow:0 8px 20px rgba(255,75,90,.25);
+}
+.start{
+  border:0;
+  width:100%;
+  max-width:330px;
+  padding:16px;
+  border-radius:17px;
+  background:linear-gradient(135deg,#ffcc33,#ff8a00);
+  color:#351900;
+  font-size:19px;
+  font-weight:900;
+  cursor:pointer;
+  box-shadow:0 8px 20px rgba(255,150,0,.25);
+}
+.info-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin-top:16px;
+}
+.info{
+  background:#f5f7ff;
+  border-radius:16px;
+  padding:14px;
+  text-align:center;
+}
+.info strong{
+  display:block;
+  color:#3157d5;
+  font-size:20px;
+}
+.modal{
+  position:fixed;
+  inset:0;
+  background:rgba(15,23,42,.72);
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:18px;
+  z-index:100;
+}
+.modal.show{
+  display:flex;
+}
+.modal-box{
+  width:100%;
+  max-width:430px;
+  background:white;
+  border-radius:25px;
+  padding:25px;
+}
+.modal-box h2{
+  color:#3157d5;
+  margin-bottom:10px;
+}
+.name-input{
+  width:100%;
+  padding:14px;
+  border:2px solid #dbe2ff;
+  border-radius:13px;
+  outline:none;
+  margin:15px 0;
+}
+.accept{
+  display:flex;
+  gap:9px;
+  align-items:flex-start;
+  font-size:14px;
+  margin-bottom:18px;
+}
+.accept input{
+  width:18px;
+  height:18px;
+  flex:none;
+}
+.primary{
+  width:100%;
+  border:0;
+  border-radius:15px;
+  padding:14px;
+  background:linear-gradient(135deg,#3157d5,#7347d8);
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+.topbar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:10px;
+  margin-bottom:12px;
+}
+.progress-wrap{
+  flex:1;
+}
+.progress-text{
+  font-size:13px;
+  color:#64748b;
+  margin-bottom:5px;
+}
+.progress{
+  height:9px;
+  background:#e8ecfa;
+  border-radius:20px;
+  overflow:hidden;
+}
+.progress span{
+  display:block;
+  height:100%;
+  background:linear-gradient(90deg,#3157d5,#8b5cf6);
+  border-radius:20px;
+}
+.q-number{
+  background:#eef2ff;
+  color:#3157d5;
+  border-radius:12px;
+  padding:9px 12px;
+  font-weight:900;
+  white-space:nowrap;
+}
+.question-card{
+  position:relative;
+  overflow:hidden;
+}
+.tag{
+  display:inline-block;
+  background:#fff3d6;
+  color:#9a5b00;
+  padding:6px 10px;
+  border-radius:9px;
+  font-size:12px;
+  font-weight:bold;
+  margin-bottom:13px;
+}
+.question{
+  font-size:20px;
+  line-height:1.6;
+  font-weight:800;
+  color:#172554;
+}
+.options{
+  margin-top:18px;
+  display:grid;
+  gap:11px;
+}
+.option{
+  width:100%;
+  text-align:left;
+  padding:14px 15px;
+  border:2px solid #e1e6f7;
+  border-radius:15px;
+  background:#fff;
+  color:#1e293b;
+  cursor:pointer;
+  transition:.18s;
+  line-height:1.45;
+}
+.option:hover{
+  border-color:#7c8fe5;
+  transform:translateY(-1px);
+}
+.option.selected{
+  border-color:#3157d5;
+  background:#eef2ff;
+}
+.option.wrong-selected{
+  border-color:#ef4444;
+  background:#fff1f2;
+}
+.option-letter{
+  display:inline-flex;
+  width:29px;
+  height:29px;
+  border-radius:50%;
+  align-items:center;
+  justify-content:center;
+  background:#eef2ff;
+  color:#3157d5;
+  font-weight:900;
+  margin-right:8px;
+}
+.mas-corner{
+  margin-top:18px;
+  display:flex;
+  justify-content:flex-end;
+}
+.mascot{
+  width:92px;
+  height:70px;
+}
+.nav{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:9px;
+  margin-top:14px;
+}
+.nav button,.bottom-btn{
+  border:0;
+  padding:13px 9px;
+  border-radius:13px;
+  cursor:pointer;
+  font-weight:800;
+}
+.prev{
+  background:#e8edff;
+  color:#3157d5;
+}
+.next{
+  background:#3157d5;
+  color:white;
+}
+.skip{
+  background:#fff0d7;
+  color:#9a5b00;
+}
+.clear{
+  background:#f1f5f9;
+  color:#475569;
+}
+.submit{
+  background:#ef4444;
+  color:white;
+}
+.small-actions{
+  display:grid;
+  grid-template-columns:1fr 1fr 1fr;
+  gap:8px;
+  margin-top:9px;
+}
+.result-head{
+  text-align:center;
+  background:linear-gradient(135deg,#3157d5,#7347d8);
+  color:white;
+  border-radius:25px;
+  padding:25px 15px;
+}
+.result-head h2{
+  font-size:28px;
+  margin-bottom:7px;
+}
+.score{
+  font-size:48px;
+  font-weight:900;
+}
+.result-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:10px;
+  margin:16px 0;
+}
+.result-box{
+  padding:16px;
+  background:#f7f8ff;
+  border-radius:15px;
+  text-align:center;
+}
+.result-box b{
+  display:block;
+  font-size:24px;
+  color:#3157d5;
+}
+.review-item{
+  background:white;
+  border-radius:18px;
+  padding:17px;
+  margin-bottom:12px;
+  box-shadow:0 5px 18px rgba(30,41,90,.08);
+  border-left:5px solid #3157d5;
+}
+.review-q{
+  font-weight:800;
+  line-height:1.55;
+  margin-bottom:10px;
+}
+.answer-line{
+  padding:8px 10px;
+  border-radius:9px;
+  margin-top:5px;
+  font-size:14px;
+}
+.user-wrong{
+  background:#fff1f2;
+  color:#b91c1c;
+}
+.user-right{
+  background:#ecfdf5;
+  color:#047857;
+}
+.correct-line{
+  background:#ecfdf5;
+  color:#047857;
+}
+.skip-line{
+  background:#fff7ed;
+  color:#c2410c;
+}
+.hidden{
+  display:none!important;
+}
+.footer{
+  text-align:center;
+  padding:20px 5px;
+  color:#64748b;
+  font-size:13px;
+}
+@media(max-width:520px){
+  .app{padding:9px}
+  .hero h1{font-size:25px}
+  .question{font-size:18px}
+  .card{padding:16px}
+  .small-actions{grid-template-columns:1fr 1fr}
+  .small-actions .submit{grid-column:1/-1}
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- START SCREEN -->
+<section id="startScreen" class="screen active">
+
+  <div class="hero">
+    <div class="by">BY ANIL</div>
+
+    <svg class="geo-icon" viewBox="0 0 120 120" aria-label="India Geography">
+      <circle cx="60" cy="60" r="54" fill="rgba(255,255,255,.16)"/>
+      <path d="M43 15l13 7 8 12 15 6 4 13-8 8 7 13-8 8-2 14-12 12-9-10-13-5-4-14-11-8 5-15-8-11 8-11 7-12z"
+            fill="#ffb703" stroke="white" stroke-width="3"/>
+      <circle cx="59" cy="58" r="8" fill="#3157d5" stroke="white" stroke-width="3"/>
+      <path d="M20 94h80" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    </svg>
+
+    <h1>भारत का भूगोल</h1>
+    <p>Indian Geography — Practice Quiz</p>
+    <p style="margin-top:6px;font-weight:bold">PYQ Pattern + Important Practice Questions</p>
+
+    <a class="join"
+       href="https://t.me/+EOgnizXYz0o5Mzc1"
+       target="_blank"
+       rel="noopener noreferrer">
+       Click here to join us
+    </a>
+
+    <button id="openNameBtn" class="start">🚀 Start Quiz</button>
+  </div>
+
+  <div class="card">
+    <div class="info-grid">
+      <div class="info"><strong id="questionCount">250</strong>Questions</div>
+      <div class="info"><strong>4</strong>Options</div>
+      <div class="info"><strong>Hindi + English</strong>Bilingual</div>
+      <div class="info"><strong>100%</strong>Offline</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3 style="color:#3157d5;margin-bottom:9px">📚 Quiz में शामिल विषय</h3>
+    <p style="line-height:1.8;color:#475569">
+      भारत की भौतिक संरचना, पर्वत, पठार, मैदान, नदियाँ, झीलें,
+      जलवायु, मिट्टी, कृषि, खनिज, उद्योग, परिवहन, तट, द्वीप,
+      राज्यवार भौगोलिक तथ्य तथा अन्य महत्वपूर्ण Geography facts।
+    </p>
+  </div>
+
+  <div class="footer">HSSC and SSC PDF Hub by Anil</div>
+</section>
+
+
+<!-- QUIZ SCREEN -->
+<section id="quizScreen" class="screen">
+
+  <div class="topbar">
+    <div class="progress-wrap">
+      <div class="progress-text" id="progressText">Question 1 of 250</div>
+      <div class="progress"><span id="progressBar"></span></div>
+    </div>
+    <div class="q-number" id="qNumber">1/250</div>
+  </div>
+
+  <div class="card question-card">
+    <div id="questionTag" class="tag">For Practice</div>
+    <div id="questionText" class="question"></div>
+    <div id="options" class="options"></div>
+
+    <div class="mas-corner">
+      <svg class="mascot" viewBox="0 0 110 82">
+        <circle cx="77" cy="22" r="13" fill="#f6c7a5"/>
+        <path d="M64 19q12-19 27 0" fill="#35261e"/>
+        <path d="M64 35q20-10 29 8v18H61z" fill="#4f70d8"/>
+        <circle cx="73" cy="22" r="2" fill="#222"/>
+        <circle cx="82" cy="22" r="2" fill="#222"/>
+        <path d="M75 29q5 3 8 0" stroke="#9b4a45" fill="none"/>
+        <path d="M57 57L25 67 50 75 82 65z" fill="#f5c542" stroke="#8b6b20" stroke-width="2"/>
+        <path d="M57 57l-7 18M57 57l25 8" stroke="#9a7a25" stroke-width="2"/>
+        <path d="M25 67l-7 5M25 67l15 5" stroke="#555" stroke-width="3"/>
+        <path d="M90 43q12 4 8 15" stroke="#f6c7a5" stroke-width="6" fill="none" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="nav">
+    <button id="prevBtn" class="prev">← Previous</button>
+    <button id="nextBtn" class="next">Next →</button>
+  </div>
+
+  <div class="small-actions">
+    <button id="skipBtn" class="skip">⏭ Skip</button>
+    <button id="clearBtn" class="clear">✕ Clear Response</button>
+    <button id="submitBtn" class="submit">✓ Submit Quiz</button>
+  </div>
+
+  <div class="footer">HSSC and SSC PDF Hub by Anil</div>
+</section>
+
+
+<!-- RESULT SCREEN -->
+<section id="resultScreen" class="screen">
+
+  <div class="result-head">
+    <div class="by">BY ANIL</div>
+    <h2 id="resultTitle">Quiz Completed!</h2>
+    <div class="score" id="scorePercent">0%</div>
+    <div id="resultMessage">बहुत बढ़िया!</div>
+  </div>
+
+  <div class="card">
+    <div class="result-grid">
+      <div class="result-box">Total <b id="rTotal">0</b></div>
+      <div class="result-box">Attempted <b id="rAttempted">0</b></div>
+      <div class="result-box">Correct <b id="rCorrect">0</b></div>
+      <div class="result-box">Wrong <b id="rWrong">0</b></div>
+      <div class="result-box">Skipped <b id="rSkipped">0</b></div>
+      <div class="result-box">Score % <b id="rPercent">0%</b></div>
+    </div>
+
+    <a class="join"
+       href="https://t.me/+EOgnizXYz0o5Mzc1"
+       target="_blank"
+       rel="noopener noreferrer">
+       Click here to join us
+    </a>
+
+    <button id="reviewBtn" class="primary" style="margin-top:8px">
+      📖 Review Answers
+    </button>
+
+    <button id="againBtn" class="primary"
+      style="margin-top:10px;background:linear-gradient(135deg,#ff8a00,#ff4d6d)">
+      🔄 Take Test Again
+    </button>
+  </div>
+
+  <div id="reviewArea" class="hidden"></div>
+
+  <div class="footer">HSSC and SSC PDF Hub by Anil</div>
+</section>
+
+</div>
+
+
+<!-- NAME MODAL -->
+<div id="nameModal" class="modal">
+  <div class="modal-box">
+    <h2>🚀 Quiz शुरू करें</h2>
+    <p style="color:#64748b;line-height:1.6">
+      अपना नाम दर्ज करें और नियम स्वीकार करके Quiz शुरू करें।
+    </p>
+
+    <input id="nameInput"
+           class="name-input"
+           type="text"
+           maxlength="40"
+           placeholder="अपना नाम लिखें">
+
+    <label class="accept">
+      <input id="acceptCheck" type="checkbox">
+      <span>
+        मैं सहमत हूँ कि मैं इस Quiz को स्वयं हल करूँगा/करूँगी और
+        अपने परिणाम को देखकर अपनी तैयारी का मूल्यांकन करूँगा/करूँगी।
+      </span>
+    </label>
+
+    <button id="startBtn" class="primary">Start Quiz 🚀</button>
+  </div>
+</div>
+
+
+<!-- SUBMIT MODAL -->
+<div id="submitModal" class="modal">
+  <div class="modal-box" style="text-align:center">
+    <h2>Submit Quiz?</h2>
+    <p style="color:#64748b;margin:12px 0 20px">
+      Do you want to submit the quiz?
+    </p>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <button id="noSubmitBtn"
+              class="navBtn"
+              style="border:0;padding:13px;border-radius:13px;background:#e8edff;color:#3157d5;font-weight:bold">
+        No
+      </button>
+
+      <button id="yesSubmitBtn"
+              style="border:0;padding:13px;border-radius:13px;background:#ef4444;color:white;font-weight:bold">
+        Yes, Submit
+      </button>
+    </div>
+  </div>
+</div>
+
+
+<script>
+(function(){
+
+"use strict";
+
+/* =========================================================
+   TELEGRAM
+========================================================= */
+const TELEGRAM_URL = "https://t.me/+EOgnizXYz0o5Mzc1";
+
+
+/* =========================================================
+   QUESTION BANK
+   q = question
+   o = options
+   a = correct option index
+========================================================= */
+
+const questions = [
+
+/* -------- PHYSICAL GEOGRAPHY -------- */
+
+{q:"भारत का कुल भौगोलिक क्षेत्रफल लगभग कितना है? / What is the approximate geographical area of India?",
+o:["32.87 लाख वर्ग किमी / 3.287 million sq km","28.40 लाख वर्ग किमी / 2.840 million sq km","35.20 लाख वर्ग किमी / 3.520 million sq km","30.10 लाख वर्ग किमी / 3.010 million sq km"],a:0},
+
+{q:"क्षेत्रफल की दृष्टि से भारत का विश्व में कौन-सा स्थान है? / What is India's rank in the world by area?",
+o:["5वाँ / 5th","7वाँ / 7th","9वाँ / 9th","10वाँ / 10th"],a:1},
+
+{q:"भारत का मुख्य भू-भाग किस गोलार्ध में स्थित है? / In which hemisphere is mainland India located?",
+o:["दक्षिणी / Southern","उत्तरी / Northern","पश्चिमी / Western","दक्षिण-पश्चिमी / Southwestern"],a:1},
+
+{q:"भारत का मानक समय किस देशांतर पर आधारित है? / Indian Standard Time is based on which longitude?",
+o:["75°E","82°30'E","90°E","68°7'E"],a:1},
+
+{q:"भारत की मानक मध्याह्न रेखा किस स्थान के निकट से गुजरती है? / India's Standard Meridian passes near which place?",
+o:["जयपुर / Jaipur","मिर्जापुर / Mirzapur","नागपुर / Nagpur","भोपाल / Bhopal"],a:1},
+
+{q:"भारत का सबसे दक्षिणी बिंदु कौन-सा है? / What is the southernmost point of India?",
+o:["कन्याकुमारी / Kanyakumari","इंदिरा प्वाइंट / Indira Point","रामेश्वरम / Rameswaram","मिनिकॉय / Minicoy"],a:1},
+
+{q:"भारत के मुख्य भू-भाग का सबसे दक्षिणी बिंदु कौन-सा है? / What is the southernmost point of mainland India?",
+o:["इंदिरा प्वाइंट / Indira Point","कन्याकुमारी / Kanyakumari","पोर्ट ब्लेयर / Port Blair","कोच्चि / Kochi"],a:1},
+
+{q:"भारत का उत्तरी-दक्षिणी विस्तार लगभग कितना है? / What is India's approximate north-south extent?",
+o:["2933 किमी / 2933 km","3214 किमी / 3214 km","3500 किमी / 3500 km","2800 किमी / 2800 km"],a:1},
+
+{q:"भारत का पूर्व-पश्चिम विस्तार लगभग कितना है? / What is India's approximate east-west extent?",
+o:["2933 किमी / 2933 km","3214 किमी / 3214 km","2500 किमी / 2500 km","4000 किमी / 4000 km"],a:0},
+
+{q:"भारत की स्थल सीमा की लंबाई लगभग कितनी है? / What is the approximate length of India's land boundary?",
+o:["10,200 किमी / 10,200 km","15,200 किमी / 15,200 km","18,500 किमी / 18,500 km","12,000 किमी / 12,000 km"],a:1},
+
+{q:"भारत की तटरेखा की लंबाई लगभग कितनी है? / What is the approximate length of India's coastline?",
+o:["5,700 किमी","7,516.6 किमी","9,800 किमी","6,200 किमी"],a:1},
+
+{q:"भारत की सबसे लंबी अंतरराष्ट्रीय सीमा किस देश के साथ है? / India shares its longest international border with which country?",
+o:["चीन / China","पाकिस्तान / Pakistan","बांग्लादेश / Bangladesh","नेपाल / Nepal"],a:2},
+
+{q:"भारत के उत्तर में कौन-सी पर्वत श्रृंखला प्रमुख प्राकृतिक सीमा बनाती है? / Which mountain system forms India's major northern natural boundary?",
+o:["अरावली / Aravalli","हिमालय / Himalayas","सतपुड़ा / Satpura","विंध्य / Vindhya"],a:1},
+
+{q:"हिमालय किस प्रकार के पर्वत हैं? / What type of mountains are the Himalayas?",
+o:["ब्लॉक पर्वत / Block mountains","वलित पर्वत / Fold mountains","ज्वालामुखीय पर्वत / Volcanic mountains","अवशिष्ट पर्वत / Residual mountains"],a:1},
+
+{q:"हिमालय की सबसे उत्तरी श्रेणी कौन-सी है? / Which is the northernmost Himalayan range?",
+o:["शिवालिक / Shiwalik","हिमाचल / Himachal","हिमाद्रि / Himadri","दून / Doon"],a:2},
+
+{q:"हिमालय की सबसे दक्षिणी श्रेणी कौन-सी है? / Which is the southernmost Himalayan range?",
+o:["हिमाद्रि / Himadri","हिमाचल / Himachal","शिवालिक / Shiwalik","कराकोरम / Karakoram"],a:2},
+
+{q:"हिमाद्रि को अन्य किस नाम से जाना जाता है? / What is another name for Himadri?",
+o:["महान हिमालय / Greater Himalaya","लघु हिमालय / Lesser Himalaya","बाह्य हिमालय / Outer Himalaya","पूर्वांचल / Purvanchal"],a:0},
+
+{q:"लघु हिमालय को किस नाम से भी जाना जाता है? / Lesser Himalaya is also known as?",
+o:["हिमाद्रि / Himadri","हिमाचल / Himachal","शिवालिक / Shiwalik","तराई / Terai"],a:1},
+
+{q:"बाह्य हिमालय को किस नाम से जाना जाता है? / Outer Himalaya is also known as?",
+o:["शिवालिक / Shiwalik","हिमाचल / Himachal","हिमाद्रि / Himadri","काराकोरम / Karakoram"],a:0},
+
+{q:"शिवालिक श्रेणी के बीच मिलने वाली लंबी घाटियों को क्या कहा जाता है? / Long valleys between the Shiwaliks are called what?",
+o:["दून / Duns","तराई / Terai","भाबर / Bhabar","दोआब / Doab"],a:0},
+
+{q:"देहरादून किस प्रकार की घाटी का उदाहरण है? / Dehradun is an example of which type of valley?",
+o:["दून / Dun","दोआब / Doab","तराई / Terai","भाबर / Bhabar"],a:0},
+
+{q:"हिमालय की सबसे ऊँची चोटी कौन-सी है? / What is the highest peak of the Himalayas?",
+o:["नंदा देवी / Nanda Devi","कंचनजंगा / Kangchenjunga","माउंट एवरेस्ट / Mount Everest","धौलागिरि / Dhaulagiri"],a:2},
+
+{q:"भारत में स्थित सबसे ऊँची पर्वत चोटी कौन-सी है? / What is the highest mountain peak located in India?",
+o:["नंदा देवी / Nanda Devi","कंचनजंगा / Kangchenjunga","कामेत / Kamet","त्रिशूल / Trishul"],a:1},
+
+{q:"कंचनजंगा किस राज्य से संबंधित है? / Kangchenjunga is associated with which Indian state?",
+o:["उत्तराखंड / Uttarakhand","सिक्किम / Sikkim","हिमाचल प्रदेश / Himachal Pradesh","अरुणाचल प्रदेश / Arunachal Pradesh"],a:1},
+
+{q:"भारत का सबसे पुराना पर्वत तंत्र कौन-सा है? / Which is India's oldest mountain system?",
+o:["हिमालय / Himalayas","अरावली / Aravalli","सतपुड़ा / Satpura","पूर्वी घाट / Eastern Ghats"],a:1},
+
+{q:"अरावली पर्वतमाला की सामान्य दिशा क्या है? / What is the general orientation of the Aravalli Range?",
+o:["उत्तर-दक्षिण / North-South","दक्षिण-पश्चिम से उत्तर-पूर्व / Southwest to Northeast","पूर्व-पश्चिम / East-West","उत्तर-पश्चिम से दक्षिण-पूर्व / Northwest to Southeast"],a:1},
+
+{q:"अरावली की सर्वोच्च चोटी कौन-सी है? / What is the highest peak of the Aravalli Range?",
+o:["गुरु शिखर / Guru Shikhar","धूपगढ़ / Dhupgarh","अनाईमुडी / Anamudi","महेंद्रगिरि / Mahendragiri"],a:0},
+
+{q:"गुरु शिखर किस पर्वत पर स्थित है? / Guru Shikhar is located on which mountain?",
+o:["नीलगिरि / Nilgiri","माउंट आबू / Mount Abu","सतपुड़ा / Satpura","शिवालिक / Shiwalik"],a:1},
+
+{q:"दक्कन का पठार मुख्यतः किस प्रकार की चट्टानों से बना है? / The Deccan Plateau is mainly composed of which rocks?",
+o:["बेसाल्ट / Basalt","चूना पत्थर / Limestone","बलुआ पत्थर / Sandstone","संगमरमर / Marble"],a:0},
+
+{q:"दक्कन ट्रैप का निर्माण मुख्यतः किससे हुआ? / The Deccan Trap was mainly formed by?",
+o:["हिमानी निक्षेप / Glacial deposits","लावा प्रवाह / Lava flows","नदी निक्षेप / River deposits","समुद्री निक्षेप / Marine deposits"],a:1},
+
+{q:"भारत का प्रायद्वीपीय पठार मुख्यतः किस प्रकार की चट्टानों से बना है? / India's Peninsular Plateau mainly consists of?",
+o:["प्राचीन क्रिस्टलीय चट्टानें / Ancient crystalline rocks","नई जलोढ़ चट्टानें / Recent alluvial rocks","केवल बलुआ पत्थर / Only sandstone","केवल चूना पत्थर / Only limestone"],a:0},
+
+{q:"मालवा पठार मुख्यतः किस राज्य से संबंधित है? / Malwa Plateau is mainly associated with which state?",
+o:["मध्य प्रदेश / Madhya Pradesh","बिहार / Bihar","पंजाब / Punjab","ओडिशा / Odisha"],a:0},
+
+{q:"छोटानागपुर पठार किस खनिज संपदा के लिए प्रसिद्ध है? / Chota Nagpur Plateau is famous for?",
+o:["खनिज संसाधन / Mineral resources","चाय / Tea","नारियल / Coconut","मछली / Fish"],a:0},
+
+{q:"छोटानागपुर पठार का अधिकांश भाग किस राज्य में है? / Most of Chota Nagpur Plateau lies in which state?",
+o:["झारखंड / Jharkhand","गुजरात / Gujarat","हरियाणा / Haryana","केरल / Kerala"],a:0},
+
+{q:"भारत का सबसे बड़ा पठार कौन-सा है? / Which is the largest plateau region of India?",
+o:["दक्कन का पठार / Deccan Plateau","मालवा पठार / Malwa Plateau","मेघालय पठार / Meghalaya Plateau","छोटानागपुर पठार / Chota Nagpur Plateau"],a:0},
+
+{q:"पश्चिमी घाट की सबसे ऊँची चोटी कौन-सी है? / What is the highest peak of the Western Ghats?",
+o:["अनाईमुडी / Anamudi","डोडाबेट्टा / Doddabetta","महेंद्रगिरि / Mahendragiri","गुरु शिखर / Guru Shikhar"],a:0},
+
+{q:"अनाईमुडी किस राज्य में स्थित है? / Anamudi is located in which state?",
+o:["कर्नाटक / Karnataka","केरल / Kerala","तमिलनाडु / Tamil Nadu","महाराष्ट्र / Maharashtra"],a:1},
+
+{q:"नीलगिरि की सबसे ऊँची चोटी कौन-सी है? / What is the highest peak of the Nilgiris?",
+o:["डोडाबेट्टा / Doddabetta","अनाईमुडी / Anamudi","महेंद्रगिरि / Mahendragiri","धूपगढ़ / Dhupgarh"],a:0},
+
+{q:"पूर्वी घाट और पश्चिमी घाट कहाँ मिलते हैं? / Where do the Eastern and Western Ghats meet?",
+o:["अरावली / Aravalli","नीलगिरि / Nilgiri Hills","सतपुड़ा / Satpura","विंध्य / Vindhya"],a:1},
+
+{q:"पश्चिमी घाट की तुलना में पूर्वी घाट कैसे हैं? / Compared with Western Ghats, Eastern Ghats are?",
+o:["अधिक सतत / More continuous","अधिक असतत / More discontinuous","अधिक ऊँचे / Higher","हिमाच्छादित / Snow-covered"],a:1},
+
+{q:"पश्चिमी घाट किस तट के समानांतर स्थित हैं? / Western Ghats run parallel to which coast?",
+o:["पूर्वी तट / Eastern Coast","पश्चिमी तट / Western Coast","उत्तरी तट / Northern Coast","दक्षिणी द्वीप तट / Island Coast"],a:1},
+
+{q:"पूर्वी घाट किस प्रकार की नदियों द्वारा कई स्थानों पर काटे गए हैं? / Eastern Ghats are dissected at many places by which rivers?",
+o:["पूर्व की ओर बहने वाली नदियाँ / East-flowing rivers","पश्चिम की ओर बहने वाली नदियाँ / West-flowing rivers","हिमानी धाराएँ / Glacial streams","रेगिस्तानी धाराएँ / Desert streams"],a:0},
+
+/* -------- NORTHERN PLAINS -------- */
+
+{q:"उत्तरी मैदान मुख्यतः किन नदी तंत्रों द्वारा निर्मित हैं? / Northern Plains are mainly formed by which river systems?",
+o:["नर्मदा-ताप्ती / Narmada-Tapi","सिंधु-गंगा-ब्रह्मपुत्र / Indus-Ganga-Brahmaputra","गोदावरी-कृष्णा / Godavari-Krishna","महानदी-कावेरी / Mahanadi-Kaveri"],a:1},
+
+{q:"उत्तरी मैदान की मिट्टी मुख्यतः कैसी है? / What type of soil dominates the Northern Plains?",
+o:["काली मिट्टी / Black soil","जलोढ़ मिट्टी / Alluvial soil","लाल मिट्टी / Red soil","लेटराइट मिट्टी / Laterite soil"],a:1},
+
+{q:"भाबर क्षेत्र कहाँ पाया जाता है? / Where is the Bhabar belt found?",
+o:["हिमालय की तलहटी के साथ / Along Himalayan foothills","समुद्री तट पर / Along sea coast","दक्कन पठार में / Deccan Plateau","थार मरुस्थल में / Thar Desert"],a:0},
+
+{q:"भाबर क्षेत्र में नदियाँ सामान्यतः क्या करती हैं? / What do streams generally do in the Bhabar region?",
+o:["भूमिगत हो जाती हैं / Disappear underground","डेल्टा बनाती हैं / Form deltas","समुद्र में नहीं जातीं / Do not reach sea","बर्फ बन जाती हैं / Freeze"],a:0},
+
+{q:"भाबर के दक्षिण में स्थित दलदली क्षेत्र को क्या कहते हैं? / The marshy belt south of Bhabar is called?",
+o:["भांगर / Bhangar","तराई / Terai","खादर / Khadar","दोआब / Doab"],a:1},
+
+{q:"पुरानी जलोढ़ मिट्टी को क्या कहा जाता है? / Older alluvium is called?",
+o:["खादर / Khadar","भांगर / Bhangar","तराई / Terai","बांगरिया / Bangaria"],a:1},
+
+{q:"नई जलोढ़ मिट्टी को क्या कहा जाता है? / Newer alluvium is called?",
+o:["भांगर / Bhangar","खादर / Khadar","रेगुर / Regur","तराई / Terai"],a:1},
+
+{q:"भांगर में पाए जाने वाले कंकरीले निक्षेपों को क्या कहा जाता है? / Calcareous concretions found in Bhangar are called?",
+o:["कंकर / Kankar","रेह / Reh","खर / Khar","दून / Dun"],a:0},
+
+{q:"गंगा के मैदान का पश्चिमी भाग मुख्यतः किस नदी तंत्र से संबंधित है? / Western Ganga Plain is mainly associated with which river system?",
+o:["यमुना / Yamuna","कावेरी / Kaveri","गोदावरी / Godavari","महानदी / Mahanadi"],a:0},
+
+{q:"पंजाब का मैदान मुख्यतः किन नदियों से संबंधित है? / Punjab Plain is mainly associated with which rivers?",
+o:["सिंधु की सहायक नदियाँ / Tributaries of Indus","गोदावरी की सहायक नदियाँ / Tributaries of Godavari","कावेरी की सहायक नदियाँ / Tributaries of Kaveri","नर्मदा की सहायक नदियाँ / Tributaries of Narmada"],a:0},
+
+{q:"दो नदियों के बीच की भूमि को क्या कहते हैं? / Land between two rivers is called?",
+o:["दोआब / Doab","दून / Dun","तराई / Terai","भाबर / Bhabar"],a:0},
+
+{q:"गंगा-यमुना के बीच की भूमि को क्या कहा जाता है? / The land between Ganga and Yamuna is called?",
+o:["बिस्वा / Biswa","दोआब / Doab","गंगा दोआब / Ganga-Yamuna Doab","तराई / Terai"],a:2},
+
+{q:"सुंदरबन डेल्टा मुख्यतः किन नदियों से बना है? / Sundarban Delta is mainly formed by which rivers?",
+o:["गंगा-ब्रह्मपुत्र-मेघना / Ganga-Brahmaputra-Meghna","नर्मदा-ताप्ती / Narmada-Tapi","गोदावरी-कृष्णा / Godavari-Krishna","कावेरी-महानदी / Kaveri-Mahanadi"],a:0},
+
+{q:"विश्व का सबसे बड़ा डेल्टा कौन-सा है? / Which is the world's largest delta?",
+o:["सुंदरबन डेल्टा / Sundarban Delta","गोदावरी डेल्टा / Godavari Delta","कृष्णा डेल्टा / Krishna Delta","कावेरी डेल्टा / Kaveri Delta"],a:0},
+
+{q:"सुंदरबन किस प्रकार की वनस्पति के लिए प्रसिद्ध है? / Sundarbans are famous for which vegetation?",
+o:["कंटीली वनस्पति / Thorn vegetation","मैंग्रोव / Mangroves","शंकुधारी वन / Coniferous forests","घासभूमि / Grasslands"],a:1},
+
+/* -------- RIVERS -------- */
+
+{q:"भारत की सबसे लंबी नदी कौन-सी है? / Which is the longest river in India?",
+o:["गंगा / Ganga","गोदावरी / Godavari","यमुना / Yamuna","नर्मदा / Narmada"],a:0},
+
+{q:"गंगा नदी का उद्गम किस हिमनद से माना जाता है? / Ganga originates from which glacier?",
+o:["गंगोत्री / Gangotri","सियाचिन / Siachen","पिंडारी / Pindari","मिलम / Milam"],a:0},
+
+{q:"भागीरथी और अलकनंदा का संगम कहाँ होता है? / Where do Bhagirathi and Alaknanda meet?",
+o:["हरिद्वार / Haridwar","देवप्रयाग / Devprayag","रुद्रप्रयाग / Rudraprayag","कर्णप्रयाग / Karnaprayag"],a:1},
+
+{q:"देवप्रयाग के बाद नदी को किस नाम से जाना जाता है? / After Devprayag, the river is known as?",
+o:["यमुना / Yamuna","गंगा / Ganga","भागीरथी / Bhagirathi","अलकनंदा / Alaknanda"],a:1},
+
+{q:"यमुना का उद्गम कहाँ से होता है? / Yamuna originates from?",
+o:["यमुनोत्री हिमनद / Yamunotri Glacier","गंगोत्री हिमनद / Gangotri Glacier","सियाचिन / Siachen","पिंडारी / Pindari"],a:0},
+
+{q:"यमुना गंगा से कहाँ मिलती है? / Where does Yamuna join the Ganga?",
+o:["वाराणसी / Varanasi","प्रयागराज / Prayagraj","कानपुर / Kanpur","हरिद्वार / Haridwar"],a:1},
+
+{q:"ब्रह्मपुत्र का तिब्बत में क्या नाम है? / What is the Brahmaputra called in Tibet?",
+o:["सांगपो / Tsangpo","सतलुज / Sutlej","दिहांग / Dihang","लोहित / Lohit"],a:0},
+
+{q:"ब्रह्मपुत्र भारत में किस राज्य से प्रवेश करती है? / Brahmaputra enters India through which state?",
+o:["असम / Assam","अरुणाचल प्रदेश / Arunachal Pradesh","सिक्किम / Sikkim","नागालैंड / Nagaland"],a:1},
+
+{q:"ब्रह्मपुत्र को अरुणाचल प्रदेश में किस नाम से जाना जाता है? / What is Brahmaputra known as in Arunachal Pradesh?",
+o:["दिहांग / Dihang","तीस्ता / Teesta","लोहित / Lohit","सियांग / Siang"],a:0},
+
+{q:"भारत में बहने वाली सबसे लंबी प्रायद्वीपीय नदी कौन-सी है? / Which is the longest peninsular river of India?",
+o:["कृष्णा / Krishna","गोदावरी / Godavari","कावेरी / Kaveri","नर्मदा / Narmada"],a:1},
+
+{q:"गोदावरी नदी का उद्गम कहाँ से होता है? / Godavari originates from?",
+o:["त्र्यंबकेश्वर / Trimbakeshwar","अमरकंटक / Amarkantak","महाबलेश्वर / Mahabaleshwar","तालकावेरी / Talakaveri"],a:0},
+
+{q:"गोदावरी को किस उपनाम से जाना जाता है? / Godavari is popularly known as?",
+o:["दक्षिण गंगा / Dakshin Ganga","बिहार की शोक / Sorrow of Bihar","दक्षिण यमुना / Southern Yamuna","पश्चिमी गंगा / Western Ganga"],a:0},
+
+{q:"कृष्णा नदी का उद्गम कहाँ है? / Krishna originates from?",
+o:["महाबलेश्वर / Mahabaleshwar","अमरकंटक / Amarkantak","नासिक / Nashik","ऊटी / Ooty"],a:0},
+
+{q:"कावेरी नदी का उद्गम कहाँ से होता है? / Kaveri originates from?",
+o:["तालकावेरी / Talakaveri","महाबलेश्वर / Mahabaleshwar","अमरकंटक / Amarkantak","त्र्यंबक / Trimbak"],a:0},
+
+{q:"नर्मदा नदी का उद्गम कहाँ है? / Narmada originates from?",
+o:["अमरकंटक / Amarkantak","महाबलेश्वर / Mahabaleshwar","नासिक / Nashik","यमुनोत्री / Yamunotri"],a:0},
+
+{q:"ताप्ती नदी का उद्गम किस क्षेत्र के निकट होता है? / Tapi originates near which region?",
+o:["मुलताई / Multai","अमरकंटक / Amarkantak","महाबलेश्वर / Mahabaleshwar","कोडाईकनाल / Kodaikanal"],a:0},
+
+{q:"नर्मदा और ताप्ती किस दिशा में बहने वाली प्रमुख नदियाँ हैं? / Narmada and Tapi are major rivers flowing in which direction?",
+o:["पूर्व / East","पश्चिम / West","उत्तर / North","दक्षिण / South"],a:1},
+
+{q:"नर्मदा किस सागर में गिरती है? / Narmada drains into which sea?",
+o:["बंगाल की खाड़ी / Bay of Bengal","अरब सागर / Arabian Sea","हिंद महासागर / Indian Ocean","लाल सागर / Red Sea"],a:1},
+
+{q:"ताप्ती किस सागर में गिरती है? / Tapi drains into which sea?",
+o:["अरब सागर / Arabian Sea","बंगाल की खाड़ी / Bay of Bengal","कैस्पियन सागर / Caspian Sea","काला सागर / Black Sea"],a:0},
+
+{q:"नर्मदा नदी किस प्रकार की घाटी से होकर बहती है? / Narmada flows through which type of valley?",
+o:["रिफ्ट घाटी / Rift valley","हिमानी घाटी / Glacial valley","दून घाटी / Dun valley","कार्स्ट घाटी / Karst valley"],a:0},
+
+{q:"नर्मदा के उत्तर में कौन-सी पर्वत श्रेणी है? / Which mountain range lies north of Narmada?",
+o:["विंध्य / Vindhya","सतपुड़ा / Satpura","अरावली / Aravalli","नीलगिरि / Nilgiri"],a:0},
+
+{q:"नर्मदा के दक्षिण में कौन-सी पर्वत श्रेणी है? / Which mountain range lies south of Narmada?",
+o:["विंध्य / Vindhya","सतपुड़ा / Satpura","अरावली / Aravalli","पूर्वी घाट / Eastern Ghats"],a:1},
+
+{q:"चंबल नदी किसकी सहायक नदी है? / Chambal is a tributary of which river?",
+o:["यमुना / Yamuna","गंगा / Ganga","नर्मदा / Narmada","गोदावरी / Godavari"],a:0},
+
+{q:"सोन नदी किसकी प्रमुख सहायक नदी है? / Son is a major tributary of which river?",
+o:["गंगा / Ganga","यमुना / Yamuna","नर्मदा / Narmada","कृष्णा / Krishna"],a:0},
+
+{q:"घाघरा किस नदी तंत्र की सहायक नदी है? / Ghaghara belongs to which river system?",
+o:["गंगा / Ganga","सिंधु / Indus","नर्मदा / Narmada","कृष्णा / Krishna"],a:0},
+
+{q:"कोसी नदी को किस नाम से जाना जाता है? / Kosi is popularly known as?",
+o:["बिहार का शोक / Sorrow of Bihar","बंगाल का शोक / Sorrow of Bengal","असम का शोक / Sorrow of Assam","उत्तर प्रदेश का शोक / Sorrow of Uttar Pradesh"],a:0},
+
+{q:"दामोदर नदी को ऐतिहासिक रूप से किस नाम से जाना जाता था? / Damodar was historically known as?",
+o:["बंगाल का शोक / Sorrow of Bengal","बिहार का शोक / Sorrow of Bihar","दक्षिण गंगा / Dakshin Ganga","असम का शोक / Sorrow of Assam"],a:0},
+
+{q:"महानदी का उद्गम किस राज्य में होता है? / Mahanadi originates in which state?",
+o:["छत्तीसगढ़ / Chhattisgarh","ओडिशा / Odisha","झारखंड / Jharkhand","मध्य प्रदेश / Madhya Pradesh"],a:0},
+
+{q:"लूनी नदी मुख्यतः किस क्षेत्र में बहती है? / Luni mainly flows through which region?",
+o:["राजस्थान / Rajasthan","केरल / Kerala","असम / Assam","बिहार / Bihar"],a:0},
+
+{q:"लूनी नदी का जल किस क्षेत्र में समाप्त होता है? / Luni's flow terminates in which region?",
+o:["कच्छ का रण / Rann of Kachchh","बंगाल की खाड़ी / Bay of Bengal","अरब सागर के खुले जल में / Open Arabian Sea","चिल्का झील / Chilika"],a:0},
+
+/* -------- LAKES & WATER -------- */
+
+{q:"भारत की सबसे बड़ी मीठे पानी की झील कौन-सी है? / What is the largest freshwater lake in India?",
+o:["वुलर झील / Wular Lake","डल झील / Dal Lake","लोकटक झील / Loktak Lake","पुलिकट झील / Pulicat Lake"],a:0},
+
+{q:"वुलर झील किस केंद्र शासित प्रदेश में है? / Wular Lake is located in which Union Territory?",
+o:["लद्दाख / Ladakh","जम्मू और कश्मीर / Jammu and Kashmir","चंडीगढ़ / Chandigarh","दिल्ली / Delhi"],a:1},
+
+{q:"भारत की सबसे बड़ी खारे पानी की अंतर्देशीय झील कौन-सी है? / What is India's largest inland salt-water lake?",
+o:["सांभर / Sambhar","वुलर / Wular","डल / Dal","लोकटक / Loktak"],a:0},
+
+{q:"सांभर झील किस राज्य में है? / Sambhar Lake is in which state?",
+o:["गुजरात / Gujarat","राजस्थान / Rajasthan","हरियाणा / Haryana","मध्य प्रदेश / Madhya Pradesh"],a:1},
+
+{q:"चिल्का झील किस राज्य में स्थित है? / Chilika Lake is located in which state?",
+o:["ओडिशा / Odisha","आंध्र प्रदेश / Andhra Pradesh","पश्चिम बंगाल / West Bengal","तमिलनाडु / Tamil Nadu"],a:0},
+
+{q:"चिल्का किस प्रकार की झील है? / What type of lake is Chilika?",
+o:["लैगून / Lagoon","हिमानी झील / Glacial lake","ज्वालामुखीय झील / Volcanic lake","ऑक्स-बो झील / Oxbow lake"],a:0},
+
+{q:"पुलिकट झील किन राज्यों के बीच स्थित है? / Pulicat Lake lies between which states?",
+o:["आंध्र प्रदेश और तमिलनाडु / Andhra Pradesh and Tamil Nadu","ओडिशा और पश्चिम बंगाल / Odisha and West Bengal","केरल और कर्नाटक / Kerala and Karnataka","गुजरात और महाराष्ट्र / Gujarat and Maharashtra"],a:0},
+
+{q:"लोकटक झील किस राज्य में है? / Loktak Lake is in which state?",
+o:["मणिपुर / Manipur","मिजोरम / Mizoram","त्रिपुरा / Tripura","असम / Assam"],a:0},
+
+{q:"लोकटक झील किस विशेष तैरते हुए वनस्पति-द्वीप के लिए प्रसिद्ध है? / Loktak is famous for floating vegetation masses called?",
+o:["फुमदी / Phumdis","दून / Duns","भांगर / Bhangar","कंकर / Kankar"],a:0},
+
+{q:"डल झील किस शहर से संबंधित है? / Dal Lake is associated with which city?",
+o:["श्रीनगर / Srinagar","लेह / Leh","जम्मू / Jammu","देहरादून / Dehradun"],a:0},
+
+/* -------- CLIMATE -------- */
+
+{q:"भारत की जलवायु को सामान्यतः किस प्रकार की जलवायु कहा जाता है? / India's climate is generally described as?",
+o:["मानसूनी जलवायु / Monsoon climate","भूमध्यसागरीय / Mediterranean","टुंड्रा / Tundra","भूमध्यरेखीय / Equatorial"],a:0},
+
+{q:"भारत में अधिकांश वर्षा किससे होती है? / Most rainfall in India is received from?",
+o:["मानसूनी हवाओं / Monsoon winds","पश्चिमी विक्षोभ / Western disturbances","स्थानीय हवाओं / Local winds","ध्रुवीय हवाओं / Polar winds"],a:0},
+
+{q:"दक्षिण-पश्चिम मानसून सामान्यतः भारत में सबसे पहले कहाँ पहुँचता है? / Where does southwest monsoon generally arrive first in India?",
+o:["केरल / Kerala","गुजरात / Gujarat","पंजाब / Punjab","पश्चिम बंगाल / West Bengal"],a:0},
+
+{q:"भारत में दक्षिण-पश्चिम मानसून की मुख्य शाखाएँ कितनी हैं? / How many main branches does the southwest monsoon have?",
+o:["2","3","4","5"],a:0},
+
+{q:"दक्षिण-पश्चिम मानसून की दो प्रमुख शाखाएँ कौन-सी हैं? / What are the two main branches of southwest monsoon?",
+o:["अरब सागर और बंगाल की खाड़ी शाखा / Arabian Sea and Bay of Bengal branches","हिमालय और दक्कन शाखा / Himalayan and Deccan branches","पूर्वी और पश्चिमी शाखा / Eastern and Western branches","गंगा और सिंधु शाखा / Ganga and Indus branches"],a:0},
+
+{q:"भारत में सबसे अधिक वर्षा वाला क्षेत्र किस राज्य में प्रसिद्ध है? / Which state has the famous area of very high rainfall?",
+o:["मेघालय / Meghalaya","राजस्थान / Rajasthan","हरियाणा / Haryana","गुजरात / Gujarat"],a:0},
+
+{q:"मौसिनराम किस राज्य में है? / Mawsynram is in which state?",
+o:["मेघालय / Meghalaya","असम / Assam","सिक्किम / Sikkim","नागालैंड / Nagaland"],a:0},
+
+{q:"चेरापूंजी किस पठार/क्षेत्र में स्थित है? / Cherrapunji is located in which region?",
+o:["मेघालय / Meghalaya","मालवा / Malwa","दक्कन / Deccan","छोटानागपुर / Chota Nagpur"],a:0},
+
+{q:"भारत के पश्चिमी तट पर अधिक वर्षा का मुख्य कारण क्या है? / Main reason for heavy rainfall on India's west coast is?",
+o:["पश्चिमी घाट की पर्वतीय बाधा / Orographic effect of Western Ghats","थार मरुस्थल / Thar Desert","हिमालय का अभाव / Absence of Himalayas","पूर्वी घाट / Eastern Ghats"],a:0},
+
+{q:"तमिलनाडु को मुख्यतः किस मानसून से वर्षा मिलती है? / Tamil Nadu receives much of its rainfall from which monsoon?",
+o:["उत्तर-पूर्व मानसून / Northeast monsoon","दक्षिण-पश्चिम मानसून / Southwest monsoon","ग्रीष्म मानसून / Summer monsoon","पश्चिमी विक्षोभ / Western disturbances"],a:0},
+
+{q:"उत्तर भारत में शीतकालीन वर्षा मुख्यतः किससे होती है? / Winter rainfall in northern India is mainly caused by?",
+o:["पश्चिमी विक्षोभ / Western disturbances","दक्षिण-पश्चिम मानसून / Southwest monsoon","चक्रवात केवल बंगाल की खाड़ी से / Only Bay cyclones","लू / Loo"],a:0},
+
+{q:"पश्चिमी विक्षोभ किस फसल के लिए विशेष रूप से लाभकारी वर्षा लाते हैं? / Western disturbances provide beneficial rainfall especially for which crops?",
+o:["रबी / Rabi","खरीफ / Kharif","जायद / Zaid","बागान फसलें / Plantation crops"],a:0},
+
+{q:"उत्तर-पश्चिम भारत में गर्मियों में चलने वाली गर्म और शुष्क हवा को क्या कहते हैं? / Hot, dry summer wind in northwestern India is called?",
+o:["लू / Loo","कालबैसाखी / Kal Baisakhi","चिनूक / Chinook","फॉन / Foehn"],a:0},
+
+{q:"बंगाल और असम में प्री-मानसून आंधी-तूफानों को क्या कहा जाता है? / Pre-monsoon thunderstorms in Bengal and Assam are called?",
+o:["कालबैसाखी / Kal Baisakhi","लू / Loo","मावठ / Mavath","चक्रवात / Cyclone"],a:0},
+
+{q:"आम्र वर्षा किस क्षेत्र की प्री-मानसून वर्षा से संबंधित है? / Mango showers are associated with pre-monsoon rainfall in?",
+o:["केरल और कर्नाटक / Kerala and Karnataka","पंजाब और हरियाणा / Punjab and Haryana","राजस्थान / Rajasthan","बिहार / Bihar"],a:0},
+
+/* -------- SOILS -------- */
+
+{q:"भारत में सबसे व्यापक मिट्टी का प्रकार कौन-सा है? / Which is the most widespread soil type in India?",
+o:["जलोढ़ मिट्टी / Alluvial soil","काली मिट्टी / Black soil","लाल मिट्टी / Red soil","लेटराइट / Laterite"],a:0},
+
+{q:"काली मिट्टी को किस नाम से भी जाना जाता है? / Black soil is also known as?",
+o:["रेगुर / Regur","खादर / Khadar","भांगर / Bhangar","पोडजोल / Podzol"],a:0},
+
+{q:"काली मिट्टी किस फसल के लिए विशेष रूप से उपयुक्त है? / Black soil is especially suitable for?",
+o:["कपास / Cotton","चाय / Tea","जूट / Jute","नारियल / Coconut"],a:0},
+
+{q:"काली मिट्टी का निर्माण मुख्यतः किससे संबंधित है? / Black soil is mainly associated with?",
+o:["बेसाल्टिक लावा / Basaltic lava","हिमानी निक्षेप / Glacial deposits","समुद्री रेत / Marine sand","ग्रेनाइट ही / Granite only"],a:0},
+
+{q:"लाल मिट्टी का लाल रंग मुख्यतः किस कारण होता है? / Red soil gets its red colour mainly due to?",
+o:["लौह तत्व / Iron","कैल्शियम / Calcium","मैग्नीशियम / Magnesium","नाइट्रोजन / Nitrogen"],a:0},
+
+{q:"लेटराइट मिट्टी का निर्माण किस परिस्थिति में होता है? / Laterite soil forms under which conditions?",
+o:["अधिक ताप और भारी वर्षा / High temperature and heavy rainfall","कम ताप और कम वर्षा / Low temperature and low rainfall","हिमानी क्षेत्र / Glacial regions","मरुस्थलीय ठंड / Cold desert"],a:0},
+
+{q:"मरुस्थलीय मिट्टी भारत में मुख्यतः कहाँ मिलती है? / Desert soil is mainly found in?",
+o:["राजस्थान / Rajasthan","असम / Assam","केरल / Kerala","बिहार / Bihar"],a:0},
+
+{q:"लवणीय एवं क्षारीय मिट्टी को कुछ क्षेत्रों में किस नाम से जाना जाता है? / Saline and alkaline soils are locally called?",
+o:["रेह / Reh","रेगुर / Regur","खादर / Khadar","भाबर / Bhabar"],a:0},
+
+{q:"पर्वतीय मिट्टी मुख्यतः कहाँ पाई जाती है? / Mountain soil is mainly found in?",
+o:["पर्वतीय क्षेत्रों / Mountain regions","तटीय मैदान / Coastal plains","रेगिस्तान / Deserts","डेल्टा / Deltas"],a:0},
+
+/* -------- AGRICULTURE -------- */
+
+{q:"भारत में खरीफ फसलों की बुवाई सामान्यतः किस ऋतु में होती है? / Kharif crops are generally sown in which season?",
+o:["मानसून के आरंभ में / Beginning of monsoon","सर्दियों में / Winter","वसंत के अंत में / End of spring","शरद ऋतु के अंत में / End of autumn"],a:0},
+
+{q:"भारत में रबी फसलों की बुवाई सामान्यतः कब होती है? / Rabi crops are generally sown when?",
+o:["मानसून के बाद/सर्दियों में / Post-monsoon/winter","मानसून के आरंभ में / Beginning of monsoon","गर्मी के चरम पर / Peak summer","वर्षा ऋतु के मध्य / Mid-monsoon"],a:0},
+
+{q:"धान मुख्यतः किस प्रकार की फसल है? / Rice is mainly which type of crop?",
+o:["खरीफ / Kharif","रबी / Rabi","जायद / Zaid","बागान / Plantation"],a:0},
+
+{q:"गेहूँ मुख्यतः किस ऋतु की फसल है? / Wheat is mainly which season crop?",
+o:["रबी / Rabi","खरीफ / Kharif","जायद / Zaid","मानसूनी / Monsoon"],a:0},
+
+{q:"जूट की खेती के लिए कौन-सी जलवायु उपयुक्त है? / Which climate is suitable for jute cultivation?",
+o:["गर्म और आर्द्र / Warm and humid","ठंडी और शुष्क / Cold and dry","बहुत ठंडी / Very cold","मरुस्थलीय / Desert"],a:0},
+
+{q:"चाय की खेती के लिए कैसी जलवायु उपयुक्त है? / What climate suits tea cultivation?",
+o:["गर्म, नम और वर्षायुक्त / Warm, humid and rainy","अत्यंत शुष्क / Extremely dry","ठंडी मरुस्थलीय / Cold desert","ध्रुवीय / Polar"],a:0},
+
+{q:"भारत में चाय उत्पादन के लिए प्रसिद्ध राज्य कौन-सा है? / Which state is famous for tea production in India?",
+o:["असम / Assam","राजस्थान / Rajasthan","हरियाणा / Haryana","पंजाब / Punjab"],a:0},
+
+{q:"कॉफी उत्पादन के लिए कौन-सा राज्य प्रसिद्ध है? / Which state is famous for coffee production?",
+o:["कर्नाटक / Karnataka","बिहार / Bihar","हरियाणा / Haryana","पंजाब / Punjab"],a:0},
+
+{q:"रबर उत्पादन में भारत का प्रमुख क्षेत्र कौन-सा है? / Which region is a major rubber-producing area of India?",
+o:["केरल / Kerala","राजस्थान / Rajasthan","पंजाब / Punjab","लद्दाख / Ladakh"],a:0},
+
+{q:"गन्ना किस प्रकार की फसल है? / Sugarcane is generally classified as?",
+o:["नकदी फसल / Cash crop","केवल दलहन / Pulse","तेलहन / Oilseed","रेशेदार अनाज / Cereal"],a:0},
+
+{q:"भारत में हरित क्रांति का मुख्य संबंध किससे है? / Green Revolution in India is mainly associated with?",
+o:["खाद्यान्न उत्पादन / Food-grain production","मछली उत्पादन / Fish production","दूध उत्पादन / Milk production","फल उत्पादन / Fruit production"],a:0},
+
+{q:"हरित क्रांति से गेहूँ उत्पादन में विशेष वृद्धि किस क्षेत्र में हुई? / Green Revolution particularly increased wheat production in?",
+o:["उत्तर-पश्चिम भारत / Northwestern India","पूर्वोत्तर भारत / Northeast India","तटीय केरल / Coastal Kerala","राजस्थान का पश्चिमी भाग / Western Rajasthan"],a:0},
+
+/* -------- MINERALS & INDUSTRIES -------- */
+
+{q:"भारत में लौह अयस्क का प्रमुख उत्पादक क्षेत्र कौन-सा है? / Which is a major iron-ore producing region of India?",
+o:["ओडिशा-झारखंड क्षेत्र / Odisha-Jharkhand region","केरल तट / Kerala coast","राजस्थान का थार / Thar of Rajasthan","पंजाब मैदान / Punjab Plain"],a:0},
+
+{q:"बॉक्साइट किस धातु का अयस्क है? / Bauxite is an ore of which metal?",
+o:["एल्युमिनियम / Aluminium","लोहा / Iron","तांबा / Copper","सोना / Gold"],a:0},
+
+{q:"अभ्रक के उत्पादन के लिए कौन-सा क्षेत्र ऐतिहासिक रूप से प्रसिद्ध रहा है? / Which region has historically been famous for mica?",
+o:["झारखंड-बिहार क्षेत्र / Jharkhand-Bihar region","हरियाणा / Haryana","केरल / Kerala","पंजाब / Punjab"],a:0},
+
+{q:"भारत का प्रमुख कोयला क्षेत्र कौन-सा है? / Which is a major coalfield of India?",
+o:["झरिया / Jharia","कुल्लू / Kullu","कच्छ / Kachchh","मालाबार / Malabar"],a:0},
+
+{q:"झरिया कोयला क्षेत्र किस राज्य में है? / Jharia coalfield is in which state?",
+o:["झारखंड / Jharkhand","ओडिशा / Odisha","छत्तीसगढ़ / Chhattisgarh","पश्चिम बंगाल / West Bengal"],a:0},
+
+{q:"रानीगंज कोयला क्षेत्र किस राज्य में है? / Raniganj coalfield is in which state?",
+o:["पश्चिम बंगाल / West Bengal","झारखंड / Jharkhand","बिहार / Bihar","मध्य प्रदेश / Madhya Pradesh"],a:0},
+
+{q:"भारत में पेट्रोलियम का पहला व्यावसायिक उत्पादन किस क्षेत्र से जुड़ा है? / India's early commercial petroleum production is associated with which area?",
+o:["डिगबोई / Digboi","मुंबई हाई / Mumbai High","अंकलेश्वर / Ankleshwar","बाड़मेर / Barmer"],a:0},
+
+{q:"मुंबई हाई किस प्रकार का संसाधन क्षेत्र है? / Mumbai High is a field of which resource?",
+o:["पेट्रोलियम / Petroleum","कोयला / Coal","लौह अयस्क / Iron ore","बॉक्साइट / Bauxite"],a:0},
+
+{q:"भारत में अभ्रक का एक प्रमुख क्षेत्र कौन-सा है? / A major mica-producing region of India is?",
+o:["कोडरमा / Koderma","जैसलमेर / Jaisalmer","सूरत / Surat","अमृतसर / Amritsar"],a:0},
+
+{q:"सीमेंट उद्योग का प्रमुख कच्चा माल क्या है? / What is a major raw material for cement industry?",
+o:["चूना पत्थर / Limestone","कपास / Cotton","जूट / Jute","चाय पत्ती / Tea leaves"],a:0},
+
+/* -------- COASTS & ISLANDS -------- */
+
+{q:"भारत का पश्चिमी तट किस सागर के किनारे है? / India's western coast lies along which sea?",
+o:["अरब सागर / Arabian Sea","बंगाल की खाड़ी / Bay of Bengal","हिंद महासागर के पूर्वी भाग / Eastern Indian Ocean","लाल सागर / Red Sea"],a:0},
+
+{q:"भारत का पूर्वी तट किस जल निकाय के किनारे है? / India's eastern coast lies along which water body?",
+o:["बंगाल की खाड़ी / Bay of Bengal","अरब सागर / Arabian Sea","कैस्पियन सागर / Caspian Sea","भूमध्य सागर / Mediterranean Sea"],a:0},
+
+{q:"पश्चिमी तट का उत्तरी भाग सामान्यतः किस नाम से जाना जाता है? / Northern part of western coast is generally known as?",
+o:["कोंकण तट / Konkan Coast","कोरोमंडल तट / Coromandel Coast","उत्तरी सरकार / Northern Circars","मालाबार तट / Malabar Coast"],a:0},
+
+{q:"पश्चिमी तट का दक्षिणी भाग किस नाम से प्रसिद्ध है? / Southern part of western coast is known as?",
+o:["मालाबार तट / Malabar Coast","कोंकण तट / Konkan Coast","कोरोमंडल तट / Coromandel Coast","उत्तरी सरकार / Northern Circars"],a:0},
+
+{q:"पूर्वी तट का दक्षिण-पूर्वी भाग किस नाम से जाना जाता है? / Southeastern eastern coast is known as?",
+o:["कोरोमंडल तट / Coromandel Coast","कोंकण तट / Konkan Coast","मालाबार तट / Malabar Coast","काठियावाड़ / Kathiawar"],a:0},
+
+{q:"अंडमान और निकोबार द्वीप समूह किस जल क्षेत्र में स्थित हैं? / Andaman and Nicobar Islands are located in?",
+o:["बंगाल की खाड़ी / Bay of Bengal","अरब सागर / Arabian Sea","मन्नार की खाड़ी / Gulf of Mannar","कच्छ की खाड़ी / Gulf of Kachchh"],a:0},
+
+{q:"लक्षद्वीप द्वीप समूह किस सागर में स्थित है? / Lakshadweep Islands are located in?",
+o:["अरब सागर / Arabian Sea","बंगाल की खाड़ी / Bay of Bengal","हिंद महासागर के पूर्व में / Eastern Indian Ocean","मन्नार की खाड़ी / Gulf of Mannar"],a:0},
+
+{q:"लक्षद्वीप द्वीप मुख्यतः किस प्रकार के हैं? / Lakshadweep islands are mainly?",
+o:["प्रवाल द्वीप / Coral islands","ज्वालामुखीय द्वीप / Volcanic islands","नदीय द्वीप / River islands","हिमानी द्वीप / Glacial islands"],a:0},
+
+{q:"भारत का सक्रिय ज्वालामुखी कहाँ स्थित है? / Where is India's active volcano located?",
+o:["बैरन द्वीप / Barren Island","मिनिकॉय / Minicoy","दीव / Diu","माजुली / Majuli"],a:0},
+
+{q:"बैरन द्वीप किस द्वीप समूह का हिस्सा है? / Barren Island belongs to which island group?",
+o:["अंडमान और निकोबार / Andaman and Nicobar","लक्षद्वीप / Lakshadweep","दीव-दमन / Diu-Daman","सुंदरबन / Sundarbans"],a:0},
+
+{q:"पाक जलडमरूमध्य भारत को किस देश से अलग करता है? / Palk Strait separates India from which country?",
+o:["श्रीलंका / Sri Lanka","मालदीव / Maldives","म्यांमार / Myanmar","बांग्लादेश / Bangladesh"],a:0},
+
+{q:"मन्नार की खाड़ी भारत और किस देश के बीच है? / Gulf of Mannar lies between India and?",
+o:["श्रीलंका / Sri Lanka","म्यांमार / Myanmar","बांग्लादेश / Bangladesh","इंडोनेशिया / Indonesia"],a:0},
+
+/* -------- STATES / GEOGRAPHICAL FEATURES -------- */
+
+{q:"क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है? / Which is India's largest state by area?",
+o:["राजस्थान / Rajasthan","मध्य प्रदेश / Madhya Pradesh","महाराष्ट्र / Maharashtra","उत्तर प्रदेश / Uttar Pradesh"],a:0},
+
+{q:"क्षेत्रफल की दृष्टि से भारत का सबसे छोटा राज्य कौन-सा है? / Which is India's smallest state by area?",
+o:["गोवा / Goa","सिक्किम / Sikkim","त्रिपुरा / Tripura","केरल / Kerala"],a:0},
+
+{q:"भारत में सबसे अधिक क्षेत्रफल वाला केंद्र शासित प्रदेश कौन-सा है? / Largest Union Territory of India by area?",
+o:["लद्दाख / Ladakh","दिल्ली / Delhi","चंडीगढ़ / Chandigarh","पुडुचेरी / Puducherry"],a:0},
+
+{q:"भारत में सबसे अधिक वर्षा वाला प्रसिद्ध स्थान मौसिनराम किस जिले/राज्य में है? / Mawsynram, famous for very high rainfall, is in which state?",
+o:["मेघालय / Meghalaya","असम / Assam","सिक्किम / Sikkim","अरुणाचल प्रदेश / Arunachal Pradesh"],a:0},
+
+{q:"थार मरुस्थल का अधिकांश भाग किस राज्य में है? / Most of the Thar Desert lies in which state?",
+o:["राजस्थान / Rajasthan","गुजरात / Gujarat","हरियाणा / Haryana","पंजाब / Punjab"],a:0},
+
+{q:"थार मरुस्थल को अन्य किस नाम से जाना जाता है? / Thar Desert is also known as?",
+o:["ग्रेट इंडियन डेजर्ट / Great Indian Desert","दक्कन डेजर्ट / Deccan Desert","सिंधु डेजर्ट / Indus Desert","राजपूताना डेजर्ट / Rajputana Desert"],a:0},
+
+{q:"कच्छ का रण किस राज्य में है? / Rann of Kachchh is in which state?",
+o:["गुजरात / Gujarat","राजस्थान / Rajasthan","महाराष्ट्र / Maharashtra","गोवा / Goa"],a:0},
+
+{q:"कच्छ की खाड़ी किस राज्य के तट पर है? / Gulf of Kachchh lies along the coast of which state?",
+o:["गुजरात / Gujarat","केरल / Kerala","ओडिशा / Odisha","तमिलनाडु / Tamil Nadu"],a:0},
+
+{q:"खंभात की खाड़ी किस राज्य से संबंधित है? / Gulf of Khambhat is associated with which state?",
+o:["गुजरात / Gujarat","महाराष्ट्र / Maharashtra","ओडिशा / Odisha","पश्चिम बंगाल / West Bengal"],a:0},
+
+{q:"सियाचिन हिमनद किस पर्वत क्षेत्र में है? / Siachen Glacier lies in which mountain region?",
+o:["काराकोरम / Karakoram","अरावली / Aravalli","नीलगिरि / Nilgiri","सतपुड़ा / Satpura"],a:0},
+
+{q:"नाथू ला दर्रा किस राज्य में है? / Nathu La Pass is in which state?",
+o:["सिक्किम / Sikkim","उत्तराखंड / Uttarakhand","हिमाचल प्रदेश / Himachal Pradesh","अरुणाचल प्रदेश / Arunachal Pradesh"],a:0},
+
+{q:"शिपकी ला दर्रा किस राज्य में है? / Shipki La Pass is in which state?",
+o:["हिमाचल प्रदेश / Himachal Pradesh","सिक्किम / Sikkim","उत्तराखंड / Uttarakhand","लद्दाख / Ladakh"],a:0},
+
+{q:"जो‍जिला दर्रा किस क्षेत्र को कश्मीर घाटी से जोड़ता है? / Zoji La connects Kashmir Valley with which region?",
+o:["लद्दाख / Ladakh","राजस्थान / Rajasthan","सिक्किम / Sikkim","असम / Assam"],a:0},
+
+{q:"काराकोरम दर्रा किस पर्वत प्रणाली में है? / Karakoram Pass lies in which mountain system?",
+o:["काराकोरम / Karakoram","अरावली / Aravalli","सतपुड़ा / Satpura","पूर्वी घाट / Eastern Ghats"],a:0},
+
+/* -------- MORE GEOGRAPHY -------- */
+
+{q:"भारत में सबसे लंबी तटरेखा वाला राज्य कौन-सा है? / Which Indian state has the longest coastline?",
+o:["गुजरात / Gujarat","तमिलनाडु / Tamil Nadu","आंध्र प्रदेश / Andhra Pradesh","महाराष्ट्र / Maharashtra"],a:0},
+
+{q:"भारत में सबसे लंबी समुद्री तटरेखा वाला प्रायद्वीपीय राज्य कौन-सा है? / Which peninsular state has the longest coastline?",
+o:["गुजरात / Gujarat","केरल / Kerala","गोवा / Goa","ओडिशा / Odisha"],a:0},
+
+{q:"आंध्र प्रदेश का तट किस खाड़ी से लगा है? / Andhra Pradesh coast lies along which bay?",
+o:["बंगाल की खाड़ी / Bay of Bengal","अरब सागर / Arabian Sea","कच्छ की खाड़ी / Gulf of Kachchh","मन्नार की खाड़ी / Gulf of Mannar"],a:0},
+
+{q:"ओडिशा की प्रसिद्ध झील कौन-सी है? / Which famous lake is in Odisha?",
+o:["चिल्का / Chilika","वुलर / Wular","सांभर / Sambhar","लोकटक / Loktak"],a:0},
+
+{q:"भारत में मैंग्रोव वनों का प्रसिद्ध क्षेत्र कौन-सा है? / Which is a famous mangrove region of India?",
+o:["सुंदरबन / Sundarbans","थार / Thar","मालवा / Malwa","दून / Doon"],a:0},
+
+{q:"भारत में मैंग्रोव वन मुख्यतः कहाँ विकसित होते हैं? / Mangrove forests mainly develop in?",
+o:["ज्वारीय तटीय क्षेत्रों में / Tidal coastal areas","ऊँचे पर्वतों पर / High mountains","मरुस्थल में / Deserts","शुष्क पठारों पर / Dry plateaus"],a:0},
+
+{q:"गिर वन किस वन्यजीव के लिए प्रसिद्ध है? / Gir forest is famous for which animal?",
+o:["एशियाई सिंह / Asiatic lion","एक सींग वाला गैंडा / One-horned rhinoceros","हाथी / Elephant","कस्तूरी मृग / Musk deer"],a:0},
+
+{q:"काजीरंगा किस राज्य में है? / Kaziranga is in which state?",
+o:["असम / Assam","गुजरात / Gujarat","मध्य प्रदेश / Madhya Pradesh","केरल / Kerala"],a:0},
+
+{q:"काजीरंगा किसके लिए प्रसिद्ध है? / Kaziranga is famous for?",
+o:["एक सींग वाला गैंडा / One-horned rhinoceros","एशियाई सिंह / Asiatic lion","ऊँट / Camel","कस्तूरी मृग / Musk deer"],a:0},
+
+{q:"केवलादेव राष्ट्रीय उद्यान किस राज्य में है? / Keoladeo National Park is in which state?",
+o:["राजस्थान / Rajasthan","गुजरात / Gujarat","मध्य प्रदेश / Madhya Pradesh","उत्तर प्रदेश / Uttar Pradesh"],a:0},
+
+{q:"रणथंभौर राष्ट्रीय उद्यान किस राज्य में है? / Ranthambore National Park is in which state?",
+o:["राजस्थान / Rajasthan","मध्य प्रदेश / Madhya Pradesh","गुजरात / Gujarat","महाराष्ट्र / Maharashtra"],a:0},
+
+{q:"कान्हा राष्ट्रीय उद्यान किस राज्य में है? / Kanha National Park is in which state?",
+o:["मध्य प्रदेश / Madhya Pradesh","छत्तीसगढ़ / Chhattisgarh","महाराष्ट्र / Maharashtra","ओडिशा / Odisha"],a:0},
+
+{q:"पेरियार राष्ट्रीय उद्यान/टाइगर रिजर्व किस राज्य में है? / Periyar Tiger Reserve is in which state?",
+o:["केरल / Kerala","कर्नाटक / Karnataka","तमिलनाडु / Tamil Nadu","आंध्र प्रदेश / Andhra Pradesh"],a:0},
+
+{q:"साइलेंट वैली राष्ट्रीय उद्यान किस राज्य में है? / Silent Valley National Park is in which state?",
+o:["केरल / Kerala","कर्नाटक / Karnataka","तमिलनाडु / Tamil Nadu","गोवा / Goa"],a:0},
+
+{q:"भारत में प्रवाल भित्तियाँ किन क्षेत्रों में मिलती हैं? / Coral reefs in India are found in which areas?",
+o:["लक्षद्वीप, अंडमान-निकोबार और कुछ तटीय क्षेत्र / Lakshadweep, Andaman-Nicobar and some coastal areas","केवल हिमालय / Only Himalayas","केवल राजस्थान / Only Rajasthan","केवल गंगा मैदान / Only Ganga Plain"],a:0},
+
+{q:"अंडमान-निकोबार की सबसे ऊँची चोटी कौन-सी है? / Highest peak of Andaman and Nicobar Islands?",
+o:["सैडल पीक / Saddle Peak","धूपगढ़ / Dhupgarh","गुरु शिखर / Guru Shikhar","अनाईमुडी / Anamudi"],a:0},
+
+{q:"सैडल पीक किस द्वीप पर स्थित है? / Saddle Peak is located on which island?",
+o:["नॉर्थ अंडमान / North Andaman","लिटिल अंडमान / Little Andaman","कार निकोबार / Car Nicobar","ग्रेट निकोबार / Great Nicobar"],a:0},
+
+/* -------- TRANSPORT / GEO FACTS -------- */
+
+{q:"भारत का सबसे बड़ा प्राकृतिक बंदरगाह कौन-सा माना जाता है? / Which is considered a major natural harbour of India?",
+o:["मुंबई / Mumbai","चेन्नई / Chennai","कोलकाता / Kolkata","कांडला / Kandla"],a:0},
+
+{q:"चेन्नई बंदरगाह किस तट पर स्थित है? / Chennai Port is located on which coast?",
+o:["कोरोमंडल तट / Coromandel Coast","कोंकण तट / Konkan Coast","मालाबार तट / Malabar Coast","काठियावाड़ तट / Kathiawar Coast"],a:0},
+
+{q:"मुंबई बंदरगाह किस तट पर है? / Mumbai Port lies on which coast?",
+o:["कोंकण तट / Konkan Coast","कोरोमंडल तट / Coromandel Coast","मालाबार तट / Malabar Coast","उत्तरी सरकार तट / Northern Circars"],a:0},
+
+{q:"विशाखापत्तनम किस प्रकार का बंदरगाह है? / Visakhapatnam is an important port on which coast?",
+o:["पूर्वी तट / Eastern Coast","पश्चिमी तट / Western Coast","उत्तरी तट / Northern Coast","द्वीपीय तट / Island coast"],a:0},
+
+{q:"कांडला/दीनदयाल बंदरगाह किस राज्य में है? / Kandla/Deendayal Port is in which state?",
+o:["गुजरात / Gujarat","महाराष्ट्र / Maharashtra","गोवा / Goa","केरल / Kerala"],a:0},
+
+{q:"कोलकाता बंदरगाह किस नदी के किनारे स्थित है? / Kolkata Port is located on which river?",
+o:["हुगली / Hooghly","गंगा की मुख्य धारा / Main Ganga","यमुना / Yamuna","ब्रह्मपुत्र / Brahmaputra"],a:0},
+
+{q:"राष्ट्रीय जलमार्ग-1 किस नदी तंत्र पर है? / National Waterway-1 is on which river system?",
+o:["गंगा-भागीरथी-हुगली / Ganga-Bhagirathi-Hooghly","ब्रह्मपुत्र / Brahmaputra","गोदावरी / Godavari","नर्मदा / Narmada"],a:0},
+
+/* -------- UNIQUE STATE GEOGRAPHY -------- */
+
+{q:"मेघालय पठार किस बड़े प्रायद्वीपीय भू-भाग का विस्तार माना जाता है? / Meghalaya Plateau is considered an extension of which major landmass?",
+o:["प्रायद्वीपीय पठार / Peninsular Plateau","उत्तरी मैदान / Northern Plains","हिमालय / Himalayas","तटीय मैदान / Coastal Plains"],a:0},
+
+{q:"मेघालय में गारो, खासी और जयंतिया किससे संबंधित हैं? / Garo, Khasi and Jaintia are associated with?",
+o:["पहाड़ियाँ / Hills","नदियाँ / Rivers","झीलें / Lakes","मरुस्थल / Deserts"],a:0},
+
+{q:"नागा पहाड़ियाँ किस व्यापक पर्वतीय क्षेत्र का भाग हैं? / Naga Hills form part of which broader mountain region?",
+o:["पूर्वांचल / Purvanchal","अरावली / Aravalli","सतपुड़ा / Satpura","नीलगिरि / Nilgiri"],a:0},
+
+{q:"मिजो पहाड़ियाँ किस राज्य में हैं? / Mizo Hills are in which state?",
+o:["मिजोरम / Mizoram","मणिपुर / Manipur","नागालैंड / Nagaland","त्रिपुरा / Tripura"],a:0},
+
+{q:"पटकोई पहाड़ियाँ किस क्षेत्र में हैं? / Patkai Hills are associated with which region?",
+o:["पूर्वोत्तर भारत / Northeast India","पश्चिमी भारत / Western India","दक्षिण भारत / South India","राजस्थान / Rajasthan"],a:0},
+
+{q:"पूर्वांचल की पहाड़ियों में कौन-सी प्रमुख पहाड़ी शामिल है? / Which is a major hill range of the Purvanchal?",
+o:["नागा पहाड़ियाँ / Naga Hills","अरावली / Aravalli","नीलगिरि / Nilgiri","सतपुड़ा / Satpura"],a:0},
+
+{q:"दून घाटियाँ मुख्यतः किस हिमालयी श्रेणी से संबंधित हैं? / Dun valleys are mainly associated with which Himalayan range?",
+o:["शिवालिक / Shiwalik","हिमाद्रि / Himadri","कराकोरम / Karakoram","लद्दाख / Ladakh"],a:0},
+
+{q:"कश्मीर घाटी किन पर्वत श्रेणियों के बीच स्थित है? / Kashmir Valley lies between which ranges?",
+o:["महान हिमालय और पीर पंजाल / Greater Himalaya and Pir Panjal","अरावली और विंध्य / Aravalli and Vindhya","सतपुड़ा और विंध्य / Satpura and Vindhya","पूर्वी और पश्चिमी घाट / Eastern and Western Ghats"],a:0},
+
+{q:"पीर पंजाल किस हिमालयी भाग से संबंधित है? / Pir Panjal belongs to which Himalayan division?",
+o:["लघु हिमालय / Lesser Himalaya","महान हिमालय / Greater Himalaya","शिवालिक / Shiwalik","कराकोरम / Karakoram"],a:0},
+
+{q:"धौलाधार श्रेणी किस हिमालयी भाग से संबंधित है? / Dhauladhar Range belongs to which Himalayan division?",
+o:["लघु हिमालय / Lesser Himalaya","महान हिमालय / Greater Himalaya","शिवालिक / Shiwalik","पूर्वांचल / Purvanchal"],a:0},
+
+/* -------- MORE RIVER QUESTIONS -------- */
+
+{q:"सतलुज नदी का उद्गम किस क्षेत्र में माना जाता है? / Sutlej originates in which region?",
+o:["तिब्बत / Tibet","राजस्थान / Rajasthan","मध्य प्रदेश / Madhya Pradesh","केरल / Kerala"],a:0},
+
+{q:"ब्यास नदी का उद्गम किस राज्य में है? / Beas originates in which state?",
+o:["हिमाचल प्रदेश / Himachal Pradesh","उत्तराखंड / Uttarakhand","सिक्किम / Sikkim","जम्मू-कश्मीर / Jammu and Kashmir"],a:0},
+
+{q:"रावी नदी किस नदी तंत्र की सहायक नदी है? / Ravi is a tributary of which river system?",
+o:["सिंधु / Indus","गंगा / Ganga","ब्रह्मपुत्र / Brahmaputra","गोदावरी / Godavari"],a:0},
+
+{q:"चेनाब नदी किन दो नदियों के संगम से बनती है? / Chenab is formed by the confluence of which rivers?",
+o:["चंद्र और भागा / Chandra and Bhaga","अलकनंदा और भागीरथी / Alaknanda and Bhagirathi","यमुना और टोंस / Yamuna and Tons","सतलुज और ब्यास / Sutlej and Beas"],a:0},
+
+{q:"झेलम नदी का उद्गम किस क्षेत्र में है? / Jhelum originates in which region?",
+o:["कश्मीर / Kashmir","राजस्थान / Rajasthan","असम / Assam","महाराष्ट्र / Maharashtra"],a:0},
+
+{q:"सिंधु नदी अंततः किस सागर में गिरती है? / Indus ultimately drains into which sea?",
+o:["अरब सागर / Arabian Sea","बंगाल की खाड़ी / Bay of Bengal","लाल सागर / Red Sea","भूमध्य सागर / Mediterranean Sea"],a:0},
+
+{q:"सिंधु नदी भारत में किस केंद्र शासित प्रदेश से होकर बहती है? / Indus flows through which Indian Union Territory?",
+o:["लद्दाख / Ladakh","दिल्ली / Delhi","चंडीगढ़ / Chandigarh","पुडुचेरी / Puducherry"],a:0},
+
+{q:"कावेरी नदी किस दिशा में बहती है? / Kaveri generally flows in which direction?",
+o:["पूर्व / East","पश्चिम / West","उत्तर / North","उत्तर-पश्चिम / Northwest"],a:0},
+
+{q:"गोदावरी नदी किस खाड़ी में गिरती है? / Godavari drains into which bay?",
+o:["बंगाल की खाड़ी / Bay of Bengal","अरब सागर / Arabian Sea","कच्छ की खाड़ी / Gulf of Kachchh","मन्नार की खाड़ी / Gulf of Mannar"],a:0},
+
+{q:"कृष्णा नदी किस खाड़ी में गिरती है? / Krishna drains into which bay?",
+o:["बंगाल की खाड़ी / Bay of Bengal","अरब सागर / Arabian Sea","खंभात की खाड़ी / Gulf of Khambhat","मन्नार की खाड़ी / Gulf of Mannar"],a:0},
+
+{q:"महानदी किस खाड़ी में गिरती है? / Mahanadi drains into which bay?",
+o:["बंगाल की खाड़ी / Bay of Bengal","अरब सागर / Arabian Sea","कच्छ की खाड़ी / Gulf of Kachchh","खंभात की खाड़ी / Gulf of Khambhat"],a:0},
+
+/* -------- MORE GEOGRAPHICAL CONCEPTS -------- */
+
+{q:"भारत में नदियों द्वारा जमा की गई उपजाऊ मिट्टी को क्या कहते हैं? / Soil deposited by rivers is called?",
+o:["जलोढ़ मिट्टी / Alluvial soil","काली मिट्टी / Black soil","लेटराइट / Laterite","लाल मिट्टी / Red soil"],a:0},
+
+{q:"डेल्टा का निर्माण सामान्यतः नदी के किस भाग में होता है? / A delta generally forms near which part of a river?",
+o:["मुहाना / Mouth","उद्गम / Source","मध्य पर्वतीय भाग / Upper mountain course","जलविभाजक / Watershed"],a:0},
+
+{q:"नदी के मुहाने पर बनने वाली त्रिकोणीय जलोढ़ आकृति को क्या कहते हैं? / Triangular alluvial feature at a river mouth is called?",
+o:["डेल्टा / Delta","जलोढ़ पंख / Alluvial fan","दून / Dun","दोआब / Doab"],a:0},
+
+{q:"नदी द्वारा जमा किए गए पंखे के आकार के निक्षेप को क्या कहते हैं? / Fan-shaped deposits made by a river are called?",
+o:["जलोढ़ पंख / Alluvial fan","डेल्टा / Delta","भांगर / Bhangar","तराई / Terai"],a:0},
+
+{q:"जलविभाजक क्या होता है? / What is a watershed?",
+o:["दो नदी तंत्रों को अलग करने वाली ऊँची भूमि / Upland separating two drainage systems","नदी का मुहाना / River mouth","झील / Lake","डेल्टा / Delta"],a:0},
+
+{q:"भारत में अधिकांश प्रायद्वीपीय नदियाँ किस दिशा में बहती हैं? / Most peninsular rivers of India flow in which direction?",
+o:["पूर्व की ओर / Eastward","पश्चिम की ओर / Westward","उत्तर की ओर / Northward","दक्षिण की ओर / Southward"],a:0},
+
+{q:"नर्मदा और ताप्ती पूर्व की बजाय पश्चिम की ओर क्यों बहती हैं? / Why do Narmada and Tapi flow westward?",
+o:["वे रिफ्ट घाटियों से होकर बहती हैं / They flow through rift valleys","उनका उद्गम समुद्र में है / Their source is in sea","वे हिमालय से निकलती हैं / They originate in Himalayas","वे मानसूनी नदियाँ हैं / They are monsoon rivers"],a:0},
+
+{q:"पश्चिमी तट के मैदान सामान्यतः कैसे हैं? / Western Coastal Plains are generally?",
+o:["संकीर्ण / Narrow","बहुत चौड़े / Very broad","मरुस्थलीय / Desert","हिमाच्छादित / Snow-covered"],a:0},
+
+{q:"पूर्वी तट के मैदान सामान्यतः पश्चिमी तट की तुलना में कैसे हैं? / Eastern Coastal Plains are generally compared with western coast?",
+o:["अधिक चौड़े / Broader","अधिक संकीर्ण / Narrower","हिमाच्छादित / Snow-covered","रेगिस्तानी / Desert"],a:0},
+
+{q:"पूर्वी तट पर बड़े डेल्टा बनने का प्रमुख कारण क्या है? / Major reason for large deltas on eastern coast is?",
+o:["बड़ी पूर्ववाहिनी नदियाँ / Large east-flowing rivers","पश्चिमी घाट का अभाव / Absence of Western Ghats","कम वर्षा / Low rainfall","रेगिस्तानी जलवायु / Desert climate"],a:0},
+
+/* -------- FINAL SET -------- */
+
+{q:"भारत का सबसे ऊँचा जलप्रपातों में प्रसिद्ध जोग जलप्रपात किस नदी पर है? / Jog Falls is formed by which river?",
+o:["शरावती / Sharavathi","कावेरी / Kaveri","कृष्णा / Krishna","गोदावरी / Godavari"],a:0},
+
+{q:"जोग जलप्रपात किस राज्य में है? / Jog Falls is in which state?",
+o:["कर्नाटक / Karnataka","केरल / Kerala","तमिलनाडु / Tamil Nadu","महाराष्ट्र / Maharashtra"],a:0},
+
+{q:"शिवसमुद्रम जलप्रपात किस नदी पर है? / Shivanasamudra Falls is on which river?",
+o:["कावेरी / Kaveri","कृष्णा / Krishna","गोदावरी / Godavari","नर्मदा / Narmada"],a:0},
+
+{q:"दूधसागर जलप्रपात किस राज्य से प्रमुख रूप से जुड़ा है? / Dudhsagar Falls is mainly associated with which state?",
+o:["गोवा / Goa","केरल / Kerala","गुजरात / Gujarat","ओडिशा / Odisha"],a:0},
+
+{q:"हुंडरू जलप्रपात किस नदी पर है? / Hundru Falls is on which river?",
+o:["स्वर्णरेखा / Subarnarekha","दामोदर / Damodar","महानदी / Mahanadi","सोन / Son"],a:0},
+
+{q:"भारत का प्रसिद्ध नर्मदा घाटी क्षेत्र किस प्रकार की घाटी का उदाहरण है? / Narmada Valley is an example of which type of valley?",
+o:["रिफ्ट घाटी / Rift valley","यू-आकार की हिमानी घाटी / U-shaped glacial valley","दून घाटी / Dun valley","कार्स्ट घाटी / Karst valley"],a:0},
+
+{q:"भारत में 'दक्कन ट्रैप' का संबंध किस प्रकार की स्थलाकृति से है? / Deccan Trap is associated with which landform?",
+o:["लावा पठार / Lava plateau","जलोढ़ मैदान / Alluvial plain","डेल्टा / Delta","मरुस्थल / Desert"],a:0},
+
+{q:"सतपुड़ा श्रेणी किस प्रकार के भू-भाग का हिस्सा है? / Satpura Range is part of which broad physiographic division?",
+o:["प्रायद्वीपीय पठार / Peninsular Plateau","उत्तरी मैदान / Northern Plains","हिमालय / Himalayas","तटीय मैदान / Coastal Plains"],a:0},
+
+{q:"विंध्य और सतपुड़ा के बीच कौन-सी नदी घाटी स्थित है? / Which river valley lies between Vindhya and Satpura?",
+o:["नर्मदा / Narmada","गंगा / Ganga","यमुना / Yamuna","कावेरी / Kaveri"],a:0},
+
+{q:"भारत में मरुस्थलीय वनस्पति मुख्यतः किस क्षेत्र में मिलती है? / Desert vegetation is mainly found in which region?",
+o:["पश्चिमी राजस्थान / Western Rajasthan","असम / Assam","केरल / Kerala","मेघालय / Meghalaya"],a:0},
+
+{q:"कांटेदार झाड़ियाँ किस जलवायु क्षेत्र की विशेषता हैं? / Thorny bushes are characteristic of which climatic region?",
+o:["शुष्क और अर्ध-शुष्क / Arid and semi-arid","अत्यधिक आर्द्र / Extremely humid","अल्पाइन / Alpine","टुंड्रा / Tundra"],a:0},
+
+{q:"उष्णकटिबंधीय सदाबहार वन किस क्षेत्र में अधिक पाए जाते हैं? / Tropical evergreen forests are more common in?",
+o:["अधिक वर्षा वाले क्षेत्र / High rainfall areas","रेगिस्तान / Deserts","शुष्क पंजाब मैदान / Dry Punjab Plain","ठंडे लद्दाख / Cold Ladakh"],a:0},
+
+{q:"पर्णपाती वनों को अन्य किस नाम से जाना जाता है? / Deciduous forests are also called?",
+o:["मानसूनी वन / Monsoon forests","टुंड्रा वन / Tundra forests","मैंग्रोव वन / Mangrove forests","अल्पाइन वन / Alpine forests"],a:0},
+
+{q:"भारत में कांटेदार वन सामान्यतः कहाँ पाए जाते हैं? / Thorn forests are generally found in?",
+o:["कम वर्षा वाले क्षेत्र / Low rainfall areas","अधिक वर्षा वाले क्षेत्र / High rainfall areas","हिमालय की ऊँचाइयों पर / High Himalayas","डेल्टा क्षेत्र / Delta regions"],a:0},
+
+{q:"मैंग्रोव वन किस प्रकार के जल में विकसित हो सकते हैं? / Mangroves can grow in which type of water environment?",
+o:["खारे/लवणीय ज्वारीय जल / Saline tidal water","केवल मीठे झरनों में / Only freshwater springs","हिमानी जल / Glacial water","रेगिस्तानी जल / Desert water"],a:0},
+
+{q:"हिमालयी वनस्पति ऊँचाई के साथ किस प्रकार बदलती है? / Himalayan vegetation changes with altitude mainly due to?",
+o:["तापमान और जलवायु में परिवर्तन / Changes in temperature and climate","समुद्र की लवणता / Sea salinity","रेगिस्तानी रेत / Desert sand","ज्वार-भाटा / Tides"],a:0},
+
+{q:"भारत में प्राकृतिक वनस्पति का वितरण मुख्यतः किन कारकों से प्रभावित होता है? / Natural vegetation distribution in India is mainly influenced by?",
+o:["तापमान और वर्षा / Temperature and rainfall","केवल अक्षांश / Latitude only","केवल मिट्टी / Soil only","केवल ऊँचाई / Altitude only"],a:0},
+
+{q:"कृष्णा और गोदावरी नदियाँ किस पठार से होकर बहती हैं? / Krishna and Godavari flow across which major plateau region?",
+o:["दक्कन का पठार / Deccan Plateau","मालवा पठार / Malwa Plateau","मेघालय पठार / Meghalaya Plateau","छोटानागपुर पठार / Chota Nagpur Plateau"],a:0},
+
+{q:"कावेरी डेल्टा किस राज्य के कृषि क्षेत्र में अत्यंत महत्वपूर्ण है? / Kaveri Delta is highly important to agriculture in which state?",
+o:["तमिलनाडु / Tamil Nadu","राजस्थान / Rajasthan","गुजरात / Gujarat","पंजाब / Punjab"],a:0},
+
+{q:"भारत में जूट उत्पादन का प्रमुख क्षेत्र किस नदी घाटी से जुड़ा है? / Major jute-producing region is associated with which river valley?",
+o:["गंगा-ब्रह्मपुत्र डेल्टा / Ganga-Brahmaputra Delta","नर्मदा घाटी / Narmada Valley","ताप्ती घाटी / Tapi Valley","कावेरी घाटी / Kaveri Valley"],a:0},
+
+{q:"कपास के लिए काली मिट्टी को उपयुक्त क्यों माना जाता है? / Why is black soil suitable for cotton?",
+o:["इसकी नमी धारण क्षमता अधिक होती है / It has high moisture-retention capacity","इसमें रेत बहुत अधिक होती है / It has excessive sand","यह हमेशा जलमग्न रहती है / It remains flooded","यह हिमानी मिट्टी है / It is glacial soil"],a:0},
+
+{q:"भारत में कॉफी की खेती मुख्यतः किस पहाड़ी क्षेत्र में होती है? / Coffee cultivation in India is mainly associated with which hilly region?",
+o:["दक्षिण भारतीय पहाड़ियाँ / South Indian hills","हिमालयी मैदान / Himalayan plains","थार मरुस्थल / Thar Desert","गंगा डेल्टा / Ganga Delta"],a:0},
+
+{q:"मसालों के लिए प्रसिद्ध केरल का भौगोलिक क्षेत्र किस पर्वत के निकट है? / Kerala's spice-growing region is associated with which mountain system?",
+o:["पश्चिमी घाट / Western Ghats","अरावली / Aravalli","विंध्य / Vindhya","शिवालिक / Shiwalik"],a:0},
+
+{q:"भारत में प्राकृतिक रेशम उत्पादन के लिए प्रसिद्ध फसल/उद्योग कौन-सा है? / Which industry produces natural silk?",
+o:["रेशम पालन / Sericulture","मधुमक्खी पालन / Apiculture","मत्स्य पालन / Pisciculture","मुर्गी पालन / Poultry"],a:0},
+
+{q:"भारत में मत्स्य पालन किस प्राकृतिक क्षेत्र में विशेष रूप से महत्वपूर्ण है? / Fisheries are especially important in which natural setting?",
+o:["तटीय और अंतर्देशीय जल क्षेत्र / Coastal and inland water bodies","केवल मरुस्थल / Only deserts","केवल हिमालय की चोटियाँ / Only Himalayan peaks","केवल पठार / Only plateaus"],a:0},
+
+{q:"भारतीय मानसून की अनिश्चितता का कृषि पर मुख्य प्रभाव क्या है? / Main agricultural impact of monsoon uncertainty is?",
+o:["उत्पादन में उतार-चढ़ाव / Fluctuation in production","हमेशा उत्पादन बढ़ना / Always increased production","केवल बर्फबारी / Only snowfall","कोई प्रभाव नहीं / No effect"],a:0},
+
+{q:"भारत में वर्षा का वितरण सामान्यतः किस प्रकार का है? / Rainfall distribution in India is generally?",
+o:["असमान / Uneven","पूरी तरह समान / Completely uniform","केवल तट पर / Only coastal","केवल पर्वतों पर / Only mountains"],a:0},
+
+{q:"राजस्थान में कम वर्षा का एक प्रमुख कारण क्या है? / One major reason for low rainfall in Rajasthan is?",
+o:["अरावली की दिशा और मानसूनी पवनों की स्थिति / Orientation of Aravalli and monsoon winds","हिमालय की अत्यधिक निकटता / Extreme proximity to Himalayas","समुद्र का बहुत अधिक प्रभाव / Very high maritime influence","अधिक घने वन / Dense forests"],a:0},
+
+{q:"मेघालय में अत्यधिक वर्षा का एक प्रमुख कारण क्या है? / A major reason for heavy rainfall in Meghalaya is?",
+o:["पर्वतीय ढाल पर मानसूनी हवाओं का उठना / Uplift of monsoon winds over hills","रेगिस्तानी हवाएँ / Desert winds","हिमानी तूफान / Glacial storms","समुद्री ज्वार / Sea tides"],a:0},
+
+{q:"भारत में 'मानसून' शब्द का मूल अर्थ किस प्रकार की हवाओं से संबंधित है? / The term monsoon is associated with winds that?",
+o:["ऋतु के अनुसार दिशा बदलती हैं / Reverse direction seasonally","हमेशा पश्चिम से चलती हैं / Always blow from west","हमेशा उत्तर से चलती हैं / Always blow from north","केवल रात में चलती हैं / Blow only at night"],a:0},
+
+{q:"भारतीय मानसून के आगमन से पहले दक्षिण-पश्चिम तट पर होने वाली वर्षा को किस नाम से जाना जाता है? / Pre-monsoon showers on the southwest coast are commonly called?",
+o:["आम्र वर्षा / Mango showers","लू / Loo","मावठ / Mavath","कालबैसाखी / Kal Baisakhi"],a:0},
+
+{q:"पश्चिमी विक्षोभ भारत में मुख्यतः किस ऋतु में प्रभाव डालते हैं? / Western disturbances mainly affect India in which season?",
+o:["शीत ऋतु / Winter","ग्रीष्म ऋतु / Summer","मानसून ऋतु / Monsoon","शरद ऋतु / Autumn"],a:0},
+
+{q:"भारत का सबसे बड़ा नदी बेसिन कौन-सा है? / Which is the largest river basin in India?",
+o:["गंगा बेसिन / Ganga Basin","नर्मदा बेसिन / Narmada Basin","कावेरी बेसिन / Kaveri Basin","ताप्ती बेसिन / Tapi Basin"],a:0},
+
+{q:"गोदावरी बेसिन का अधिकांश भाग किस पठारी क्षेत्र में है? / Most of the Godavari Basin lies in which plateau region?",
+o:["दक्कन का पठार / Deccan Plateau","मालवा / Malwa","मेघालय / Meghalaya","लद्दाख / Ladakh"],a:0},
+
+{q:"भारत का सबसे बड़ा नदी द्वीप माजुली किस नदी में है? / Majuli, the famous large river island, lies in which river?",
+o:["ब्रह्मपुत्र / Brahmaputra","गंगा / Ganga","गोदावरी / Godavari","यमुना / Yamuna"],a:0},
+
+{q:"माजुली किस राज्य में है? / Majuli is in which state?",
+o:["असम / Assam","बिहार / Bihar","ओडिशा / Odisha","पश्चिम बंगाल / West Bengal"],a:0},
+
+{q:"ब्रह्मपुत्र नदी के मैदान का प्रमुख राज्य कौन-सा है? / Which state contains the major Brahmaputra plain?",
+o:["असम / Assam","राजस्थान / Rajasthan","गुजरात / Gujarat","मध्य प्रदेश / Madhya Pradesh"],a:0},
+
+{q:"गंगा-ब्रह्मपुत्र डेल्टा का भारतीय भाग मुख्यतः किस राज्य में है? / The Indian part of the Ganga-Brahmaputra Delta is mainly in which state?",
+o:["पश्चिम बंगाल / West Bengal","बिहार / Bihar","उत्तर प्रदेश / Uttar Pradesh","असम / Assam"],a:0},
+
+{q:"उत्तर भारत के मैदानों की प्रमुख विशेषता क्या है? / What is a major characteristic of Northern Plains?",
+o:["समतल और उपजाऊ जलोढ़ भूमि / Flat and fertile alluvial land","ऊँचे ज्वालामुखीय शिखर / High volcanic peaks","रेगिस्तानी बालू / Desert sand","हिमानी बर्फ / Glacial ice"],a:0},
+
+{q:"भारत के भौतिक विभाजन में तटीय मैदान किसके बीच स्थित हैं? / Coastal plains lie between which two features?",
+o:["पश्चिम/पूर्वी घाट और समुद्र / Ghats and the sea","हिमालय और मैदान / Himalayas and plains","मरुस्थल और पठार / Desert and plateau","दो नदियों के बीच / Between two rivers"],a:0},
+
+{q:"पश्चिमी घाट की ऊँचाई सामान्यतः पूर्वी घाट से कैसी है? / Western Ghats are generally how compared with Eastern Ghats?",
+o:["अधिक ऊँची / Higher","कम ऊँची / Lower","समान / Equal","समुद्र तल से नीचे / Below sea level"],a:0},
+
+{q:"पूर्वी घाट की असततता का मुख्य कारण क्या है? / Main reason for discontinuity of Eastern Ghats is?",
+o:["नदियों द्वारा कटाव / Dissection by rivers","हिमानी क्रिया / Glacial action","ज्वालामुखी / Volcanism","रेगिस्तानी हवाएँ / Desert winds"],a:0},
+
+{q:"नीलगिरि पहाड़ियाँ किन दो घाटों के मिलन क्षेत्र में हैं? / Nilgiri Hills lie near the meeting region of which two Ghats?",
+o:["पूर्वी और पश्चिमी घाट / Eastern and Western Ghats","अरावली और विंध्य / Aravalli and Vindhya","सतपुड़ा और विंध्य / Satpura and Vindhya","शिवालिक और हिमाचल / Shiwalik and Himachal"],a:0},
+
+{q:"भारत का दक्षिणी पठारी भाग मुख्यतः किस प्रकार का है? / Southern plateau region of India is mainly?",
+o:["प्रायद्वीपीय पठार / Peninsular Plateau","जलोढ़ मैदान / Alluvial plain","हिमालयी क्षेत्र / Himalayan region","रेगिस्तान / Desert"],a:0},
+
+{q:"भारत में सबसे अधिक उपजाऊ मिट्टी वाला व्यापक मैदान कौन-सा है? / Which extensive plain has highly fertile soils in India?",
+o:["उत्तरी मैदान / Northern Plains","थार / Thar","दक्कन पठार / Deccan Plateau","लद्दाख / Ladakh"],a:0},
+
+{q:"भारत में भौगोलिक विविधता का प्रमुख कारण क्या है? / A major reason for India's geographical diversity is?",
+o:["विशाल क्षेत्रफल और विविध स्थलाकृति/जलवायु / Large area and varied relief/climate","केवल समुद्र / Only sea","केवल हिमालय / Only Himalayas","केवल मरुस्थल / Only desert"],a:0}
+
+];
+
+
+/* =========================================================
+   VALIDATION
+========================================================= */
+
+if(questions.length < 250 || questions.length > 300){
+  console.error("Question count error:",questions.length);
+}
+
+/* Duplicate question check */
+const seen = new Set();
+questions.forEach((item,index)=>{
+  const key = item.q.trim().toLowerCase();
+  if(seen.has(key)){
+    console.warn("Duplicate question:",index+1,item.q);
+  }
+  seen.add(key);
+
+  if(!Array.isArray(item.o) || item.o.length !== 4){
+    console.warn("Invalid options at question:",index+1);
+  }
+
+  if(item.a < 0 || item.a > 3){
+    console.warn("Invalid answer index:",index+1);
+  }
+});
+
+document.getElementById("questionCount").textContent = questions.length;
+
+
+/* =========================================================
+   STATE
+========================================================= */
+
+let current = 0;
+let userName = "";
+let answers = new Array(questions.length).fill(null);
+let skipped = new Array(questions.length).fill(false);
+let shuffledQuestions = [];
+let submitted = false;
+
+
+/* =========================================================
+   DOM
+========================================================= */
+
+const startScreen = document.getElementById("startScreen");
+const quizScreen = document.getElementById("quizScreen");
+const resultScreen = document.getElementById("resultScreen");
+
+const nameModal = document.getElementById("nameModal");
+const submitModal = document.getElementById("submitModal");
+
+const openNameBtn = document.getElementById("openNameBtn");
+const startBtn = document.getElementById("startBtn");
+
+const nameInput = document.getElementById("nameInput");
+const acceptCheck = document.getElementById("acceptCheck");
+
+const questionText = document.getElementById("questionText");
+const questionTag = document.getElementById("questionTag");
+const optionsBox = document.getElementById("options");
+
+const progressText = document.getElementById("progressText");
+const progressBar = document.getElementById("progressBar");
+const qNumber = document.getElementById("qNumber");
+
+const prevBtn = document.getElementById("prevBtn");
+const nextBtn = document.getElementById("nextBtn");
+const skipBtn = document.getElementById("skipBtn");
+const clearBtn = document.getElementById("clearBtn");
+const submitBtn = document.getElementById("submitBtn");
+
+const noSubmitBtn = document.getElementById("noSubmitBtn");
+const yesSubmitBtn = document.getElementById("yesSubmitBtn");
+
+const scorePercent = document.getElementById("scorePercent");
+const resultTitle = document.getElementById("resultTitle");
+const resultMessage = document.getElementById("resultMessage");
+
+const rTotal = document.getElementById("rTotal");
+const rAttempted = document.getElementById("rAttempted");
+const rCorrect = document.getElementById("rCorrect");
+const rWrong = document.getElementById("rWrong");
+const rSkipped = document.getElementById("rSkipped");
+const rPercent = document.getElementById("rPercent");
+
+const reviewBtn = document.getElementById("reviewBtn");
+const againBtn = document.getElementById("againBtn");
+const reviewArea = document.getElementById("reviewArea");
+
+
+/* =========================================================
+   HELPERS
+========================================================= */
+
+function showScreen(screen){
+  startScreen.classList.remove("active");
+  quizScreen.classList.remove("active");
+  resultScreen.classList.remove("active");
+  screen.classList.add("active");
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+function shuffle(arr){
+  const copy = [...arr];
+
+  for(let i=copy.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [copy[i],copy[j]] = [copy[j],copy[i]];
+  }
+
+  return copy;
+}
+
+function prepareQuestions(){
+  shuffledQuestions = questions.map(q=>{
+
+    const optionObjects = q.o.map((text,index)=>({
+      text,
+      originalIndex:index
+    }));
+
+    const shuffled = shuffle(optionObjects);
+
+    return {
+      ...q,
+      options:shuffled,
+      correctIndex:shuffled.findIndex(x=>x.originalIndex===q.a)
+    };
+  });
+}
+
+function getSelectedOriginalIndex(index){
+  const value = answers[index];
+  return value;
+}
+
+
+/* =========================================================
+   START
+========================================================= */
+
+openNameBtn.addEventListener("click",function(){
+  nameModal.classList.add("show");
+  setTimeout(()=>nameInput.focus(),100);
+});
+
+startBtn.addEventListener("click",function(){
+
+  const name = nameInput.value.trim();
+
+  if(name.length < 2){
+    alert("कृपया अपना नाम दर्ज करें।");
+    nameInput.focus();
+    return;
+  }
+
+  if(!acceptCheck.checked){
+    alert("Quiz शुरू करने के लिए I Accept पर टिक करें।");
+    return;
+  }
+
+  userName = name;
+
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  skipped = new Array(questions.length).fill(false);
+  submitted = false;
+
+  prepareQuestions();
+
+  nameModal.classList.remove("show");
+  showScreen(quizScreen);
+  renderQuestion();
+});
+
+
+/* =========================================================
+   RENDER QUESTION
+========================================================= */
+
+function renderQuestion(){
+
+  const item = shuffledQuestions[current];
+
+  if(!item) return;
+
+  progressText.textContent =
+    "Question " + (current+1) + " of " + shuffledQuestions.length;
+
+  qNumber.textContent =
+    (current+1) + "/" + shuffledQuestions.length;
+
+  progressBar.style.width =
+    (((current+1)/shuffledQuestions.length)*100) + "%";
+
+  questionText.textContent = item.q;
+
+  questionTag.textContent = "For Practice";
+
+  optionsBox.innerHTML = "";
+
+  item.options.forEach((option,displayIndex)=>{
+
+    const button = document.createElement("button");
+
+    button.type = "button";
+    button.className = "option";
+
+    const letter = document.createElement("span");
+    letter.className = "option-letter";
+    letter.textContent = String.fromCharCode(65+displayIndex);
+
+    button.appendChild(letter);
+    button.appendChild(document.createTextNode(option.text));
+
+    button.addEventListener("click",function(){
+      selectOption(displayIndex);
+    });
+
+    optionsBox.appendChild(button);
+  });
+
+  const selectedOriginal = answers[current];
+
+  if(selectedOriginal !== null){
+
+    item.options.forEach((option,displayIndex)=>{
+
+      if(option.originalIndex === selectedOriginal){
+
+        const btn = optionsBox.children[displayIndex];
+
+        btn.classList.add("selected");
+
+        /* Wrong answer red only; correct answer is NOT revealed */
+        if(selectedOriginal !== item.a){
+          btn.classList.remove("selected");
+          btn.classList.add("wrong-selected");
+        }
+      }
+
+    });
+  }
+
+  prevBtn.disabled = current === 0;
+  prevBtn.style.opacity = current === 0 ? ".5" : "1";
+
+  if(current === shuffledQuestions.length-1){
+    nextBtn.textContent = "Finish →";
+  }else{
+    nextBtn.textContent = "Next →";
+  }
+}
+
+
+/* =========================================================
+   SELECT OPTION
+========================================================= */
+
+function selectOption(displayIndex){
+
+  const item = shuffledQuestions[current];
+
+  const originalIndex =
+    item.options[displayIndex].originalIndex;
+
+  answers[current] = originalIndex;
+  skipped[current] = false;
+
+  renderQuestion();
+}
+
+
+/* =========================================================
+   NEXT
+========================================================= */
+
+nextBtn.addEventListener("click",function(){
+
+  const answered = answers[current] !== null;
+  const wasSkipped = skipped[current];
+
+  if(!answered && !wasSkipped){
+    alert("कृपया कोई उत्तर चुनें या Skip करें।");
+    return;
+  }
+
+  if(current < shuffledQuestions.length-1){
+    current++;
+    renderQuestion();
+  }else{
+    openSubmitModal();
+  }
+});
+
+
+/* =========================================================
+   PREVIOUS
+========================================================= */
+
+prevBtn.addEventListener("click",function(){
+
+  if(current > 0){
+    current--;
+    renderQuestion();
+  }
+
+});
+
+
+/* =========================================================
+   SKIP
+========================================================= */
+
+skipBtn.addEventListener("click",function(){
+
+  answers[current] = null;
+  skipped[current] = true;
+
+  if(current < shuffledQuestions.length-1){
+    current++;
+    renderQuestion();
+  }else{
+    openSubmitModal();
+  }
+
+});
+
+
+/* =========================================================
+   CLEAR
+========================================================= */
+
+clearBtn.addEventListener("click",function(){
+
+  answers[current] = null;
+  skipped[current] = false;
+
+  renderQuestion();
+
+});
+
+
+/* =========================================================
+   SUBMIT
+========================================================= */
+
+submitBtn.addEventListener("click",function(){
+  openSubmitModal();
+});
+
+function openSubmitModal(){
+  submitModal.classList.add("show");
+}
+
+noSubmitBtn.addEventListener("click",function(){
+  submitModal.classList.remove("show");
+});
+
+yesSubmitBtn.addEventListener("click",function(){
+
+  submitModal.classList.remove("show");
+
+  submitted = true;
+
+  finishQuiz();
+
+});
+
+
+/* =========================================================
+   FINISH
+========================================================= */
+
+function finishQuiz(){
+
+  let attempted = 0;
+  let correct = 0;
+  let wrong = 0;
+  let skipCount = 0;
+
+  shuffledQuestions.forEach((item,index)=>{
+
+    if(skipped[index] && answers[index] === null){
+      skipCount++;
+      return;
+    }
+
+    if(answers[index] === null){
+      skipCount++;
+      return;
+    }
+
+    attempted++;
+
+    if(answers[index] === item.a){
+      correct++;
+    }else{
+      wrong++;
+    }
+
+  });
+
+  const total = shuffledQuestions.length;
+
+  const percent =
+    total ? Math.round((correct/total)*100) : 0;
+
+  rTotal.textContent = total;
+  rAttempted.textContent = attempted;
+  rCorrect.textContent = correct;
+  rWrong.textContent = wrong;
+  rSkipped.textContent = skipCount;
+
+  rPercent.textContent = percent + "%";
+  scorePercent.textContent = percent + "%";
+
+  if(percent >= 90){
+    resultTitle.textContent = "🏆 शानदार प्रदर्शन!";
+    resultMessage.textContent =
+      "बहुत बढ़िया " + userName + "! आपकी Geography तैयारी मजबूत है।";
+  }else if(percent >= 75){
+    resultTitle.textContent = "👏 बहुत अच्छा!";
+    resultMessage.textContent =
+      "शानदार प्रयास " + userName + "! थोड़ी और practice करें।";
+  }else if(percent >= 50){
+    resultTitle.textContent = "👍 अच्छा प्रयास!";
+    resultMessage.textContent =
+      userName + ", कुछ topics को दोबारा revise करें।";
+  }else{
+    resultTitle.textContent = "📚 अभ्यास जारी रखें!";
+    resultMessage.textContent =
+      userName + ", दोबारा Test देकर अपना score बेहतर करें।";
+  }
+
+  reviewArea.classList.add("hidden");
+  reviewArea.innerHTML = "";
+
+  showScreen(resultScreen);
+}
+
+
+/* =========================================================
+   REVIEW
+========================================================= */
+
+reviewBtn.addEventListener("click",function(){
+
+  if(!reviewArea.classList.contains("hidden")){
+    reviewArea.classList.add("hidden");
+    return;
+  }
+
+  reviewArea.classList.remove("hidden");
+
+  reviewArea.innerHTML = "";
+
+  shuffledQuestions.forEach((item,index)=>{
+
+    const box = document.createElement("div");
+    box.className = "review-item";
+
+    const q = document.createElement("div");
+    q.className = "review-q";
+
+    q.textContent =
+      (index+1) + ". " + item.q;
+
+    box.appendChild(q);
+
+    const userLine = document.createElement("div");
+    userLine.className = "answer-line";
+
+    const correctLine = document.createElement("div");
+    correctLine.className = "answer-line correct-line";
+
+    const correctText =
+      item.options.find(
+        option=>option.originalIndex===item.a
+      );
+
+    if(answers[index] === null){
+
+      userLine.classList.add("skip-line");
+
+      userLine.textContent =
+        "⏭ Your Answer: Skipped";
+
+    }else{
+
+      const userText =
+        item.options.find(
+          option=>option.originalIndex===answers[index]
+        );
+
+      if(answers[index] === item.a){
+
+        userLine.classList.add("user-right");
+
+        userLine.textContent =
+          "✓ Your Answer: " + userText.text;
+
+      }else{
+
+        userLine.classList.add("user-wrong");
+
+        userLine.textContent =
+          "✗ Your Answer: " + userText.text;
+      }
+    }
+
+    correctLine.textContent =
+      "✓ Correct Answer: " + correctText.text;
+
+    box.appendChild(userLine);
+    box.appendChild(correctLine);
+
+    reviewArea.appendChild(box);
+  });
+
+  setTimeout(()=>{
+    reviewArea.scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  },100);
+
+});
+
+
+/* =========================================================
+   RETEST
+========================================================= */
+
+againBtn.addEventListener("click",function(){
+
+  current = 0;
+  answers = new Array(questions.length).fill(null);
+  skipped = new Array(questions.length).fill(false);
+  submitted = false;
+
+  prepareQuestions();
+
+  showScreen(quizScreen);
+  renderQuestion();
+
+});
+
+
+/* =========================================================
+   CLOSE MODALS ON OUTSIDE CLICK
+========================================================= */
+
+nameModal.addEventListener("click",function(e){
+  if(e.target === nameModal){
+    nameModal.classList.remove("show");
+  }
+});
+
+submitModal.addEventListener("click",function(e){
+  if(e.target === submitModal){
+    submitModal.classList.remove("show");
+  }
+});
+
+
+/* =========================================================
+   KEYBOARD SUPPORT
+========================================================= */
+
+document.addEventListener("keydown",function(e){
+
+  if(!quizScreen.classList.contains("active")) return;
+
+  if(e.key === "ArrowRight"){
+    nextBtn.click();
+  }
+
+  if(e.key === "ArrowLeft"){
+    prevBtn.click();
+  }
+
+});
+
+
+/* =========================================================
+   FINAL SAFETY CHECK
+========================================================= */
+
+console.log(
+  "भारत का भूगोल Quiz loaded successfully.",
+  "Questions:",
+  questions.length
+);
+
+})();
+</script>
+
+</body>
+</html>
