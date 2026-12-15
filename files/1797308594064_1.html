@@ -1,0 +1,2418 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0">
+<title>हरियाणा पुलिस मॉक टेस्ट BY ANIL</title>
+
+<style>
+:root{
+--blue:#3157d8;
+--blue2:#496ff0;
+--purple:#763fe0;
+--pink:#d94ca8;
+--orange:#ff8a4c;
+--green:#15a36b;
+--red:#df4c5b;
+--gold:#d39a24;
+--dark:#17203d;
+--text:#17223b;
+--muted:#6c7488;
+--bg:#f4f6ff;
+--card:#fff;
+--line:#e4e8f3;
+}
+
+*{box-sizing:border-box}
+
+html{scroll-behavior:smooth}
+
+body{
+margin:0;
+background:
+radial-gradient(circle at 5% 0%,#e5ebff 0,transparent 30%),
+radial-gradient(circle at 100% 20%,#f7e9ff 0,transparent 30%),
+#f5f7ff;
+font-family:system-ui,-apple-system,"Noto Sans Devanagari",
+"Segoe UI",Arial,sans-serif;
+color:var(--text);
+}
+
+button,input{
+font-family:inherit;
+}
+
+.hidden{
+display:none!important;
+}
+
+.app{
+max-width:790px;
+margin:auto;
+padding:15px;
+min-height:100vh;
+}
+
+/* ================= HERO ================= */
+
+.hero{
+position:relative;
+overflow:hidden;
+padding:28px 20px;
+border-radius:30px;
+color:#fff;
+background:
+linear-gradient(135deg,#294fd5 0%,#633bd8 52%,#b23fa8 100%);
+box-shadow:0 20px 50px rgba(45,55,160,.24);
+}
+
+.hero:before{
+content:"";
+position:absolute;
+width:240px;
+height:240px;
+right:-100px;
+top:-110px;
+border-radius:50%;
+background:rgba(255,255,255,.11);
+}
+
+.hero:after{
+content:"";
+position:absolute;
+width:140px;
+height:140px;
+left:-80px;
+bottom:-80px;
+border-radius:50%;
+background:rgba(255,255,255,.08);
+}
+
+.hero-content{
+position:relative;
+z-index:2;
+}
+
+.badge{
+display:inline-block;
+padding:7px 13px;
+border-radius:50px;
+border:1px solid rgba(255,255,255,.35);
+background:rgba(255,255,255,.13);
+font-size:11px;
+font-weight:900;
+letter-spacing:.5px;
+}
+
+.police-icon{
+font-size:72px;
+text-align:center;
+line-height:1;
+margin:17px 0 9px;
+filter:drop-shadow(0 8px 12px rgba(0,0,0,.18));
+}
+
+.hero h1{
+font-size:31px;
+line-height:1.17;
+text-align:center;
+margin:0;
+font-weight:950;
+}
+
+.hero-sub{
+text-align:center;
+margin:10px 0 20px;
+font-size:14px;
+font-weight:700;
+opacity:.92;
+}
+
+.facts{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:8px;
+}
+
+.fact{
+padding:11px 4px;
+text-align:center;
+border-radius:16px;
+background:rgba(255,255,255,.14);
+border:1px solid rgba(255,255,255,.24);
+}
+
+.fact b{
+display:block;
+font-size:21px;
+}
+
+.fact span{
+font-size:10px;
+font-weight:750;
+}
+
+.telegram{
+display:block;
+text-align:center;
+text-decoration:none;
+color:#fff;
+margin-top:15px;
+padding:14px;
+border-radius:16px;
+background:rgba(10,17,51,.7);
+font-weight:950;
+}
+
+.primary-btn{
+width:100%;
+border:0;
+border-radius:17px;
+padding:16px;
+margin-top:10px;
+font-size:17px;
+font-weight:950;
+cursor:pointer;
+background:linear-gradient(135deg,#ffd34c,#ff8454);
+color:#281b00;
+box-shadow:0 10px 25px rgba(255,128,73,.25);
+}
+
+/* ================= CARDS ================= */
+
+.card{
+background:rgba(255,255,255,.96);
+border:1px solid var(--line);
+border-radius:23px;
+box-shadow:0 9px 30px rgba(35,48,105,.08);
+padding:18px;
+margin-top:14px;
+}
+
+.card-title{
+font-size:18px;
+font-weight:950;
+margin-bottom:9px;
+}
+
+.card-text{
+font-size:13px;
+line-height:1.65;
+color:var(--muted);
+}
+
+/* ================= CANDIDATE PAGE ================= */
+
+.candidate-card{
+padding:21px;
+}
+
+.candidate-title{
+font-size:24px;
+font-weight:950;
+margin-bottom:5px;
+}
+
+.candidate-subtitle{
+font-size:13px;
+color:var(--muted);
+margin-bottom:18px;
+}
+
+.input-label{
+font-size:13px;
+font-weight:900;
+margin-bottom:7px;
+display:block;
+}
+
+.name-input{
+width:100%;
+border:2px solid var(--line);
+outline:none;
+border-radius:15px;
+padding:14px;
+font-size:16px;
+background:#fafbff;
+transition:.2s;
+}
+
+.name-input:focus{
+border-color:var(--blue);
+background:#fff;
+box-shadow:0 0 0 4px rgba(49,87,216,.08);
+}
+
+.accept-box{
+display:flex;
+gap:10px;
+align-items:flex-start;
+margin-top:15px;
+padding:14px;
+border-radius:15px;
+background:#f5f6ff;
+border:1px solid var(--line);
+}
+
+.accept-box input{
+width:19px;
+height:19px;
+margin-top:2px;
+accent-color:var(--blue);
+}
+
+.accept-text{
+font-size:12px;
+line-height:1.55;
+color:#596277;
+}
+
+/* ================= QUIZ HEADER ================= */
+
+.quiz-header{
+position:sticky;
+top:0;
+z-index:30;
+padding:8px 0 10px;
+background:rgba(245,247,255,.92);
+backdrop-filter:blur(14px);
+}
+
+.top-row{
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:10px;
+}
+
+.q-number{
+font-size:13px;
+font-weight:950;
+color:var(--muted);
+}
+
+.timer{
+padding:8px 12px;
+border-radius:13px;
+background:#fff;
+border:1px solid var(--line);
+font-weight:950;
+font-size:15px;
+color:var(--red);
+}
+
+.progress{
+height:9px;
+background:#e7eaf4;
+border-radius:99px;
+overflow:hidden;
+margin-top:9px;
+}
+
+.progress-bar{
+height:100%;
+width:0;
+background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+border-radius:99px;
+transition:.25s;
+}
+
+/* ================= QUESTION ================= */
+
+.question-card{
+padding:18px;
+margin-top:8px;
+}
+
+.question{
+font-size:19px;
+font-weight:900;
+line-height:1.55;
+margin-bottom:16px;
+}
+
+.option{
+width:100%;
+display:flex;
+align-items:flex-start;
+gap:10px;
+text-align:left;
+border:2px solid var(--line);
+background:#fff;
+border-radius:16px;
+padding:13px;
+margin:9px 0;
+font-size:16px;
+line-height:1.45;
+cursor:pointer;
+transition:.16s;
+color:var(--text);
+}
+
+.option:hover{
+border-color:#9aa7e9;
+transform:translateY(-1px);
+}
+
+.option.selected{
+border-color:#5a52db;
+background:#f1efff;
+box-shadow:0 7px 17px rgba(83,76,210,.12);
+}
+
+.letter{
+flex:0 0 30px;
+height:30px;
+border-radius:9px;
+display:grid;
+place-items:center;
+background:#edf0ff;
+color:#4051b9;
+font-weight:950;
+}
+
+.option.selected .letter{
+background:#5a52db;
+color:#fff;
+}
+
+/* ================= BUTTONS ================= */
+
+.nav{
+display:grid;
+grid-template-columns:1fr 1.4fr 1fr;
+gap:8px;
+margin-top:15px;
+}
+
+.tools{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:8px;
+margin-top:9px;
+}
+
+.btn{
+border:0;
+border-radius:14px;
+padding:13px 8px;
+font-size:13px;
+font-weight:900;
+cursor:pointer;
+}
+
+.prev{
+background:#edf0f7;
+color:#30394d;
+}
+
+.save{
+background:linear-gradient(135deg,#3159df,#763ddd);
+color:#fff;
+}
+
+.skip{
+background:#fff0f3;
+color:#c33d52;
+}
+
+.clear{
+background:#fff7df;
+color:#996800;
+}
+
+.submit{
+background:#17203d;
+color:#fff;
+}
+
+/* ================= RESULT ================= */
+
+.result-hero{
+text-align:center;
+}
+
+.result-hero h1{
+margin:10px 0 0;
+}
+
+.candidate-result{
+font-size:15px;
+font-weight:800;
+opacity:.92;
+margin-top:5px;
+}
+
+.score{
+font-size:55px;
+font-weight:950;
+line-height:1.1;
+margin:12px 0 2px;
+background:linear-gradient(90deg,var(--blue),var(--purple),var(--pink));
+-webkit-background-clip:text;
+background-clip:text;
+color:transparent;
+}
+
+.percent{
+font-size:14px;
+font-weight:800;
+opacity:.9;
+}
+
+.stats{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:10px;
+}
+
+.stat{
+padding:15px;
+border-radius:16px;
+background:#fafbff;
+border:1px solid var(--line);
+text-align:center;
+}
+
+.stat b{
+display:block;
+font-size:24px;
+margin-bottom:3px;
+}
+
+.correct{color:var(--green)}
+.wrong{color:var(--red)}
+.unattempted{color:var(--gold)}
+
+.author{
+text-align:center;
+font-weight:950;
+color:#4049b8;
+margin:15px 0;
+}
+
+/* ================= REVIEW ================= */
+
+.review-title{
+font-size:20px;
+font-weight:950;
+margin-bottom:12px;
+}
+
+.review-item{
+padding:14px;
+margin:9px 0;
+border-radius:16px;
+border:1px solid var(--line);
+background:#fff;
+text-align:left;
+}
+
+.review-item.correct-item{
+border-left:5px solid var(--green);
+}
+
+.review-item.wrong-item{
+border-left:5px solid var(--red);
+}
+
+.review-item.unattempted-item{
+border-left:5px solid var(--gold);
+}
+
+.review-q{
+font-weight:900;
+line-height:1.5;
+}
+
+.review-line{
+font-size:13px;
+line-height:1.5;
+color:var(--muted);
+margin-top:6px;
+}
+
+/* ================= MODAL ================= */
+
+.modal-bg{
+position:fixed;
+inset:0;
+z-index:100;
+background:rgba(10,15,40,.72);
+display:grid;
+place-items:center;
+padding:20px;
+}
+
+.modal{
+width:100%;
+max-width:390px;
+background:#fff;
+border-radius:23px;
+padding:23px;
+text-align:center;
+box-shadow:0 25px 70px rgba(0,0,0,.3);
+}
+
+.modal h3{
+margin:0 0 8px;
+font-size:22px;
+}
+
+.modal p{
+color:var(--muted);
+font-size:14px;
+}
+
+.modal-buttons{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:9px;
+margin-top:15px;
+}
+
+.modal-yes{
+background:var(--blue);
+color:#fff;
+}
+
+.modal-no{
+background:#edf0f7;
+color:#30394d;
+}
+
+/* ================= FOOTER ================= */
+
+.footer{
+text-align:center;
+font-size:13px;
+font-weight:850;
+color:#697187;
+padding:22px 5px 12px;
+}
+
+@media(min-width:650px){
+
+.app{
+padding:24px;
+}
+
+.hero{
+padding:38px 32px 30px;
+}
+
+.hero h1{
+font-size:39px;
+}
+
+.question{
+font-size:21px;
+}
+
+.option{
+font-size:17px;
+}
+
+}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+<!-- =====================================================
+     FRONT PAGE
+===================================================== -->
+
+<section id="home">
+
+<div class="hero">
+<div class="hero-content">
+
+<div class="badge">
+HARYANA POLICE • MOCK TEST
+</div>
+
+<div class="police-icon">
+👮‍♂️
+</div>
+
+<h1>
+हरियाणा पुलिस मॉक टेस्ट<br>
+BY ANIL
+</h1>
+
+<div class="hero-sub">
+Premium Practice Test • 100 Questions
+</div>
+
+<div class="facts">
+
+<div class="fact">
+<b>100</b>
+<span>Questions</span>
+</div>
+
+<div class="fact">
+<b>105</b>
+<span>Minutes</span>
+</div>
+
+<div class="fact">
+<b>5</b>
+<span>Options</span>
+</div>
+
+</div>
+
+<a
+class="telegram"
+href="https://t.me/+EOgnizXYz0o5Mzc1"
+target="_blank"
+rel="noopener">
+Click here to join us
+</a>
+
+<button
+class="primary-btn"
+onclick="openCandidatePage()">
+🚔 Continue to Candidate Details
+</button>
+
+</div>
+</div>
+
+<div class="card">
+
+<div class="card-title">
+📋 Test Instructions
+</div>
+
+<div class="card-text">
+इस टेस्ट में कुल 100 प्रश्न हैं और टेस्ट के लिए 105 मिनट का समय दिया गया है।
+प्रत्येक प्रश्न में पाँच विकल्प हैं। पाँचवाँ विकल्प <b>Unattempt</b> है।
+Unattempt चुनने पर प्रश्न को गलत नहीं माना जाएगा।
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     CANDIDATE DETAILS
+===================================================== -->
+
+<section id="candidatePage" class="hidden">
+
+<div class="hero">
+
+<div class="hero-content">
+
+<div class="badge">
+CANDIDATE DETAILS
+</div>
+
+<div class="police-icon">
+👮‍♂️
+</div>
+
+<h1>
+Candidate Registration
+</h1>
+
+<div class="hero-sub">
+Enter your details before starting the test
+</div>
+
+</div>
+
+</div>
+
+
+<div class="card candidate-card">
+
+<div class="candidate-title">
+Welcome to the Test
+</div>
+
+<div class="candidate-subtitle">
+Please enter your name and accept the instructions.
+</div>
+
+
+<label class="input-label">
+Your Name
+</label>
+
+<input
+type="text"
+id="candidateName"
+class="name-input"
+placeholder="Enter your name"
+autocomplete="name"
+maxlength="60"
+/>
+
+
+<label class="accept-box">
+
+<input
+type="checkbox"
+id="acceptTerms"
+>
+
+<span class="accept-text">
+I accept the test instructions and agree to attempt the quiz honestly within the given time.
+</span>
+
+</label>
+
+
+<button
+class="primary-btn"
+onclick="startQuiz()">
+🚔 Start Quiz
+</button>
+
+</div>
+
+
+<div class="card">
+
+<div class="card-title">
+⏱ Test Information
+</div>
+
+<div class="card-text">
+<b>Questions:</b> 100<br>
+<b>Time:</b> 105 Minutes<br>
+<b>Mode:</b> Practice Mock Test<br>
+<b>Language:</b> Hindi + English
+</div>
+
+</div>
+
+<div class="footer">
+HSSC and SSC PDF Hub by Anil
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     QUIZ
+===================================================== -->
+
+<section id="quiz" class="hidden">
+
+<div class="quiz-header">
+
+<div class="top-row">
+
+<div
+class="q-number"
+id="questionNumber">
+Question 1 of 100
+</div>
+
+<div
+class="timer"
+id="timer">
+105:00
+</div>
+
+</div>
+
+<div class="progress">
+<div
+class="progress-bar"
+id="progressBar">
+</div>
+</div>
+
+</div>
+
+
+<div class="card question-card">
+
+<div
+class="question"
+id="questionText">
+</div>
+
+<div id="options"></div>
+
+
+<div class="nav">
+
+<button
+class="btn prev"
+id="previousBtn"
+onclick="previousQuestion()">
+← Previous
+</button>
+
+<button
+class="btn save"
+onclick="saveAndNext()">
+Save & Next →
+</button>
+
+<button
+class="btn skip"
+onclick="skipQuestion()">
+Skip →
+</button>
+
+</div>
+
+
+<div class="tools">
+
+<button
+class="btn clear"
+onclick="clearResponse()">
+Clear Response
+</button>
+
+<button
+class="btn submit"
+onclick="askSubmit()">
+Submit Quiz
+</button>
+
+</div>
+
+</div>
+
+<div class="footer">
+HSSC and SSC PDF Hub by Anil
+</div>
+
+</section>
+
+
+<!-- =====================================================
+     RESULT
+===================================================== -->
+
+<section id="result" class="hidden">
+
+<div class="hero result-hero">
+
+<div class="hero-content">
+
+<div class="badge">
+TEST COMPLETED
+</div>
+
+<h1>
+🎉 Test Result
+</h1>
+
+<div
+class="candidate-result"
+id="resultCandidate">
+</div>
+
+<div
+class="score"
+id="score">
+0 / 100
+</div>
+
+<div
+class="percent"
+id="percentage">
+0%
+</div>
+
+<a
+class="telegram"
+href="https://t.me/+EOgnizXYz0o5Mzc1"
+target="_blank"
+rel="noopener">
+Click here to join us
+</a>
+
+</div>
+
+</div>
+
+
+<div class="card">
+
+<div class="stats">
+
+<div class="stat">
+<b
+class="correct"
+id="correctCount">
+0
+</b>
+Correct
+</div>
+
+<div class="stat">
+<b
+class="wrong"
+id="wrongCount">
+0
+</b>
+Wrong
+</div>
+
+<div class="stat">
+<b id="attemptedCount">
+0
+</b>
+Attempted
+</div>
+
+<div class="stat">
+<b
+class="unattempted"
+id="unattemptedCount">
+0
+</b>
+Unattempted
+</div>
+
+</div>
+
+
+<div class="author">
+Author Anil
+</div>
+
+
+<div class="tools">
+
+<button
+class="btn save"
+onclick="showReview()">
+Review Answer
+</button>
+
+<button
+class="btn submit"
+onclick="retest()">
+Retest
+</button>
+
+</div>
+
+</div>
+
+
+<div
+id="review"
+class="card hidden">
+</div>
+
+
+<div class="footer">
+HSSC and SSC PDF Hub by Anil
+</div>
+
+</section>
+
+</div>
+
+
+<!-- =====================================================
+     SUBMIT MODAL
+===================================================== -->
+
+<div
+id="submitModal"
+class="modal-bg hidden">
+
+<div class="modal">
+
+<h3>
+Submit Quiz?
+</h3>
+
+<p>
+Do you want to submit the quiz?
+</p>
+
+<div class="modal-buttons">
+
+<button
+class="btn modal-yes"
+onclick="finishQuiz()">
+Yes
+</button>
+
+<button
+class="btn modal-no"
+onclick="closeModal()">
+No
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+/* =====================================================
+   QUESTION DATABASE
+   A=0 B=1 C=2 D=3
+===================================================== */
+
+const questions = [
+
+{
+q:"यौधेय गणराज्य की मुहरें हरियाणा में मुख्यतः कहाँ से प्राप्त हुई हैं?",
+o:["नौरंगाबाद","खोखराकोट","अग्रोहा","सुघ"],
+a:0
+},
+
+{
+q:"हरियाणा के किस क्षेत्र की गिरिपद मिट्टी को स्थानीय रूप से ‘घर/कंडी’ कहा जाता है?",
+o:["सिरसा-फतेहाबाद","अंबाला-पंचकुला","महेंद्रगढ़-रेवाड़ी","करनाल-पानीपत"],
+a:1
+},
+
+{
+q:"बाणभट्ट की ‘हर्षचरित’ में ‘श्रीकंठ जनपद’ किस क्षेत्र के लिए प्रयुक्त हुआ है?",
+o:["रोहतक","अग्रोहा","थानेसर/कुरुक्षेत्र","हिसार"],
+a:2
+},
+
+{
+q:"तराइन के द्वितीय युद्ध (1192) में पृथ्वीराज के उस सेनानायक का नाम क्या था जिसने हांसी क्षेत्र का नेतृत्व किया?",
+o:["गोविंद राय","तेजपाल","हेमू","राव तुलाराम"],
+a:0
+},
+
+{
+q:"हरियाणा में Occupancy Tenant Act किस वर्ष लागू हुआ?",
+o:["1966","1958","1972","1952"],
+a:3
+},
+
+{
+q:"ऋग्वेद में उल्लिखित अपगा नदी हरियाणा में किससे संबंधित मानी जाती है?",
+o:["चेतांग","मारकंडा","टांगरी","साहिबी"],
+a:0
+},
+
+{
+q:"भिंडावास वन्यजीव अभयारण्य किस जिले में है?",
+o:["गुरुग्राम","झज्जर","रेवाड़ी","यमुनानगर"],
+a:1
+},
+
+{
+q:"हरियाणा लोक सेवा आयोग के अध्यक्ष/सदस्यों की नियुक्ति एवं हटाने के संबंध में सही कथन कौन-सा है?",
+o:["नियुक्ति राज्यपाल द्वारा, हटाना राष्ट्रपति द्वारा","नियुक्ति राज्यपाल द्वारा, हटाना राज्यपाल द्वारा","नियुक्ति मुख्यमंत्री द्वारा, हटाना राष्ट्रपति द्वारा","नियुक्ति राष्ट्रपति द्वारा, हटाना राष्ट्रपति द्वारा"],
+a:0
+},
+
+{
+q:"हरियाणा राज्य कृषि विपणन बोर्ड (HSAMB) की स्थापना कब हुई?",
+o:["1 नवंबर 1966","15 अगस्त 1975","1 अगस्त 1969","26 जनवरी 1971"],
+a:2
+},
+
+{
+q:"पहला हरियाणवी उपन्यास ‘झरुफिरी’ के लेखक कौन हैं?",
+o:["पंडित लखमी चंद","राजा राम शास्त्री","अलीबख्श","दयाचंद मायना"],
+a:1
+},
+
+{
+q:"महाभारत से संबंधित तथा पुरुषों द्वारा फसल कटाई के समय किया जाने वाला हरियाणा का लोकनृत्य कौन-सा है?",
+o:["लूर","खोरिया","फाग","धमाल"],
+a:3
+},
+
+{
+q:"1857 के विद्रोह में बल्लभगढ़ के किस शासक ने नेतृत्व किया और जिसे चांदनी चौक में फांसी दी गई?",
+o:["राजा नाहर सिंह","नवाब अहमद अली","राव तुलाराम","अब्दुर रहमान खान"],
+a:0
+},
+
+{
+q:"2011 की जनगणना के अनुसार हरियाणा में सबसे कम लिंगानुपात वाला जिला कौन-सा था?",
+o:["गुरुग्राम","सोनीपत","झज्जर","पानीपत"],
+a:0
+},
+
+{
+q:"राखीगढ़ी किस जिले में स्थित है और इसके प्रथम खोजकर्ता के रूप में किसका नाम जुड़ा है?",
+o:["भिवानी—एस.आर. राव","सिरसा—जे.पी. जोशी","हिसार—डॉ. अमरेन्द्र नाथ / सूरजभान","फतेहाबाद—आर.एस. बिष्ट"],
+a:2
+},
+
+{
+q:"शेख चिल्ली का मकबरा कहाँ स्थित है?",
+o:["थानेसर (कुरुक्षेत्र)","पानीपत","नारनौल","हांसी"],
+a:0
+},
+
+{
+q:"‘आपकी बेटी हमारी बेटी’ योजना कब शुरू की गई?",
+o:["22 जनवरी 2015","8 मार्च 2015","1 नवंबर 2016","15 अगस्त 2014"],
+a:1
+},
+
+{
+q:"छोटूराम और राय बहादुर लाल चंद ने 1923 में किस राजनीतिक दल की स्थापना/संबंधित भूमिका निभाई?",
+o:["यूनियनिस्ट पार्टी","जमींदार लीग","पंजाब नेशनल पार्टी","हरियाणा विकास पार्टी"],
+a:0
+},
+
+{
+q:"हरियाणा खेल नीति 2015 में ओलंपिक स्वर्ण पदक के लिए कितनी नकद पुरस्कार राशि निर्धारित थी?",
+o:["₹4 करोड़","₹6 करोड़","₹2.5 करोड़","₹1 करोड़"],
+a:1
+},
+
+{
+q:"गोरखपुर न्यूक्लियर पावर प्रोजेक्ट किस जिले में है और इसकी स्थापित क्षमता कितनी है?",
+o:["फतेहाबाद—2800 MW","झज्जर—1500 MW","पानीपत—1200 MW","हिसार—2000 MW"],
+a:0
+},
+
+{
+q:"हरियाणा पंचायती राज अधिनियम 1994 में ग्राम सभा की बैठकों/कर्तव्यों से संबंधित धारा कौन-सी है?",
+o:["धारा 7","धारा 15","धारा 11","धारा 21"],
+a:2
+},
+
+{
+q:"राष्ट्रपति को मृत्युदंड को क्षमा करने की शक्ति संविधान के किस अनुच्छेद में है?",
+o:["अनुच्छेद 161","अनुच्छेद 72","अनुच्छेद 123","अनुच्छेद 143"],
+a:1
+},
+
+{
+q:"1907 के सूरत अधिवेशन के अध्यक्ष कौन थे?",
+o:["रास बिहारी घोष","गोपाल कृष्ण गोखले","दादाभाई नौरोजी","बाल गंगाधर तिलक"],
+a:0
+},
+
+{
+q:"कौन-सी नदी कर्क रेखा को दो बार पार करती है और उत्तर प्रदेश, मध्य प्रदेश तथा गुजरात से होकर बहती है?",
+o:["नर्मदा","ताप्ती","माही","साबरमती"],
+a:2
+},
+
+{
+q:"भारतीय रिजर्व बैंक का राष्ट्रीयकरण किस वर्ष हुआ?",
+o:["1949","1935","1955","1969"],
+a:0
+},
+
+{
+q:"मौर्य प्रशासन में ‘समाहर्ता’ का प्रमुख कार्य क्या था?",
+o:["राजस्व संग्रह","मुख्य न्यायाधीश","सेनापति","नगर प्रमुख"],
+a:0
+},
+
+{
+q:"भारतीय संविधान की नौवीं अनुसूची किस संशोधन द्वारा जोड़ी गई?",
+o:["42वाँ","44वाँ","पहला (1951)","52वाँ"],
+a:2
+},
+
+{
+q:"सत्त्रिया शास्त्रीय नृत्य किस राज्य और किससे संबंधित है?",
+o:["असम—श्रीमंत शंकरदेव","केरल—वल्लथोल","तमिलनाडु—भरत मुनि","ओडिशा—महापात्र"],
+a:0
+},
+
+{
+q:"दक्षिण-पश्चिम मानसून की अरब सागर और बंगाल की खाड़ी की शाखाएँ कहाँ मिलती हैं?",
+o:["पश्चिमी घाट","पंजाब/उत्तर-पश्चिमी हिमालय","छोटानागपुर पठार","कोरोमंडल तट"],
+a:1
+},
+
+{
+q:"1992 का पृथ्वी सम्मेलन/एजेंडा-21 किस शहर से संबंधित है?",
+o:["क्योटो","रियो डी जेनेरियो","मॉन्ट्रियल","स्टॉकहोम"],
+a:1
+},
+
+{
+q:"नीति आयोग की गवर्निंग काउंसिल में कौन शामिल होते हैं?",
+o:["प्रधानमंत्री + सभी राज्यों के मुख्यमंत्री + केंद्रशासित प्रदेशों के उपराज्यपाल","केवल केंद्रीय मंत्रिमंडल","सभी राज्यपाल","राज्यों के वित्त मंत्री"],
+a:0
+},
+
+{
+q:"दिल्ली सल्तनत में प्रथम पृथक सैन्य विभाग ‘दीवान-ए-अर्ज’ किसने स्थापित किया?",
+o:["अलाउद्दीन खिलजी","इल्तुतमिश","बलबन","मुहम्मद बिन तुगलक"],
+a:2
+},
+
+{
+q:"भारतीय संविधान का कौन-सा अनुच्छेद सर्वोच्च न्यायालय को Court of Record घोषित करता है?",
+o:["अनुच्छेद 129","अनुच्छेद 131","अनुच्छेद 136","अनुच्छेद 141"],
+a:0
+},
+
+{
+q:"पृथ्वी की भूपर्पटी में द्रव्यमान के आधार पर सबसे अधिक पाया जाने वाला धात्विक तत्व कौन-सा है?",
+o:["लोहा","एल्युमिनियम","कैल्शियम","सोडियम"],
+a:1
+},
+
+{
+q:"प्रयाग प्रशस्ति के लेखक कौन थे?",
+o:["बाणभट्ट","हरिषेण","रविकीर्ति","कालिदास"],
+a:1
+},
+
+{
+q:"उच्च मुद्रास्फीति + धीमी आर्थिक वृद्धि + उच्च बेरोजगारी की स्थिति को क्या कहते हैं?",
+o:["स्टैगफ्लेशन","हाइपरइन्फ्लेशन","डिफ्लेशन","डिसइन्फ्लेशन"],
+a:0
+},
+
+{
+q:"अंतरराष्ट्रीय न्यायालय (ICJ) का मुख्यालय कहाँ है?",
+o:["जिनेवा","द हेग","न्यूयॉर्क","पेरिस"],
+a:1
+},
+
+{
+q:"भारत के निर्वाचन आयोग को पहली बार तीन-सदस्यीय कब बनाया गया?",
+o:["1989","1950","1975","2001"],
+a:0
+},
+
+{
+q:"लखनऊ समझौता 1916 के प्रमुख शिल्पकार कौन थे?",
+o:["बाल गंगाधर तिलक एवं मुहम्मद अली जिन्ना","गांधी एवं मोतीलाल नेहरू","गोखले","लाला लाजपत राय"],
+a:0
+},
+
+{
+q:"प्रशांत महासागर की ठंडी जलधारा कौन-सी है?",
+o:["क्यूरोशियो","गल्फ स्ट्रीम","हम्बोल्ट/पेरू","अगुलहास"],
+a:2
+},
+
+{
+q:"डॉ. अंबेडकर ने किस मौलिक अधिकार को संविधान का ‘Heart and Soul’ कहा?",
+o:["अनुच्छेद 14—समानता","अनुच्छेद 32—संवैधानिक उपचार","अनुच्छेद 19—वाक् स्वतंत्रता","अनुच्छेद 21—जीवन"],
+a:1
+},
+
+{
+q:"मायोपिया के सुधार के लिए किस लेंस का प्रयोग किया जाता है?",
+o:["अवतल","उत्तल","बेलनाकार","बाइफोकल"],
+a:0
+},
+
+{
+q:"यदि लंबाई दोगुनी और क्षेत्रफल आधा हो जाए, तो प्रतिरोध कितने गुना होगा?",
+o:["2","8","4","अपरिवर्तित"],
+a:2
+},
+
+{
+q:"मोज़ले ने आवर्त सारणी को किस आधार पर व्यवस्थित किया?",
+o:["परमाणु द्रव्यमान","परमाणु क्रमांक","समतुल्य भार","द्रव्यमान संख्या"],
+a:1
+},
+
+{
+q:"443 K पर एथेनॉल और सान्द्र H₂SO₄ की अभिक्रिया से कौन-सा असंतृप्त हाइड्रोकार्बन बनता है?",
+o:["एथीन","एथाइन","मीथेन","एथेन"],
+a:0
+},
+
+{
+q:"कोशिका का पावरहाउस तथा ATP संश्लेषण से संबंधित संरचना कौन-सी है?",
+o:["लाइसोसोम","राइबोसोम","गॉल्जी","माइटोकॉन्ड्रिया"],
+a:3
+},
+
+{
+q:"रक्त का थक्का जमाने में कौन-सा प्लाज्मा प्रोटीन महत्वपूर्ण है?",
+o:["फाइब्रिनोजन","एल्ब्यूमिन","ग्लोब्युलिन","हीमोग्लोबिन"],
+a:0
+},
+
+{
+q:"यदि संवेग 50% बढ़ जाए, तो गतिज ऊर्जा कितने प्रतिशत बढ़ेगी?",
+o:["100%","125%","50%","225%"],
+a:1
+},
+
+{
+q:"रक्त का सामान्य pH और प्रकृति क्या है?",
+o:["7.35–7.45, थोड़ा क्षारीय","6.0–6.5, अम्लीय","8.5–9, प्रबल क्षारीय","7, उदासीन"],
+a:0
+},
+
+{
+q:"मेंडल के एकसंकर संकरण की F₂ पीढ़ी का फीनोटाइपिक अनुपात क्या है?",
+o:["1:2:1","3:1","9:3:3:1","2:1"],
+a:1
+},
+
+{
+q:"ध्वनि की चाल किस माध्यम में अधिकतम होती है और निर्वात में इसका मान क्या है?",
+o:["ठोस","गैस","द्रव","सभी में समान"],
+a:0
+},
+
+{
+q:"C++ में OOP की कौन-सी विशेषता डेटा छिपाने से संबंधित है?",
+o:["Inheritance","Polymorphism","Encapsulation","Abstraction"],
+a:2
+},
+
+{
+q:"LIFO सिद्धांत पर आधारित डेटा संरचना कौन-सी है?",
+o:["Queue","Stack","Array","Linked List"],
+a:1
+},
+
+{
+q:"OSI मॉडल की कौन-सी परत IP addressing और routing से संबंधित है?",
+o:["Network","Data Link","Transport","Application"],
+a:0
+},
+
+{
+q:"SRAM को periodic refresh की आवश्यकता क्यों नहीं होती?",
+o:["कैपेसिटर के कारण","Flip-flops/Transistors के कारण","डेटा संग्रहित नहीं होता","ROM होने के कारण"],
+a:1
+},
+
+{
+q:"SQL में table की structure/columns को बदलने के लिए कौन-सा command प्रयोग होता है?",
+o:["UPDATE TABLE","ALTER TABLE","MODIFY TABLE","CHANGE TABLE"],
+a:1
+},
+
+{
+q:"Deadlock avoidance का प्रसिद्ध algorithm कौन-सा है?",
+o:["Banker’s Algorithm","Round Robin","Dijkstra","Kruskal"],
+a:0
+},
+
+{
+q:"Python में immutable data type कौन-सा है?",
+o:["Tuple","List","Dictionary","Set"],
+a:0
+},
+
+{
+q:"ऐसा self-replicating malware जो बिना user intervention के network में फैलता है, क्या कहलाता है?",
+o:["Trojan","Worm","Virus","Spyware"],
+a:1
+},
+
+{
+q:"Hexadecimal संख्या पद्धति का base और उसमें F का मान क्या है?",
+o:["Base 16 / F=15","Base 10 / F=16","Base 8 / F=15","Base 16 / F=10"],
+a:0
+},
+
+{
+q:"कौन-सा translator पूरे high-level code को एक साथ पढ़ता है?",
+o:["Interpreter","Assembler","Compiler","Linker"],
+a:2
+},
+
+{
+q:"LEADER शब्द के अक्षरों की कुल व्यवस्थाएँ कितनी हैं?",
+o:["720","360","120","180"],
+a:1
+},
+
+{
+q:"52 पत्तों की गड्डी से दोनों King आने की प्रायिकता क्या है?",
+o:["1/169","1/221","1/26","4/663"],
+a:1
+},
+
+{
+q:"यदि sinθ + cscθ = 2, तो sin¹⁰⁰θ + csc¹⁰⁰θ का मान क्या होगा?",
+o:["2","1","0","100"],
+a:0
+},
+
+{
+q:"A={1,2,3,4} के कुल subsets कितने हैं और P(A) में कितने elements होंगे?",
+o:["8","32","16","4"],
+a:2
+},
+
+{
+q:"x²−5x+6 के मूलों का योग और गुणनफल क्या है?",
+o:["5, 6","−5, 6","6, 5","5, −6"],
+a:0
+},
+
+{
+q:"AP 3, 8, 13, 18,... का 20वाँ पद क्या है?",
+o:["95","98","100","103"],
+a:1
+},
+
+{
+q:"मैट्रिक्स [[2,4],[1,3]] का inverse क्या है?",
+o:["1/2[[3,-4],[-1,2]]","1/2[[3,4],[1,2]]","[[3,-4],[-1,2]]","1/10[[3,-4],[-1,2]]"],
+a:0
+},
+
+{
+q:"एक शंकु की त्रिज्या 7 cm और ऊँचाई 24 cm है। उसका TSA कितना होगा?",
+o:["550","616","704","1232 cm²"],
+a:2
+},
+
+{
+q:"A कोई काम 10 दिन में और B 15 दिन में करता है। दोनों 3 दिन साथ काम करते हैं, फिर A चला जाता है। B को शेष काम करने में कितना समय लगेगा?",
+o:["6","7.5","8","5 दिन"],
+a:1
+},
+
+{
+q:"बिंदुओं (2,3) और (6,9) का मध्यबिंदु क्या है?",
+o:["(4,6)","(3,5)","(4,5)","(8,12)"],
+a:0
+},
+
+{
+q:"यदि सभी कुत्ते बिल्ली हैं और सभी बिल्लियाँ शेर हैं, तो निष्कर्ष क्या होगा? I. सभी कुत्ते शेर हैं। II. कुछ शेर बिल्लियाँ हैं।",
+o:["केवल I","दोनों","केवल II","कोई नहीं"],
+a:1
+},
+
+{
+q:"यदि MACHINE को 19-7-9-14-15-20-11 लिखा जाता है, तो DANGER को कैसे लिखा जाएगा?",
+o:["10-7-20-13-11-24","11-7-20-13-11-24","13-7-20-9-11-25","10-7-19-13-11-24"],
+a:0
+},
+
+{
+q:"एक महिला के इकलौते भाई का बेटा, एक पुरुष की पत्नी का भाई है। वह महिला उस पुरुष की पत्नी से किस संबंध में है?",
+o:["पत्नी के पिता की बहन","बहन","माँ","बेटी"],
+a:0
+},
+
+{
+q:"एक व्यक्ति 5 km पूर्व जाता है, फिर दाएँ मुड़कर 12 km जाता है। प्रारंभिक बिंदु से उसकी दूरी कितनी है?",
+o:["17 km","13 km","7 km","15 km"],
+a:1
+},
+
+{
+q:"श्रृंखला 2, 6, 12, 20, 30, 42, ? में अगली संख्या क्या है?",
+o:["54","48","56","60"],
+a:2
+},
+
+{
+q:"छह व्यक्ति A-F वृत्त में बैठे हैं। B, F और C के बीच; A, E और D के बीच है; F, D के ठीक बाएँ है। A के सामने कौन बैठेगा?",
+o:["B","F","C","E"],
+a:0
+},
+
+{
+q:"40 विद्यार्थियों की कक्षा में राम ऊपर से 15वें स्थान पर है। नीचे से उसका स्थान क्या होगा?",
+o:["25","26","27","24"],
+a:1
+},
+
+{
+q:"यदि 15 अगस्त 2005 सोमवार था, तो 15 अगस्त 2006 कौन-सा दिन था?",
+o:["मंगलवार","बुधवार","रविवार","सोमवार"],
+a:0
+},
+
+{
+q:"Liquid, Milk और River Water का सही Venn diagram कौन-सा होगा?",
+o:["बड़ा Liquid वृत्त, जिसमें Milk और River Water के दो अलग-अलग वृत्त हों","तीनों intersect करते हों","तीनों अलग-अलग हों","concentric circles"],
+a:0
+},
+
+{
+q:"यदि + का अर्थ ×, − का अर्थ ÷, × का अर्थ − और ÷ का अर्थ + है, तो 16 ÷ 4 × 2 − 2 + 5 का मान क्या होगा?",
+o:["32","29","25","35"],
+a:1
+},
+
+{
+q:"मुर्रा भैंस को किस उपनाम से जाना जाता है और उसके सींग कैसे होते हैं?",
+o:["हरियाणा की गाय","Black Gold","Nili Ravi","Surti"],
+a:1
+},
+
+{
+q:"FMD (मुंह-खुर रोग) किससे होता है?",
+o:["बैक्टीरिया","वायरस","फंगस","प्रोटोजोआ"],
+a:1
+},
+
+{
+q:"गेहूँ में रस्ट रोग किस सूक्ष्मजीव से होता है?",
+o:["फफूंद","बैक्टीरिया","वायरस","निमेटोड"],
+a:0
+},
+
+{
+q:"Rhizobium किस पौध परिवार की जड़ों में ग्रंथियाँ बनाता है?",
+o:["Gramineae","Solanaceae","Leguminosae","Malvaceae"],
+a:2
+},
+
+{
+q:"गाय के दूध का हल्का पीला रंग किस वर्णक के कारण होता है?",
+o:["केसीन","कैरोटीन","लैक्टोज","एल्ब्यूमिन"],
+a:1
+},
+
+{
+q:"यूरिया में नाइट्रोजन का प्रतिशत कितना होता है?",
+o:["18%","46%","21%","32%"],
+a:1
+},
+
+{
+q:"स्वस्थ भैंस का औसत गर्भकाल कितना होता है?",
+o:["310 दिन","280 दिन","150 दिन","365 दिन"],
+a:0
+},
+
+{
+q:"NDRI को बेंगलुरु से करनाल किस वर्ष स्थानांतरित किया गया?",
+o:["1955","1923","1966","1970"],
+a:0
+},
+
+{
+q:"रानीखेत/Newcastle रोग किससे होता है?",
+o:["वायरस","बैक्टीरिया","परजीवी","विटामिन D की कमी"],
+a:0
+},
+
+{
+q:"फॉस्फोरस पौधों के लिए प्राथमिक पोषक तत्व के रूप में मुख्यतः किस कार्य में सहायक है?",
+o:["जड़ विकास/ऊर्जा स्थानांतरण","पत्तियों की हरियाली","केवल फल पकना","रंध्र खोलना-बंद करना"],
+a:0
+},
+
+{
+q:"‘सच्चिदानंद’ का संधि-विच्छेद क्या है?",
+o:["सत्+चित्+आनंद","सत+चित+आनंद","सच+चित+आनंद","सच्चा+आनंद"],
+a:0
+},
+
+{
+q:"‘यथाशक्ति’ में कौन-सा समास है?",
+o:["तत्पुरुष","अव्ययीभाव","द्विगु","बहुव्रीहि"],
+a:1
+},
+
+{
+q:"‘वृक्ष से पत्ते गिरते हैं’ में ‘से’ कौन-सा कारक है?",
+o:["अपादान","करण","कर्म","अधिकरण"],
+a:0
+},
+
+{
+q:"‘चिरंतन’ का विलोम क्या है?",
+o:["नश्वर","शाश्वत","पुरातन","निरंतर"],
+a:0
+},
+
+{
+q:"तत्सम ‘अग्नि’ का तद्भव रूप क्या है?",
+o:["अनल","आग","पावक","ज्वाला"],
+a:1
+},
+
+{
+q:"Neither of the two candidates ______ qualified.",
+o:["is","are","have","were"],
+a:0
+},
+
+{
+q:"Scarcely had I reached the station / when the train / had left the platform. / No error — त्रुटि किस भाग में है?",
+o:["A","B","C","D"],
+a:2
+},
+
+{
+q:"He is badly addicted ______ gambling.",
+o:["to","with","of","for"],
+a:0
+},
+
+{
+q:"‘To burn the candle at both ends’ का सही अर्थ क्या है?",
+o:["अत्यधिक मेहनत करना","फिजूलखर्च होना","अंधेरे को रोशन करना","दोनों सिरों को नष्ट करना"],
+a:0
+},
+
+{
+q:"OBSOLETE का विलोम क्या है?",
+o:["Modern/Contemporary","Outdated","Ancient","Extinct"],
+a:0
+}
+
+];
+
+
+/* =====================================================
+   QUIZ VARIABLES
+===================================================== */
+
+let answers = new Array(questions.length).fill(null);
+
+let currentQuestion = 0;
+
+let remainingSeconds = 105 * 60;
+
+let timerInterval = null;
+
+let candidateName = "";
+
+
+/* =====================================================
+   CANDIDATE PAGE
+===================================================== */
+
+function openCandidatePage(){
+
+document
+.getElementById("home")
+.classList.add("hidden");
+
+document
+.getElementById("candidatePage")
+.classList.remove("hidden");
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+   START QUIZ
+===================================================== */
+
+function startQuiz(){
+
+const nameInput =
+document.getElementById("candidateName");
+
+const accept =
+document.getElementById("acceptTerms");
+
+const name =
+nameInput.value.trim();
+
+
+if(name === ""){
+
+alert("Please enter your name.");
+
+nameInput.focus();
+
+return;
+
+}
+
+
+if(!accept.checked){
+
+alert(
+"Please accept the test instructions before starting the quiz."
+);
+
+return;
+
+}
+
+
+candidateName = name;
+
+answers =
+new Array(questions.length).fill(null);
+
+currentQuestion = 0;
+
+remainingSeconds = 105 * 60;
+
+
+document
+.getElementById("candidatePage")
+.classList.add("hidden");
+
+document
+.getElementById("quiz")
+.classList.remove("hidden");
+
+
+clearInterval(timerInterval);
+
+timerInterval =
+setInterval(updateTimer,1000);
+
+
+renderQuestion();
+
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+   TIMER
+===================================================== */
+
+function updateTimer(){
+
+remainingSeconds--;
+
+if(remainingSeconds <= 0){
+
+remainingSeconds = 0;
+
+clearInterval(timerInterval);
+
+updateTimerDisplay();
+
+alert(
+"105 minutes are over. Your quiz will now be submitted."
+);
+
+finishQuiz();
+
+return;
+
+}
+
+updateTimerDisplay();
+
+}
+
+
+function updateTimerDisplay(){
+
+const minutes =
+Math.floor(remainingSeconds / 60)
+.toString()
+.padStart(2,"0");
+
+const seconds =
+(remainingSeconds % 60)
+.toString()
+.padStart(2,"0");
+
+document
+.getElementById("timer")
+.textContent =
+minutes + ":" + seconds;
+
+}
+
+
+/* =====================================================
+   RENDER QUESTION
+===================================================== */
+
+function renderQuestion(){
+
+const question =
+questions[currentQuestion];
+
+
+document
+.getElementById("questionNumber")
+.textContent =
+"Question " +
+(currentQuestion + 1) +
+" of " +
+questions.length;
+
+
+document
+.getElementById("questionText")
+.textContent =
+question.q;
+
+
+document
+.getElementById("progressBar")
+.style.width =
+((currentQuestion + 1) /
+questions.length * 100) +
+"%";
+
+
+const container =
+document.getElementById("options");
+
+container.innerHTML = "";
+
+
+question.o.forEach(
+function(option,index){
+
+createOption(
+container,
+String.fromCharCode(65 + index),
+option,
+index
+);
+
+});
+
+
+/* E = Unattempt */
+
+createOption(
+container,
+"E",
+"Unattempt",
+4
+);
+
+
+document
+.getElementById("previousBtn")
+.disabled =
+currentQuestion === 0;
+
+
+updateTimerDisplay();
+
+}
+
+
+/* =====================================================
+   CREATE OPTION
+===================================================== */
+
+function createOption(
+container,
+letter,
+text,
+index
+){
+
+const button =
+document.createElement("button");
+
+button.className =
+"option";
+
+
+if(
+answers[currentQuestion] === index
+){
+
+button.classList.add("selected");
+
+}
+
+
+const letterSpan =
+document.createElement("span");
+
+letterSpan.className =
+"letter";
+
+letterSpan.textContent =
+letter;
+
+
+const textSpan =
+document.createElement("span");
+
+textSpan.textContent =
+text;
+
+
+button.appendChild(letterSpan);
+
+button.appendChild(textSpan);
+
+
+button.onclick =
+function(){
+
+answers[currentQuestion] =
+index;
+
+renderQuestion();
+
+};
+
+
+container.appendChild(button);
+
+}
+
+
+/* =====================================================
+   SAVE & NEXT
+===================================================== */
+
+function saveAndNext(){
+
+if(
+answers[currentQuestion] === null
+){
+
+alert(
+"Please select an option or choose Unattempt."
+);
+
+return;
+
+}
+
+
+if(
+currentQuestion <
+questions.length - 1
+){
+
+currentQuestion++;
+
+renderQuestion();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}else{
+
+askSubmit();
+
+}
+
+}
+
+
+/* =====================================================
+   SKIP
+===================================================== */
+
+function skipQuestion(){
+
+answers[currentQuestion] = 4;
+
+
+if(
+currentQuestion <
+questions.length - 1
+){
+
+currentQuestion++;
+
+renderQuestion();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}else{
+
+askSubmit();
+
+}
+
+}
+
+
+/* =====================================================
+   PREVIOUS
+===================================================== */
+
+function previousQuestion(){
+
+if(currentQuestion > 0){
+
+currentQuestion--;
+
+renderQuestion();
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+}
+
+
+/* =====================================================
+   CLEAR
+===================================================== */
+
+function clearResponse(){
+
+answers[currentQuestion] = null;
+
+renderQuestion();
+
+}
+
+
+/* =====================================================
+   SUBMIT MODAL
+===================================================== */
+
+function askSubmit(){
+
+document
+.getElementById("submitModal")
+.classList.remove("hidden");
+
+}
+
+
+function closeModal(){
+
+document
+.getElementById("submitModal")
+.classList.add("hidden");
+
+}
+
+
+/* =====================================================
+   FINISH QUIZ
+===================================================== */
+
+function finishQuiz(){
+
+closeModal();
+
+clearInterval(timerInterval);
+
+
+let correct = 0;
+
+let wrong = 0;
+
+let attempted = 0;
+
+let unattempted = 0;
+
+
+questions.forEach(
+function(question,index){
+
+const selected =
+answers[index];
+
+
+if(
+selected === null ||
+selected === 4
+){
+
+unattempted++;
+
+}else{
+
+attempted++;
+
+if(
+selected === question.a
+){
+
+correct++;
+
+}else{
+
+wrong++;
+
+}
+
+}
+
+});
+
+
+const percentage =
+Math.round(
+(correct / questions.length) * 100
+);
+
+
+document
+.getElementById("quiz")
+.classList.add("hidden");
+
+document
+.getElementById("result")
+.classList.remove("hidden");
+
+
+document
+.getElementById("resultCandidate")
+textContent =
+"Candidate: " + candidateName;
+
+
+document
+.getElementById("score")
+textContent =
+correct + " / " + questions.length;
+
+
+document
+.getElementById("percentage")
+textContent =
+percentage + "%";
+
+
+document
+.getElementById("correctCount")
+textContent =
+correct;
+
+
+document
+.getElementById("wrongCount")
+textContent =
+wrong;
+
+
+document
+.getElementById("attemptedCount")
+textContent =
+attempted;
+
+
+document
+.getElementById("unattemptedCount")
+textContent =
+unattempted;
+
+
+document
+.getElementById("review")
+.classList.add("hidden");
+
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+   REVIEW
+===================================================== */
+
+function showReview(){
+
+const review =
+document.getElementById("review");
+
+review.innerHTML = "";
+
+review.classList.remove("hidden");
+
+
+const title =
+document.createElement("div");
+
+title.className =
+"review-title";
+
+title.textContent =
+"📋 Review Answer";
+
+review.appendChild(title);
+
+
+questions.forEach(
+function(question,index){
+
+const selected =
+answers[index];
+
+let state =
+"unattempted-item";
+
+let yourAnswer =
+"Unattempted";
+
+
+if(selected === 4){
+
+state =
+"unattempted-item";
+
+yourAnswer =
+"E. Unattempted";
+
+}
+
+else if(selected !== null){
+
+yourAnswer =
+String.fromCharCode(65 + selected) +
+". " +
+question.o[selected];
+
+
+if(
+selected === question.a
+){
+
+state =
+"correct-item";
+
+}else{
+
+state =
+"wrong-item";
+
+}
+
+}
+
+
+const correctAnswer =
+String.fromCharCode(
+65 + question.a
+) +
+". " +
+question.o[question.a];
+
+
+const item =
+document.createElement("div");
+
+item.className =
+"review-item " + state;
+
+
+item.innerHTML =
+
+"<div class='review-q'>" +
+"Q" +
+(index + 1) +
+". " +
+escapeHTML(question.q) +
+"</div>" +
+
+"<div class='review-line'>" +
+"<b>Your Answer:</b> " +
+escapeHTML(yourAnswer) +
+"</div>" +
+
+"<div class='review-line'>" +
+"<b>Correct Answer:</b> " +
+escapeHTML(correctAnswer) +
+"</div>";
+
+
+review.appendChild(item);
+
+});
+
+
+review.scrollIntoView({
+behavior:"smooth"
+});
+
+}
+
+
+/* =====================================================
+   ESCAPE HTML
+===================================================== */
+
+function escapeHTML(text){
+
+const div =
+document.createElement("div");
+
+div.textContent =
+text;
+
+return div.innerHTML;
+
+}
+
+
+/* =====================================================
+   RETEST
+===================================================== */
+
+function retest(){
+
+clearInterval(timerInterval);
+
+answers =
+new Array(questions.length).fill(null);
+
+currentQuestion = 0;
+
+remainingSeconds =
+105 * 60;
+
+
+document
+.getElementById("result")
+.classList.add("hidden");
+
+document
+.getElementById("candidatePage")
+.classList.remove("hidden");
+
+
+document
+.getElementById("candidateName")
+.value =
+candidateName;
+
+
+document
+.getElementById("acceptTerms")
+.checked =
+false;
+
+
+window.scrollTo({
+top:0,
+behavior:"smooth"
+});
+
+}
+
+</script>
+
+</body>
+</html>
