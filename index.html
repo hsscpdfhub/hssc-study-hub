@@ -2,45 +2,69 @@
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>HSSC Study Hub | By Anil</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Devanagari:wght@400;600;800&family=Poppins:wght@500;700;800&display=swap" rel="stylesheet">
 <style>
-body{margin:0;background:#eef3f8;color:#12355b;font:17px/1.5 sans-serif}
-header{background:#12355b;color:#fff;text-align:center;padding:24px 16px}
-h1{margin:0;color:#ffd166}
+:root{color-scheme:light;--bg:#fbf3ec;--ink:#2b1a1d;--mu:#6b5a5c;--cd:#fffdf9;--ln:#ecdcd0;--mar:#7a1a2a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#170f11;--ink:#f5e9e6;--mu:#c9b3b0;--cd:#251a1d;--ln:#3a2a2e;--mar:#f0b36b}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Poppins,'Noto Sans Devanagari',sans-serif}
 main{max-width:640px;margin:auto;padding:16px}
-input{box-sizing:border-box;width:100%;padding:14px;font-size:17px;border:2px solid #12355b;border-radius:10px}
-a{display:block;background:#fff;color:#12355b;text-decoration:none;padding:16px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere}
+header{border-radius:28px;padding:26px 20px;color:#fff;background:linear-gradient(135deg,#6e1423,#8e2234 55%,#d9741f)}
+h1{margin:0;font-size:30px}
+.st{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.st div{background:#ffffff22;border-radius:18px;padding:12px 4px;text-align:center}
+.st b{display:block;font-size:24px}
+input{box-sizing:border-box;width:100%;margin:16px 0 10px;padding:14px;font:inherit;color:var(--ink);background:var(--cd);border:2px solid var(--ln);border-radius:18px}
+nav{display:flex;gap:8px;margin-bottom:14px}
+button{flex:1;padding:10px;font:inherit;font-weight:700;color:var(--ink);background:var(--cd);border:1px solid var(--ln);border-radius:14px}
+button.on{background:#7a1a2a;color:#fff}
+a{display:flex;gap:14px;align-items:center;padding:14px;margin-bottom:12px;color:inherit;text-decoration:none;background:var(--cd);border:1px solid var(--ln);border-radius:22px}
+a i{font-style:normal;font-size:28px}
+a b{display:block;color:var(--mar)}
+a small{color:var(--mu)}
 </style>
 </head>
 <body>
-<header><h1>HSSC Study Hub</h1>Study Today, Lead Tomorrow<br>By Anil</header>
 <main>
-<input id="q" placeholder="🔍 खोजें">
+<header><h1>📚 HSSC Study Hub</h1>PDF व HTML क्विज़ मुफ़्त में पढ़ें - By Anil
+<div class="st"><div><b id="all">0</b>कुल</div><div><b id="pdf">0</b>PDF</div><div><b id="html">0</b>क्विज़</div></div></header>
+<input id="q" placeholder="🔍 विषय खोजें">
+<nav><button class="on" data-t="">सभी</button><button data-t="pdf">PDF</button><button data-t="html">क्विज़</button></nav>
 <div id="list">लोड हो रहा है…</div>
 </main>
 <script>
-const list=document.getElementById('list'),q=document.getElementById('q');
-let files=[];
+const $=id=>document.getElementById(id);
+let items=[],type='';
 function show(){
-  list.textContent='';
-  const found=files.filter(p=>p.toLowerCase().includes(q.value.toLowerCase()));
-  if(!found.length){list.textContent='कोई फ़ाइल नहीं मिली';return}
-  for(const p of found){
+  const s=$('q').value.trim().toLowerCase();
+  $('list').textContent='';
+  const found=items.filter(i=>(!type||i.type===type)&&String(i.title).toLowerCase().includes(s));
+  if(!found.length){$('list').textContent='कोई फ़ाइल नहीं मिली';return}
+  for(const i of found){
     const a=document.createElement('a');
-    a.href=p.split('/').map(encodeURIComponent).join('/');
-    a.textContent=(/\.pdf$/i.test(p)?'📄 ':'📝 ')+p.split('/').pop().replace(/\.(pdf|html?)$/i,'');
-    list.appendChild(a);
+    a.href=i.url;
+    const icon=document.createElement('i'),box=document.createElement('span'),t=document.createElement('b'),d=document.createElement('small');
+    icon.textContent=i.type==='pdf'?'📄':'📝';
+    t.textContent=i.title;
+    d.textContent=(i.type==='pdf'?'PDF':'क्विज़')+' | '+(i.date||'');
+    box.append(t,d);a.append(icon,box);$('list').append(a);
   }
 }
-q.oninput=show;
-fetch('https://api.github.com/repos/hsscpdfhub/hssc-study-hub/git/trees/main?recursive=1')
+$('q').oninput=show;
+document.querySelectorAll('button').forEach(b=>b.onclick=()=>{
+  document.querySelector('.on').classList.remove('on');
+  b.classList.add('on');type=b.dataset.t;show();
+});
+fetch('library.json?t='+Date.now())
 .then(r=>{if(!r.ok)throw 0;return r.json()})
 .then(d=>{
-  files=d.tree.map(x=>x.path).filter(p=>/\.(pdf|html?)$/i.test(p)&&!/(^|\/)(index|404)[^\/]*$|admin/i.test(p));
+  items=d.items;
+  $('all').textContent=items.length;
+  for(const k of ['pdf','html'])$(k).textContent=items.filter(i=>i.type===k).length;
   show();
 })
-.catch(()=>list.textContent='लिस्ट लोड नहीं हुई। थोड़ी देर बाद पेज दोबारा खोलें।');
+.catch(()=>$('list').textContent='लिस्ट लोड नहीं हुई। पेज दोबारा खोलें।');
 </script>
 </body>
 </html>
