@@ -3,22 +3,44 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HSSC Study Hub – अस्थायी रूप से बंद</title>
+<title>HSSC Study Hub | By Anil</title>
 <style>
-body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0f172a;color:#f8fafc;font-family:system-ui,sans-serif;text-align:center;padding:20px;box-sizing:border-box}
-.card{max-width:420px;background:#1e293b;border-radius:16px;padding:32px 24px}
-h1{font-size:1.5rem;color:#fbbf24}
-p{line-height:1.7}
-small{color:#94a3b8}
+body{margin:0;background:#eef3f8;color:#12355b;font:17px/1.5 sans-serif}
+header{background:#12355b;color:#fff;text-align:center;padding:24px 16px}
+h1{margin:0;color:#ffd166}
+main{max-width:640px;margin:auto;padding:16px}
+input{box-sizing:border-box;width:100%;padding:14px;font-size:17px;border:2px solid #12355b;border-radius:10px}
+a{display:block;background:#fff;color:#12355b;text-decoration:none;padding:16px;margin:10px 0;border-radius:10px;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
-<div class="card">
-<div style="font-size:3rem">🔒</div>
-<h1>वेबसाइट कुछ दिनों के लिए बंद है</h1>
-<p>आर्थिक कारणों से यह वेबसाइट अस्थायी रूप से बंद की गई है।<br>असुविधा के लिए खेद है। हम जल्द वापस आएँगे। 🙏</p>
-<p><small>Temporarily disabled due to financial reasons.</small></p>
-<p><small>HSSC Study Hub · By Anil</small></p>
-</div>
+<header><h1>HSSC Study Hub</h1>Study Today, Lead Tomorrow<br>By Anil</header>
+<main>
+<input id="q" placeholder="🔍 खोजें">
+<div id="list">लोड हो रहा है…</div>
+</main>
+<script>
+const list=document.getElementById('list'),q=document.getElementById('q');
+let files=[];
+function show(){
+  list.textContent='';
+  const found=files.filter(p=>p.toLowerCase().includes(q.value.toLowerCase()));
+  if(!found.length){list.textContent='कोई फ़ाइल नहीं मिली';return}
+  for(const p of found){
+    const a=document.createElement('a');
+    a.href=p.split('/').map(encodeURIComponent).join('/');
+    a.textContent=(/\.pdf$/i.test(p)?'📄 ':'📝 ')+p.split('/').pop().replace(/\.(pdf|html?)$/i,'');
+    list.appendChild(a);
+  }
+}
+q.oninput=show;
+fetch('https://api.github.com/repos/hsscpdfhub/hssc-study-hub/git/trees/main?recursive=1')
+.then(r=>{if(!r.ok)throw 0;return r.json()})
+.then(d=>{
+  files=d.tree.map(x=>x.path).filter(p=>/\.(pdf|html?)$/i.test(p)&&!/(^|\/)(index|404)[^\/]*$|admin/i.test(p));
+  show();
+})
+.catch(()=>list.textContent='लिस्ट लोड नहीं हुई। थोड़ी देर बाद पेज दोबारा खोलें।');
+</script>
 </body>
 </html>
