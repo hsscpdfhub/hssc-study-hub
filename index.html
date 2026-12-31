@@ -91,6 +91,12 @@ h2{color:#f6dc9a}
 #report{margin-top:8px;background:none;border:0;color:#bfe3dc;text-decoration:underline;font:inherit;padding:8px 0}
 #panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
 #panel a,#panel button{display:block;text-align:center;text-decoration:none;color:#fff;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0a3a38;font:inherit;font-weight:700;overflow-wrap:anywhere}
+
+#list .pdf-card{background:#0a3a38;border:1px solid #d8b45c66;border-left:3px solid #d8b45c;border-radius:13px;padding:12px 14px;margin:0 0 10px;color:#fff}
+#list .pdf-card>.pdf-title{display:block;color:#fff;text-decoration:none;font-weight:700;padding:2px 0 10px;overflow-wrap:anywhere}
+.pdf-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pdf-actions .read-hint{font-size:.88rem;color:#f6dc9a}
+.pdf-actions .download-link{display:inline-block;background:#d8b45c;color:#17312e!important;text-decoration:none;padding:8px 13px;border-radius:9px;font-weight:700;font-size:.88rem}
 </style>
 </head>
 <body>
@@ -151,9 +157,32 @@ function show() {
   list.textContent = found.length ? '' : failed ? 'सूची नहीं खुली। पेज दोबारा खोलें।' : 'अभी यहाँ कोई फ़ाइल नहीं है।';
   found.forEach(x => {
     const a = document.createElement('a');
-    a.href = x.url;
     a.textContent = x.title;
-    list.append(a);
+    if (x.kind === 'pdf') {
+      a.href = 'reader.html?file=' + encodeURIComponent(x.url) + '&title=' + encodeURIComponent(x.title);
+      a.className = 'pdf-title';
+      a.title = 'ऑनलाइन पढ़ने के लिए खोलें';
+      const card = document.createElement('div');
+      card.className = 'pdf-card';
+      const actions = document.createElement('div');
+      actions.className = 'pdf-actions';
+      const read = document.createElement('span');
+      read.className = 'read-hint';
+      read.textContent = '📖 ऑनलाइन पढ़ें';
+      const dl = document.createElement('a');
+      dl.href = x.url;
+      dl.textContent = '⬇ डाउनलोड';
+      dl.className = 'download-link';
+      dl.setAttribute('download', '');
+      dl.setAttribute('target', '_blank');
+      dl.setAttribute('rel', 'noopener');
+      actions.append(read, dl);
+      card.append(a, actions);
+      list.append(card);
+    } else {
+      a.href = x.url;
+      list.append(a);
+    }
   });
 }
 const icons = {
@@ -395,7 +424,7 @@ let favs = [];
 try { favs = JSON.parse(localStorage.getItem('favs')) || []; } catch (e) {}
 const isFav = url => favs.some(f => f.url === url);
 function decorate() {
-  document.querySelectorAll('#list a, #found a, #new a, #fav a').forEach(a => {
+  document.querySelectorAll('#list a:not(.download-link), #found a, #new a, #fav a').forEach(a => {
     if (a.parentElement.className === 'row') return;
     const url = a.getAttribute('href'), title = a.textContent;
     const row = document.createElement('div'), star = document.createElement('button');
