@@ -14,6 +14,16 @@ button{margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:
 .r .meta{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.r .meta span{overflow-wrap:anywhere}.r .meta small{font-size:11px}.r .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r button.feature{background:#b58a39;color:#241a0b;padding:7px 9px;font-size:12px}.r button.feature.on{background:#176346;color:#fff}
 .restore-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.restore-row input{flex:1;min-width:180px}
 </style>
+
+<style id="mint-serenity-admin">
+:root{color-scheme:light}body{background:radial-gradient(ellipse at 0 0,#e4f4e9,transparent 35%),radial-gradient(ellipse at 100% 0,#f7efd9,transparent 32%),linear-gradient(180deg,#f5fbf6,#edf7f0)!important;color:#183d2e!important;font-family:system-ui,'Noto Sans Devanagari',sans-serif!important}
+.w{width:min(760px,94%)!important;margin:18px auto 36px!important}h1{color:#176746!important;font-family:system-ui,'Noto Serif Devanagari',serif!important;font-size:1.8rem!important}h3{color:#176746!important}.card{background:#ffffffed!important;border:1px solid #d2e7d9!important;border-radius:18px!important;box-shadow:0 7px 22px #245b3c0c!important;padding:18px!important}
+label{color:#315e47!important}input{background:#fbfefc!important;color:#183d2e!important;border:1px solid #c8dfd0!important;border-radius:10px!important}input:focus{outline:3px solid #cfe9d8!important;border-color:#5b9d73!important}
+button{background:linear-gradient(110deg,#176746,#2d9161)!important;color:#fff!important;border:1px solid #176746!important;border-radius:11px!important;box-shadow:0 3px 10px #17674618!important}button.d{background:#fff0ed!important;color:#9a392f!important;border:1px solid #e6b6ad!important;box-shadow:none!important}button.feature{background:#fff7e5!important;color:#75571e!important;border:1px solid #e2cd98!important;box-shadow:none!important}button.feature.on{background:#f4e5bf!important;color:#5d4314!important}
+.r{border-bottom:1px solid #e1eee5!important}.meta small,small{color:#698071}.restore-row input{background:#fff}
+@media(max-width:480px){.w{width:94%!important;margin:12px auto 28px!important}.card{padding:14px!important}h1{font-size:1.5rem!important}}
+</style>
+
 </head><body><div class="w">
 <h1>🔐 Admin पैनल</h1><small>सिर्फ़ आपका GitHub टोकन ही अपलोड की अनुमति देता है — बाकी लोग यहाँ कुछ नहीं कर सकते।</small>
 <div class="card" id="adminStats"><h3>📊 लाइब्रेरी डैशबोर्ड</h3><div class="r"><span>कुल फाइलें</span><b id="statAll">—</b></div><div class="r"><span>PDF</span><b id="statPdf">—</b></div><div class="r"><span>CBT / HTML</span><b id="statHtml">—</b></div><div class="r"><span>Featured फाइलें</span><b id="statFeatured">—</b></div><small>आँकड़े library.json से लिए जाते हैं।</small></div>
