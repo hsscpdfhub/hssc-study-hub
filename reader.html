@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#24151d">
+<title>PDF Reader | HSSC Study Hub By Anil</title>
+<style>
+:root{color-scheme:dark}*{box-sizing:border-box}body{margin:0;background:#171216;color:#f8f2e9;font-family:system-ui,-apple-system,"Noto Sans Devanagari",sans-serif}
+header{position:sticky;top:0;z-index:5;background:#321b28;border-bottom:1px solid #b99555;padding:12px 14px;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{font-weight:800;color:#f2d69a;flex:1;min-width:150px}.title{width:100%;font-size:14px;overflow-wrap:anywhere;color:#fff}
+button,.download, .back{border:1px solid #c5a66a;background:#c5a66a;color:#251720;border-radius:9px;padding:9px 12px;font-weight:700;text-decoration:none;font-size:14px}
+button:disabled{opacity:.4}main{max-width:1000px;margin:0 auto;padding:14px}.toolbar{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap;margin:8px 0 14px}.toolbar span{font-size:14px;color:#f2d69a}#status{text-align:center;color:#f2d69a;padding:25px}#pages{display:flex;flex-direction:column;align-items:center;gap:14px}canvas{max-width:100%;height:auto!important;background:white;box-shadow:0 4px 22px #0008}.error{color:#ffb4a9;text-align:center;padding:20px}
+</style>
+</head>
+<body>
+<header><a class="back" href="index.html">← वापस</a><div class="brand">HSSC Study Hub By Anil</div><a id="download" class="download" href="#">⬇ Download PDF</a><div class="title" id="docTitle">PDF Reader</div></header>
+<main>
+<div class="toolbar">
+<button id="prev">पिछला पेज</button><span id="pageInfo">पेज 0 / 0</span><button id="next">अगला पेज</button>
+<button id="minus">− Zoom</button><span id="zoom">100%</span><button id="plus">+ Zoom</button>
+</div>
+<div id="status">PDF लोड हो रही है…</div><div id="pages"></div>
+</main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script>
+const params=new URLSearchParams(location.search),file=params.get('file'),title=params.get('title')||'PDF Reader';
+const status=document.getElementById('status'),pages=document.getElementById('pages'),info=document.getElementById('pageInfo'),zoomLabel=document.getElementById('zoom');
+document.getElementById('docTitle').textContent=title;document.title=title+' | HSSC Study Hub';
+const dl=document.getElementById('download');dl.href=file||'#';dl.setAttribute('download','');
+if(!file){status.textContent='PDF लिंक उपलब्ध नहीं है।';status.className='error';}
+else if(!window.pdfjsLib){status.textContent='रीडर लोड नहीं हो पाया। इंटरनेट चालू करके दोबारा खोलें।';status.className='error';}
+else{
+ pdfjsLib.GlobalWorkerOptions.workerSrc='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js';
+ let pdf=null,page=1,scale=1.15,rendering=false;
+ const canvases=new Map();
+ function update(){info.textContent='पेज '+page+' / '+(pdf?pdf.numPages:0);zoomLabel.textContent=Math.round(scale*100)+'%';document.getElementById('prev').disabled=page<=1;document.getElementById('next').disabled=!pdf||page>=pdf.numPages;}
+ async function draw(n){if(!pdf||rendering)return;rendering=true;try{const p=await pdf.getPage(n);let c=canvases.get(n);if(!c){c=document.createElement('canvas');canvases.set(n,c);pages.append(c)}const v=p.getViewport({scale});const dpr=window.devicePixelRatio||1;c.width=Math.floor(v.width*dpr);c.height=Math.floor(v.height*dpr);c.style.width=Math.floor(v.width)+'px';c.style.height=Math.floor(v.height)+'px';await p.render({canvasContext:c.getContext('2d'),viewport:v,transform:dpr!==1?[dpr,0,0,dpr,0,0]:null}).promise;status.hidden=true;update();}catch(e){status.hidden=false;status.textContent='इस पेज को दिखाने में समस्या आई।';status.className='error'}finally{rendering=false}}
+ function redraw(){if(!pdf)return;pages.textContent='';canvases.clear();draw(page)}
+ document.getElementById('prev').onclick=()=>{if(page>1){page--;draw(page)}};
+ document.getElementById('next').onclick=()=>{if(page<pdf.numPages){page++;draw(page)}};
+ document.getElementById('plus').onclick=()=>{scale=Math.min(2.5,scale+.15);redraw();zoomLabel.textContent=Math.round(scale*100)+'%'};
+ document.getElementById('minus').onclick=()=>{scale=Math.max(.6,scale-.15);redraw();zoomLabel.textContent=Math.round(scale*100)+'%'};
+ pdfjsLib.getDocument({url:file}).promise.then(p=>{pdf=p;update();draw(page)}).catch(e=>{status.hidden=false;status.textContent='PDF नहीं खुल पाई। library.json में PDF का URL जाँचें।';status.className='error';});
+}
+</script>
+</body></html>
