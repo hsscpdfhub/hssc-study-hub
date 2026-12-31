@@ -628,10 +628,35 @@ report.onclick = async () => {
  contentGrid.append(leftCol,rightCol);
  const topic=document.getElementById('head'), list=document.getElementById('list');
  const topicWrap=document.createElement('section');topicWrap.className='topic-results'; if(topic)topicWrap.append(topic);if(list)topicWrap.append(list);
- searchWrap.after(dashboardWrap); dashboardWrap.append(contentGrid);
- if(searchWrap.parentElement===main) searchWrap.after(contentGrid); else dashboardWrap.prepend(searchWrap);
+ dashboardWrap.append(contentGrid);
+ if(searchWrap.parentElement===main){
+  searchWrap.after(dashboardWrap);
+ } else {
+  dashboardWrap.prepend(searchWrap);
+  main.append(dashboardWrap);
+ }
  if(topicWrap.children.length) dashboardWrap.after(topicWrap);
  main.classList.add('mint-v5-main');
+ const scrollToTarget=(el)=>{
+  if(!el)return;
+  const navEl=document.querySelector('.mint-nav');
+  const offset=(navEl?navEl.getBoundingClientRect().height:72)+18;
+  const y=el.getBoundingClientRect().top+window.scrollY-offset;
+  window.scrollTo({top:Math.max(0,y),behavior:'smooth'});
+ };
+ main.addEventListener('click',(e)=>{
+  const linkEl=e.target.closest('a[href^="#"]');
+  if(!linkEl)return;
+  const id=linkEl.getAttribute('href').slice(1);
+  const target=document.getElementById(id);
+  if(!target)return;
+  e.preventDefault();
+  if(id==='pdfSection'){
+   const allPdfBtn=document.querySelector('#pdf button');
+   if(allPdfBtn&&!chosen)allPdfBtn.click();
+  }
+  scrollToTarget(target);
+ });
 })();
 </script>
 
