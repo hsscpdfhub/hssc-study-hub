@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Panel — ANIL DHANAURI</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 560px; margin: 24px auto; padding: 16px; background: #f4f7fb; }
+    .card { background: #fff; padding: 18px; border-radius: 14px; display: flex; flex-direction: column; gap: 10px; }
+    input, select, button { padding: 10px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; }
+    button { background: #1d63ed; color: #fff; border: none; font-weight: 700; cursor: pointer; }
+    .back { font-size: 13px; text-decoration: none; color: #1d63ed; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <a class="back" href="../index.html">← मुख्य पोर्टल पर वापस जाएं</a>
+    <h2>Admin Panel (ANIL DHANAURI)</h2>
+    <input id="owner" value="hsscpdfhub" placeholder="GitHub Username / Owner" />
+    <input id="repo" value="hssc-study-hub" placeholder="Repository Name" />
+    <input id="branch" value="main" placeholder="Branch (default: main)" />
+    <input id="token" type="password" placeholder="GitHub Fine-Grained Token (Contents: Read & Write)" />
+
+    <select id="type">
+      <option value="pdf">PDF Library</option>
+      <option value="cbt">Online CBT Test</option>
+    </select>
+
+    <input id="title" placeholder="Title (जैसे: Haryana GK Dec 2026)" />
+    <select id="category">
+      <option value="haryana-gk">haryana-gk</option>
+      <option value="current-affairs">current-affairs</option>
+      <option value="maths">maths</option>
+      <option value="science">science</option>
+      <option value="handwritten">handwritten</option>
+      <option value="pyq">pyq</option>
+      <option value="group-d">group-d</option>
+      <option value="cet">cet</option>
+      <option value="ssc">ssc</option>
+      <option value="haryana-gk-quiz">haryana-gk-quiz</option>
+      <option value="maths-cbt">maths-cbt</option>
+      <option value="science-cbt">science-cbt</option>
+    </select>
+    <input id="url" placeholder="File Path या URL (जैसे: pdfs/haryana-gk/dec.pdf)" />
+    <button onclick="publishEntry()">GitHub JSON में जोड़ें</button>
+    <pre id="status"></pre>
+  </div>
+
+  <script>
+    function toBase64Utf8(str) {
+      const bytes = new TextEncoder().encode(str);
+      let bin = "";
+      bytes.forEach(b => { bin += String.fromCharCode(b); });
+      return btoa(bin);
+    }
+    function fromBase64Utf8(b64) {
+      const bin = atob(b64.replace(/\n/g, ""));
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return new TextDecoder().decode(bytes);
+    }
+
+    async function publishEntry() {
+      const owner = document.getElementById("owner").value.trim();
+      const repo = document.getElementById("repo").value.trim();
+      const branch = document.getElementById("branch").value.trim() || "main";
+      const token = document.getElementById("token").value.trim();
+      const type = document.getElementById("type").value;
+      const title = document.getElementById("title").value.trim();
+      const category = document.getElementById("category").value;
+      const url = document.getElementById("url").value.trim();
+      const status = document.getElementById("status");
+
+      if (!token || !title || !url) {
+        status.textContent = "कृपया Token, Title और File Path/URL भरें।";
+        return;
+      }
+
+      const path = type === "pdf" ? "data/pdfs.json" : "data/tests.json";
+      const apiUrl = `https://api.github.com/repos/${owner}/${repo}/contents/${path}?ref=${branch}`;
+
+      try {
+        status.textContent = "JSON पढ़ा जा रहा है...";
+        const getRes = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (!getRes.ok) throw new Error("JSON fetch failed: " + getRes.status);
+        const fileObj = await getRes.json();
+        const currentList = JSON.parse(fromBase64Utf8(fileObj.content));
+
+        const newEntry = type === "pdf"
+          ? { title, category, url, date: new Date().toISOString().slice(0, 10) }
+          : { title, category, url };
+
+        currentList.unshift(newEntry);
+
+        const putRes = await fetch(`https://api.github.com/repos/${owner}/${repo}/contents/${path}`, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            message: `Add ${type}: ${title}`,
+            content: toBase64Utf8(JSON.stringify(currentList, null, 2)),
+            sha: fileObj.sha,
+            branch
+          })
+        });
+
+        if (!putRes.ok) throw new Error("Commit failed: " + putRes.status);
+        status.textContent = "सफल! " + path + " अपडेट हो गया।";
+      } catch (err) {
+        status.textContent = "Error: " + err.message;
+      }
+    }
+  </script>
+</body>
+</html>
