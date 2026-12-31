@@ -1,108 +1,88 @@
 <!DOCTYPE html>
 <html lang="hi">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>HSSC & SSC PDF Hub by Anil</title>
-  <style>
-    :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #162238;
-      --muted: #5a6a85;
-      --pdf-bg: #eef5ff;
-      --pdf-accent: #1d63ed;
-      --cbt-bg: #eafaf2;
-      --cbt-accent: #138a56;
-      --border: #dce5f2;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-    body { background: var(--bg); color: var(--text); padding: 16px; }
-    .container { max-width: 680px; margin: 0 auto; }
-    .topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
-    .brand { font-size: 20px; font-weight: 700; }
-    .admin-link { text-decoration: none; font-size: 13px; padding: 7px 12px; border-radius: 8px; background: var(--text); color: #fff; }
-    .panel { border-radius: 16px; padding: 18px; margin-bottom: 18px; border: 1px solid var(--border); }
-    .panel.pdf { background: var(--pdf-bg); }
-    .panel.cbt { background: var(--cbt-bg); }
-    .panel h2 { font-size: 20px; margin-bottom: 4px; }
-    .panel p { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .cat-btn {
-      background: var(--card); border: 1px solid var(--border); border-radius: 12px;
-      padding: 13px 12px; text-align: left; font-size: 14px; font-weight: 600;
-      color: var(--text); cursor: pointer; transition: 0.15s;
-    }
-    .cat-btn.active { outline: 2px solid var(--pdf-accent); }
-    .panel.cbt .cat-btn.active { outline-color: var(--cbt-accent); }
-    .badge-btn {
-      display: inline-block; margin-top: 12px; font-size: 12px; font-weight: 700;
-      padding: 7px 12px; border-radius: 8px; text-decoration: none;
-    }
-    .pdf .badge-btn { background: #d6e6ff; color: var(--pdf-accent); }
-    .cbt .badge-btn { background: #cff3e2; color: var(--cbt-accent); }
-    .results { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 14px; margin-bottom: 18px; }
-    .results h3 { font-size: 15px; margin-bottom: 10px; }
-    .item { display: flex; justify-content: space-between; align-items: center; padding: 9px 0; border-bottom: 1px solid #eef2f7; gap: 10px; }
-    .item:last-child { border-bottom: none; }
-    .item a { font-size: 13px; font-weight: 600; text-decoration: none; color: var(--pdf-accent); white-space: nowrap; }
-    .tg-box { display: flex; flex-direction: column; gap: 8px; margin-bottom: 14px; }
-    .tg-group { background: #0f5132; color: #fff; text-align: center; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 600; }
-    .tg-channel { background: #1d63ed; color: #fff; text-align: center; padding: 10px; border-radius: 10px; text-decoration: none; font-weight: 600; }
-    footer { text-align: center; font-size: 13px; color: var(--muted); padding: 10px 0 24px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HSSC Study Hub By Anil</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7fc;color:#14213d;font-family:system-ui,sans-serif;line-height:1.5}
+main{max-width:640px;margin:auto;padding:12px}
+h1{text-align:center;font-size:1.4rem}
+section{border:1px solid #d6e2f5;border-radius:20px;padding:16px;margin-bottom:16px;background:#eef4ff}
+section.t{background:#eafaf1;border-color:#cdeedb}
+h2{margin:0 0 10px;font-size:1.25rem}
+.g{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+button{font:inherit;text-align:left;padding:12px;border-radius:14px;border:1px solid #d6e2f5;background:#fff;color:#14213d}
+button[aria-pressed=true]{border:3px solid #1d63ed}
+#list a{display:block;background:#fff;color:#14213d;text-decoration:none;border-left:6px solid #1d63ed;border-radius:10px;padding:14px;margin-bottom:10px}
+#gate{position:fixed;inset:0;background:#f7f5ec;display:flex;flex-direction:column;justify-content:center;gap:14px;padding:24px;text-align:center;overflow:auto}
+#gate a,#gate button{display:block;text-align:center;text-decoration:none;background:#0b6b4f;color:#fff;border-radius:14px;padding:14px}
+[hidden]{display:none!important}
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="topbar">
-      <div class="brand">🎓 HSSC &amp; SSC PDF Hub by Anil</div>
-      <a class="admin-link" href="admin/">Admin Panel</a>
-    </div>
-
-    <section class="panel pdf">
-      <h2>📚 PDF Library</h2>
-      <p>सभी PDF अलग-अलग कैटेगरी में दिखाई देंगी।</p>
-      <div class="grid" id="pdf-categories">
-        <button class="cat-btn active" data-type="pdf" data-cat="all">📄 All PDFs</button>
-        <button class="cat-btn" data-type="pdf" data-cat="haryana-gk">📄 Haryana GK PDF</button>
-        <button class="cat-btn" data-type="pdf" data-cat="current-affairs">📄 Current Affairs PDF</button>
-        <button class="cat-btn" data-type="pdf" data-cat="maths">📄 Maths PDF</button>
-        <button class="cat-btn" data-type="pdf" data-cat="science">📄 Science PDF</button>
-        <button class="cat-btn" data-type="pdf" data-cat="handwritten">📄 Handwritten Notes</button>
-        <button class="cat-btn" data-type="pdf" data-cat="pyq">📄 Previous Papers</button>
-      </div>
-      <a class="badge-btn" href="#results-box">VIEW / DOWNLOAD PDF</a>
-    </section>
-
-    <section class="panel cbt">
-      <h2>🖥️ Online CBT Tests</h2>
-      <p>सभी HTML टेस्ट अलग सेक्शन में दिखाई दें।</p>
-      <div class="grid" id="cbt-categories">
-        <button class="cat-btn" data-type="cbt" data-cat="group-d">🖥️ Group D Mock Tests</button>
-        <button class="cat-btn" data-type="cbt" data-cat="cet">🖥️ HSSC CET Tests</button>
-        <button class="cat-btn" data-type="cbt" data-cat="ssc">🖥️ SSC Practice Quiz</button>
-        <button class="cat-btn" data-type="cbt" data-cat="haryana-gk-quiz">🖥️ Haryana GK Quiz</button>
-        <button class="cat-btn" data-type="cbt" data-cat="maths-cbt">🖥️ Maths CBT</button>
-        <button class="cat-btn" data-type="cbt" data-cat="science-cbt">🖥️ Science CBT</button>
-      </div>
-      <a class="badge-btn" href="#results-box">START ONLINE TEST</a>
-    </section>
-
-    <section class="results" id="results-box">
-      <h3 id="results-title">PDF Library — All PDFs</h3>
-      <div id="results-list">Loading...</div>
-    </section>
-
-    <div class="tg-box">
-      <a class="tg-group" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">Join Telegram Group</a>
-      <a class="tg-channel" href="https://t.me/Target_Haryana_Exams" target="_blank" rel="noopener">Join Telegram Channel</a>
-    </div>
-
-    <footer>
-      @Target_Haryana_Exams • HSSC And SSC PDF Hub By Anil
-    </footer>
-  </div>
-
-  <script src="assets/js/app.js"></script>
+<div id="gate">
+<h1>HSSC Study Hub में आपका स्वागत है</h1>
+<a class="go" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">Study Group जॉइन करें</a>
+<a class="go" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">Channel जॉइन करें</a>
+<button class="go">पहले से जॉइन हूँ</button>
+</div>
+<main>
+<h1>HSSC Study Hub By Anil</h1>
+<section><h2>📚 PDF Library</h2><div class="g" id="pdf"></div></section>
+<section class="t"><h2>🖥️ Online CBT Tests</h2><div class="g" id="test"></div></section>
+<h2 id="head" tabindex="-1">ऊपर से टॉपिक चुनें</h2>
+<div id="list"></div>
+</main>
+<script>
+document.querySelectorAll('.go').forEach(e => e.addEventListener('click', () => gate.hidden = true));
+const topics = {
+  pdf: ['All PDFs','Haryana GK','Current Affairs','Maths','Science','Handwritten Notes','Previous Papers','Other'],
+  test: ['All Tests','Group D Mock','HSSC CET','SSC Practice','Haryana GK Quiz','Maths CBT','Science CBT','Other']
+};
+let items = [], chosen = null, failed = false;
+function topicOf(x) {
+  const n = x.title.toLowerCase(), has = r => r.test(n), test = x.type === 'html';
+  if (test && has(/group.?d|ग्रुप.?डी/)) return 'Group D Mock';
+  if (test && has(/\bcet\b/)) return 'HSSC CET';
+  if (test && has(/\bssc\b/)) return 'SSC Practice';
+  if (!test && has(/current|करंट/)) return 'Current Affairs';
+  if (!test && has(/handwritten|हस्तलिखित/)) return 'Handwritten Notes';
+  if (!test && has(/previous|pyq|पिछले/)) return 'Previous Papers';
+  if (has(/math|गणित/)) return test ? 'Maths CBT' : 'Maths';
+  if (has(/science|विज्ञान/)) return test ? 'Science CBT' : 'Science';
+  if (has(/हरियाणा|haryana|\bhr\b/)) return test ? 'Haryana GK Quiz' : 'Haryana GK';
+  return 'Other';
+}
+function show() {
+  if (!chosen) return;
+  const [kind, topic] = chosen;
+  const found = items.filter(x => x.kind === kind && (topic.startsWith('All') || x.topic === topic));
+  head.textContent = topic + ' (' + found.length + ')';
+  list.textContent = found.length ? '' : failed ? 'सूची नहीं खुली। पेज दोबारा खोलें।' : 'अभी यहाँ कोई फ़ाइल नहीं है।';
+  found.forEach(x => {
+    const a = document.createElement('a');
+    a.href = x.url;
+    a.textContent = x.title;
+    list.append(a);
+  });
+}
+for (const kind in topics) topics[kind].forEach(t => {
+  const b = document.createElement('button');
+  b.textContent = (kind === 'pdf' ? '📄 ' : '🖥️ ') + t;
+  b.onclick = () => {
+    document.querySelectorAll('.g button').forEach(o => o.setAttribute('aria-pressed', o === b));
+    chosen = [kind, t];
+    show();
+    head.scrollIntoView();
+  };
+  document.getElementById(kind).append(b);
+});
+fetch('library.json', {cache:'no-store'})
+  .then(r => r.status === 404 ? {items:[]} : r.json())
+  .then(d => { items = d.items.map(x => ({...x, kind: x.type === 'pdf' ? 'pdf' : 'test', topic: topicOf(x)})); show(); })
+  .catch(() => { failed = true; show(); });
+</script>
 </body>
 </html>
