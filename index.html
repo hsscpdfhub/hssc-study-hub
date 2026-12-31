@@ -196,6 +196,7 @@ section{background:rgba(255,255,255,.91)!important;border:1px solid #dcebe1!impo
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important;animation:none!important}}
 </style>
 
+<style>#pdfSection,#testSection,#q{scroll-margin-top:90px}html{scroll-behavior:smooth}</style>
 </head>
 <body>
 <div id="gate">
@@ -204,7 +205,7 @@ section{background:rgba(255,255,255,.91)!important;border:1px solid #dcebe1!impo
 <h1>HSSC Study Hub</h1>
 <p><b>By Anil</b>Study Today, Lead Tomorrow</p>
 <a class="go" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">Join Telegram Group for More</a>
-<a class="go" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">Join Telegram Channel</a>
+<a class="go" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">Join Telegram Channel</a>
 <button class="go">I Have Already Joined</button>
 </div>
 <main>
@@ -228,8 +229,8 @@ section{background:rgba(255,255,255,.91)!important;border:1px solid #dcebe1!impo
 <div id="daily"><h2>आज का सवाल</h2><p id="dq"></p><div id="do"></div><p id="dr" role="status"></p><button id="report" type="button">सवाल में गलती बताएँ</button></div>
 <div id="favbox" hidden><h2>⭐ मेरी पसंदीदा</h2><div id="fav"></div></div>
 <div id="latest"><h2>नई अपलोड</h2><div id="new"></div></div>
-<section><h2>PDF Library</h2><div class="g" id="pdf"></div></section>
-<section class="t"><h2>Online CBT Tests</h2><div class="g" id="test"></div></section>
+<section id="pdfSection"><h2>PDF Library</h2><div class="g" id="pdf"></div></section>
+<section class="t" id="testSection"><h2>Online CBT Tests</h2><div class="g" id="test"></div></section>
 <h2 id="head" tabindex="-1">ऊपर से टॉपिक चुनें</h2>
 <div id="list"></div>
 </main>
@@ -595,13 +596,13 @@ report.onclick = async () => {
  const share=document.getElementById('share');
  const ny=main.querySelector(':scope > .ny');
  const hero=document.createElement('section'); hero.id='mintHero'; hero.className='mint-hero';
- hero.innerHTML=`<div class="hero-copy"><span class="hero-kicker"><i></i> YOUR LEARNING SPACE</span><h1>तैयारी का नया अंदाज़,<br><em>सफलता की ओर हर दिन।</em></h1><p>हरियाणा और SSC परीक्षाओं की तैयारी के लिए नोट्स, ऑनलाइन टेस्ट और आपकी पढ़ाई — सब एक ही जगह।</p><div class="hero-actions"><a href="#pdfSection" class="hero-primary">📚 पढ़ाई शुरू करें</a><a href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener" class="hero-secondary">✈ Telegram से जुड़ें</a></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div><div class="art-book"><span></span><span></span><span></span><b>ज्ञान</b></div><div class="art-leaf leaf-one">✦</div><div class="art-leaf leaf-two">✧</div><div class="art-caption">STUDY • PRACTICE • ACHIEVE</div></div><div class="hero-bottom"><span>HSSC &amp; SSC PDF HUB BY ANIL</span><span>Study smart. Stay consistent.</span></div>`;
+ hero.innerHTML=`<div class="hero-copy"><span class="hero-kicker"><i></i> YOUR LEARNING SPACE</span><h1>तैयारी का नया अंदाज़,<br><em>सफलता की ओर हर दिन।</em></h1><p>हरियाणा और SSC परीक्षाओं की तैयारी के लिए नोट्स, ऑनलाइन टेस्ट और आपकी पढ़ाई — सब एक ही जगह।</p><div class="hero-actions"><a href="#pdfSection" class="hero-primary">📚 पढ़ाई शुरू करें</a><a href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener" class="hero-secondary">✈ Telegram से जुड़ें</a></div></div><div class="hero-art" aria-hidden="true"><div class="art-orbit orbit-one"></div><div class="art-orbit orbit-two"></div><div class="art-sun"></div><div class="art-book"><span></span><span></span><span></span><b>ज्ञान</b></div><div class="art-leaf leaf-one">✦</div><div class="art-leaf leaf-two">✧</div><div class="art-caption">STUDY • PRACTICE • ACHIEVE</div></div><div class="hero-bottom"><span>HSSC &amp; SSC PDF HUB BY ANIL</span><span>Study smart. Stay consistent.</span></div>`;
  if(oldTitle) oldTitle.hidden=true;
  if(ny) hero.insertBefore(ny,hero.firstChild);
  main.insertBefore(hero,main.firstChild);
  if(share){share.classList.add('share-compact');hero.querySelector('.hero-actions').append(share);}
  const nav=document.createElement('nav'); nav.className='mint-nav'; nav.setAttribute('aria-label','मुख्य नेविगेशन');
- nav.innerHTML=`<a href="#mintHero" class="nav-brand"><span class="nav-mark">A</span><span>HSSC <b>STUDY HUB</b><small>BY ANIL</small></span></a><div class="nav-links"><a href="#mintHero">होम</a><a href="#pdfSection">PDF Library</a><a href="#testSection">Online CBT</a><a href="#favbox">पसंदीदा</a><a href="#searchArea">खोजें</a></div><a class="nav-join" href="https://t.me/Target_Hssc_Exam" target="_blank" rel="noopener">✈ Join Telegram</a><button class="nav-menu" type="button" aria-label="मेन्यू खोलें" aria-expanded="false">☰</button>`;
+ nav.innerHTML=`<a href="#mintHero" class="nav-brand"><span class="nav-mark">A</span><span>HSSC <b>STUDY HUB</b><small>BY ANIL</small></span></a><div class="nav-links"><a href="#mintHero">होम</a><a href="#pdfSection">PDF Library</a><a href="#testSection">Online CBT</a><a href="#favbox">पसंदीदा</a><a href="#searchArea">खोजें</a></div><a class="nav-join" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">✈ Join Telegram</a><button class="nav-menu" type="button" aria-label="मेन्यू खोलें" aria-expanded="false">☰</button>`;
  hero.after(nav);
  const links=nav.querySelector('.nav-links'), menu=nav.querySelector('.nav-menu');
  menu.addEventListener('click',()=>{const open=links.classList.toggle('is-open');menu.setAttribute('aria-expanded',String(open));});
