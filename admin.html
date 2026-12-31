@@ -29,6 +29,8 @@ button{margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:
 <label>संदेश</label><input id="nm" placeholder="जैसे: नई PDF आ गई है, Telegram जुड़ें!">
 <button onclick="setNotice(true)">📢 लगाएँ</button> <button class="d" style="padding:13px 18px;font-size:15px" onclick="setNotice(false)">हटाएँ</button><div id="m3"></div></div>
 <div class="card"><h3>3) अपलोड की गई फ़ाइलें</h3><div id="l"><small>कनेक्शन सेव करके "रीफ़्रेश" दबाएँ</small></div><button onclick="load()">🔄 रीफ़्रेश</button></div>
+
+<div class="card"><h3>4) लाइब्रेरी बैकअप</h3><small>इससे मौजूदा library.json की कॉपी आपके मोबाइल/कंप्यूटर में डाउनलोड होगी। इसे सुरक्षित रखें।</small><button type="button" onclick="backupLibrary()">⬇️ लाइब्रेरी बैकअप डाउनलोड करें</button><div id="m4"></div></div>
 </div><script>
 const $=s=>document.getElementById(s),L=localStorage;
 ["u","r","t"].forEach(k=>$(k).value=L.getItem("h_"+k)||"");
@@ -59,6 +61,7 @@ if(!t||!/^https:\/\//.test(u)){$("m2").textContent="शीर्षक और ht
 try{const {data,sha}=await getLib();data.items.push({id:"link"+Date.now(),title:t,type:y,url:u,date:new Date().toLocaleDateString("en-IN")});await putLib(data,sha,"add link");$("m2").textContent="✅ जुड़ गया! 1-2 मिनट में दिखेगा।";$("lt").value="";$("lu").value="";load()}catch(e){$("m2").textContent="❌ "+e.message}}
 async function setNotice(on){const t=$("nm").value.trim();if(on&&!t){$("m3").textContent="पहले संदेश लिखें";return}
 try{const {data,sha}=await getLib();if(on)data.notice=t;else delete data.notice;await putLib(data,sha,"notice");$("m3").textContent=on?"✅ संदेश लग गया! 1-2 मिनट में दिखेगा।":"✅ संदेश हट गया।";if(!on)$("nm").value=""}catch(e){$("m3").textContent="❌ "+e.message}}
+async function backupLibrary(){try{const {data}=await getLib();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hssc-study-hub-library-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);$('m4').textContent='✅ बैकअप डाउनलोड हो गया।'}catch(e){$('m4').textContent='❌ '+e.message}}
 async function del(id){if(!confirm("पक्का हटाना है?"))return;try{const {data,sha}=await getLib();data.items=data.items.filter(i=>i.id!=id);await putLib(data,sha,"remove entry");
 if(id.startsWith("link")){load();return}const g=await fetch(api("files/"+id),{headers:H()});if(g.ok){const j=await g.json();await fetch(api("files/"+id),{method:"DELETE",headers:H(),body:JSON.stringify({message:"remove "+id,sha:j.sha})})}load()}catch(e){alert(e.message)}}
 </script></body></html>
