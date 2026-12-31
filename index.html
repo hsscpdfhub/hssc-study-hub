@@ -89,6 +89,8 @@ h2{color:#f6dc9a}
 .star{width:52px;border-radius:12px;border:1px solid #d8b45c;background:#0a3a38;color:#f6dc9a;font-size:1.4rem}
 #favbox{margin-bottom:26px}
 #report{margin-top:8px;background:none;border:0;color:#bfe3dc;text-decoration:underline;font:inherit;padding:8px 0}
+#panel{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:14px}
+#panel a,#panel button{display:block;text-align:center;text-decoration:none;color:#fff;padding:12px;border-radius:12px;border:1px solid #ffffff33;background:#0a3a38;font:inherit;font-weight:700;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -349,14 +351,43 @@ fetch('library.json', {cache:'no-store'}).then(r => r.json()).then(d => {
 }).catch(() => {});
 </script>
 <script>
-share.onclick = async () => {
-  const url = location.href.split(/[?#]/)[0];
-  try {
-    if (navigator.share) await navigator.share({title:'HSSC Study Hub By Anil', text:'HSSC और SSC की PDF और Online Test', url});
-    else { await navigator.clipboard.writeText(url); share.textContent = 'लिंक copy हो गया'; }
-  } catch (e) {
-    if (e.name !== 'AbortError') share.textContent = url;
-  }
+const siteUrl = location.href.split(/[?#]/)[0];
+const u = encodeURIComponent(siteUrl), msg = encodeURIComponent('HSSC Study Hub By Anil: HSSC और SSC की PDF और Online Test');
+const panel = document.createElement('div');
+panel.id = 'panel';
+panel.hidden = true;
+[['WhatsApp','#1fa855',`https://wa.me/?text=${msg}%0A${u}`],
+ ['Telegram','#229ed9',`https://t.me/share/url?url=${u}&text=${msg}`],
+ ['Facebook','#1877f2',`https://www.facebook.com/sharer/sharer.php?u=${u}`],
+ ['X (Twitter)','#000',`https://twitter.com/intent/tweet?url=${u}&text=${msg}`],
+ ['Email','#b45309',`mailto:?subject=${msg}&body=${u}`],
+ ['SMS','#6d28d9',`sms:?body=${msg}%20${u}`]
+].forEach(([name, color, href]) => {
+  const a = document.createElement('a');
+  a.textContent = name;
+  a.style.background = color;
+  a.href = href;
+  a.target = '_blank';
+  a.rel = 'noopener';
+  panel.append(a);
+});
+function option(name, action) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.textContent = name;
+  b.onclick = () => action(b);
+  panel.append(b);
+}
+option('लिंक Copy करें', async b => {
+  try { await navigator.clipboard.writeText(siteUrl); b.textContent = 'लिंक copy हो गया'; }
+  catch (e) { b.textContent = siteUrl; }
+});
+if (navigator.share) option('और ऐप्स', () => navigator.share({title:'HSSC Study Hub By Anil', url:siteUrl}).catch(() => {}));
+share.after(panel);
+share.setAttribute('aria-expanded', 'false');
+share.onclick = () => {
+  panel.hidden = !panel.hidden;
+  share.setAttribute('aria-expanded', !panel.hidden);
 };
 </script>
 <script>
