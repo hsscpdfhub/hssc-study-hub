@@ -9,8 +9,14 @@ input{width:100%;padding:12px;border:1px solid #ddd6c4;border-radius:10px;font-s
 button{margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:#103d32;color:#fff;font-weight:700;font-size:15px;cursor:pointer}button.d{background:#a34e42;margin:0;padding:7px 12px;font-size:12px}button:disabled{opacity:.5}
 .r{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:10px 0;border-bottom:1px solid #eee;font-size:14px}
 #m{margin-top:12px;font-size:14px;line-height:1.5}.ok{color:#176346}.er{color:#a34e42}small{color:#68756e}
-</style></head><body><div class="w">
+</style>
+<style id="admin-upgrade-css">
+.r .meta{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}.r .meta span{overflow-wrap:anywhere}.r .meta small{font-size:11px}.r .tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.r button.feature{background:#b58a39;color:#241a0b;padding:7px 9px;font-size:12px}.r button.feature.on{background:#176346;color:#fff}
+.restore-row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.restore-row input{flex:1;min-width:180px}
+</style>
+</head><body><div class="w">
 <h1>🔐 Admin पैनल</h1><small>सिर्फ़ आपका GitHub टोकन ही अपलोड की अनुमति देता है — बाकी लोग यहाँ कुछ नहीं कर सकते।</small>
+<div class="card" id="adminStats"><h3>📊 लाइब्रेरी डैशबोर्ड</h3><div class="r"><span>कुल फाइलें</span><b id="statAll">—</b></div><div class="r"><span>PDF</span><b id="statPdf">—</b></div><div class="r"><span>CBT / HTML</span><b id="statHtml">—</b></div><div class="r"><span>Featured फाइलें</span><b id="statFeatured">—</b></div><small>आँकड़े library.json से लिए जाते हैं।</small></div>
 <div class="card"><h3>1) कनेक्शन (एक बार)</h3>
 <label>GitHub यूज़रनेम</label><input id="u" placeholder="जैसे: anil123">
 <label>Repository नाम</label><input id="r" placeholder="जैसे: hssc-study-hub">
@@ -30,7 +36,7 @@ button{margin-top:14px;padding:13px 18px;border:0;border-radius:11px;background:
 <button onclick="setNotice(true)">📢 लगाएँ</button> <button class="d" style="padding:13px 18px;font-size:15px" onclick="setNotice(false)">हटाएँ</button><div id="m3"></div></div>
 <div class="card"><h3>3) अपलोड की गई फ़ाइलें</h3><div id="l"><small>कनेक्शन सेव करके "रीफ़्रेश" दबाएँ</small></div><button onclick="load()">🔄 रीफ़्रेश</button></div>
 
-<div class="card"><h3>4) लाइब्रेरी बैकअप</h3><small>इससे मौजूदा library.json की कॉपी आपके मोबाइल/कंप्यूटर में डाउनलोड होगी। इसे सुरक्षित रखें।</small><button type="button" onclick="backupLibrary()">⬇️ लाइब्रेरी बैकअप डाउनलोड करें</button><div id="m4"></div></div>
+<div class="card"><h3>4) लाइब्रेरी बैकअप</h3><small>इससे मौजूदा library.json की कॉपी आपके मोबाइल/कंप्यूटर में डाउनलोड होगी। इसे सुरक्षित रखें।</small><button type="button" onclick="backupLibrary()">⬇️ लाइब्रेरी बैकअप डाउनलोड करें</button><div id="m4"></div><label>बैकअप से लाइब्रेरी Restore करें (केवल JSON बैकअप)</label><div class="restore-row"><input id="restoreFile" type="file" accept="application/json,.json"><button type="button" onclick="restoreLibrary()">↩️ Restore करें</button></div><div id="m5"></div><small>Restore करने से library.json की मौजूदा सूची बैकअप वाली सूची से बदल जाएगी। पहले मौजूदा बैकअप डाउनलोड कर लें। PDF/HTML फाइलें GitHub से delete नहीं होंगी।</small></div>
 </div><script>
 const $=s=>document.getElementById(s),L=localStorage;
 ["u","r","t"].forEach(k=>$(k).value=L.getItem("h_"+k)||"");
@@ -55,13 +61,19 @@ done.push({id:name,title:one?ti:f.name.replace(/\.[^.]+$/,"").replace(/_/g," "),
 if(done.length){const {data,sha}=await getLib();data.items.push(...done);await putLib(data,sha,"add entries")}
 msg(fail?"⚠️ "+done.length+" अपलोड हुईं, '"+fail+"' फेल - टोकन/नेट जाँचें":"✅ "+done.length+" फ़ाइल अपलोड हो गई! 1-2 मिनट में वेबसाइट पर दिखेगी।",fail?"er":"ok");
 if(!fail){$("ti").value="";$("f").value=""}load()}catch(e){msg("❌ "+e.message,"er")}$("up").disabled=false}
-async function load(){try{const {data}=await getLib();$("l").innerHTML=data.items.length?data.items.slice().reverse().map(i=>`<div class="r"><span>${i.type=="pdf"?"📄":"🧩"} ${i.title.replace(/</g,"&lt;")}</span><button class="d" onclick="del('${i.id}')">हटाएँ</button></div>`).join(""):"<small>अभी कुछ नहीं</small>"}catch(e){$("l").innerHTML='<small class="er">'+e.message+'</small>'}}
+async function load(){try{const {data}=await getLib();const items=Array.isArray(data.items)?data.items:[];
+$('statAll').textContent=items.length;$('statPdf').textContent=items.filter(i=>i.type==='pdf').length;$('statHtml').textContent=items.filter(i=>i.type!=='pdf').length;$('statFeatured').textContent=items.filter(i=>i.featured===true).length;
+const box=$('l');box.textContent='';if(!items.length){box.textContent='अभी कुछ नहीं';return;}
+items.slice().reverse().forEach(i=>{const row=document.createElement('div');row.className='r';const meta=document.createElement('div');meta.className='meta';const title=document.createElement('span');title.textContent=(i.type==='pdf'?'📄 ':'🧩 ')+i.title;const sub=document.createElement('small');sub.textContent=(i.date||'')+(i.featured?' · ⭐ Featured':'');meta.append(title,sub);const tools=document.createElement('div');tools.className='tools';const feat=document.createElement('button');feat.className='feature'+(i.featured?' on':'');feat.textContent=i.featured?'⭐ हटाएँ':'☆ Featured';feat.onclick=()=>toggleFeatured(i.id,!i.featured);const delBtn=document.createElement('button');delBtn.className='d';delBtn.textContent='हटाएँ';delBtn.onclick=()=>del(i.id);tools.append(feat,delBtn);row.append(meta,tools);box.append(row);});
+}catch(e){$('l').textContent=e.message}}
+async function toggleFeatured(id,on){try{const {data,sha}=await getLib();const item=data.items.find(i=>i.id===id);if(!item)throw new Error('फाइल नहीं मिली');if(on)item.featured=true;else delete item.featured;await putLib(data,sha,on?'feature item':'unfeature item');await load();}catch(e){alert('Featured अपडेट नहीं हुआ: '+e.message)}}
 async function addLink(){const t=$("lt").value.trim(),u=$("lu").value.trim(),y=$("ly").value.trim().toLowerCase()=="html"?"html":"pdf";
 if(!t||!/^https:\/\//.test(u)){$("m2").textContent="शीर्षक और https वाला लिंक डालें";return}
 try{const {data,sha}=await getLib();data.items.push({id:"link"+Date.now(),title:t,type:y,url:u,date:new Date().toLocaleDateString("en-IN")});await putLib(data,sha,"add link");$("m2").textContent="✅ जुड़ गया! 1-2 मिनट में दिखेगा।";$("lt").value="";$("lu").value="";load()}catch(e){$("m2").textContent="❌ "+e.message}}
 async function setNotice(on){const t=$("nm").value.trim();if(on&&!t){$("m3").textContent="पहले संदेश लिखें";return}
 try{const {data,sha}=await getLib();if(on)data.notice=t;else delete data.notice;await putLib(data,sha,"notice");$("m3").textContent=on?"✅ संदेश लग गया! 1-2 मिनट में दिखेगा।":"✅ संदेश हट गया।";if(!on)$("nm").value=""}catch(e){$("m3").textContent="❌ "+e.message}}
 async function backupLibrary(){try{const {data}=await getLib();const blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='hssc-study-hub-library-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();URL.revokeObjectURL(a.href);$('m4').textContent='✅ बैकअप डाउनलोड हो गया।'}catch(e){$('m4').textContent='❌ '+e.message}}
+async function restoreLibrary(){const f=$('restoreFile').files[0];if(!f){$('m5').textContent='पहले JSON बैकअप चुनें।';return;}if(!confirm('क्या आप library.json को चुने हुए बैकअप से बदलना चाहते हैं? पहले वर्तमान बैकअप डाउनलोड कर लें।'))return;try{const parsed=JSON.parse(await f.text());if(!parsed||!Array.isArray(parsed.items))throw new Error('यह मान्य HSSC Study Hub library.json बैकअप नहीं है।');const current=await getLib();await putLib(parsed,current.sha,'restore library backup');$('m5').textContent='✅ लाइब्रेरी Restore हो गई। वेबसाइट अपडेट होने में 1-2 मिनट लग सकते हैं।';$('restoreFile').value='';await load();}catch(e){$('m5').textContent='❌ Restore नहीं हुआ: '+e.message}}
 async function del(id){if(!confirm("पक्का हटाना है?"))return;try{const {data,sha}=await getLib();data.items=data.items.filter(i=>i.id!=id);await putLib(data,sha,"remove entry");
 if(id.startsWith("link")){load();return}const g=await fetch(api("files/"+id),{headers:H()});if(g.ok){const j=await g.json();await fetch(api("files/"+id),{method:"DELETE",headers:H(),body:JSON.stringify({message:"remove "+id,sha:j.sha})})}load()}catch(e){alert(e.message)}}
 </script></body></html>

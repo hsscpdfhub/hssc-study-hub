@@ -110,6 +110,22 @@ h2{color:#f6dc9a}
 @media(max-width:420px){#studentHub{padding:12px}#studentHub .hub-grid{gap:7px}}
 </style>
 
+
+<style id="github-study-upgrade-css">
+#studentHub{background:linear-gradient(135deg,#103d32,#0a302b);border:1px solid #d8b45c;border-radius:18px;padding:16px;margin:0 0 22px;color:#fff;box-shadow:0 8px 24px #0002}
+#studentHub h2{margin:0 0 12px;color:#f6dc9a;font-size:1.15rem}
+#studentHub .hub-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+#studentHub .hub-tile{background:#ffffff12;border:1px solid #d8b45c66;border-radius:12px;padding:11px;min-width:0}
+#studentHub .hub-tile b{display:block;color:#f6dc9a;font-size:1.15rem}
+#studentHub .hub-tile small{color:#e8eee9}
+#studentHub a.hub-continue{display:block;background:#f3d58d;color:#321522;text-decoration:none;padding:11px 13px;border-radius:11px;font-weight:800;margin-top:10px;overflow-wrap:anywhere}
+#studentHub .hub-recent{font-size:.88rem;color:#e8eee9;margin-top:10px;line-height:1.7}
+#featuredBox{margin:0 0 22px}
+#featuredItems .featured-card{display:block;background:#0a3a38;color:#fff;text-decoration:none;border:1px solid #d8b45c;border-left:4px solid #d8b45c;border-radius:12px;padding:12px;margin:0 0 8px;font-weight:700;overflow-wrap:anywhere}
+#featuredItems .featured-card small{display:block;color:#f6dc9a;font-weight:500;margin-top:4px}
+@media(max-width:420px){#studentHub{padding:12px}#studentHub .hub-grid{gap:7px}}
+</style>
+
 </head>
 <body>
 <div id="gate">
@@ -125,6 +141,18 @@ h2{color:#f6dc9a}
 <h1>HSSC Study Hub By Anil</h1>
 <div class="ny" hidden>🎉 Happy New Year <span class="yr"></span> 🎉</div>
 <button id="share" type="button">📤 दोस्तों को Share करें</button>
+<section id="studentHub" aria-label="विद्यार्थी डैशबोर्ड">
+  <h2>📚 आपकी पढ़ाई का डैशबोर्ड</h2>
+  <div class="hub-grid">
+    <div class="hub-tile"><b id="hubPdfCount">0</b><small>कुल PDF</small></div>
+    <div class="hub-tile"><b id="hubTestCount">0</b><small>कुल CBT टेस्ट</small></div>
+    <div class="hub-tile"><b id="hubFavCount">0</b><small>पसंदीदा फाइलें</small></div>
+    <div class="hub-tile"><b id="hubDays">0</b><small>पढ़ाई के दिन (इस डिवाइस पर)</small></div>
+  </div>
+  <a id="hubContinue" class="hub-continue" href="#" hidden>▶ जहाँ छोड़ा था, वहीं से पढ़ें</a>
+  <div class="hub-recent" id="hubRecent" aria-live="polite"></div>
+</section>
+<section id="featuredBox" hidden><h2>⭐ Anil की चुनिंदा फाइलें</h2><div id="featuredItems"></div></section>
 <input id="q" type="search" placeholder="फ़ाइल का नाम खोजें" aria-label="फ़ाइल खोजें">
 <div id="found"></div>
 <div id="daily"><h2>आज का सवाल</h2><p id="dq"></p><div id="do"></div><p id="dr" role="status"></p><button id="report" type="button">सवाल में गलती बताएँ</button></div>
@@ -142,6 +170,23 @@ const topics = {
   test: ['All Tests','Haryana Police Mock','Group D Mock','HSSC CET','SSC Practice','Haryana GK Quiz','Maths CBT','Science CBT','History','Geography','English','Hindi','Computer','Other']
 };
 let items = [], chosen = null, failed = false;
+const HUB_KEYS={progress:'hssh_read_history',last:'hssh_last_read',tests:'hssh_test_history',days:'hssh_study_days'};
+function hubRead(key,fallback){try{return JSON.parse(localStorage.getItem(key))??fallback}catch(e){return fallback}}
+function recordTestOpen(item){try{const h=hubRead(HUB_KEYS.tests,[]);h.unshift({title:item.title,url:item.url,at:Date.now()});localStorage.setItem(HUB_KEYS.tests,JSON.stringify(h.slice(0,30)));}catch(e){}}
+function itemHref(x){return x.type==='pdf'?'reader.html?file='+encodeURIComponent(x.url)+'&title='+encodeURIComponent(x.title):x.url}
+function renderStudentHub(){
+ const pdfs=items.filter(x=>x.type==='pdf').length,tests=items.filter(x=>x.type!=='pdf').length;
+ document.getElementById('hubPdfCount').textContent=pdfs;document.getElementById('hubTestCount').textContent=tests;
+ document.getElementById('hubFavCount').textContent=hubRead('favs',[]).length;
+ document.getElementById('hubDays').textContent=hubRead(HUB_KEYS.days,[]).length;
+ const last=hubRead(HUB_KEYS.last,null),continueLink=document.getElementById('hubContinue');
+ if(last&&last.url){continueLink.href='reader.html?file='+encodeURIComponent(last.url)+'&title='+encodeURIComponent(last.title||'PDF')+'&resume=1';continueLink.textContent='▶ Continue Reading · '+(last.title||'PDF')+' · पेज '+(last.page||1);continueLink.hidden=false;}else continueLink.hidden=true;
+ const recent=hubRead(HUB_KEYS.tests,[]),box=document.getElementById('hubRecent');
+ box.textContent=recent.length?'हाल में खोले गए टेस्ट: '+recent.slice(0,2).map(x=>x.title).join(' · '):'आपकी पढ़ाई की हिस्ट्री इसी मोबाइल/ब्राउज़र में सेव होगी।';
+}
+function renderFeatured(){const box=document.getElementById('featuredBox'),list=document.getElementById('featuredItems');list.textContent='';const picks=items.filter(x=>x.featured===true).slice().reverse();
+ picks.forEach(x=>{const a=document.createElement('a');a.className='featured-card';a.href=itemHref(x);a.textContent=(x.type==='pdf'?'📄 ':'🧩 ')+x.title;if(x.type!=='pdf')a.addEventListener('click',()=>recordTestOpen(x));const sm=document.createElement('small');sm.textContent=x.type==='pdf'?'ऑनलाइन पढ़ें · डाउनलोड उपलब्ध':'ऑनलाइन टेस्ट खोलें';a.append(sm);list.append(a);});box.hidden=!picks.length;
+}
 function topicOf(x) {
   const n = x.title.toLowerCase(), has = r => r.test(n), test = x.type === 'html';
   if (test && has(/police|पुलिस/)) return 'Haryana Police Mock';
@@ -193,6 +238,7 @@ function show() {
       list.append(card);
     } else {
       a.href = x.url;
+      a.addEventListener('click',()=>recordTestOpen(x));
       list.append(a);
     }
   });
@@ -229,13 +275,14 @@ for (const kind in topics) topics[kind].forEach(t => {
 });
 fetch('library.json', {cache:'no-store'})
   .then(r => r.status === 404 ? {items:[]} : r.json())
-  .then(d => { items = d.items.map(x => ({...x, kind: x.type === 'pdf' ? 'pdf' : 'test', topic: topicOf(x)}));
+  .then(d => { items = (Array.isArray(d.items)?d.items:[]).map(x => ({...x, kind: x.type === 'pdf' ? 'pdf' : 'test', topic: topicOf(x)}));
+    renderStudentHub();renderFeatured();
     document.querySelectorAll('.g button').forEach(b => {
       const n = items.filter(x => x.kind === b.dataset.kind && (b.dataset.topic.startsWith('All') || x.topic === b.dataset.topic)).length;
       b.querySelector('em').textContent = '(' + n + ')';
     });
     show(); })
-  .catch(() => { failed = true; show(); });
+  .catch(() => { failed = true; renderStudentHub(); show(); });
 </script>
 <script>
 const now = new Date();
@@ -320,8 +367,9 @@ try { if (localStorage.getItem('joined')) gate.hidden = true; } catch (e) {}
 document.querySelectorAll('.go').forEach(e => e.addEventListener('click', () => { try { localStorage.setItem('joined', '1'); } catch (err) {} }));
 function link(x, box) {
   const a = document.createElement('a');
-  a.href = x.url;
+  a.href = x.type === 'pdf' ? ('reader.html?file='+encodeURIComponent(x.url)+'&title='+encodeURIComponent(x.title)) : x.url;
   a.textContent = x.title;
+  if(x.type !== 'pdf') a.addEventListener('click',()=>recordTestOpen(x));
   box.append(a);
 }
 // एक पंक्ति के सभी शब्द एक-दूसरे के बराबर माने जाते हैं। नया जोड़ा इसी तरह लिखें।
@@ -459,6 +507,7 @@ function drawFavs() {
   fav.textContent = '';
   favs.forEach(f => link(f, fav));
   favbox.hidden = !favs.length;
+  const fc=document.getElementById('hubFavCount');if(fc)fc.textContent=favs.length;
   decorate();
 }
 ['list', 'found', 'new'].forEach(id => new MutationObserver(decorate).observe(document.getElementById(id), {childList:true}));
