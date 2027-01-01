@@ -3,129 +3,346 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEX/6aL/56H+5J/74Jz33Zv23pv23Jr03Jr125nz2pny2Zjs1ZbOwIiSlG1TZlEfQToPNTIKMzEJMzEJMjAIMjAIMTAHMS8GMS8IMC8GMC8FMC8DLS0AKSsAJikAJCcAIiZSL6UyAAAPr0lEQVR42u1d6ZaiOhDOgsoOIZABSeD93/JWBbTtbsKiaHvPMfNjxukW8tWepKpCmv/5IB8AHwAfAB8AHwAfAB8AHwAfAB8AHwAfAB8Av4e6jvp/BqCSUghRtddxho9Syvr9AdSVEE2jjem6XufXUfZdZ4w5N1KU6n0BVELC3Pu2zdI0SZI4uo4YPqZpWp1Nr1sp9mQF2W/2SndGZWkSxyFllBLmXcaREUooYzEASXPTmfN%2BGMh+s9c4eQ8mzv0oCoMwYNfhwUf4P87hp1GcpnI/DDsAqEVpZx+HQOUwjDzOCGFHz4uvI+JHjxDKeRiFHiMsTgYM1RsAUOJsZx8Q5sPsKKWRlZQsy1qjh2HgQ4ZaETNGgD8hHzD0WpR/DEAVupNpcqAwex8mF%2BHU27bvce5KlhJHKREFmKU2B%2B0GqJSHFkOadbqSfwhACd0B8Qm1sw+BqDkosob/F7KqbuRDwScB1D6DfRXwjYhSD/kQJZk2pfwrAKLtsiQiLIw4CYCcMHm0kTOCrcDDncFL5GkSgb5EHgU2aP2ILtwPQDY9Th8oyUgMlARpKOQKLwW%2BTraIIWb2ywCh1/dbpHsBKKlrEB4v8lCW816rLWQETrSdTi37QsqTzJzlawGI1sD0eeSDGKe6a7cLgSqUAQm0D6FhUmupXgegkiZL+Ei8zoAbu08Ihe6RjUfQhTgFKrwKAJI/ov4ovkI%2BYsYGRQrgWUluxGsACOA8Rel51IB8mTLGwwAe16vy+QAq1QHXw5AdktrIB73QxZlYOWI8aXXxbACybVPOgPxoOYpml1EJkycHBkyAhxbPBVDoPCE+EAukp9hvaQJGNUO20ig15TMB5CaLaBiSODOqbHYcIEdAmWPEadpvs2mbAIg+i1jokTsNxgITdBrS8ETSvimfBECC9WQRD1PTFs3uQwF5YgpRYZK38ikARJ8SHrITMLlqnjGEqVERSFy35RMA4PyDiIL4i+ZJQ7QigYXFJgSrAcg+BecLz37e/BsQ/vEtcjUCspq9KTlZ7j5x/lYRUoII8lrtCsDKz0bpvFOM+oFSndwTQAH234uQs7Jpno8AA8W0l/sBKDTaf/oC%2Bl8QBD5J1ynbGgBVm4P9Zy+aPyJIKARGYK53AwAP5KfMiJfMv1GVAX/gRZkudwEgupSEB/C/RfOiUTUiZqBy7YplJlkzfw4GaB1D9wqMdBZ6IUlWvJMsy08W84gk5oXzB6rplPk+T418GIA0CYl4nLfVKwE0pUG9i7LF1y4BKEwKMS7PXqcAl+0vA2pAk0UWLABQYEF5+NsmKyHVjgctlRQ/I1wQXfvmTjwEoABORizRP56uzp3RnTmXxQ6CVYpSm677aTPBeDC0pQtCRBasQcr9k5dp+WP+Ik3iJC200bWQD6yNlSwaoESWJskvqy8NrG9I0hUPAKjrmIE1+6UAbUzwqCLGw4DOtLM70u6HS6FaY1qgRUQpCX+SCYQo8AKWank3AIwMQwghmvqnYsPCKQh9TtkRDwVAnv5tPD9VhTiPx2qcMC8IgNY/Z1p0YIloPL9PQWY1GFwAxIU/Ndi65iMMPwiOw4kXMEK3hahWqXVdFrI1nUjTOGKU+WHg49NAUqsf/G%2BH9xd3AhAduAAa/2LhFQCOIAw4JVGcZLnp9HlRI6rhiANJD5P34OuXJ/0CYFdR4Azyc30XADRkR//w2xt+cSAMTvYvPHrkETBCgkaUzjW/KsU/MDh5hlJP+Eh65OM0ANXU6AxmTekMgAIZMBWPXAEM0jtMAjWCBChNwAg1cVZTiaLVXYukPxIG4RV+72QZSKdFyMZEPIAwYIYFZE4DIm/SDg8AQpoAJQNK+fFCSWAEpRFaRDAu1c0RKhocsJaW9OT2C1aF4jRm/iSAwQ/NejMyG0WjGRaNAwAwx6AZwVMmLxwI6luN8IbzSt1YjaiKcjQ4ER9+E%2BTO9y3LDsNvOgFIA96MxVptBwDOajAB0g3A5AqPHC1dCQ8GqRjpGsVpBv66LWrwdsV4PHyReqs0LBrdSCWdAGpcGYRzUSmZXcYA9rJxAwDuVFK22jICjAodGXG0GkHR0eWmvdj6L7kB0oejtvxDJp2dAGxAATGdW4aIO4pImEP6bgFY21KUuutyCAfAtrDjl1ozgnkHR2ZJ/2WvPEt6g4fKA3lmANhoci4icgGodOb5uAxQiwCG6FSAazJDvgqamGA0s%2Bisr4gCTq4eo5FfhmoGAK5H6LQqzgOASdLIsaabAGDjMmH9q80kIOy7kYe/wEJZnw0CB6T/NtVZADpDNW7VZg7AQ4Npzk0DGBmBBicfpd6/OGsfzauNmiBqLn5FTXMAwJ/GLDhM/8wNACQo8EGFq2YTALsngjFm10CgEzIPBf8rXIK4dfL4ZRbAKAsuGSJzTsDhQGYBjNI0WP7giBPD1CBQ2cYZJy1wIItOIEP/NgFQIEFBmN3BgWvEKYQuI%2B77EIz1+izngrxZAKAFgwyVGwCUcxK0CsAYiwwAmmI%2BzJ4HMIYEjn0d0mz/zmoA+QigXQixlziQQkgQO5yxAwDuyhxcDvzFAJpzEzP0ZWo1gLqW+BXXi18NQODS0rU2Ji43HLo3lV4NAEJSp1OdBmCDWHcE9WoAQE9rSNeL0LAYTt+FA7iNw3l83qDE7aA11ZsAqNqEhd60EkwC+GcR63/NmwAQPUgEm5YIslXm/gLAqJOTbom4td45vdeLkM6OLqPiAMDeDQDfwgHrOGYW0i8HUDd5zB2O1Qng6DZqrzejwjgjAzKt9DT03gkARtQbANiD7bcD4E8ffJPpF3tgRavmfUTIvUB0A3Bvhv1PAOgPgA%2BAD4APgA+AuwEc/9d+AA+XDq59mL8JJdz7VI5gjoT8fxzMvV84Lc12AG8VjZbAgeN6AO%2B4pAwCxy7DDID+nQA4kzCJexfDmTf7+m0V3GDfsCsB38CNrfZt/MDWjS18IscckffZ2MLUww0ArN9gb7W5y1yPIVtZ9gcA7INcIu044EjZzPz+4IADreJ06hyZfnUWeTwW57c6YjLrj5is6/YD19HsqwGUJqaB7/ip65gV0+XS9zhmVTrD8L6pmi0cQM8Rv8cxq10M0G0H3eosh+3g%2Bh0AjEa92ABg/pjvtQDqszWirocQZ/TBnCfFrwWwcObrzpmDaMIhQ68FgEZ0xqu6U87ga46k35cCGH2SMzAjzkXckHFa/jWAS/5tsREAZpw68l5vEl93AaBENQPgXM9nvroTX3tX5vFN6rGYy7ZfBQALaDrjBiBNxgNn6tUcgMqZ%2Bz0CgMfmjTOPbw2ASsqxgCY8nlwAtM3+Ntszd20ByPTK%2BJJ%2B781kUi4BqKWotDH/hnx2z5F+P5t/uwRgzDitaycA/1su669CIDcAzGo0Y186mP1YxBFMABBOKi4DsBmnk0WgmIpgE3K/ZRMbrb4XAk0DULZ2qZM2r5Ty0yXBdzJFzz7ieHIv1WYBWEvK44k9UqUTMpHPrTt9zeeeBFArm51s89kZVn/cVHEQULfydyCN3mi2lGyuCKjU8XTSh6rNWMxwk1FPg9uM%2Bt8A1LXBGZaNsQt+W/ZhSwl+VzmgFPvHwxwDZgEACw7+ccoQqUbLHzUNmN19U9MgqvoWgO1s1tVZGiPp+bXMAAtorCkAvvz2mcXAgLvLsIbFvSNF+kdVySAKN1UluhHnEUB2llhAM5AeU/O/F9Bkte1Ppyb3s2wJkLoXwKUYcMoN/qjruVQMfE2r6voRQNVbqFg2Nkx+gEptqQ0ov6v4bCiEXKhnXSgGtWXJThrcVFYxLN24razC2Y2px/DjcMA4aH1wqTprB9LXM2sSFou6vh8AFgPOE%2BFS24bVYexbbRtqBP7bC76kDBh04pQNXRnR7s5EIiWGAiFdqkpfqCfGhU2AdmDuKZUUV+P4VV2IjBgq9G4MzlCiNXRlLMoF7lsbuFRKvlSSLruxpH4+IgYbWetf9Z3+pUzyUumHLu8fSP2KroxFP0jvUlH9EgDV5NjiIdHLnU4q%2Bb3C1ha8DbVAIWe2KCsbqn9WVB+jBToGbLk/yWJXA2E2tJX4XuNsSw6vBTSZDftWtngt0Ycs+OCVAIaq6FO4ujHJV5U5Fn2ysYBG23rjtTXTCuOwiMbtct+BZQA1ZqBF2Npmfd25rfO3PiIeehy3alPFt7QHvVPR0R0AsB4F7RkY5C1F56NGiKHL9La+AQLDXWwxtILpZNXzMnqKVnU6+c47YMT5jj7f8D5+WPu+dQ2SbIMtdk9/mDtaNghsJ4VttlZ9eV2LqrKHpcGJvqTDDc4fl4IrG52tbhIG/uz0ih49dv7wR6xsJ7USgKrzmIQ+IqhfQH9+Std2Hl3bZ65sJSIAKarUK+bfre2ms7rTX9nWFkFimqe1ClPSyg/Of7Woru+1OCAIwB/oJylCWfcpt+0o189/S7dL2YqYYRvBTD+lXV7Rgss/hizaMv9N/UbLpsOGhfAGU+3fsKrQYCeCCOz/ps7Bmzq+qgJbjkYeS3ZvmVrKPgX13d6OclvP3RqbvqIqx1knd9TlGpZ0CecR39jutdnethn7yhLfipEu9nIJ8txlMYg/jdL%2B/NSux4hA64FWwIRmF3Mkpa6TkKKBy/rNbdy3ty4vK5BWGoY0SGrTPGyPFKwc7D0AID7tHQaa3COwJkuoZ1vW10aWjwhSBcKPjfQj0N60q%2B5Qq7va9xfY/h4NKnbQNud7W4DXstRdnjAaRIze28v6vgsUKokt68HqMZ6komvvaSKvisboLImoH3Egv7mzme+9V1jYlvUAIcBrQHKz9RIFWPnrrs6SA+XREURRmHvZSO6XXoPXKPAoZDSyd4jAAnKdOigBMoj3v3C8/4Uekry7v5H%2BA9e4yBKvMsFrQDiyATGcF1vmKWnPVfP0cv/LKclAeu43BA9dpAMOCG9jofYqF7wkqsFrdCohqolFQ1XB+r65NPFh1/tfusfuAXjsKiMlLrexBNHx0rtQ4z1GZ1nirXDjgA+V1qY3rT3mGO8y4vb+lwf7TT56mZQqlMbbWDzEEA6biHiTlAAQ3XUY7GKFHSFxx5EeIyt0SapN+3Af+h2u80KD0gKGAx4DRCfOCD3y2O7JXQbu0Pkexwu9ojAYTpfzzqgdLpHY5UI1e58aYojsCR7epsYZY5RcBoVPfhhGEeeE+cPsW7HLsmivK+0qPKix6hlzmDn1jp7/dSdfOFxrx+yJJPYHOz/UpfQZADDKKyQosD7bGwVx1lf6wyLIXiyYpnkL+lAXcr+djX2vdVQlOGS81NHkeZ596UAKH9u+s22ein1Xo0+4WFPKQsi2bW+tEHzEW9bk/ntKz7raVClV3fgB+PikF30ul/0A+AD4APgA+AD4APgA+AD4APgA+AD4APir8R8QpcwppZ8LnAAAAABJRU5ErkJggg%3D%3D%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/png%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQMAAADOtka5AAAABlBMVEX23JoGMC%2BITqdLAAAKtklEQVR42u1dvW7jOBAe0ULsYrFWmSJY6xFSplggepR7hC2vs8ot8wh5FB2QImUeQXe4YkvvIoUS2OIVlixyfvjjHyDYo5vYjvhpyPlmOBxS40zDaS8FCSABJIAEkAASQAJIAAkgASSABJAA/r8Af2WZ7xba9dpfsnZe4vpnHXCTzLH0/bsc3sy2R43BrqTvogCeprf/yFfJXdjlxodVGy/Bk/nhn3g19vZl99Fa%2BFlYH%2BddbBce9n3Xeq/Ct9gubA0OjlBRTGyNjvcAALNIAACA5fihc1gEyD3Ipo%2BN3AeQe7Cy8YQ%2BCFp4BMgM8s0agF2MFnpzBMZRuI/owoYg1wDzCICGXL6xBtULQAXuJUWCoMSMEWoVrIVXgCv83S3Aj2BjegG4w999BngPBmgAGuK6atChPOhZlW14JnASvANc028/AbwEduEHwB/02xnAa2AXGt5wWpZKwNJoyQF0LJWYLuwAbjlZrwAeg7rQSY6y5iRT3BhmvOVX3CgyAC3l8cjmPqgLovvbcqNIJdAsCwYmNAESdILn0Fo3zChSCTp5uiuhCxjEDXySAK5hGwDwCIUEkHO%2BnVHC2hH2rb220MtjqHVDXYKizsARd5XUJSiqhE8ywDVVg6JKKGSAnKpBUSU4o8qdVwvgiZ7XnkHUki2PFt14utC7VxAltB6ArUsJANew8QB0LiUA5ESPimixdK%2BQth6AR85nmDPkzqNGlyXsrWHtVKP2LeNKLKHCWszdAAXWo8JaXLgBFliPCmvx1g1whfWosBYrN0BG9IgHWXtedebUQpP5FtuVdkogriuMMGPtkED7tAhQICIoRIOFD2CBiKAQDQofQI6IoBANSn/GonNaY%2BUDyJzW2HppoHU9c2ih9dIAoOodXWgCkjqldnRBWBehoHstdkH7aQCwsJmkbB4VfoDcZpKyeVT6AZTNJBVJA0IEZRMx6NWJWgjhEWaSiuURZpKKTw6WcpMmDwEotDgG/FKHBtNrYQyCz7Q0Yq%2BkOa5OAZ9CBEBlMVlZTG5CgHILC6reCKiCy1L10Gvei5oYZOFCVBthS60gVnqsr9UZjuMyZjL0UxGXFbRRERUVEeYgmUMKprJiMsq0qUSt6pMUxhetRdiw2qhG95v5Plt%2BE%2B9ZLUwmsiLmEP%2B%2BU6tSVFTaER1PmjGGIxZYTau2zKJQAOD2hnbhUk3mtfns6FxVo35gU//shsO1ciggldjs7CuJa8JdaG95vzMJBpKq5vMIA7Zn17YW9pMOf6t8W8wMg8mwJLftBoB7llzNsf%2BJ5b0TfBCilMNnYMBvqN0GQdWOfZ1drVgjooa4zC4lbxpZJkjMcaxKzNu02hFzHGSoMso8aQOVV3IvPAMPuOwATYY620at194bto6Jcgac6/KsJ7SKUE7ufuviExvNjBA0bvHYFbbdxxI9MWdnG%2BWUzZuGOTM3DYD0O2oxi5j1GiGXnOLTAOJlmxAp5yO/8nk5DfPPtMoXg/ZxLz1uG8HMNdTFwyHIEgwbnN9n4byzkMkbWv55qDAQZkzOzxtfFQery9GOt34QxzbfgeJfw2EzlphflaCQ4L5vqEefP1nksH3WuOf4oTOq3H0J1Ne2LxqOaypxrz/5FFUWBTxDfwSZFgCY1TmGknQUAk6kUwsibqQUPcGk8LNAyWSiSFRSZtxeroDhkRoFlHCWsok02cuHRUW7n/zkMgEaLn/Lg33hFOfRAI2%2B9ESTuOLPSuWL5OL9nWhkeLqrzyBqQRFwEKZUdn5Fl11ZMOaSFAedd/zdSH6gZrm/CvXKqZZdv4x6GMbtkSC%2BigafKCTcdvYhhssQRbXvvp4Y9DFNuywBJGilB9vDE4G2MQ23GIJ8rj2xW84iCcDtLENeyzBIq79ImnhAgBNbEONJSji2udJCwmAA6ijW9ZIgvJIyZMWEkACSAAJIAF8UIDIaLs//%2BSatJAAjlh9k8x2FXvnLGnhAgCRmSiyx1Iee%2BekBQMgMie6wQBF7J3z33AQI5PrLQZYxN558fHGIHKTpcEAeeydiw9IpLggpz7ZM5Xn70IT00yffxCz2IbV%2BccgKtZlDvPExrr1%2BbsQFSQxJ6Iig6TsAsYUFSAwx8rKI298xi5Eza4bChA5uzKZ7aipqb2ATzx9jyVqZmku0IU8yqDr4vwSnGHPNcKv%2Bw/7HtGFLMCrPk6srVwSSIx4Y/U0PRdxOCFpHhU2zyM3h4OuHbhLOPxiBWCPUfOnQPhzrf9yPhUU5%2BfYQ98maudTIyftL59LK02f9iyEZYMUG%2B9hHqqxN69THY/P7sfnAV/43Rzp1n8iCh/63onGTk5MD0WNVjaRGutq48Q00IdL9tdmFsDYPfrACnM273Z/L0uTw5HrKzqLKJAcwhNDoj8ZazMOht9blaH2H/cXDDPZjFxqG1Nr/30msf1XZhJTjH18wWQiR64tyyMO4aCz5diFAWlFNG7XP5gAthM4gPWRApiHfQ9Gig59kyPX1iF7w2PNrEI8e94AWKenhwOvGdsF8%2BmUgyYBjCPX3JWKDYCtQ99DR%2B6ADasNAPNRrc%2BTDTJHrs2HvxQTM4B16HvwDDdseAH240hrXGTKQJSeg1RM4IUlNvpEQzoFgjneSYEhMkZlvjVHd275sKW9XClZALTusg7IfuNXXLgL1ppjLoqz5Z0qem7x4EUOvoV/DtJ838yEgmfocXzTFFzHzqeD0jeB%2BYMSxds3BGkwBSUAoGdwD2TCR67t5yDlx8EPboE8GiU9JEoC9r325nKojuC3pOLLxvZE9rNbVI09LQoETJkz%2Bz5KNJnR93yVl71YC0wS4os5mwC7TNYyl7XWulkxD7iJhXUaWkJix5SRyOTyBX1IpquVLyiDFl6oxoF2UZGvMDQXuxC4dlw4%2Bhiw7NGOQcpDckGoSIKyPwRkYlCRBGVnVgLyIB3K17hqXAjlSBx1MKqAJAKqcWADhDAJ18rQsUxCtTIURBJBO41l4ScCrrmiUG5m46dB4QBQfiJ0rhoQTNkcJgVVObRAyuZw9Y2chXUqLxFI6R132RyGBjOnBIWPCKT0jsLO5sUN8I7dlsJJus6nxcIJoHx6JGWwFE7W9r48YOXUgq49lSjI/4H4m3tX%2B57M9oqkGVq3LeaeuW/htkdaBkuRZOurC%2BAHSd4q8rl3K6H0AGTu1GhDk/hUT/cuJYC39F8rluDVWm9pzKZoumjjUkLuDWEWLjX8oCEEAbhyqaGlxcwU3fvQcn64YnZSGHNZyWMIAcVIW7mqScfUIlNM1u5VHsM8IJBcyKPYMnEcBbiSR7FiKspRgIwvmwoAO3Y7i5u85lKJrSyonmrJV%2BAFeOFCb%2Bara8miG7a2IkuXe8GWV0FdmPEVeOGdL7R6al1dxe5esCnYks/g8pVXVuzQLAMluGJrMb/y9XrZIhI1l8d%2BEKJQocj1PaPELLhg%2B8%2BCFmjnvhNT45%2BYetIvbNVmqYwFKUYCupLq9Z5a6ZvP4tyS/YQHkEoWX6baua6RxI10q4tVfL8BqwrLk5zOEgBmAKAP0cxbBWLR5YvV3T%2B58v%2B0VbN1SnrBXz9AKbw7gLhBPOxSMHnpwJ/ROPk3KMzcdiZH4I4f8jBEkAVw7TvPWvouCgBWNZsADNXCOX4NResGfLWCs/RDoAkgASSABJAAEkACSAAJIAEkgATwOwP8BwkpiYRl77xNAAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/png%22%7D%5D%7D">
-<meta name="theme-color" content="#eaf7f0">
+<link rel="icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAMAAAADACAMAAABlApw1AAAAYFBMVEX/6aL/56H+5J/74Jz33Zv23pv23Jr03Jr125nz2pny2Zjs1ZbOwIiSlG1TZlEfQToPNTIKMzEJMzEJMjAIMjAIMTAHMS8GMS8IMC8GMC8FMC8DLS0AKSsAJikAJCcAIiZSL6UyAAAPr0lEQVR42u1d6ZaiOhDOgsoOIZABSeD93/JWBbTtbsKiaHvPMfNjxukW8tWepKpCmv/5IB8AHwAfAB8AHwAfAB8AHwAfAB8AHwAfAB8Av4e6jvp/BqCSUghRtddxho9Syvr9AdSVEE2jjem6XufXUfZdZ4w5N1KU6n0BVELC3Pu2zdI0SZI4uo4YPqZpWp1Nr1sp9mQF2W/2SndGZWkSxyFllBLmXcaREUooYzEASXPTmfN%2BGMh+s9c4eQ8mzv0oCoMwYNfhwUf4P87hp1GcpnI/DDsAqEVpZx+HQOUwjDzOCGFHz4uvI+JHjxDKeRiFHiMsTgYM1RsAUOJsZx8Q5sPsKKWRlZQsy1qjh2HgQ4ZaETNGgD8hHzD0WpR/DEAVupNpcqAwex8mF%2BHU27bvce5KlhJHKREFmKU2B%2B0GqJSHFkOadbqSfwhACd0B8Qm1sw+BqDkosob/F7KqbuRDwScB1D6DfRXwjYhSD/kQJZk2pfwrAKLtsiQiLIw4CYCcMHm0kTOCrcDDncFL5GkSgb5EHgU2aP2ILtwPQDY9Th8oyUgMlARpKOQKLwW%2BTraIIWb2ywCh1/dbpHsBKKlrEB4v8lCW816rLWQETrSdTi37QsqTzJzlawGI1sD0eeSDGKe6a7cLgSqUAQm0D6FhUmupXgegkiZL+Ei8zoAbu08Ihe6RjUfQhTgFKrwKAJI/ov4ovkI%2BYsYGRQrgWUluxGsACOA8Rel51IB8mTLGwwAe16vy+QAq1QHXw5AdktrIB73QxZlYOWI8aXXxbACybVPOgPxoOYpml1EJkycHBkyAhxbPBVDoPCE+EAukp9hvaQJGNUO20ig15TMB5CaLaBiSODOqbHYcIEdAmWPEadpvs2mbAIg+i1jokTsNxgITdBrS8ETSvimfBECC9WQRD1PTFs3uQwF5YgpRYZK38ikARJ8SHrITMLlqnjGEqVERSFy35RMA4PyDiIL4i+ZJQ7QigYXFJgSrAcg+BecLz37e/BsQ/vEtcjUCspq9KTlZ7j5x/lYRUoII8lrtCsDKz0bpvFOM+oFSndwTQAH234uQs7Jpno8AA8W0l/sBKDTaf/oC%2Bl8QBD5J1ynbGgBVm4P9Zy+aPyJIKARGYK53AwAP5KfMiJfMv1GVAX/gRZkudwEgupSEB/C/RfOiUTUiZqBy7YplJlkzfw4GaB1D9wqMdBZ6IUlWvJMsy08W84gk5oXzB6rplPk+T418GIA0CYl4nLfVKwE0pUG9i7LF1y4BKEwKMS7PXqcAl+0vA2pAk0UWLABQYEF5+NsmKyHVjgctlRQ/I1wQXfvmTjwEoABORizRP56uzp3RnTmXxQ6CVYpSm677aTPBeDC0pQtCRBasQcr9k5dp+WP+Ik3iJC200bWQD6yNlSwaoESWJskvqy8NrG9I0hUPAKjrmIE1+6UAbUzwqCLGw4DOtLM70u6HS6FaY1qgRUQpCX+SCYQo8AKWank3AIwMQwghmvqnYsPCKQh9TtkRDwVAnv5tPD9VhTiPx2qcMC8IgNY/Z1p0YIloPL9PQWY1GFwAxIU/Ndi65iMMPwiOw4kXMEK3hahWqXVdFrI1nUjTOGKU+WHg49NAUqsf/G%2BH9xd3AhAduAAa/2LhFQCOIAw4JVGcZLnp9HlRI6rhiANJD5P34OuXJ/0CYFdR4Azyc30XADRkR//w2xt+cSAMTvYvPHrkETBCgkaUzjW/KsU/MDh5hlJP+Eh65OM0ANXU6AxmTekMgAIZMBWPXAEM0jtMAjWCBChNwAg1cVZTiaLVXYukPxIG4RV+72QZSKdFyMZEPIAwYIYFZE4DIm/SDg8AQpoAJQNK+fFCSWAEpRFaRDAu1c0RKhocsJaW9OT2C1aF4jRm/iSAwQ/NejMyG0WjGRaNAwAwx6AZwVMmLxwI6luN8IbzSt1YjaiKcjQ4ER9+E%2BTO9y3LDsNvOgFIA96MxVptBwDOajAB0g3A5AqPHC1dCQ8GqRjpGsVpBv66LWrwdsV4PHyReqs0LBrdSCWdAGpcGYRzUSmZXcYA9rJxAwDuVFK22jICjAodGXG0GkHR0eWmvdj6L7kB0oejtvxDJp2dAGxAATGdW4aIO4pImEP6bgFY21KUuutyCAfAtrDjl1ozgnkHR2ZJ/2WvPEt6g4fKA3lmANhoci4icgGodOb5uAxQiwCG6FSAazJDvgqamGA0s%2Bisr4gCTq4eo5FfhmoGAK5H6LQqzgOASdLIsaabAGDjMmH9q80kIOy7kYe/wEJZnw0CB6T/NtVZADpDNW7VZg7AQ4Npzk0DGBmBBicfpd6/OGsfzauNmiBqLn5FTXMAwJ/GLDhM/8wNACQo8EGFq2YTALsngjFm10CgEzIPBf8rXIK4dfL4ZRbAKAsuGSJzTsDhQGYBjNI0WP7giBPD1CBQ2cYZJy1wIItOIEP/NgFQIEFBmN3BgWvEKYQuI%2B77EIz1+izngrxZAKAFgwyVGwCUcxK0CsAYiwwAmmI%2BzJ4HMIYEjn0d0mz/zmoA+QigXQixlziQQkgQO5yxAwDuyhxcDvzFAJpzEzP0ZWo1gLqW+BXXi18NQODS0rU2Ji43HLo3lV4NAEJSp1OdBmCDWHcE9WoAQE9rSNeL0LAYTt+FA7iNw3l83qDE7aA11ZsAqNqEhd60EkwC+GcR63/NmwAQPUgEm5YIslXm/gLAqJOTbom4td45vdeLkM6OLqPiAMDeDQDfwgHrOGYW0i8HUDd5zB2O1Qng6DZqrzejwjgjAzKt9DT03gkARtQbANiD7bcD4E8ffJPpF3tgRavmfUTIvUB0A3Bvhv1PAOgPgA%2BAD4APgA+AuwEc/9d+AA+XDq59mL8JJdz7VI5gjoT8fxzMvV84Lc12AG8VjZbAgeN6AO%2B4pAwCxy7DDID+nQA4kzCJexfDmTf7+m0V3GDfsCsB38CNrfZt/MDWjS18IscckffZ2MLUww0ArN9gb7W5y1yPIVtZ9gcA7INcIu044EjZzPz+4IADreJ06hyZfnUWeTwW57c6YjLrj5is6/YD19HsqwGUJqaB7/ip65gV0+XS9zhmVTrD8L6pmi0cQM8Rv8cxq10M0G0H3eosh+3g%2Bh0AjEa92ABg/pjvtQDqszWirocQZ/TBnCfFrwWwcObrzpmDaMIhQ68FgEZ0xqu6U87ga46k35cCGH2SMzAjzkXckHFa/jWAS/5tsREAZpw68l5vEl93AaBENQPgXM9nvroTX3tX5vFN6rGYy7ZfBQALaDrjBiBNxgNn6tUcgMqZ%2Bz0CgMfmjTOPbw2ASsqxgCY8nlwAtM3+Ntszd20ByPTK%2BJJ%2B781kUi4BqKWotDH/hnx2z5F+P5t/uwRgzDitaycA/1su669CIDcAzGo0Y186mP1YxBFMABBOKi4DsBmnk0WgmIpgE3K/ZRMbrb4XAk0DULZ2qZM2r5Ty0yXBdzJFzz7ieHIv1WYBWEvK44k9UqUTMpHPrTt9zeeeBFArm51s89kZVn/cVHEQULfydyCN3mi2lGyuCKjU8XTSh6rNWMxwk1FPg9uM%2Bt8A1LXBGZaNsQt+W/ZhSwl+VzmgFPvHwxwDZgEACw7+ccoQqUbLHzUNmN19U9MgqvoWgO1s1tVZGiPp+bXMAAtorCkAvvz2mcXAgLvLsIbFvSNF+kdVySAKN1UluhHnEUB2llhAM5AeU/O/F9Bkte1Ppyb3s2wJkLoXwKUYcMoN/qjruVQMfE2r6voRQNVbqFg2Nkx+gEptqQ0ov6v4bCiEXKhnXSgGtWXJThrcVFYxLN24razC2Y2px/DjcMA4aH1wqTprB9LXM2sSFou6vh8AFgPOE%2BFS24bVYexbbRtqBP7bC76kDBh04pQNXRnR7s5EIiWGAiFdqkpfqCfGhU2AdmDuKZUUV+P4VV2IjBgq9G4MzlCiNXRlLMoF7lsbuFRKvlSSLruxpH4+IgYbWetf9Z3+pUzyUumHLu8fSP2KroxFP0jvUlH9EgDV5NjiIdHLnU4q%2Bb3C1ha8DbVAIWe2KCsbqn9WVB+jBToGbLk/yWJXA2E2tJX4XuNsSw6vBTSZDftWtngt0Ycs+OCVAIaq6FO4ujHJV5U5Fn2ysYBG23rjtTXTCuOwiMbtct+BZQA1ZqBF2Npmfd25rfO3PiIeehy3alPFt7QHvVPR0R0AsB4F7RkY5C1F56NGiKHL9La+AQLDXWwxtILpZNXzMnqKVnU6+c47YMT5jj7f8D5+WPu+dQ2SbIMtdk9/mDtaNghsJ4VttlZ9eV2LqrKHpcGJvqTDDc4fl4IrG52tbhIG/uz0ih49dv7wR6xsJ7USgKrzmIQ+IqhfQH9+Std2Hl3bZ65sJSIAKarUK+bfre2ms7rTX9nWFkFimqe1ClPSyg/Of7Woru+1OCAIwB/oJylCWfcpt+0o189/S7dL2YqYYRvBTD+lXV7Rgss/hizaMv9N/UbLpsOGhfAGU+3fsKrQYCeCCOz/ps7Bmzq+qgJbjkYeS3ZvmVrKPgX13d6OclvP3RqbvqIqx1knd9TlGpZ0CecR39jutdnethn7yhLfipEu9nIJ8txlMYg/jdL%2B/NSux4hA64FWwIRmF3Mkpa6TkKKBy/rNbdy3ty4vK5BWGoY0SGrTPGyPFKwc7D0AID7tHQaa3COwJkuoZ1vW10aWjwhSBcKPjfQj0N60q%2B5Qq7va9xfY/h4NKnbQNud7W4DXstRdnjAaRIze28v6vgsUKokt68HqMZ6komvvaSKvisboLImoH3Egv7mzme+9V1jYlvUAIcBrQHKz9RIFWPnrrs6SA+XREURRmHvZSO6XXoPXKPAoZDSyd4jAAnKdOigBMoj3v3C8/4Uekry7v5H%2BA9e4yBKvMsFrQDiyATGcF1vmKWnPVfP0cv/LKclAeu43BA9dpAMOCG9jofYqF7wkqsFrdCohqolFQ1XB+r65NPFh1/tfusfuAXjsKiMlLrexBNHx0rtQ4z1GZ1nirXDjgA+V1qY3rT3mGO8y4vb+lwf7TT56mZQqlMbbWDzEEA6biHiTlAAQ3XUY7GKFHSFxx5EeIyt0SapN+3Af+h2u80KD0gKGAx4DRCfOCD3y2O7JXQbu0Pkexwu9ojAYTpfzzqgdLpHY5UI1e58aYojsCR7epsYZY5RcBoVPfhhGEeeE+cPsW7HLsmivK+0qPKix6hlzmDn1jp7/dSdfOFxrx+yJJPYHOz/UpfQZADDKKyQosD7bGwVx1lf6wyLIXiyYpnkL+lAXcr+djX2vdVQlOGS81NHkeZ596UAKH9u+s22ein1Xo0+4WFPKQsi2bW+tEHzEW9bk/ntKz7raVClV3fgB+PikF30ul/0A+AD4APgA+AD4APgA+AD4APgA+AD4APir8R8QpcwppZ8LnAAAAABJRU5ErkJggg%3D%3D%22%2C%20%22sizes%22%3A%20%22192x192%22%2C%20%22type%22%3A%20%22image/png%22%7D%2C%20%7B%22src%22%3A%20%22data%3Aimage/png%3Bbase64%2CiVBORw0KGgoAAAANSUhEUgAAAgAAAAIAAQMAAADOtka5AAAABlBMVEX23JoGMC%2BITqdLAAAKtklEQVR42u1dvW7jOBAe0ULsYrFWmSJY6xFSplggepR7hC2vs8ot8wh5FB2QImUeQXe4YkvvIoUS2OIVlixyfvjjHyDYo5vYjvhpyPlmOBxS40zDaS8FCSABJIAEkAASQAJIAAkgASSABJAA/r8Af2WZ7xba9dpfsnZe4vpnHXCTzLH0/bsc3sy2R43BrqTvogCeprf/yFfJXdjlxodVGy/Bk/nhn3g19vZl99Fa%2BFlYH%2BddbBce9n3Xeq/Ct9gubA0OjlBRTGyNjvcAALNIAACA5fihc1gEyD3Ipo%2BN3AeQe7Cy8YQ%2BCFp4BMgM8s0agF2MFnpzBMZRuI/owoYg1wDzCICGXL6xBtULQAXuJUWCoMSMEWoVrIVXgCv83S3Aj2BjegG4w999BngPBmgAGuK6atChPOhZlW14JnASvANc028/AbwEduEHwB/02xnAa2AXGt5wWpZKwNJoyQF0LJWYLuwAbjlZrwAeg7rQSY6y5iRT3BhmvOVX3CgyAC3l8cjmPqgLovvbcqNIJdAsCwYmNAESdILn0Fo3zChSCTp5uiuhCxjEDXySAK5hGwDwCIUEkHO%2BnVHC2hH2rb220MtjqHVDXYKizsARd5XUJSiqhE8ywDVVg6JKKGSAnKpBUSU4o8qdVwvgiZ7XnkHUki2PFt14utC7VxAltB6ArUsJANew8QB0LiUA5ESPimixdK%2BQth6AR85nmDPkzqNGlyXsrWHtVKP2LeNKLKHCWszdAAXWo8JaXLgBFliPCmvx1g1whfWosBYrN0BG9IgHWXtedebUQpP5FtuVdkogriuMMGPtkED7tAhQICIoRIOFD2CBiKAQDQofQI6IoBANSn/GonNaY%2BUDyJzW2HppoHU9c2ih9dIAoOodXWgCkjqldnRBWBehoHstdkH7aQCwsJmkbB4VfoDcZpKyeVT6AZTNJBVJA0IEZRMx6NWJWgjhEWaSiuURZpKKTw6WcpMmDwEotDgG/FKHBtNrYQyCz7Q0Yq%2BkOa5OAZ9CBEBlMVlZTG5CgHILC6reCKiCy1L10Gvei5oYZOFCVBthS60gVnqsr9UZjuMyZjL0UxGXFbRRERUVEeYgmUMKprJiMsq0qUSt6pMUxhetRdiw2qhG95v5Plt%2BE%2B9ZLUwmsiLmEP%2B%2BU6tSVFTaER1PmjGGIxZYTau2zKJQAOD2hnbhUk3mtfns6FxVo35gU//shsO1ciggldjs7CuJa8JdaG95vzMJBpKq5vMIA7Zn17YW9pMOf6t8W8wMg8mwJLftBoB7llzNsf%2BJ5b0TfBCilMNnYMBvqN0GQdWOfZ1drVgjooa4zC4lbxpZJkjMcaxKzNu02hFzHGSoMso8aQOVV3IvPAMPuOwATYY620at194bto6Jcgac6/KsJ7SKUE7ufuviExvNjBA0bvHYFbbdxxI9MWdnG%2BWUzZuGOTM3DYD0O2oxi5j1GiGXnOLTAOJlmxAp5yO/8nk5DfPPtMoXg/ZxLz1uG8HMNdTFwyHIEgwbnN9n4byzkMkbWv55qDAQZkzOzxtfFQery9GOt34QxzbfgeJfw2EzlphflaCQ4L5vqEefP1nksH3WuOf4oTOq3H0J1Ne2LxqOaypxrz/5FFUWBTxDfwSZFgCY1TmGknQUAk6kUwsibqQUPcGk8LNAyWSiSFRSZtxeroDhkRoFlHCWsok02cuHRUW7n/zkMgEaLn/Lg33hFOfRAI2%2B9ESTuOLPSuWL5OL9nWhkeLqrzyBqQRFwEKZUdn5Fl11ZMOaSFAedd/zdSH6gZrm/CvXKqZZdv4x6GMbtkSC%2BigafKCTcdvYhhssQRbXvvp4Y9DFNuywBJGilB9vDE4G2MQ23GIJ8rj2xW84iCcDtLENeyzBIq79ImnhAgBNbEONJSji2udJCwmAA6ijW9ZIgvJIyZMWEkACSAAJIAF8UIDIaLs//%2BSatJAAjlh9k8x2FXvnLGnhAgCRmSiyx1Iee%2BekBQMgMie6wQBF7J3z33AQI5PrLQZYxN558fHGIHKTpcEAeeydiw9IpLggpz7ZM5Xn70IT00yffxCz2IbV%2BccgKtZlDvPExrr1%2BbsQFSQxJ6Iig6TsAsYUFSAwx8rKI298xi5Eza4bChA5uzKZ7aipqb2ATzx9jyVqZmku0IU8yqDr4vwSnGHPNcKv%2Bw/7HtGFLMCrPk6srVwSSIx4Y/U0PRdxOCFpHhU2zyM3h4OuHbhLOPxiBWCPUfOnQPhzrf9yPhUU5%2BfYQ98maudTIyftL59LK02f9iyEZYMUG%2B9hHqqxN69THY/P7sfnAV/43Rzp1n8iCh/63onGTk5MD0WNVjaRGutq48Q00IdL9tdmFsDYPfrACnM273Z/L0uTw5HrKzqLKJAcwhNDoj8ZazMOht9blaH2H/cXDDPZjFxqG1Nr/30msf1XZhJTjH18wWQiR64tyyMO4aCz5diFAWlFNG7XP5gAthM4gPWRApiHfQ9Gig59kyPX1iF7w2PNrEI8e94AWKenhwOvGdsF8%2BmUgyYBjCPX3JWKDYCtQ99DR%2B6ADasNAPNRrc%2BTDTJHrs2HvxQTM4B16HvwDDdseAH240hrXGTKQJSeg1RM4IUlNvpEQzoFgjneSYEhMkZlvjVHd275sKW9XClZALTusg7IfuNXXLgL1ppjLoqz5Z0qem7x4EUOvoV/DtJ838yEgmfocXzTFFzHzqeD0jeB%2BYMSxds3BGkwBSUAoGdwD2TCR67t5yDlx8EPboE8GiU9JEoC9r325nKojuC3pOLLxvZE9rNbVI09LQoETJkz%2Bz5KNJnR93yVl71YC0wS4os5mwC7TNYyl7XWulkxD7iJhXUaWkJix5SRyOTyBX1IpquVLyiDFl6oxoF2UZGvMDQXuxC4dlw4%2Bhiw7NGOQcpDckGoSIKyPwRkYlCRBGVnVgLyIB3K17hqXAjlSBx1MKqAJAKqcWADhDAJ18rQsUxCtTIURBJBO41l4ScCrrmiUG5m46dB4QBQfiJ0rhoQTNkcJgVVObRAyuZw9Y2chXUqLxFI6R132RyGBjOnBIWPCKT0jsLO5sUN8I7dlsJJus6nxcIJoHx6JGWwFE7W9r48YOXUgq49lSjI/4H4m3tX%2B57M9oqkGVq3LeaeuW/htkdaBkuRZOurC%2BAHSd4q8rl3K6H0AGTu1GhDk/hUT/cuJYC39F8rluDVWm9pzKZoumjjUkLuDWEWLjX8oCEEAbhyqaGlxcwU3fvQcn64YnZSGHNZyWMIAcVIW7mqScfUIlNM1u5VHsM8IJBcyKPYMnEcBbiSR7FiKspRgIwvmwoAO3Y7i5u85lKJrSyonmrJV%2BAFeOFCb%2Bara8miG7a2IkuXe8GWV0FdmPEVeOGdL7R6al1dxe5esCnYks/g8pVXVuzQLAMluGJrMb/y9XrZIhI1l8d%2BEKJQocj1PaPELLhg%2B8%2BCFmjnvhNT45%2BYetIvbNVmqYwFKUYCupLq9Z5a6ZvP4tyS/YQHkEoWX6baua6RxI10q4tVfL8BqwrLk5zOEgBmAKAP0cxbBWLR5YvV3T%2B58v%2B0VbN1SnrBXz9AKbw7gLhBPOxSMHnpwJ/ROPk3KMzcdiZH4I4f8jBEkAVw7TvPWvouCgBWNZsADNXCOX4NResGfLWCs/RDoAkgASSABJAAEkACSAAJIAEkgATwOwP8BwkpiYRl77xNAAAAAElFTkSuQmCC%22%2C%20%22sizes%22%3A%20%22512x512%22%2C%20%22type%22%3A%20%22image/png%22%7D%5D}">
+<meta name="theme-color" content="#14573a">
 <title>HSSC &amp; SSC PDF HUB BY ANIL</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Noto+Serif+Devanagari:wght@700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Noto+Serif+Devanagari:wght@700;800&family=Noto+Sans+Devanagari:wght@400;600;700;800&display=swap">
 <style>
+:root{
+  --g-dark:#0f4c32;
+  --g-mid:#18734b;
+  --g-light:#2b9d68;
+  --gold-1:#f3d999;
+  --gold-2:#d2a349;
+  --gold-3:#9b6d1e;
+  --cream:#fbf7ed;
+  --paper:#ffffff;
+  --ink:#123828;
+  --muted:#587366;
+  --line:#d8e5dc;
+}
 *{box-sizing:border-box}
-body{margin:0;background:#f4f7fc;color:#06302f;font-family:system-ui,sans-serif;line-height:1.5}
-main{max-width:760px;margin:auto;padding:14px}
-h1{text-align:center;font-size:1.45rem}
-section{border:1px solid #d5e9dc;border-radius:20px;padding:16px;margin-bottom:16px;background:rgba(255,255,255,.92);box-shadow:0 8px 24px rgba(23,75,53,.06)}
-section.t{background:linear-gradient(135deg,#f5fcf7,#eaf6ee);border-color:#cfe5d6}
-h2{margin:0 0 12px;font-size:1.2rem;color:#176746}
-.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-button{font:inherit;cursor:pointer}
-.g button{display:flex;align-items:center;gap:10px;text-align:left;min-height:64px;padding:12px;border-radius:15px;border:1px solid #cfe5d7;background:linear-gradient(145deg,#fff,#f5fbf7);color:#18553b;font-weight:700}
-.g button:first-child{grid-column:1/-1;background:linear-gradient(135deg,#176746,#25875a);color:#fff;border-color:#176746}
-.g button[aria-pressed=true]{border:2px solid #c28d32;background:#fff5dc;color:#174c35}
-.g i{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#e6f4ea;flex-shrink:0}
-.g svg{width:19px;height:19px;fill:none;stroke:#176746;stroke-width:1.8}
-.g em{margin-left:auto;font-style:normal;font-size:.85rem;opacity:.85}
+body{
+  margin:0;
+  background:
+    radial-gradient(circle at 15% 0%,rgba(24,115,75,.12),transparent 42%),
+    radial-gradient(circle at 90% 18%,rgba(210,163,73,.14),transparent 38%),
+    linear-gradient(180deg,#f5f2e8 0%,#eef5ef 55%,#f6f3ea 100%);
+  color:var(--ink);
+  font-family:'Noto Sans Devanagari',system-ui,sans-serif;
+  line-height:1.5;
+  padding-bottom:78px;
+}
+main{max-width:760px;margin:auto;padding:12px 14px 24px}
+button,a{font:inherit}
+button{cursor:pointer}
+[hidden]{display:none!important}
 
-#list a,.all-card a{display:block;background:#fff;color:#194b35;text-decoration:none;border-left:4px solid #c99a42;border-radius:12px;padding:12px 14px;margin-bottom:8px;box-shadow:0 3px 12px rgba(28,89,58,.06);font-weight:700}
-.pdf-card{background:#fff;border:1px solid #d3e7d9;border-left:4px solid #c99a42;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 4px 14px rgba(28,89,58,.06)}
-.pdf-card>.pdf-title{display:block;color:#174c35;text-decoration:none;font-weight:700;padding-bottom:8px;margin-bottom:0;border-left:0;box-shadow:none;padding-left:0}
-.pdf-actions{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
-.read-btn{display:inline-flex;align-items:center;gap:6px;background:#e8f5ec;color:#14573a;border:1px solid #9fd2b2;padding:8px 13px;border-radius:10px;font-weight:800;font-size:.88rem;text-decoration:none}
-.download-link{display:inline-block;background:linear-gradient(110deg,#176746,#2d9161);color:#fff;padding:8px 13px;border-radius:10px;font-weight:800;font-size:.88rem;text-decoration:none}
+/* Top App Header */
+.app-header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:linear-gradient(135deg,#fffefa,#f4f9f5);
+  border:1.5px solid rgba(210,163,73,.55);
+  border-radius:20px;padding:10px 14px;margin-bottom:14px;
+  box-shadow:0 10px 26px rgba(15,76,50,.09);
+}
+.brand-row{display:flex;align-items:center;gap:10px}
+.brand-mini-seal{
+  width:40px;height:40px;border-radius:12px;
+  background:linear-gradient(145deg,var(--g-dark),var(--g-light));
+  border:1.5px solid var(--gold-1);
+  display:grid;place-items:center;color:var(--gold-1);font-weight:800;font-size:1.1rem;
+  box-shadow:0 4px 12px rgba(15,76,50,.22);
+}
+.brand-title{margin:0;font-size:1.05rem;font-weight:800;color:var(--g-dark);letter-spacing:.2px}
+.brand-sub{font-size:.74rem;color:var(--muted);font-weight:700}
+.top-actions{display:flex;gap:7px;flex-wrap:wrap}
+.top-actions a,.top-actions button{
+  padding:8px 11px;border-radius:11px;font-weight:800;text-decoration:none;font-size:.82rem;
+  border:1px solid transparent;transition:transform .14s ease;
+}
+.top-actions a:active,.top-actions button:active{transform:scale(.97)}
+.top-profile{background:#fff;color:var(--g-dark);border-color:#c6dfd0!important}
+.top-join{background:linear-gradient(135deg,var(--gold-1),var(--gold-2));color:#472f07;border-color:#b88931!important}
+.top-share{background:linear-gradient(135deg,var(--g-dark),var(--g-light));color:#fff}
 
-/* Gate */
-body.home-gate-active main{display:none!important}
-#gate{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 12% 8%,#d6eddf,transparent 38%),radial-gradient(circle at 90% 90%,#f3e7c8,transparent 34%),linear-gradient(145deg,#f6fcf7,#e8f5ec);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:22px;overflow:auto;text-align:center}
-#gate::before{content:"";position:fixed;inset:12px;border:1px solid #c9a65d;border-radius:24px;pointer-events:none}
-#gate>*{width:100%;max-width:440px;flex-shrink:0}
-.seal{width:84px;height:84px;margin:0 auto;border-radius:50%;border:1px solid #c9a65d;background:#fff;display:grid;place-items:center;box-shadow:0 8px 24px rgba(23,103,70,.14)}
-.seal svg{width:42px;height:42px;fill:none;stroke:#176746;stroke-width:1.7}
-#gate h1{margin:0;color:#14573a;font-size:1.55rem;font-family:'Noto Serif Devanagari',Georgia,serif}
-.gate-daily{background:rgba(255,255,255,.94);border:1px solid #c9a65d;border-radius:16px;padding:14px 16px;text-align:left;box-shadow:0 8px 22px rgba(0,0,0,.07)}
-.gate-daily h2{margin:0 0 6px;font-size:1rem}
-.gate-daily p{margin:0 0 8px;color:#173b2d;font-size:.95rem}
-.gate-daily .o{display:block;width:100%;margin-top:6px;padding:10px 12px;border-radius:10px;border:1px solid #cfe4d6;background:#fff;color:#173b2d;text-align:left;font-weight:700}
-.gate-daily .o.ok{background:#e2f5e8;border-color:#64ae7c;color:#155b35}
-.gate-daily .o.no{background:#fff0ed;border-color:#df9a8d;color:#8a3025}
-.gate-daily .dr{margin:8px 0 0;font-weight:800;font-size:.9rem;color:#176746}
-.gate-btns{display:flex;flex-direction:column;gap:8px}
-.gate-btns a,.gate-btns button{display:block;width:100%;padding:13px 16px;border-radius:13px;font-weight:800;text-decoration:none;text-align:center}
-.btn-start{background:linear-gradient(120deg,#176746,#2d9161);color:#fff;border:1px solid #176746}
-.btn-join{background:linear-gradient(120deg,#f5e8c9,#e6c47d);color:#513b13;border:1px solid #d8bd7d}
-.btn-share{background:#fff;color:#176746;border:1px solid #b9d9c5}
+/* Gate / Hero Showcase */
+body.home-gate-active main,body.home-gate-active .bottom-nav{display:none!important}
+#gate{
+  position:fixed;inset:0;z-index:50;overflow:auto;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(210,163,73,.25),transparent 45%),
+    linear-gradient(180deg,#e9f3ec 0%,#f8f5ec 42%,#eef6f0 100%);
+  padding:16px 16px 32px;
+}
+.gate-wrap{max-width:460px;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.gate-topbar{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.pill-btn{
+  background:#fff;border:1px solid #c7dfd0;color:var(--g-dark);
+  padding:8px 13px;border-radius:999px;font-weight:800;font-size:.84rem;
+  box-shadow:0 4px 12px rgba(15,76,50,.08);
+}
+.status-dot{display:inline-flex;align-items:center;gap:6px;font-size:.78rem;font-weight:700;color:var(--g-dark)}
+.status-dot::before{content:"";width:8px;height:8px;border-radius:50%;background:#18a957;box-shadow:0 0 0 3px rgba(24,169,87,.2)}
 
-/* Modals (Profile + Share) */
-.modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(10,36,25,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
-.modal-card{width:100%;max-width:410px;background:#fffefa;color:#173b2b;border:1px solid #c9a65d;border-radius:20px;padding:22px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
-.modal-card h2{margin:0 0 6px}
-.modal-card p{margin:0 0 12px;color:#5d7669;font-size:.9rem}
-.modal-card label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 5px}
-.modal-card input{width:100%;padding:11px 13px;border-radius:11px;border:1px solid #bddbc8;font:inherit;background:#f7fbf8}
-.modal-actions{display:flex;gap:8px;margin-top:16px}
-.modal-actions button{flex:1;padding:12px;border-radius:11px;font-weight:800}
-.btn-primary{background:linear-gradient(120deg,#176746,#2d9161);color:#fff;border:0}
-.btn-secondary{background:#f3f7f4;color:#173b2b;border:1px solid #c8dfd1}
+.hero-card{
+  position:relative;text-align:center;
+  background:linear-gradient(165deg,#ffffff 0%,#f5fbf6 65%,#fbf5e4 100%);
+  border:1.5px solid #d4b064;border-radius:26px;padding:18px 16px 16px;
+  box-shadow:0 16px 36px rgba(15,76,50,.12);
+}
+.shield-wrap{
+  width:86px;height:94px;margin:0 auto 8px;
+  background:linear-gradient(155deg,var(--g-dark),var(--g-mid));
+  clip-path:polygon(50% 0%,94% 18%,86% 72%,50% 100%,14% 72%,6% 18%);
+  display:grid;place-items:center;
+  box-shadow:0 10px 24px rgba(15,76,50,.28);
+  position:relative;
+}
+.shield-wrap svg{width:44px;height:44px;fill:none;stroke:var(--gold-1);stroke-width:2}
+.hero-title{
+  margin:0;font-family:'Playfair Display','Noto Serif Devanagari',serif;
+  font-size:1.55rem;line-height:1.15;font-weight:800;
+  background:linear-gradient(180deg,var(--g-dark),var(--g-mid));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.hero-sub-brand{
+  font-weight:800;font-size:1rem;color:var(--gold-3);letter-spacing:1.2px;margin-top:2px;
+}
+.ribbon{
+  display:inline-block;margin-top:10px;
+  background:linear-gradient(90deg,#edd192,#f9ecc8,#e0b65c);
+  color:#4c3308;font-weight:800;font-size:.82rem;
+  padding:6px 16px;border-radius:999px;border:1px solid #c99d43;
+  box-shadow:0 4px 12px rgba(155,109,30,.18);
+}
 
-.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
-.share-link{display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 12px;border-radius:13px;text-decoration:none;font-weight:800;color:#fff}
-.share-wa{background:#1ebe5d}
-.share-tg{background:#229ed9}
-.share-fb{background:#1877f2}
-.share-tw{background:#0f1419}
+/* Daily Quiz Card */
+.daily-card{
+  background:#fff;border:2px solid #cfa54c;border-radius:22px;padding:15px 16px;
+  box-shadow:0 12px 28px rgba(15,76,50,.1);
+}
+.daily-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.daily-badge{
+  background:linear-gradient(135deg,var(--g-dark),var(--g-light));color:#fff;
+  font-size:.78rem;font-weight:800;padding:4px 12px;border-radius:999px;
+}
+.live-pill{background:#e53935;color:#fff;font-size:.72rem;font-weight:800;padding:3px 9px;border-radius:999px}
+.daily-q{margin:0 0 10px;font-weight:800;font-size:1rem;color:var(--ink)}
+.opts-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.o{
+  display:flex;align-items:center;gap:8px;width:100%;padding:10px 11px;
+  border-radius:13px;border:1.5px solid #d4e6da;background:#f9fcf9;
+  color:var(--ink);font-weight:700;font-size:.9rem;text-align:left;
+}
+.o.ok{background:#e3f6ea;border-color:#259a5b;color:#0f5a31}
+.o.no{background:#ffece8;border-color:#dc6b57;color:#8c2718}
+.daily-foot{
+  margin:10px 0 0;padding-top:8px;border-top:1px dashed #d9e6dc;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;
+  font-size:.82rem;font-weight:800;color:var(--g-dark);
+}
 
-/* SPA Navigation Bar */
-.nav-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;background:#fff;border:1px solid #cfe5d7;border-radius:16px;padding:10px 14px;margin-bottom:14px;box-shadow:0 6px 18px rgba(23,75,53,.06)}
+/* 3D CTA Buttons */
+.cta-study{
+  width:100%;padding:15px 18px;border-radius:18px;
+  border:1.5px solid #8fe0b5;
+  background:linear-gradient(180deg,#269d66 0%,#146b44 100%);
+  color:#fff;font-weight:800;font-size:1.05rem;
+  box-shadow:0 6px 0 #0c442a,0 14px 26px rgba(20,107,68,.28);
+}
+.cta-study small{display:block;font-size:.76rem;font-weight:600;opacity:.92}
+.cta-join{
+  display:block;width:100%;padding:14px 18px;border-radius:18px;text-decoration:none;text-align:center;
+  border:1.5px solid #fff0c2;
+  background:linear-gradient(180deg,#f5d68a 0%,#d19f3d 100%);
+  color:#3c2604;font-weight:800;font-size:1.02rem;
+  box-shadow:0 6px 0 #956918,0 14px 24px rgba(155,109,30,.24);
+}
+.cta-join small{display:block;font-size:.76rem;font-weight:700}
+
+/* Share Strip */
+.share-strip{
+  background:#fff;border:1.5px solid #d5e6da;border-radius:18px;padding:12px 14px;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  box-shadow:0 8px 20px rgba(15,76,50,.07);
+}
+.share-strip-text strong{display:block;font-size:.9rem;color:var(--g-dark)}
+.share-strip-text span{font-size:.76rem;color:var(--muted);font-weight:600}
+.share-icons{display:flex;gap:7px;align-items:center}
+.s-btn{
+  width:38px;height:38px;border-radius:12px;display:grid;place-items:center;
+  text-decoration:none;color:#fff;font-weight:800;font-size:.82rem;border:0;
+}
+.s-wa{background:#1ebe5d}.s-tg{background:#229ed9}.s-fb{background:#1877f2}.s-tw{background:#0f1419}
+
+.stats-bar{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:6px;text-align:center;
+  background:linear-gradient(90deg,#f4e4bc,#fff8e4,#f4e4bc);
+  border:1px solid #d4b064;border-radius:14px;padding:9px 8px;
+  font-size:.78rem;font-weight:800;color:#4a3309;
+}
+
+/* Main Sections */
+section{
+  background:rgba(255,255,255,.95);border:1.5px solid var(--line);
+  border-radius:22px;padding:16px;margin-bottom:14px;
+  box-shadow:0 10px 26px rgba(15,76,50,.07);
+}
+section.gold-border{border-color:#d4b064}
+h2{margin:0 0 12px;font-size:1.12rem;color:var(--g-dark);font-weight:800}
+
+.nav-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  background:#fff;border:1.5px solid #c9dfd1;border-radius:16px;padding:10px 14px;margin-bottom:14px;
+}
 .nav-btns{display:flex;gap:8px;flex-wrap:wrap}
-.nav-back{background:#eef7f1;color:#14573a;border:1px solid #b9d9c5;padding:9px 13px;border-radius:11px;font-weight:800}
-.nav-home{background:linear-gradient(120deg,#176746,#2d9161);color:#fff;border:0;padding:9px 13px;border-radius:11px;font-weight:800}
-.nav-title{font-weight:800;color:#14573a;font-size:1rem}
+.nav-back{background:#edf7f1;color:var(--g-dark);border:1px solid #b9d9c5;padding:8px 13px;border-radius:11px;font-weight:800}
+.nav-home{background:linear-gradient(135deg,var(--g-dark),var(--g-light));color:#fff;border:0;padding:8px 13px;border-radius:11px;font-weight:800}
+.nav-title{font-weight:800;color:var(--g-dark)}
+
+#q{
+  width:100%;padding:13px 15px;border-radius:15px;border:1.5px solid #c5dfd0;
+  background:#fff;font-size:.96rem;margin-bottom:12px;box-shadow:0 6px 16px rgba(15,76,50,.05);
+}
+#found a,#list a,.all-card a{
+  display:block;background:#fff;color:var(--ink);text-decoration:none;
+  border-left:4px solid var(--gold-2);border-radius:13px;padding:12px 14px;margin-bottom:8px;
+  box-shadow:0 4px 12px rgba(15,76,50,.06);font-weight:700;
+}
 
 .hub-menu-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.hub-menu-btn{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:16px;border:1px solid #cfe5d7;background:linear-gradient(145deg,#fff,#f5fbf7);color:#14573a;font-weight:800;text-align:left}
+.hub-menu-btn{
+  display:flex;flex-direction:column;align-items:flex-start;gap:4px;
+  padding:15px;border-radius:18px;border:1.5px solid #cfe4d6;
+  background:linear-gradient(155deg,#fff,#f4fbf6);color:var(--g-dark);text-align:left;
+}
+.hub-menu-btn strong{font-size:1rem}
+.hub-menu-btn span{font-size:.78rem;color:var(--muted);font-weight:600}
+.hub-menu-btn.accent-gold{background:linear-gradient(155deg,#fffdf6,#fbf1d3);border-color:#d8b366}
 
-/* Continue & Favorites */
-.continue-box{background:linear-gradient(135deg,#e5f4e9,#f8fcf8 68%,#f7efd9);border-color:#c8e2d0}
-.hub-badge{display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #cfe5d7;color:#176746;font-size:.82rem;font-weight:800}
-a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110deg,#176746,#2d9161);color:#fff;padding:12px 14px;border-radius:12px;font-weight:800}
-.hub-empty{color:#668071;font-size:.9rem}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.g button{
+  display:flex;align-items:center;gap:10px;text-align:left;min-height:60px;padding:11px;
+  border-radius:15px;border:1px solid #cfe5d7;background:linear-gradient(145deg,#fff,#f5fbf7);
+  color:#18553b;font-weight:700;
+}
+.g button:first-child{grid-column:1/-1;background:linear-gradient(135deg,var(--g-dark),var(--g-light));color:#fff;border-color:var(--g-dark)}
+.g button[aria-pressed=true]{border:2px solid var(--gold-2);background:#fff6dc;color:#174c35}
+.g i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#e6f4ea;flex-shrink:0}
+.g svg{width:18px;height:18px;fill:none;stroke:var(--g-dark);stroke-width:1.8}
+.g em{margin-left:auto;font-style:normal;font-size:.82rem;opacity:.85}
+
+.pdf-card{
+  background:#fff;border:1px solid #d3e7d9;border-left:4px solid var(--gold-2);
+  border-radius:14px;padding:12px 14px;box-shadow:0 4px 14px rgba(15,76,50,.06);
+}
+.pdf-card>.pdf-title{display:block;color:#174c35;text-decoration:none;font-weight:800;padding-bottom:8px}
+.pdf-actions{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.read-btn{background:#e6f5eb;color:var(--g-dark);border:1px solid #95cfa9;padding:8px 13px;border-radius:10px;font-weight:800;font-size:.86rem;text-decoration:none}
+.download-link{background:linear-gradient(110deg,var(--g-dark),var(--g-light));color:#fff;padding:8px 13px;border-radius:10px;font-weight:800;font-size:.86rem;text-decoration:none}
+
+.continue-box{background:linear-gradient(135deg,#e6f5eb,#ffffff 62%,#fbf2d9);border-color:#c8e2d0}
+.hub-badge{display:inline-block;margin-bottom:8px;padding:4px 10px;border-radius:999px;background:#fff;border:1px solid #cfe5d7;color:var(--g-dark);font-size:.82rem;font-weight:800}
+a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110deg,var(--g-dark),var(--g-light));color:#fff;padding:12px 14px;border-radius:12px;font-weight:800}
+.hub-empty{color:var(--muted);font-size:.9rem}
 
 .row{display:flex;gap:8px;align-items:stretch;margin-bottom:8px}
 .row>a,.row>.pdf-card{flex:1;min-width:0;margin:0}
 .star{width:48px;border-radius:12px;border:1px solid #dfc98f;background:#fff7e5;color:#76551b;font-size:1.35rem;flex-shrink:0}
 
-#q{width:100%;padding:12px 14px;border-radius:13px;border:1px solid #bddbc8;background:#fff;font:inherit;margin-bottom:10px}
-#found a{display:block;background:#fff;color:#194b35;text-decoration:none;border-left:4px solid #c99a42;border-radius:12px;padding:10px 12px;margin-bottom:6px;font-weight:700}
+/* Modals */
+.modal-backdrop{position:fixed;inset:0;z-index:90;background:rgba(10,36,25,.65);backdrop-filter:blur(4px);display:flex;align-items:center;justify-content:center;padding:18px}
+.modal-card{width:100%;max-width:410px;background:#fffefa;color:var(--ink);border:1.5px solid #c9a65d;border-radius:22px;padding:22px;box-shadow:0 18px 44px rgba(0,0,0,.3)}
+.modal-card h2{margin:0 0 6px}
+.modal-card p{margin:0 0 12px;color:var(--muted);font-size:.9rem}
+.modal-card label{display:block;font-weight:700;font-size:.88rem;margin:10px 0 5px}
+.modal-card input{width:100%;padding:11px 13px;border-radius:11px;border:1px solid #bddbc8;font:inherit;background:#f7fbf8}
+.modal-actions{display:flex;gap:8px;margin-top:16px}
+.modal-actions button{flex:1;padding:12px;border-radius:11px;font-weight:800}
+.btn-primary{background:linear-gradient(120deg,var(--g-dark),var(--g-light));color:#fff;border:0}
+.btn-secondary{background:#f3f7f4;color:var(--ink);border:1px solid #c8dfd1}
+.share-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:10px}
+.share-link{display:flex;align-items:center;justify-content:center;padding:13px 12px;border-radius:13px;text-decoration:none;font-weight:800;color:#fff}
 
-.top-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px}
-.top-bar h1{margin:0;text-align:left;color:#14573a}
-.top-actions{display:flex;gap:8px;flex-wrap:wrap}
-.top-actions a,.top-actions button{padding:9px 12px;border-radius:11px;font-weight:800;text-decoration:none;font-size:.88rem}
-.top-join{background:#fff7e5;color:#76551b;border:1px solid #dfc98f}
-.top-share{background:#176746;color:#fff;border:0}
-.top-profile{background:#fff;color:#176746;border:1px solid #cfe5d7}
-[hidden]{display:none!important}
+/* Bottom Navigation */
+.bottom-nav{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:rgba(255,255,255,.97);border-top:1.5px solid #cfe3d5;
+  display:grid;grid-template-columns:repeat(4,1fr);padding:6px 8px;
+  box-shadow:0 -8px 24px rgba(15,76,50,.09);
+}
+.bottom-nav button{
+  background:none;border:0;color:var(--muted);font-size:.76rem;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;border-radius:12px;
+}
+.bottom-nav button.active{color:var(--g-dark);background:#eaf6ee}
 </style>
 </head>
 <body class="home-gate-active">
 
-<!-- 1. GATE: Daily Question + 3 Buttons -->
+<!-- 1. PREMIUM GATE -->
 <div id="gate">
-  <div class="seal"><svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg></div>
-  <h1>HSSC &amp; SSC PDF HUB BY ANIL</h1>
+  <div class="gate-wrap">
+    <div class="gate-topbar">
+      <button type="button" class="pill-btn" id="gateProfileBtn">👤 प्रोफ़ाइल</button>
+      <span class="status-dot">Online Hub</span>
+    </div>
 
-  <div class="gate-daily">
-    <h2>आज का सवाल</h2>
-    <p id="gdq"></p>
-    <div id="gdo"></div>
-    <p class="dr" id="gdr" role="status"></p>
-  </div>
+    <div class="hero-card">
+      <div class="shield-wrap">
+        <svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>
+      </div>
+      <h1 class="hero-title">HSSC &amp; SSC PDF HUB</h1>
+      <div class="hero-sub-brand">BY ANIL</div>
+      <div class="ribbon">हरियाणा व SSC परीक्षाओं का सर्वश्रेष्ठ स्टडी हब</div>
+    </div>
 
-  <div class="gate-btns">
-    <button id="startStudyBtn" class="btn-start" type="button">▶ Start Study</button>
-    <a class="btn-join" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">Click Here to Join Group</a>
-    <button id="gateShareBtn" class="btn-share" type="button">📤 Share</button>
+    <div class="daily-card">
+      <div class="daily-head">
+        <span class="daily-badge">🎯 आज का सवाल · DAILY QUIZ</span>
+        <span class="live-pill">LIVE</span>
+      </div>
+      <p class="daily-q" id="gdq"></p>
+      <div class="opts-grid" id="gdo"></div>
+      <div class="daily-foot">
+        <span id="gdr" role="status">सही उत्तर चुनकर पढ़ाई शुरू करें!</span>
+        <span>+10 XP</span>
+      </div>
+    </div>
+
+    <button id="startStudyBtn" class="cta-study" type="button">
+      ▶ START STUDY (पढ़ाई शुरू करें)
+      <small>PDFs, नोट्स और CBT टेस्ट्स खोलें</small>
+    </button>
+
+    <a class="cta-join" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">
+      ✈ JOIN TELEGRAM GROUP
+      <small>निःशुल्क PDF, नोट्स व अपडेट्स • छात्र जुड़ें</small>
+    </a>
+
+    <div class="share-strip">
+      <div class="share-strip-text">
+        <strong>SHARE WITH FRIENDS</strong>
+        <span>एक क्लिक में शेयर करें</span>
+      </div>
+      <div class="share-icons">
+        <a class="s-btn s-wa" data-share="wa" href="#" target="_blank" rel="noopener" aria-label="WhatsApp">WA</a>
+        <a class="s-btn s-tg" data-share="tg" href="#" target="_blank" rel="noopener" aria-label="Telegram">TG</a>
+        <a class="s-btn s-fb" data-share="fb" href="#" target="_blank" rel="noopener" aria-label="Facebook">FB</a>
+        <a class="s-btn s-tw" data-share="tw" href="#" target="_blank" rel="noopener" aria-label="Twitter">X</a>
+      </div>
+    </div>
+
+    <div class="stats-bar">
+      <span>📚 PDF Library</span>
+      <span>⏱ CBT Tests</span>
+      <span>⭐ Favorites</span>
+    </div>
   </div>
 </div>
 
-<!-- 2. NAME & AGE POPUP -->
+<!-- 2. PROFILE MODAL -->
 <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileTitle" hidden>
   <div class="modal-card">
     <h2 id="profileTitle">अपना नाम और उम्र दर्ज करें</h2>
@@ -143,16 +360,16 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
   </div>
 </div>
 
-<!-- 3. SHARE APP MODAL -->
+<!-- 3. SHARE MODAL -->
 <div id="shareModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="shareTitle" hidden>
   <div class="modal-card">
     <h2 id="shareTitle">शेयर करें</h2>
     <p>किस ऐप पर शेयर करना है, चुनें:</p>
     <div class="share-grid">
-      <a id="shareWhatsApp" class="share-link share-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
-      <a id="shareTelegram" class="share-link share-tg" href="#" target="_blank" rel="noopener">Telegram</a>
-      <a id="shareFacebook" class="share-link share-fb" href="#" target="_blank" rel="noopener">Facebook</a>
-      <a id="shareTwitter" class="share-link share-tw" href="#" target="_blank" rel="noopener">Twitter / X</a>
+      <a id="shareWhatsApp" class="share-link s-wa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="shareTelegram" class="share-link s-tg" href="#" target="_blank" rel="noopener">Telegram</a>
+      <a id="shareFacebook" class="share-link s-fb" href="#" target="_blank" rel="noopener">Facebook</a>
+      <a id="shareTwitter" class="share-link s-tw" href="#" target="_blank" rel="noopener">Twitter / X</a>
     </div>
     <div class="modal-actions">
       <button type="button" id="copyShareLinkBtn" class="btn-primary">🔗 लिंक कॉपी करें</button>
@@ -161,18 +378,23 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
   </div>
 </div>
 
-<!-- 4. MAIN STUDY HUB (SPA Views) -->
+<!-- 4. MAIN STUDY HUB -->
 <main>
-  <div class="top-bar">
-    <h1>HSSC &amp; SSC PDF HUB BY ANIL</h1>
+  <header class="app-header">
+    <div class="brand-row">
+      <div class="brand-mini-seal">A</div>
+      <div>
+        <h1 class="brand-title">HSSC &amp; SSC PDF HUB BY ANIL</h1>
+        <div class="brand-sub">हरियाणा व SSC स्टडी पोर्टल</div>
+      </div>
+    </div>
     <div class="top-actions">
       <button id="editProfileBtn" class="top-profile" type="button">👤 प्रोफ़ाइल</button>
-      <a class="top-join" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">Telegram Group</a>
+      <a class="top-join" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">Telegram</a>
       <button id="mainShareBtn" class="top-share" type="button">📤 Share</button>
     </div>
-  </div>
+  </header>
 
-  <!-- Sub-page Navigation Bar (shown on inner pages) -->
   <div class="nav-bar" id="subNavBar" hidden>
     <span class="nav-title" id="subNavTitle">पेज</span>
     <div class="nav-btns">
@@ -181,9 +403,8 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
     </div>
   </div>
 
-  <!-- VIEW: HOME -->
   <div id="view-home">
-    <input id="q" type="search" placeholder="फ़ाइल का नाम खोजें" aria-label="फ़ाइल खोजें">
+    <input id="q" type="search" placeholder="फ़ाइल का नाम खोजें..." aria-label="फ़ाइल खोजें">
     <div id="found"></div>
 
     <section class="continue-box" id="continueSection">
@@ -193,25 +414,24 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
       <div id="hubContinueEmpty" class="hub-empty">अभी कोई पिछली पढ़ाई सेव नहीं है। कोई PDF या CBT टेस्ट खोलें।</div>
     </section>
 
+    <section class="gold-border">
+      <h2>🧭 मुख्य स्टडी सेक्शन (नया पेज खुलेगा)</h2>
+      <div class="hub-menu-grid">
+        <button type="button" class="hub-menu-btn" data-open-view="pdf-topics"><strong>📄 PDF Library</strong><span>Topic-wise Notes</span></button>
+        <button type="button" class="hub-menu-btn accent-gold" data-open-view="test-topics"><strong>🧩 Online CBT Tests</strong><span>Mock Exams &amp; Quiz</span></button>
+        <button type="button" class="hub-menu-btn" data-open-view="all-html"><strong>📋 All HTML Tests</strong><span>Full Test List</span></button>
+        <button type="button" class="hub-menu-btn" data-open-view="all-pdf"><strong>📚 All PDFs</strong><span>Complete Material</span></button>
+      </div>
+    </section>
+
     <section id="favSection">
       <h2>⭐ My Favorites</h2>
       <div id="favList"></div>
     </section>
-
-    <section>
-      <h2>🧭 सेक्शन चुनें (नया पेज खुलेगा)</h2>
-      <div class="hub-menu-grid">
-        <button type="button" class="hub-menu-btn" data-open-view="pdf-topics">📄 PDF Library (Topic-wise) <span>→</span></button>
-        <button type="button" class="hub-menu-btn" data-open-view="test-topics">🧩 Online CBT Tests <span>→</span></button>
-        <button type="button" class="hub-menu-btn" data-open-view="all-html">📋 All HTML / CBT Tests <span>→</span></button>
-        <button type="button" class="hub-menu-btn" data-open-view="all-pdf">📚 All PDFs <span>→</span></button>
-      </div>
-    </section>
   </div>
 
-  <!-- VIEW: PDF TOPICS -->
   <div id="view-pdf-topics" hidden>
-    <section id="pdfSection">
+    <section>
       <h2>📄 PDF Library (Topic-wise)</h2>
       <div class="g" id="pdf"></div>
       <h3 id="pdfTopicHead" style="margin:14px 0 8px;color:#174c35;font-size:1rem">ऊपर से PDF का टॉपिक चुनें</h3>
@@ -219,9 +439,8 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
     </section>
   </div>
 
-  <!-- VIEW: TEST TOPICS -->
   <div id="view-test-topics" hidden>
-    <section class="t" id="testSection">
+    <section class="gold-border">
       <h2>🧩 Online CBT Tests (Topic-wise)</h2>
       <div class="g" id="test"></div>
       <h3 id="testTopicHead" style="margin:14px 0 8px;color:#174c35;font-size:1rem">ऊपर से HTML / CBT का टॉपिक चुनें</h3>
@@ -229,413 +448,240 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
     </section>
   </div>
 
-  <!-- VIEW: ALL HTML -->
   <div id="view-all-html" hidden>
-    <section id="allHtmlSection">
-      <h2>📋 All HTML / CBT Tests</h2>
-      <div id="allHtmlList" class="all-card"></div>
-    </section>
+    <section><h2>📋 All HTML / CBT Tests</h2><div id="allHtmlList" class="all-card"></div></section>
   </div>
 
-  <!-- VIEW: ALL PDF -->
   <div id="view-all-pdf" hidden>
-    <section id="allPdfSection">
-      <h2>📚 All PDFs</h2>
-      <div id="allPdfList" class="all-card"></div>
-    </section>
+    <section><h2>📚 All PDFs</h2><div id="allPdfList" class="all-card"></div></section>
   </div>
 </main>
 
+<nav class="bottom-nav" aria-label="Bottom Navigation">
+  <button type="button" class="active" data-nav="home">🏠<span>Home</span></button>
+  <button type="button" data-nav="pdf-topics">📄<span>PDFs</span></button>
+  <button type="button" data-nav="test-topics">🧩<span>CBT Quiz</span></button>
+  <button type="button" data-nav="home-fav">⭐<span>Saved</span></button>
+</nav>
+
 <script>
 const BRAND = 'HSSC & SSC PDF HUB BY ANIL';
-const KEYS = {
-  last: 'hssh_last_read',
-  tests: 'hssh_test_history',
-  profile: 'hssh_student_profile',
-  favs: 'favs'
-};
-function readJSON(k, fb){ try{ return JSON.parse(localStorage.getItem(k)) ?? fb; }catch(e){ return fb; } }
-function writeJSON(k, v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+const KEYS = { last:'hssh_last_read', tests:'hssh_test_history', profile:'hssh_student_profile', favs:'favs' };
+const readJSON = (k,fb) => { try{ return JSON.parse(localStorage.getItem(k)) ?? fb; }catch(e){ return fb; } };
+const writeJSON = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
 
-let items = [];
-let favs = readJSON(KEYS.favs, []);
-let chosenPdfTopic = null;
-let chosenTestTopic = null;
-let failed = false;
-
-// SPA View Stack Navigation
+let items = [], favs = readJSON(KEYS.favs, []), chosenPdfTopic = null, chosenTestTopic = null, failed = false;
 const viewMeta = {
-  'home': 'होम पेज',
-  'pdf-topics': 'PDF Library (Topic-wise)',
-  'test-topics': 'Online CBT Tests (Topic-wise)',
-  'all-html': 'All HTML / CBT Tests',
-  'all-pdf': 'All PDFs'
+  'home':'होम पेज', 'pdf-topics':'PDF Library (Topic-wise)',
+  'test-topics':'Online CBT Tests (Topic-wise)', 'all-html':'All HTML / CBT Tests', 'all-pdf':'All PDFs'
 };
 let navStack = ['home'];
 
+function syncBottomNav(view){
+  document.querySelectorAll('.bottom-nav button').forEach(b => b.classList.toggle('active', b.dataset.nav === view));
+}
 function renderView(){
-  const current = navStack[navStack.length - 1] || 'home';
-  Object.keys(viewMeta).forEach(v => {
-    const el = document.getElementById('view-' + v);
-    if(el) el.hidden = (v !== current);
-  });
-  const subBar = document.getElementById('subNavBar');
-  const subTitle = document.getElementById('subNavTitle');
-  if(current === 'home'){
-    subBar.hidden = true;
-  } else {
-    subBar.hidden = false;
-    subTitle.textContent = viewMeta[current] || current;
-  }
-  window.scrollTo({ top: 0, behavior: 'instant' });
+  const cur = navStack[navStack.length - 1] || 'home';
+  Object.keys(viewMeta).forEach(v => { const el = document.getElementById('view-' + v); if(el) el.hidden = (v !== cur); });
+  const bar = document.getElementById('subNavBar');
+  bar.hidden = (cur === 'home');
+  if(!bar.hidden) document.getElementById('subNavTitle').textContent = viewMeta[cur];
+  syncBottomNav(cur);
+  window.scrollTo({ top:0, behavior:'instant' });
 }
+function openView(v){ if(viewMeta[v]){ if(navStack[navStack.length-1] !== v) navStack.push(v); renderView(); } }
+function goBackView(){ navStack = navStack.length > 1 ? navStack.slice(0,-1) : ['home']; renderView(); }
+function goHomeView(){ navStack = ['home']; renderView(); }
 
-function openView(viewName){
-  if(!viewMeta[viewName]) return;
-  if(navStack[navStack.length - 1] !== viewName){
-    navStack.push(viewName);
-  }
-  renderView();
-}
-
-function goBackView(){
-  if(navStack.length > 1){
-    navStack.pop();
-  } else {
-    navStack = ['home'];
-  }
-  renderView();
-}
-
-function goHomeView(){
-  navStack = ['home'];
-  renderView();
-}
-
-document.querySelectorAll('[data-open-view]').forEach(btn => {
-  btn.addEventListener('click', () => openView(btn.dataset.openView));
-});
+document.querySelectorAll('[data-open-view]').forEach(b => b.addEventListener('click', () => openView(b.dataset.openView)));
 document.getElementById('goBackBtn').addEventListener('click', goBackView);
 document.getElementById('goHomeBtn').addEventListener('click', goHomeView);
+document.querySelectorAll('.bottom-nav button').forEach(b => b.addEventListener('click', () => {
+  if(b.dataset.nav === 'home-fav'){ goHomeView(); document.getElementById('favSection')?.scrollIntoView({behavior:'smooth'}); syncBottomNav('home-fav'); }
+  else openView(b.dataset.nav);
+}));
 
 const topics = {
-  pdf: ['All PDFs','Haryana GK','Current Affairs','Maths','Science','Handwritten Notes','Previous Papers','History','Geography','English','Hindi','Computer','Other'],
-  test: ['All Tests','Haryana Police Mock','Group D Mock','HSSC CET','SSC Practice','Haryana GK Quiz','Maths CBT','Science CBT','History','Geography','English','Hindi','Computer','Other']
+  pdf:['All PDFs','Haryana GK','Current Affairs','Maths','Science','Handwritten Notes','Previous Papers','History','Geography','English','Hindi','Computer','Other'],
+  test:['All Tests','Haryana Police Mock','Group D Mock','HSSC CET','SSC Practice','Haryana GK Quiz','Maths CBT','Science CBT','History','Geography','English','Hindi','Computer','Other']
 };
-
-function itemHref(x){
-  return x.type === 'pdf'
-    ? 'reader.html?file=' + encodeURIComponent(x.url) + '&title=' + encodeURIComponent(x.title)
-    : x.url;
-}
-
+const itemHref = x => x.type === 'pdf' ? 'reader.html?file=' + encodeURIComponent(x.url) + '&title=' + encodeURIComponent(x.title) : x.url;
 function recordOpen(x){
-  writeJSON(KEYS.last, { type: x.type === 'pdf' ? 'pdf' : 'html', title: x.title, url: x.url, at: Date.now() });
-  if(x.type !== 'pdf'){
-    const h = readJSON(KEYS.tests, []);
-    h.unshift({ title: x.title, url: x.url, at: Date.now() });
-    writeJSON(KEYS.tests, h.slice(0, 30));
-  }
+  writeJSON(KEYS.last, { type:x.type==='pdf'?'pdf':'html', title:x.title, url:x.url, at:Date.now() });
+  if(x.type !== 'pdf'){ const h = readJSON(KEYS.tests, []); h.unshift({title:x.title,url:x.url,at:Date.now()}); writeJSON(KEYS.tests, h.slice(0,30)); }
   renderContinue();
 }
-
 function topicOf(x){
-  const n = (x.title || '').toLowerCase(), has = r => r.test(n), test = x.type !== 'pdf';
-  if(test && has(/police|पुलिस/)) return 'Haryana Police Mock';
-  if(test && has(/group.?d|ग्रुप.?डी/)) return 'Group D Mock';
-  if(test && has(/\bcet\b/)) return 'HSSC CET';
-  if(test && has(/\bssc\b/)) return 'SSC Practice';
-  if(!test && has(/current|करंट/)) return 'Current Affairs';
-  if(!test && has(/handwritten|हस्तलिखित/)) return 'Handwritten Notes';
-  if(!test && has(/previous|pyq|पिछले/)) return 'Previous Papers';
-  if(has(/math|गणित/)) return test ? 'Maths CBT' : 'Maths';
-  if(has(/science|विज्ञान/)) return test ? 'Science CBT' : 'Science';
-  if(has(/हरियाणा|haryana|\bhr\b/)) return test ? 'Haryana GK Quiz' : 'Haryana GK';
-  if(has(/history|इतिहास/)) return 'History';
-  if(has(/geography|भूगोल|भौगोलिक/)) return 'Geography';
-  if(has(/computer|कंप्यूटर|कम्प्यूटर/)) return 'Computer';
-  if(has(/english|अंग्रेज|idiom|synonym|antonym|one word/)) return 'English';
-  if(has(/hindi|हिंदी|हिन्दी/)) return 'Hindi';
-  return 'Other';
+  const n=(x.title||'').toLowerCase(), has=r=>r.test(n), test=x.type!=='pdf';
+  if(test&&has(/police|पुलिस/))return'Haryana Police Mock';
+  if(test&&has(/group.?d|ग्रुप.?डी/))return'Group D Mock';
+  if(test&&has(/\bcet\b/))return'HSSC CET';
+  if(test&&has(/\bssc\b/))return'SSC Practice';
+  if(!test&&has(/current|करंट/))return'Current Affairs';
+  if(!test&&has(/handwritten|हस्तलिखित/))return'Handwritten Notes';
+  if(!test&&has(/previous|pyq|पिछले/))return'Previous Papers';
+  if(has(/math|गणित/))return test?'Maths CBT':'Maths';
+  if(has(/science|विज्ञान/))return test?'Science CBT':'Science';
+  if(has(/हरियाणा|haryana|\bhr\b/))return test?'Haryana GK Quiz':'Haryana GK';
+  if(has(/history|इतिहास/))return'History';
+  if(has(/geography|भूगोल|भौगोलिक/))return'Geography';
+  if(has(/computer|कंप्यूटर|कम्प्यूटर/))return'Computer';
+  if(has(/english|अंग्रेज|idiom|synonym|antonym|one word/))return'English';
+  if(has(/hindi|हिंदी|हिन्दी/))return'Hindi';
+  return'Other';
 }
-
 const isFav = url => favs.some(f => f.url === url);
 function toggleFav(item){
   favs = isFav(item.url) ? favs.filter(f => f.url !== item.url) : [...favs, item];
-  writeJSON(KEYS.favs, favs);
-  renderFavorites();
-  renderTopicLists();
-  renderAllSections();
+  writeJSON(KEYS.favs, favs); renderFavorites(); renderTopicLists(); renderAllSections();
 }
-
 function buildItemRow(x){
-  const row = document.createElement('div');
-  row.className = 'row';
-  const href = itemHref(x);
-
+  const row = document.createElement('div'); row.className = 'row'; const href = itemHref(x);
   if(x.type === 'pdf'){
-    const card = document.createElement('div');
-    card.className = 'pdf-card';
-    const a = document.createElement('a');
-    a.className = 'pdf-title';
-    a.href = href;
-    a.textContent = x.title;
-    a.addEventListener('click', () => recordOpen(x));
-
-    const actions = document.createElement('div');
-    actions.className = 'pdf-actions';
-
-    const readBtn = document.createElement('a');
-    readBtn.className = 'read-btn';
-    readBtn.href = href;
-    readBtn.textContent = '▶ Read Online';
-    readBtn.addEventListener('click', () => recordOpen(x));
-
-    const dl = document.createElement('a');
-    dl.className = 'download-link';
-    dl.href = x.url;
-    dl.textContent = '⬇ डाउनलोड';
-    dl.setAttribute('download', '');
-    dl.setAttribute('target', '_blank');
-    dl.setAttribute('rel', 'noopener');
-    actions.append(readBtn, dl);
-    card.append(a, actions);
-    row.append(card);
+    const card = document.createElement('div'); card.className = 'pdf-card';
+    const a = document.createElement('a'); a.className = 'pdf-title'; a.href = href; a.textContent = x.title; a.addEventListener('click', () => recordOpen(x));
+    const actions = document.createElement('div'); actions.className = 'pdf-actions';
+    const readBtn = document.createElement('a'); readBtn.className = 'read-btn'; readBtn.href = href; readBtn.textContent = '▶ Read Online'; readBtn.addEventListener('click', () => recordOpen(x));
+    const dl = document.createElement('a'); dl.className = 'download-link'; dl.href = x.url; dl.textContent = '⬇ डाउनलोड'; dl.setAttribute('download',''); dl.setAttribute('target','_blank'); dl.setAttribute('rel','noopener');
+    actions.append(readBtn, dl); card.append(a, actions); row.append(card);
   } else {
-    const a = document.createElement('a');
-    a.href = href;
-    a.textContent = x.title;
-    a.style.margin = '0';
-    a.style.flex = '1';
-    a.addEventListener('click', () => recordOpen(x));
-    row.append(a);
+    const a = document.createElement('a'); a.href = href; a.textContent = x.title; a.style.margin='0'; a.style.flex='1'; a.addEventListener('click', () => recordOpen(x)); row.append(a);
   }
-
-  const star = document.createElement('button');
-  star.className = 'star';
-  star.type = 'button';
-  star.setAttribute('aria-label', 'पसंदीदा');
-  star.textContent = isFav(href) ? '★' : '☆';
-  star.addEventListener('click', () => toggleFav({ url: href, title: x.title, type: x.type || 'html' }));
-  row.append(star);
-  return row;
+  const star = document.createElement('button'); star.className='star'; star.type='button'; star.textContent = isFav(href)?'★':'☆';
+  star.addEventListener('click', () => toggleFav({url:href,title:x.title,type:x.type||'html'}));
+  row.append(star); return row;
 }
-
 function renderContinue(){
-  const prof = readJSON(KEYS.profile, null);
-  const badge = document.getElementById('studentProfileBadge');
-  if(prof && prof.name){
-    badge.textContent = '👤 ' + prof.name + (prof.age ? ' · उम्र: ' + prof.age + ' वर्ष' : '');
-    badge.hidden = false;
-  } else {
-    badge.hidden = true;
-  }
-  const last = readJSON(KEYS.last, null);
-  const linkEl = document.getElementById('hubContinue');
-  const emptyEl = document.getElementById('hubContinueEmpty');
-  if(last && last.url){
-    linkEl.href = last.type === 'pdf'
-      ? ('reader.html?file=' + encodeURIComponent(last.url) + '&title=' + encodeURIComponent(last.title || 'PDF') + '&resume=1')
-      : last.url;
-    linkEl.textContent = '▶ Continue Reading: ' + (last.title || 'Study');
-    linkEl.hidden = false;
-    emptyEl.hidden = true;
-  } else {
-    linkEl.hidden = true;
-    emptyEl.hidden = false;
-  }
+  const prof = readJSON(KEYS.profile, null), badge = document.getElementById('studentProfileBadge');
+  if(prof?.name){ badge.textContent = '👤 ' + prof.name + (prof.age?' · उम्र: '+prof.age+' वर्ष':''); badge.hidden=false; } else badge.hidden=true;
+  const last = readJSON(KEYS.last, null), linkEl = document.getElementById('hubContinue'), emptyEl = document.getElementById('hubContinueEmpty');
+  if(last?.url){
+    linkEl.href = last.type==='pdf' ? ('reader.html?file='+encodeURIComponent(last.url)+'&title='+encodeURIComponent(last.title||'PDF')+'&resume=1') : last.url;
+    linkEl.textContent = '▶ Continue Reading: ' + (last.title||'Study'); linkEl.hidden=false; emptyEl.hidden=true;
+  } else { linkEl.hidden=true; emptyEl.hidden=false; }
 }
-
 function renderFavorites(){
-  const box = document.getElementById('favList');
-  box.textContent = '';
-  if(!favs.length){
-    box.innerHTML = '<div class="hub-empty">अभी कोई फ़ाइल Favorite नहीं है। किसी भी PDF या HTML के आगे ☆ दबाएँ।</div>';
-    return;
-  }
+  const box = document.getElementById('favList'); box.textContent='';
+  if(!favs.length){ box.innerHTML='<div class="hub-empty">अभी कोई फ़ाइल Favorite नहीं है।</div>'; return; }
   favs.forEach(f => {
-    const row = document.createElement('div');
-    row.className = 'row';
-    const a = document.createElement('a');
-    a.href = f.url;
-    a.textContent = (f.type === 'pdf' ? '📄 ' : '🧩 ') + f.title;
-    a.style.margin = '0';
-    a.style.flex = '1';
-    const star = document.createElement('button');
-    star.className = 'star';
-    star.type = 'button';
-    star.textContent = '★';
-    star.addEventListener('click', () => toggleFav(f));
-    row.append(a, star);
-    box.append(row);
+    const row = document.createElement('div'); row.className='row';
+    const a = document.createElement('a'); a.href=f.url; a.textContent=(f.type==='pdf'?'📄 ':'🧩 ')+f.title; a.style.margin='0'; a.style.flex='1';
+    const star = document.createElement('button'); star.className='star'; star.type='button'; star.textContent='★'; star.addEventListener('click',()=>toggleFav(f));
+    row.append(a,star); box.append(row);
   });
 }
-
 function renderTopicLists(){
-  const pdfBox = document.getElementById('list');
-  const testBox = document.getElementById('testList');
-  const pdfHead = document.getElementById('pdfTopicHead');
-  const testHead = document.getElementById('testTopicHead');
-
   if(chosenPdfTopic){
-    const arr = items.filter(x => x.kind === 'pdf' && (chosenPdfTopic.startsWith('All') || x.topic === chosenPdfTopic));
-    pdfHead.textContent = chosenPdfTopic + ' (' + arr.length + ')';
-    pdfBox.textContent = '';
-    if(!arr.length) pdfBox.innerHTML = '<div class="hub-empty">' + (failed ? 'सूची नहीं खुली।' : 'इस टॉपिक में अभी कोई PDF नहीं है।') + '</div>';
-    arr.forEach(x => pdfBox.append(buildItemRow(x)));
+    const arr = items.filter(x => x.kind==='pdf' && (chosenPdfTopic.startsWith('All') || x.topic===chosenPdfTopic));
+    document.getElementById('pdfTopicHead').textContent = chosenPdfTopic + ' (' + arr.length + ')';
+    const b = document.getElementById('list'); b.textContent='';
+    if(!arr.length) b.innerHTML='<div class="hub-empty">'+(failed?'सूची नहीं खुली।':'इस टॉपिक में अभी कोई PDF नहीं है।')+'</div>';
+    arr.forEach(x => b.append(buildItemRow(x)));
   }
-
   if(chosenTestTopic){
-    const arr = items.filter(x => x.kind === 'test' && (chosenTestTopic.startsWith('All') || x.topic === chosenTestTopic));
-    testHead.textContent = chosenTestTopic + ' (' + arr.length + ')';
-    testBox.textContent = '';
-    if(!arr.length) testBox.innerHTML = '<div class="hub-empty">' + (failed ? 'सूची नहीं खुली।' : 'इस टॉपिक में अभी कोई HTML/CBT नहीं है।') + '</div>';
-    arr.forEach(x => testBox.append(buildItemRow(x)));
+    const arr = items.filter(x => x.kind==='test' && (chosenTestTopic.startsWith('All') || x.topic===chosenTestTopic));
+    document.getElementById('testTopicHead').textContent = chosenTestTopic + ' (' + arr.length + ')';
+    const b = document.getElementById('testList'); b.textContent='';
+    if(!arr.length) b.innerHTML='<div class="hub-empty">'+(failed?'सूची नहीं खुली।':'इस टॉपिक में अभी कोई HTML/CBT नहीं है।')+'</div>';
+    arr.forEach(x => b.append(buildItemRow(x)));
   }
 }
-
 function renderAllSections(){
-  const allHtmlBox = document.getElementById('allHtmlList');
-  const allPdfBox = document.getElementById('allPdfList');
-  allHtmlBox.textContent = '';
-  allPdfBox.textContent = '';
-
-  const htmlItems = items.filter(x => x.kind === 'test');
-  const pdfItems = items.filter(x => x.kind === 'pdf');
-
-  if(!htmlItems.length) allHtmlBox.innerHTML = '<div class="hub-empty">अभी कोई HTML / CBT फ़ाइल उपलब्ध नहीं है।</div>';
-  htmlItems.forEach(x => allHtmlBox.append(buildItemRow(x)));
-
-  if(!pdfItems.length) allPdfBox.innerHTML = '<div class="hub-empty">अभी कोई PDF फ़ाइल उपलब्ध नहीं है।</div>';
-  pdfItems.forEach(x => allPdfBox.append(buildItemRow(x)));
+  const hBox = document.getElementById('allHtmlList'), pBox = document.getElementById('allPdfList');
+  hBox.textContent=''; pBox.textContent='';
+  const hs = items.filter(x=>x.kind==='test'), ps = items.filter(x=>x.kind==='pdf');
+  if(!hs.length) hBox.innerHTML='<div class="hub-empty">अभी कोई HTML / CBT फ़ाइल उपलब्ध नहीं है।</div>';
+  hs.forEach(x => hBox.append(buildItemRow(x)));
+  if(!ps.length) pBox.innerHTML='<div class="hub-empty">अभी कोई PDF फ़ाइल उपलब्ध नहीं है।</div>';
+  ps.forEach(x => pBox.append(buildItemRow(x)));
 }
 
-// Topic Buttons
 const iconPath = 'M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1z';
 for(const kind of ['pdf','test']){
   topics[kind].forEach(t => {
-    const b = document.createElement('button');
-    b.type = 'button';
-    b.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="' + iconPath + '"/></svg></i>';
-    b.append(t);
-    const em = document.createElement('em');
-    b.append(em);
-    b.dataset.kind = kind;
-    b.dataset.topic = t;
+    const b = document.createElement('button'); b.type='button';
+    b.innerHTML = '<i><svg viewBox="0 0 24 24"><path d="'+iconPath+'"/></svg></i>'; b.append(t);
+    const em = document.createElement('em'); b.append(em);
+    b.dataset.kind=kind; b.dataset.topic=t;
     b.onclick = () => {
-      document.querySelectorAll('#pdf button, #test button').forEach(o => {
-        if(o.dataset.kind === kind) o.setAttribute('aria-pressed', o === b);
-      });
-      if(kind === 'pdf') chosenPdfTopic = t; else chosenTestTopic = t;
+      document.querySelectorAll('#pdf button,#test button').forEach(o => { if(o.dataset.kind===kind) o.setAttribute('aria-pressed', o===b); });
+      if(kind==='pdf') chosenPdfTopic=t; else chosenTestTopic=t;
       renderTopicLists();
     };
     document.getElementById(kind).append(b);
   });
 }
 
-// Gate & Profile Popup
-const gate = document.getElementById('gate');
-const profileModal = document.getElementById('profileModal');
-const profileForm = document.getElementById('profileForm');
-
-function openMainHub(){
-  document.body.classList.remove('home-gate-active');
-  gate.hidden = true;
-  goHomeView();
-  renderContinue();
-  renderFavorites();
-  renderAllSections();
-}
-
-document.getElementById('startStudyBtn').addEventListener('click', () => {
-  const saved = readJSON(KEYS.profile, null);
-  if(saved && saved.name && saved.age){
-    openMainHub();
-  } else {
-    document.getElementById('studentName').value = saved?.name || '';
-    document.getElementById('studentAge').value = saved?.age || '';
-    profileModal.hidden = false;
-    document.getElementById('studentName').focus();
-  }
-});
-
-document.getElementById('editProfileBtn').addEventListener('click', () => {
-  const saved = readJSON(KEYS.profile, null);
-  document.getElementById('studentName').value = saved?.name || '';
-  document.getElementById('studentAge').value = saved?.age || '';
+// Profile & Gate
+const gate = document.getElementById('gate'), profileModal = document.getElementById('profileModal');
+function openMainHub(){ document.body.classList.remove('home-gate-active'); gate.hidden=true; goHomeView(); renderContinue(); renderFavorites(); renderAllSections(); }
+function openProfileModal(){
+  const s = readJSON(KEYS.profile, null);
+  document.getElementById('studentName').value = s?.name || '';
+  document.getElementById('studentAge').value = s?.age || '';
   profileModal.hidden = false;
-  document.getElementById('studentName').focus();
+}
+document.getElementById('startStudyBtn').addEventListener('click', () => {
+  const s = readJSON(KEYS.profile, null);
+  if(s?.name && s?.age) openMainHub(); else openProfileModal();
 });
-
-document.getElementById('cancelProfileBtn').addEventListener('click', () => {
-  profileModal.hidden = true;
-});
-
-profileForm.addEventListener('submit', e => {
+document.getElementById('gateProfileBtn').addEventListener('click', openProfileModal);
+document.getElementById('editProfileBtn').addEventListener('click', openProfileModal);
+document.getElementById('cancelProfileBtn').addEventListener('click', () => profileModal.hidden = true);
+document.getElementById('profileForm').addEventListener('submit', e => {
   e.preventDefault();
-  const name = document.getElementById('studentName').value.trim();
-  const age = String(document.getElementById('studentAge').value || '').trim();
+  const name = document.getElementById('studentName').value.trim(), age = String(document.getElementById('studentAge').value||'').trim();
   if(!name || !age) return;
-  writeJSON(KEYS.profile, { name, age });
-  profileModal.hidden = true;
-  openMainHub();
+  writeJSON(KEYS.profile, {name,age}); profileModal.hidden = true; openMainHub();
 });
 
-// Share Modal with WhatsApp, Telegram, Facebook, Twitter/X
+// Share links
 const shareModal = document.getElementById('shareModal');
-function openShareModal(){
+function applyShareLinks(){
   const url = location.href.split(/[?#]/)[0];
   const text = BRAND + ' — PDFs और Online CBT Tests यहाँ पढ़ें: ';
-  const eu = encodeURIComponent(url);
-  const et = encodeURIComponent(text + url);
-  const eTitle = encodeURIComponent(text);
-
-  document.getElementById('shareWhatsApp').href = 'https://api.whatsapp.com/send?text=' + et;
-  document.getElementById('shareTelegram').href = 'https://t.me/share/url?url=' + eu + '&text=' + eTitle;
-  document.getElementById('shareFacebook').href = 'https://www.facebook.com/sharer/sharer.php?u=' + eu;
-  document.getElementById('shareTwitter').href = 'https://twitter.com/intent/tweet?url=' + eu + '&text=' + eTitle;
-
-  shareModal.hidden = false;
+  const eu = encodeURIComponent(url), et = encodeURIComponent(text + url), eTitle = encodeURIComponent(text);
+  const map = {
+    wa:'https://api.whatsapp.com/send?text=' + et,
+    tg:'https://t.me/share/url?url=' + eu + '&text=' + eTitle,
+    fb:'https://www.facebook.com/sharer/sharer.php?u=' + eu,
+    tw:'https://twitter.com/intent/tweet?url=' + eu + '&text=' + eTitle
+  };
+  document.querySelectorAll('[data-share]').forEach(a => a.href = map[a.dataset.share] || url);
+  document.getElementById('shareWhatsApp').href = map.wa;
+  document.getElementById('shareTelegram').href = map.tg;
+  document.getElementById('shareFacebook').href = map.fb;
+  document.getElementById('shareTwitter').href = map.tw;
 }
-
-document.getElementById('gateShareBtn').addEventListener('click', openShareModal);
+applyShareLinks();
+const openShareModal = () => { applyShareLinks(); shareModal.hidden = false; };
 document.getElementById('mainShareBtn').addEventListener('click', openShareModal);
-document.getElementById('closeShareModalBtn').addEventListener('click', () => { shareModal.hidden = true; });
+document.getElementById('closeShareModalBtn').addEventListener('click', () => shareModal.hidden = true);
 shareModal.addEventListener('click', e => { if(e.target === shareModal) shareModal.hidden = true; });
 document.getElementById('copyShareLinkBtn').addEventListener('click', () => {
   const url = location.href.split(/[?#]/)[0];
-  navigator.clipboard?.writeText(url).catch(() => {});
-  alert('लिंक कॉपी हो गया: ' + url);
+  navigator.clipboard?.writeText(url).catch(()=>{}); alert('लिंक कॉपी हो गया: ' + url);
 });
 
 // Daily Question
 const bank = [
+  ['हरियाणा विधानसभा में कुल कितनी सीटें हैं?','90','70','81','117'],
   ['1857 की क्रांति के नेता राव तुलाराम का निधन कहाँ हुआ?','काबुल','तेहरान','कंधार','रेवाड़ी'],
   ['1857 का प्रसिद्ध नसीबपुर युद्ध स्थल वर्तमान में किस जिले में है?','महेंद्रगढ़','रेवाड़ी','झज्जर','भिवानी'],
   ['आयरिश शासक जॉर्ज थॉमस की राजधानी कहाँ थी?','हांसी','हिसार','महम','जींद'],
-  ['1672 का सतनामी विद्रोह किस क्षेत्र से शुरू हुआ?','नारनौल','कैथल','थानेसर','पलवल'],
-  ['1739 के करनाल युद्ध में नादिरशाह ने किसे हराया?','मुहम्मद शाह','अहमद शाह','शाह आलम द्वितीय','बहादुर शाह प्रथम'],
-  ['“हरियाणा केसरी” के नाम से कौन प्रसिद्ध हैं?','पंडित नेकीराम शर्मा','पंडित श्रीराम शर्मा','सर छोटूराम','लाला मुरलीधर'],
-  ['1966 के पंजाब सीमा आयोग के अध्यक्ष कौन थे?','जे. सी. शाह','सरदार हुकम सिंह','फ़ज़ल अली','एस. के. दर'],
-  ['गठन के समय हरियाणा में कितने जिले थे?','7','9','11','12'],
-  ['राखीगढ़ी किस जिले में है?','हिसार','जींद','फतेहाबाद','भिवानी'],
-  ['हरियाणा विधानसभा में कुल कितनी सीटें हैं?','90','81','117','70']
+  ['राखीगढ़ी किस जिले में है?','हिसार','जींद','फतेहाबाद','भिवानी']
 ];
-const now = new Date();
-const day = Math.floor((now - now.getTimezoneOffset() * 60000) / 86400000);
-const qRow = bank[day % bank.length];
-const opts = qRow.slice(1), k = day % 4, ordered = [...opts.slice(k), ...opts.slice(0, k)];
+const now = new Date(), day = Math.floor((now - now.getTimezoneOffset()*60000)/86400000);
+const qRow = bank[day % bank.length], opts = qRow.slice(1), k = day % 4, ordered = [...opts.slice(k), ...opts.slice(0,k)];
 document.getElementById('gdq').textContent = qRow[0];
-const gdo = document.getElementById('gdo'), gdr = document.getElementById('gdr');
-ordered.forEach(text => {
-  const b = document.createElement('button');
-  b.type = 'button';
-  b.className = 'o';
-  b.textContent = text;
+const gdo = document.getElementById('gdo'), gdr = document.getElementById('gdr'), letters = ['A','B','C','D'];
+ordered.forEach((text, i) => {
+  const b = document.createElement('button'); b.type='button'; b.className='o';
+  b.innerHTML = '<strong>' + letters[i] + '.</strong> <span>' + text + '</span>';
   b.onclick = () => {
-    gdo.querySelectorAll('.o').forEach(o => { o.disabled = true; if(o.textContent === qRow[1]) o.classList.add('ok'); });
-    if(text !== qRow[1]) b.classList.add('no');
-    gdr.textContent = text === qRow[1] ? 'सही जवाब!' : 'सही जवाब: ' + qRow[1];
+    gdo.querySelectorAll('.o').forEach(o => { o.disabled=true; if(o.querySelector('span').textContent===qRow[1]) o.classList.add('ok'); });
+    if(text!==qRow[1]) b.classList.add('no');
+    gdr.textContent = text===qRow[1] ? 'सही जवाब! +10 XP' : 'सही जवाब: ' + qRow[1];
   };
   gdo.append(b);
 });
@@ -644,43 +690,28 @@ ordered.forEach(text => {
 const norm = t => t.normalize('NFD').replace(/\u093c/g,'').replace(/\u0901/g,'\u0902').toLowerCase();
 const qInput = document.getElementById('q'), foundBox = document.getElementById('found');
 qInput.addEventListener('input', () => {
-  const text = norm(qInput.value.trim());
-  foundBox.textContent = '';
+  const text = norm(qInput.value.trim()); foundBox.textContent='';
   if(!text) return;
   const hits = items.filter(x => norm(x.title).includes(text));
-  if(!hits.length){ foundBox.textContent = 'कोई फ़ाइल नहीं मिली।'; return; }
-  hits.slice(0, 12).forEach(x => {
-    const a = document.createElement('a');
-    a.href = itemHref(x);
-    a.textContent = (x.kind === 'pdf' ? '📄 ' : '🧩 ') + x.title;
-    a.addEventListener('click', () => recordOpen(x));
-    foundBox.append(a);
+  if(!hits.length){ foundBox.textContent='कोई फ़ाइल नहीं मिली।'; return; }
+  hits.slice(0,12).forEach(x => {
+    const a = document.createElement('a'); a.href=itemHref(x); a.textContent=(x.kind==='pdf'?'📄 ':'🧩 ')+x.title;
+    a.addEventListener('click',()=>recordOpen(x)); foundBox.append(a);
   });
 });
 
 // Load library.json
-fetch('library.json', { cache: 'no-store' })
-  .then(r => r.status === 404 ? { items: [] } : r.json())
+fetch('library.json', { cache:'no-store' })
+  .then(r => r.status===404 ? {items:[]} : r.json())
   .then(d => {
-    items = (Array.isArray(d.items) ? d.items : []).map(x => ({
-      ...x,
-      kind: x.type === 'pdf' ? 'pdf' : 'test',
-      topic: topicOf(x)
-    }));
-    document.querySelectorAll('#pdf button, #test button').forEach(b => {
-      const n = items.filter(x => x.kind === b.dataset.kind && (b.dataset.topic.startsWith('All') || x.topic === b.dataset.topic)).length;
+    items = (Array.isArray(d.items)?d.items:[]).map(x => ({...x, kind:x.type==='pdf'?'pdf':'test', topic:topicOf(x)}));
+    document.querySelectorAll('#pdf button,#test button').forEach(b => {
+      const n = items.filter(x => x.kind===b.dataset.kind && (b.dataset.topic.startsWith('All')||x.topic===b.dataset.topic)).length;
       b.querySelector('em').textContent = '(' + n + ')';
     });
-    renderContinue();
-    renderFavorites();
-    renderAllSections();
+    renderContinue(); renderFavorites(); renderAllSections();
   })
-  .catch(() => {
-    failed = true;
-    renderContinue();
-    renderFavorites();
-    renderAllSections();
-  });
+  .catch(() => { failed=true; renderContinue(); renderFavorites(); renderAllSections(); });
 </script>
 </body>
 </html>
