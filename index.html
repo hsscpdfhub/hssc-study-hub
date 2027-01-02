@@ -109,6 +109,12 @@ body.home-gate-active main,body.home-gate-active .bottom-nav{display:none!import
 .hero-sub-brand{
   font-weight:800;font-size:1rem;color:var(--gold-3);letter-spacing:1.2px;margin-top:2px;
 }
+.gate-welcome{
+  margin:10px 0 4px;font-size:1.05rem;font-weight:800;color:var(--g-dark);
+}
+.gate-instruction{
+  margin:0;font-size:.88rem;font-weight:700;color:var(--muted);
+}
 .ribbon{
   display:inline-block;margin-top:10px;
   background:linear-gradient(90deg,#edd192,#f9ecc8,#e0b65c);
@@ -144,22 +150,32 @@ body.home-gate-active main,body.home-gate-active .bottom-nav{display:none!import
 }
 
 /* 3D CTA Buttons */
-.cta-study{
-  width:100%;padding:15px 18px;border-radius:18px;
-  border:1.5px solid #8fe0b5;
-  background:linear-gradient(180deg,#269d66 0%,#146b44 100%);
-  color:#fff;font-weight:800;font-size:1.05rem;
-  box-shadow:0 6px 0 #0c442a,0 14px 26px rgba(20,107,68,.28);
-}
-.cta-study small{display:block;font-size:.76rem;font-weight:600;opacity:.92}
 .cta-join{
   display:block;width:100%;padding:14px 18px;border-radius:18px;text-decoration:none;text-align:center;
   border:1.5px solid #fff0c2;
   background:linear-gradient(180deg,#f5d68a 0%,#d19f3d 100%);
-  color:#3c2604;font-weight:800;font-size:1.02rem;
+  color:#3c2604;font-weight:800;font-size:1.04rem;letter-spacing:.3px;
   box-shadow:0 6px 0 #956918,0 14px 24px rgba(155,109,30,.24);
 }
-.cta-join small{display:block;font-size:.76rem;font-weight:700}
+.cta-join small{display:block;font-size:.76rem;font-weight:700;margin-top:2px}
+.cta-study{
+  width:100%;padding:15px 18px;border-radius:18px;
+  border:1.5px solid #8fe0b5;
+  background:linear-gradient(180deg,#269d66 0%,#146b44 100%);
+  color:#fff;font-weight:800;font-size:1.05rem;letter-spacing:.3px;
+  box-shadow:0 6px 0 #0c442a,0 14px 26px rgba(20,107,68,.28);
+  transition:opacity .2s ease,transform .14s ease;
+}
+.cta-study:disabled{
+  opacity:.52;cursor:not-allowed;
+  background:linear-gradient(180deg,#7c9689 0%,#5b7367 100%);
+  border-color:#a5b8ae;box-shadow:0 4px 0 #3f5248;
+}
+.cta-study small{display:block;font-size:.76rem;font-weight:600;opacity:.95;margin-top:2px}
+.gate-status-note{
+  text-align:center;font-size:.82rem;font-weight:700;color:var(--g-dark);
+  background:rgba(255,255,255,.8);border:1px dashed #b9d5c4;border-radius:12px;padding:7px 10px;
+}
 
 /* Share Strip */
 .share-strip{
@@ -281,7 +297,7 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
 </head>
 <body class="home-gate-active">
 
-<!-- 1. PREMIUM GATE -->
+<!-- 1. TELEGRAM VISIT GATE -->
 <div id="gate">
   <div class="gate-wrap">
     <div class="gate-topbar">
@@ -293,9 +309,25 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
       <div class="shield-wrap">
         <svg viewBox="0 0 24 24"><path d="M12 6C9 4 6 4 3 5v14c3-1 6-1 9 1 3-2 6-2 9-1V5c-3-1-6-1-9 1zM12 6v14"/></svg>
       </div>
-      <h1 class="hero-title">HSSC &amp; SSC PDF HUB</h1>
-      <div class="hero-sub-brand">BY ANIL</div>
+      <h1 class="hero-title">Welcome to HSSC and SSC PDF Hub by Anil</h1>
+      <div class="hero-sub-brand">HSSC &amp; SSC PDF HUB BY ANIL</div>
+      <p class="gate-welcome">Telegram Visit Gate</p>
+      <p class="gate-instruction">वेबसाइट की सामग्री देखने के लिए पहले Telegram Group पर जाएँ।</p>
       <div class="ribbon">हरियाणा व SSC परीक्षाओं का सर्वश्रेष्ठ स्टडी हब</div>
+    </div>
+
+    <a id="tgJoinGateBtn" class="cta-join" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">
+      ✈ CLICK HERE TO JOIN
+      <small>Telegram Group खोलने के लिए क्लिक करें • निःशुल्क PDF व अपडेट्स</small>
+    </a>
+
+    <button id="verifyContinueBtn" class="cta-study" type="button" disabled aria-disabled="true">
+      ✔ VERIFY &amp; CONTINUE
+      <small id="verifyContinueSub">पहले CLICK HERE TO JOIN पर क्लिक करें</small>
+    </button>
+
+    <div id="gateStatusNote" class="gate-status-note">
+      स्थिति: ऊपर <strong>CLICK HERE TO JOIN</strong> दबाएँ, फिर <strong>VERIFY &amp; CONTINUE</strong> सक्रिय हो जाएगा।
     </div>
 
     <div class="daily-card">
@@ -310,16 +342,6 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
         <span>+10 XP</span>
       </div>
     </div>
-
-    <button id="startStudyBtn" class="cta-study" type="button">
-      ▶ START STUDY (पढ़ाई शुरू करें)
-      <small>PDFs, नोट्स और CBT टेस्ट्स खोलें</small>
-    </button>
-
-    <a class="cta-join" href="https://t.me/+Wu9StcXjxi0yODRl" target="_blank" rel="noopener">
-      ✈ JOIN TELEGRAM GROUP
-      <small>निःशुल्क PDF, नोट्स व अपडेट्स • छात्र जुड़ें</small>
-    </a>
 
     <div class="share-strip">
       <div class="share-strip-text">
@@ -398,8 +420,8 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
   <div class="nav-bar" id="subNavBar" hidden>
     <span class="nav-title" id="subNavTitle">पेज</span>
     <div class="nav-btns">
-      <button type="button" class="nav-back" id="goBackBtn">← Go Back</button>
-      <button type="button" class="nav-home" id="goHomeBtn">🏠 Go to Home</button>
+      <button type="button" class="nav-back" id="goBackBtn">← Back to Home / Go Back</button>
+      <button type="button" class="nav-home" id="goHomeBtn">🏠 Back to Home</button>
     </div>
   </div>
 
@@ -415,12 +437,12 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
     </section>
 
     <section class="gold-border">
-      <h2>🧭 मुख्य स्टडी सेक्शन (नया पेज खुलेगा)</h2>
+      <h2>🧭 मुख्य Categories (हर Category अलग Page पर खुलेगी)</h2>
       <div class="hub-menu-grid">
-        <button type="button" class="hub-menu-btn" data-open-view="pdf-topics"><strong>📄 PDF Library</strong><span>Topic-wise Notes</span></button>
-        <button type="button" class="hub-menu-btn accent-gold" data-open-view="test-topics"><strong>🧩 Online CBT Tests</strong><span>Mock Exams &amp; Quiz</span></button>
-        <button type="button" class="hub-menu-btn" data-open-view="all-html"><strong>📋 All HTML Tests</strong><span>Full Test List</span></button>
-        <button type="button" class="hub-menu-btn" data-open-view="all-pdf"><strong>📚 All PDFs</strong><span>Complete Material</span></button>
+        <button type="button" class="hub-menu-btn" data-open-view="pdf-topics"><strong>📄 PDF Category</strong><span>Topic-wise PDFs &amp; Notes</span></button>
+        <button type="button" class="hub-menu-btn accent-gold" data-open-view="test-topics"><strong>🧩 CBT Category</strong><span>Online CBT Tests &amp; Mock</span></button>
+        <button type="button" class="hub-menu-btn" data-open-view="all-html"><strong>📋 HTML Test Category</strong><span>All HTML &amp; CBT Tests</span></button>
+        <button type="button" class="hub-menu-btn" data-open-view="all-pdf"><strong>📚 Books &amp; PDFs Page</strong><span>All Books &amp; Study Material</span></button>
       </div>
     </section>
 
@@ -432,7 +454,7 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
 
   <div id="view-pdf-topics" hidden>
     <section>
-      <h2>📄 PDF Library (Topic-wise)</h2>
+      <h2>📄 PDF Page (Topic-wise)</h2>
       <div class="g" id="pdf"></div>
       <h3 id="pdfTopicHead" style="margin:14px 0 8px;color:#174c35;font-size:1rem">ऊपर से PDF का टॉपिक चुनें</h3>
       <div id="list"></div>
@@ -441,7 +463,7 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
 
   <div id="view-test-topics" hidden>
     <section class="gold-border">
-      <h2>🧩 Online CBT Tests (Topic-wise)</h2>
+      <h2>🧩 CBT Page (Topic-wise)</h2>
       <div class="g" id="test"></div>
       <h3 id="testTopicHead" style="margin:14px 0 8px;color:#174c35;font-size:1rem">ऊपर से HTML / CBT का टॉपिक चुनें</h3>
       <div id="testList"></div>
@@ -449,11 +471,11 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
   </div>
 
   <div id="view-all-html" hidden>
-    <section><h2>📋 All HTML / CBT Tests</h2><div id="allHtmlList" class="all-card"></div></section>
+    <section><h2>📋 HTML Test Page</h2><div id="allHtmlList" class="all-card"></div></section>
   </div>
 
   <div id="view-all-pdf" hidden>
-    <section><h2>📚 All PDFs</h2><div id="allPdfList" class="all-card"></div></section>
+    <section><h2>📚 Books &amp; PDFs Page</h2><div id="allPdfList" class="all-card"></div></section>
   </div>
 </main>
 
@@ -467,13 +489,19 @@ a.hub-continue{display:block;text-decoration:none;background:linear-gradient(110
 <script>
 const BRAND = 'HSSC & SSC PDF HUB BY ANIL';
 const KEYS = { last:'hssh_last_read', tests:'hssh_test_history', profile:'hssh_student_profile', favs:'favs' };
+const GATE_SESSION_KEYS = { clicked:'hssh_tg_clicked_session', passed:'hssh_gate_passed_session' };
 const readJSON = (k,fb) => { try{ return JSON.parse(localStorage.getItem(k)) ?? fb; }catch(e){ return fb; } };
 const writeJSON = (k,v) => { try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} };
+const getSession = k => { try{ return sessionStorage.getItem(k); }catch(e){ return null; } };
+const setSession = (k,v) => { try{ sessionStorage.setItem(k, v); }catch(e){} };
 
 let items = [], favs = readJSON(KEYS.favs, []), chosenPdfTopic = null, chosenTestTopic = null, failed = false;
 const viewMeta = {
-  'home':'होम पेज', 'pdf-topics':'PDF Library (Topic-wise)',
-  'test-topics':'Online CBT Tests (Topic-wise)', 'all-html':'All HTML / CBT Tests', 'all-pdf':'All PDFs'
+  'home':'होम पेज',
+  'pdf-topics':'PDF Page (Topic-wise)',
+  'test-topics':'CBT Page (Topic-wise)',
+  'all-html':'HTML Test Page',
+  'all-pdf':'Books & PDFs Page'
 };
 let navStack = ['home'];
 
@@ -489,16 +517,51 @@ function renderView(){
   syncBottomNav(cur);
   window.scrollTo({ top:0, behavior:'instant' });
 }
-function openView(v){ if(viewMeta[v]){ if(navStack[navStack.length-1] !== v) navStack.push(v); renderView(); } }
-function goBackView(){ navStack = navStack.length > 1 ? navStack.slice(0,-1) : ['home']; renderView(); }
-function goHomeView(){ navStack = ['home']; renderView(); }
+function pushViewState(v){
+  try{
+    const hash = v === 'home' ? '' : '#page=' + encodeURIComponent(v);
+    history.pushState({ page:v }, '', location.pathname + location.search + hash);
+  }catch(e){}
+}
+function openView(v){
+  if(!viewMeta[v]) return;
+  if(navStack[navStack.length - 1] !== v){
+    navStack.push(v);
+    pushViewState(v);
+  }
+  renderView();
+}
+function goBackView(){
+  if(navStack.length > 1){
+    navStack = navStack.slice(0, -1);
+    renderView();
+  } else {
+    goHomeView();
+  }
+}
+function goHomeView(){
+  navStack = ['home'];
+  pushViewState('home');
+  renderView();
+}
+window.addEventListener('popstate', e => {
+  const page = e.state?.page || (location.hash.startsWith('#page=') ? decodeURIComponent(location.hash.slice(6)) : 'home');
+  const target = viewMeta[page] ? page : 'home';
+  navStack = target === 'home' ? ['home'] : ['home', target];
+  renderView();
+});
 
 document.querySelectorAll('[data-open-view]').forEach(b => b.addEventListener('click', () => openView(b.dataset.openView)));
 document.getElementById('goBackBtn').addEventListener('click', goBackView);
 document.getElementById('goHomeBtn').addEventListener('click', goHomeView);
 document.querySelectorAll('.bottom-nav button').forEach(b => b.addEventListener('click', () => {
-  if(b.dataset.nav === 'home-fav'){ goHomeView(); document.getElementById('favSection')?.scrollIntoView({behavior:'smooth'}); syncBottomNav('home-fav'); }
-  else openView(b.dataset.nav);
+  if(b.dataset.nav === 'home-fav'){
+    goHomeView();
+    document.getElementById('favSection')?.scrollIntoView({behavior:'smooth'});
+    syncBottomNav('home-fav');
+  } else {
+    openView(b.dataset.nav);
+  }
 }));
 
 const topics = {
@@ -612,18 +675,53 @@ for(const kind of ['pdf','test']){
   });
 }
 
-// Profile & Gate
-const gate = document.getElementById('gate'), profileModal = document.getElementById('profileModal');
-function openMainHub(){ document.body.classList.remove('home-gate-active'); gate.hidden=true; goHomeView(); renderContinue(); renderFavorites(); renderAllSections(); }
+// Profile & Telegram Gate
+const gate = document.getElementById('gate');
+const profileModal = document.getElementById('profileModal');
+const tgJoinGateBtn = document.getElementById('tgJoinGateBtn');
+const verifyContinueBtn = document.getElementById('verifyContinueBtn');
+const verifyContinueSub = document.getElementById('verifyContinueSub');
+const gateStatusNote = document.getElementById('gateStatusNote');
+
+function syncGateButtons(){
+  const clicked = getSession(GATE_SESSION_KEYS.clicked) === '1';
+  verifyContinueBtn.disabled = !clicked;
+  verifyContinueBtn.setAttribute('aria-disabled', String(!clicked));
+  if(clicked){
+    verifyContinueSub.textContent = 'Telegram लिंक खोला जा चुका है — अब Home Page खोलें';
+    gateStatusNote.innerHTML = 'स्थिति: <strong>VERIFY &amp; CONTINUE</strong> सक्रिय है। आगे बढ़ने के लिए बटन दबाएँ।';
+  } else {
+    verifyContinueSub.textContent = 'पहले CLICK HERE TO JOIN पर क्लिक करें';
+    gateStatusNote.innerHTML = 'स्थिति: ऊपर <strong>CLICK HERE TO JOIN</strong> दबाएँ, फिर <strong>VERIFY &amp; CONTINUE</strong> सक्रिय हो जाएगा।';
+  }
+}
+tgJoinGateBtn.addEventListener('click', () => {
+  setSession(GATE_SESSION_KEYS.clicked, '1');
+  syncGateButtons();
+});
+
+function openMainHub(initialView){
+  setSession(GATE_SESSION_KEYS.passed, '1');
+  document.body.classList.remove('home-gate-active');
+  gate.hidden = true;
+  const target = viewMeta[initialView] ? initialView : 'home';
+  navStack = target === 'home' ? ['home'] : ['home', target];
+  renderView();
+  renderContinue();
+  renderFavorites();
+  renderAllSections();
+}
 function openProfileModal(){
   const s = readJSON(KEYS.profile, null);
   document.getElementById('studentName').value = s?.name || '';
   document.getElementById('studentAge').value = s?.age || '';
   profileModal.hidden = false;
 }
-document.getElementById('startStudyBtn').addEventListener('click', () => {
+verifyContinueBtn.addEventListener('click', () => {
+  if(getSession(GATE_SESSION_KEYS.clicked) !== '1') return;
   const s = readJSON(KEYS.profile, null);
-  if(s?.name && s?.age) openMainHub(); else openProfileModal();
+  if(s?.name && s?.age) openMainHub('home');
+  else openProfileModal();
 });
 document.getElementById('gateProfileBtn').addEventListener('click', openProfileModal);
 document.getElementById('editProfileBtn').addEventListener('click', openProfileModal);
@@ -632,8 +730,18 @@ document.getElementById('profileForm').addEventListener('submit', e => {
   e.preventDefault();
   const name = document.getElementById('studentName').value.trim(), age = String(document.getElementById('studentAge').value||'').trim();
   if(!name || !age) return;
-  writeJSON(KEYS.profile, {name,age}); profileModal.hidden = true; openMainHub();
+  writeJSON(KEYS.profile, {name,age});
+  profileModal.hidden = true;
+  setSession(GATE_SESSION_KEYS.clicked, '1');
+  openMainHub('home');
 });
+
+// Restore session state on refresh
+syncGateButtons();
+if(getSession(GATE_SESSION_KEYS.clicked) === '1' && getSession(GATE_SESSION_KEYS.passed) === '1'){
+  const hashPage = location.hash.startsWith('#page=') ? decodeURIComponent(location.hash.slice(6)) : 'home';
+  openMainHub(hashPage);
+}
 
 // Share links
 const shareModal = document.getElementById('shareModal');
